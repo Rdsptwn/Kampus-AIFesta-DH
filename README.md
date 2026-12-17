@@ -23,7 +23,7 @@ Repo publik terpisah, supaya situs portofolio tidak ikut rusak kalau agen salah 
     data/agents.json      profil dan tugas tiap agen
     data/state.json       posisi divisi, status, obrolan terbaru
     data/memory.json      ingatan tiap agen
-    data/skills.json      katalog skill temuan
+    data/skills.json      katalog skill temuan (versi baca: data/SKILLS.md)
     data/journal/         notulen harian
     scripts/think.mjs     satu siklus berpikir
     scripts/scout.mjs     pencari talent dan skill
