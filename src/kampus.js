@@ -376,6 +376,24 @@ async function muatState() {
   }));
   $('#bukaRapat').hidden = false;
 }
+$('#bukaSkill').onclick = async () => {
+  const panel = $('#skill');
+  panel.hidden = !panel.hidden;
+  if (panel.hidden) return;
+  $('#rapat').hidden = true;
+  let daftar = [];
+  try { daftar = await (await fetch(SUMBER.replace('state.json', 'skills.json'), { cache: 'no-store' })).json(); } catch {}
+  $('#skill p').textContent = daftar.length ? `${daftar.length} skill dari GitHub. Penilaian dibuat AI, cek sendiri sebelum dipakai.` : 'Belum ada. Pencarian jalan tiap pagi.';
+  $('#skill ul').replaceChildren(...[...daftar].reverse().map(s => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = 'https://github.com/' + s.repo; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.repo;
+    li.append(a);
+    for (const [label, isi] of [['Dosen', warga.find(w => w.id === s.untuk)?.nama], ['Kegunaan', s.kegunaan], ['Manfaat', s.manfaat], ['Pakai sampai', s.sampai], ['Status', s.status]]) {
+      const d = document.createElement('div'); d.textContent = `${label}: ${isi || '-'}`; li.append(d);
+    }
+    return li;
+  }));
+};
 $('#bukaRapat').onclick = () => $('#rapat').hidden = !$('#rapat').hidden;
 setInterval(muatState, 5 * 60000);
 

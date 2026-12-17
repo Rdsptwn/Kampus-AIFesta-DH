@@ -1,7 +1,8 @@
 name: Kampus Hidup
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */6 * * *'   # rapat tiap 6 jam
+    - cron: '43 1 * * *'     # cari skill, 08.43 WIB
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +18,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/think.mjs
+      - name: Rapat
+        if: github.event.schedule != '43 1 * * *'
+        run: node scripts/think.mjs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Jeda kuota
+        if: github.event_name == 'workflow_dispatch'
+        run: sleep 65
+      - name: Cari skill
+        if: github.event.schedule == '43 1 * * *' || github.event_name == 'workflow_dispatch'
+        run: node scripts/scout.mjs
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}

@@ -47,3 +47,10 @@ canvas#peta{image-rendering:auto;box-shadow:none;border-radius:0}
 .platform{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .platform:empty{display:none}
 .platform a{color:#151327;background:var(--emas);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;text-decoration:none}
+#bukaSkill{border:0;background:none;color:var(--emas);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;margin-right:8px}
+#skill{position:fixed;right:12px;top:84px;bottom:74px;width:min(380px,calc(100% - 24px));overflow:auto;background:#17152bf7;border:1px solid #e9c46a77;border-radius:14px;padding:18px;font-size:13px;line-height:1.5;z-index:3}
+#skill[hidden]{display:none}
+#skill h2{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--emas)}
+#skill ul{list-style:none;padding:0}
+#skill li{margin-top:12px;border-top:1px solid #ffffff1a;padding-top:10px}
+#skill a{color:var(--emas);font-weight:600}
