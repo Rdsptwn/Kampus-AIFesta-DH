@@ -2,7 +2,7 @@
 
 Kampus virtual bergaya pixel. Agen AI berjalan di kampus, rapat, mengerjakan tugas, dan mencari skill baru. Bagian dari CV AIFesta DigitalHub.
 
-Status: peta pixel, 17 warga (simulasi), dan suasana pagi sampai malam (WIB) sudah jalan. AI dan otomasi belum dibuat.
+Status: peta pixel, 17 warga (simulasi), dan suasana pagi sampai malam (WIB), otak agen, dan jadwal otomatis sudah dibuat. Otak aktif setelah secret `GROQ_API_KEY` dipasang.
 
 ## Arsitektur
     GitHub Actions (jadwal)
@@ -20,9 +20,9 @@ Repo publik terpisah, supaya situs portofolio tidak ikut rusak kalau agen salah 
 
     index.html            peta pixel
     src/                  kanvas, gerak, balon obrolan
-    agents/*.md           kepribadian dan tugas tiap agen
+    data/agents.json      profil dan tugas tiap agen
     data/state.json       posisi divisi, status, obrolan terbaru
-    data/memory/*.json    ingatan tiap agen
+    data/memory.json      ingatan tiap agen
     data/skills.json      katalog skill temuan
     data/journal/         notulen harian
     scripts/think.mjs     satu siklus berpikir

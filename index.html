@@ -15,7 +15,8 @@
   </div>
   <div class="info">
     <b id="jam"></b>
-    <small>Simulasi, AI belum tersambung</small>
+    <small id="status">Simulasi, AI belum tersambung</small>
+    <button id="bukaRapat" hidden>Notulen rapat</button>
   </div>
 </header>
 <main id="layar"><canvas id="peta" aria-label="Peta kampus pixel"></canvas></main>
@@ -23,6 +24,7 @@
   <button id="tutup" aria-label="Tutup">×</button>
   <h2></h2><strong></strong><p></p><small></small>
 </aside>
+<section id="rapat" aria-label="Notulen rapat" hidden><h2></h2><p></p><ul></ul></section>
 <nav id="daftar" aria-label="Daftar warga"></nav>
 <script src="src/kampus.js"></script>
 </body>

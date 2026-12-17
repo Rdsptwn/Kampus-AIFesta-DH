@@ -168,6 +168,25 @@ function suasana(t, j) {
   g.globalCompositeOperation = 'source-over';
 }
 
+// ucapan rapat terakhir ditampilkan bergiliran di atas pembicaranya
+function balon(t) {
+  if (!state.obrolan.length) return;
+  const o = state.obrolan[Math.floor(t / 6000) % state.obrolan.length], a = warga.find(w => w.id === o.id);
+  if (!a) return;
+  g.font = '500 7px Inter, system-ui, sans-serif';
+  const baris = [''];
+  for (const k of o.teks.split(' ')) {
+    const coba = (baris.at(-1) + ' ' + k).trim();
+    if (g.measureText(coba).width > 130 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = coba;
+  }
+  const w = Math.max(...baris.map(b => g.measureText(b).width)) + 12, h = baris.length * 9 + 8;
+  const x = Math.min(Math.max(a.px + 8 - w / 2, 3), LEBAR - w - 3), y = a.py - 16 - h < 3 ? a.py + 22 : a.py - 16 - h;
+  g.fillStyle = '#fffaf0'; g.strokeStyle = '#e9c46a'; g.lineWidth = 1;
+  g.beginPath(); g.roundRect(x, y, w, h, 5); g.fill(); g.stroke();
+  g.fillStyle = '#151327'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  baris.forEach((b, i) => g.fillText(b, x + 6, y + 8.5 + i * 9));
+}
+
 function orang(a, t) {
   const x = Math.round(a.px), y = Math.round(a.py), langkah = a.rute.length && Math.floor(t / 160) % 2;
   const no = warga.indexOf(a), rambut = ['#2b1b12', '#4a2f1b', '#1b1b24', '#7a4a24'][no % 4];
@@ -186,6 +205,7 @@ function label() {
 }
 
 let warga = [], pilih = null, lalu = 0;
+let state = { siklus: 0, obrolan: [] };
 const profil = document.getElementById('profil');
 function buka(a) {
   pilih = a;
@@ -193,8 +213,9 @@ function buka(a) {
   if (!a) return;
   profil.querySelector('h2').textContent = a.nama;
   profil.querySelector('strong').textContent = a.jabatan;
-  profil.querySelector('p').textContent = 'Tugas: ' + a.tugas;
-  profil.querySelector('small').textContent = 'Obrolan akan muncul setelah AI tersambung.';
+  profil.querySelector('p').textContent = 'Tugas: ' + (state.tugas?.[a.id] || a.tugas);
+  const ucapan = state.obrolan.filter(o => o.id === a.id).pop();
+  profil.querySelector('small').textContent = ucapan ? `“${ucapan.teks}”` : (state.siklus ? 'Belum ikut rapat terakhir.' : 'Obrolan akan muncul setelah AI tersambung.');
   layar.scrollTo({ left: cv.offsetLeft + a.px * skala - layar.clientWidth / 2, top: a.py * skala - layar.clientHeight / 2, behavior: 'smooth' });
 }
 
@@ -221,6 +242,7 @@ function gambar(t) {
   [...warga].sort((a, b) => a.py - b.py).forEach(a => orang(a, t));
   suasana(t, j);
   label();
+  balon(t);
   const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB`;
   const el = document.getElementById('jam');
   if (el.textContent !== teks) el.textContent = teks;
@@ -233,6 +255,33 @@ cv.addEventListener('click', e => {
 });
 document.getElementById('tutup').onclick = () => buka(null);
 
+// data terbaru langsung dari repo, karena commit bot tidak membangun ulang Pages
+const SUMBER = location.hostname.endsWith('github.io')
+  ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/data/state.json' : 'data/state.json';
+async function muatState() {
+  try {
+    const r = await fetch(SUMBER, { cache: 'no-store' });
+    if (!r.ok) return;
+    const s = await r.json();
+    if (!Array.isArray(s.obrolan)) return;
+    state = s;
+  } catch { return; }
+  if (!state.siklus) return;
+  const kapan = new Date(state.waktu).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  document.getElementById('status').textContent = `Rapat terakhir ${kapan} WIB`;
+  document.querySelector('#rapat h2').textContent = state.tema;
+  document.querySelector('#rapat p').textContent = `Putusan: ${state.putusan}. ${state.ringkasan}`;
+  document.querySelector('#rapat ul').replaceChildren(...state.obrolan.map(o => {
+    const li = document.createElement('li'), n = document.createElement('b');
+    n.textContent = (warga.find(w => w.id === o.id)?.nama || o.id) + ': ';
+    li.append(n, o.teks);
+    return li;
+  }));
+  document.getElementById('bukaRapat').hidden = false;
+}
+document.getElementById('bukaRapat').onclick = () => { const r = document.getElementById('rapat'); r.hidden = !r.hidden; };
+setInterval(muatState, 5 * 60000);
+
 fetch('data/agents.json').then(r => r.json()).then(data => {
   warga = data.map(a => { const pos = titikDekat(a.gedung); return { ...a, pos, px: pos[0] * T, py: pos[1] * T, rute: [], diam: acak(3000) }; });
   for (const a of warga) {
@@ -240,5 +289,5 @@ fetch('data/agents.json').then(r => r.json()).then(data => {
     b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => buka(a);
     document.getElementById('daftar').append(b);
   }
-  ukur(); requestAnimationFrame(gambar);
+  ukur(); requestAnimationFrame(gambar); muatState();
 });
