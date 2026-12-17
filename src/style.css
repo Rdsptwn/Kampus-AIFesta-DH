@@ -1,0 +1,14 @@
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#1d1b2e;color:#f5f2ff;height:100dvh;display:flex;flex-direction:column}
+header{padding:10px 16px}
+h1{font-size:18px}
+header p,small{font-size:12px;opacity:.75}
+#layar{flex:1;min-height:0;overflow:auto;background:#5a9e4b;display:flex}
+canvas{image-rendering:pixelated;margin:auto;flex:none;cursor:pointer}
+#daftar{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;flex:none}
+#daftar button{flex:none;background:#2e2b47;color:inherit;border:0;border-left:6px solid;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}
+#profil{position:fixed;left:16px;right:16px;bottom:64px;max-width:340px;background:#f5f2ff;color:#1d1b2e;padding:14px;border:3px solid #1d1b2e;box-shadow:4px 4px 0 #0006}
+#profil[hidden]{display:none}
+#profil h2{font-size:17px}
+#profil p{margin:6px 0;font-size:14px}
+#tutup{float:right;border:0;background:none;font-size:22px;cursor:pointer}
