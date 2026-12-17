@@ -26,3 +26,24 @@ canvas{margin:auto;flex:none;cursor:pointer;border-radius:10px;box-shadow:0 0 0 
 #rapat p{margin:8px 0;color:#b9b4d6}
 #rapat ul{list-style:none;padding:0}
 #rapat li{margin-top:8px}
+canvas#peta{image-rendering:auto;box-shadow:none;border-radius:0}
+#layar{background:radial-gradient(ellipse at 50% 30%,#3b3670,var(--gelap) 75%);padding:8px}
+#masukRuang{border:0;background:none;color:var(--emas);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;margin-right:8px}
+#ruang,#masuk{position:fixed;inset:0;background:#0b0a18cc;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5;overflow:auto}
+#ruang[hidden],#masuk[hidden],#sapa[hidden]{display:none}
+.kartu{background:#1a1732;border:1px solid #e9c46a88;border-radius:18px;padding:20px;box-shadow:0 24px 70px #000b;margin:auto}
+.kartu h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--emas);margin:4px 0 12px}
+#ruang .kartu{width:min(760px,100%)}
+#tutupRuang{float:right;border:0;background:none;color:inherit;font-size:24px;cursor:pointer}
+#kanvasRuang{width:100%;height:auto;max-height:58vh;object-fit:contain;image-rendering:pixelated;box-shadow:none;cursor:default}
+#pilihRuang{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#pilihRuang button{border:1px solid #ffffff22;background:none;color:inherit;border-radius:99px;padding:6px 11px;font:inherit;font-size:11px;cursor:pointer}
+#pilihRuang button[aria-pressed=true]{background:var(--emas);color:#151327}
+#masuk form{width:min(340px,100%);display:flex;flex-direction:column;gap:10px}
+#masuk label{display:flex;flex-direction:column;gap:5px;font-size:13px}
+#masuk input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff33;background:#0f0e1c;color:inherit}
+#masuk form button{font:inherit;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--emas);color:#151327;cursor:pointer}
+#sapa{position:fixed;top:82px;left:50%;transform:translateX(-50%);background:#5ef0a0;color:#06281c;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:4;max-width:92vw;text-align:center}
+.platform{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.platform:empty{display:none}
+.platform a{color:#151327;background:var(--emas);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;text-decoration:none}

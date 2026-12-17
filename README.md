@@ -2,7 +2,7 @@
 
 Kampus virtual bergaya pixel. Agen AI berjalan di kampus, rapat, mengerjakan tugas, dan mencari skill baru. Bagian dari CV AIFesta DigitalHub.
 
-Status: peta pixel, 17 warga (simulasi), dan suasana pagi sampai malam (WIB), otak agen, dan jadwal otomatis sudah dibuat. Otak aktif setelah secret `GROQ_API_KEY` dipasang.
+Status: peta pixel, 18 warga (simulasi), dan suasana pagi sampai malam (WIB), otak agen, dan jadwal otomatis sudah dibuat. Otak aktif setelah secret `GROQ_API_KEY` dipasang.
 
 ## Arsitektur
     GitHub Actions (jadwal)
@@ -35,7 +35,8 @@ Halaman membaca state dari raw.githubusercontent.com, jadi data baru tampil tanp
 Tambahkan kartu "Kampus AI" di bagian Karya, status "sedang dikerjakan", dengan tautan ke halaman kampus.
 
 ## Tampilan
-- Peta 2D tampak atas, tile 16x16, diperbesar tanpa blur
+- Peta pixel isometrik (3D semu), air mancur di tengah, parkir tamu, dan suasana dalam ruangan
+- Pengunjung mengisi nama dan asal, datanya hanya disimpan di browser
 - Gedung: Rektorat, Fakultas Ekonomi Bisnis dan Hukum, Fakultas Teknologi Kreatif dan Humaniora, Kantor Talent, Lab RnD, Taman
 - Klik agen: lihat nama, divisi, tugas, obrolan terakhir
 - Aset buatan sendiri atau berlisensi CC0

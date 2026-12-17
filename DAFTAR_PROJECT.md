@@ -5,7 +5,7 @@ Kerjakan berurutan. Satu project selesai kalau syarat "selesai" terpenuhi.
 | No | Project | Isi | Selesai kalau |
 |----|---------|-----|---------------|
 | 1 | Peta Kampus Pixel | Peta, gedung, kamera, tampilan HP | Halaman tampil di GitHub Pages |
-| 2 | Warga Kampus | Sprite, jalan acak, menuju gedung, klik profil | 17 agen berjalan tanpa menembus gedung |
+| 2 | Warga Kampus | Sprite, jalan acak, menuju gedung, klik profil | 18 agen berjalan tanpa menembus gedung |
 | 3 | Otak Agen | File agen, ingatan, think.mjs | Satu run manual menghasilkan obrolan dan tugas |
 | 4 | Jadwal Otomatis | Workflow berpikir, validasi data, commit | Jalan 3 hari tanpa disentuh |
 | 5 | Pencari Skill | scout.mjs, penilaian, skills.json | Skill baru muncul di katalog tiap hari |
