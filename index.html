@@ -16,16 +16,40 @@
   <div class="info">
     <b id="jam"></b>
     <small id="status">Simulasi, AI belum tersambung</small>
+    <button id="masukRuang">Lihat dalam ruangan</button>
     <button id="bukaRapat" hidden>Notulen rapat</button>
   </div>
 </header>
 <main id="layar"><canvas id="peta" aria-label="Peta kampus pixel"></canvas></main>
 <aside id="profil" hidden>
   <button id="tutup" aria-label="Tutup">×</button>
-  <h2></h2><strong></strong><p></p><small></small>
+  <h2></h2><strong></strong><p></p><small></small><div class="platform"></div>
 </aside>
 <section id="rapat" aria-label="Notulen rapat" hidden><h2></h2><p></p><ul></ul></section>
+<section id="ruang" aria-label="Dalam ruangan" hidden>
+  <div class="kartu">
+    <button id="tutupRuang" aria-label="Tutup">×</button>
+    <h2></h2>
+    <canvas id="kanvasRuang" width="320" height="250"></canvas>
+    <div class="platform"></div>
+    <div id="pilihRuang"></div>
+  </div>
+</section>
+<div id="sapa" role="status" hidden></div>
+<section id="masuk" aria-label="Buku tamu">
+  <form class="kartu">
+    <small>Pos Satpam</small>
+    <h2>Selamat datang di Kampus AIFesta</h2>
+    <label>Nama kamu<input id="nama" maxlength="16" required autocomplete="nickname"></label>
+    <label>Dari mana?<input id="asal" maxlength="30" required placeholder="kota atau instansi"></label>
+    <button>Parkir dan masuk</button>
+    <small>Hanya disimpan di browser kamu.</small>
+  </form>
+</section>
 <nav id="daftar" aria-label="Daftar warga"></nav>
+<script src="src/sprite.js"></script>
+<script src="src/iso.js"></script>
+<script src="src/dalam.js"></script>
 <script src="src/kampus.js"></script>
 </body>
 </html>

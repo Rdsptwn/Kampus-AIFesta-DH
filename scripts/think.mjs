@@ -20,18 +20,19 @@ const ingatan = await baca('data/memory.json', {});
 const kaprodi = agen.filter(a => a.jabatan.startsWith('Kaprodi'));
 const giliran = [0, 1, 2, 3].map(i => kaprodi[(lama.siklus * 4 + i) % kaprodi.length]);
 const dekan = { febh: 'dito', ftkh: 'festi' };
-const ids = new Set(['fesa', 'nala', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung])]);
+const ids = new Set(['fesa', 'raka', 'nala', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung])]);
 const peserta = agen.filter(a => ids.has(a.id));
 
 const sistem = `Kamu menjalankan satu rapat di Kampus AIFesta, kampus virtual milik AIFesta Digital Hub (jasa web, desain, dan karya kreatif).
 Tulis dalam bahasa Indonesia santai dan sopan. Tiap ucapan maksimal 30 kata, sesuai keahlian pembicara, dan menanggapi ucapan sebelumnya.
 Urutan: Rektor membuka tema, Kaprodi memberi ide, Dekan merangkum, Dr. Nala (RnD) mengkritik, Rektor memutuskan.
+Peserta yang punya platform boleh mengusulkan perbaikan untuk platformnya. Kamu tidak bisa membuka atau mengubah platform itu.
 Lanjutkan pekerjaan sebelumnya. Kalau sudah lulus atau ditolak, pindah ke tema baru.
 Politik harus netral. Bahasan hukum dan keuangan bukan nasihat profesional. Jangan mengarang fakta, angka, atau klaim sudah melakukan sesuatu.
 Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"tugas":{"id":"tugas berikutnya"},"putusan":"lulus|revisi|tolak","ringkasan":"maksimal 80 kata","catatan":{"id":"hal yang perlu diingat"}}`;
 const konteks = {
   temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
-  peserta: peserta.map(a => ({ id: a.id, nama: a.nama, jabatan: a.jabatan, keahlian: a.tugas, ingatan: (ingatan[a.id] || []).slice(-3) }))
+  peserta: peserta.map(a => ({ id: a.id, nama: a.nama, jabatan: a.jabatan, keahlian: a.tugas, ...(a.platform && { platform: `${a.platform.nama}: ${a.platform.ket}` }), ingatan: (ingatan[a.id] || []).slice(-3) }))
 };
 
 async function laporGagal(alasan) {
