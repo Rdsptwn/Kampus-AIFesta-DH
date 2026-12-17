@@ -1,14 +1,21 @@
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;background:#1d1b2e;color:#f5f2ff;height:100dvh;display:flex;flex-direction:column}
-header{padding:10px 16px}
-h1{font-size:18px}
-header p,small{font-size:12px;opacity:.75}
-#layar{flex:1;min-height:0;overflow:auto;background:#5a9e4b;display:flex}
-canvas{image-rendering:pixelated;margin:auto;flex:none;cursor:pointer}
-#daftar{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;flex:none}
-#daftar button{flex:none;background:#2e2b47;color:inherit;border:0;border-left:6px solid;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}
-#profil{position:fixed;left:16px;right:16px;bottom:64px;max-width:340px;background:#f5f2ff;color:#1d1b2e;padding:14px;border:3px solid #1d1b2e;box-shadow:4px 4px 0 #0006}
+:root{--emas:#e9c46a;--gelap:#0f0e1c}
+body{font-family:Inter,system-ui,sans-serif;background:var(--gelap);color:#f5f2ff;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #e9c46a55;background:linear-gradient(90deg,#17152b,#221d42)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--emas);letter-spacing:.5px}
+small{font-size:11px;color:#b9b4d6;display:block}
+header>div:first-child small{text-transform:uppercase;letter-spacing:2px;font-size:10px}
+.info{text-align:right}
+#jam{display:inline-block;border:1px solid #e9c46a66;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
+#layar{flex:1;min-height:0;overflow:auto;display:flex;background:radial-gradient(circle,#2a2650,var(--gelap));padding:10px}
+canvas{margin:auto;flex:none;cursor:pointer;border-radius:10px;box-shadow:0 0 0 1px #e9c46a66,0 18px 50px #000a}
+#daftar{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;flex:none;border-top:1px solid #e9c46a33;background:#17152b;scrollbar-width:thin}
+#daftar button{flex:none;display:flex;align-items:center;gap:7px;background:#ffffff0d;color:inherit;border:1px solid #ffffff1a;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+#daftar button::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--warna)}
+#daftar button:hover,#daftar button:focus-visible{border-color:var(--emas)}
+#profil{position:fixed;left:20px;right:20px;bottom:74px;max-width:340px;background:#17152bee;backdrop-filter:blur(10px);padding:18px;border:1px solid #e9c46a77;border-radius:14px;box-shadow:0 14px 40px #0009}
 #profil[hidden]{display:none}
-#profil h2{font-size:17px}
-#profil p{margin:6px 0;font-size:14px}
-#tutup{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+#profil h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--emas)}
+#profil strong{font-weight:600;font-size:13px}
+#profil p{margin:10px 0 6px;font-size:14px;line-height:1.5}
+#tutup{float:right;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
