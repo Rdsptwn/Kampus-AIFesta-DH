@@ -2,8 +2,8 @@
 
 ## Persiapan sekali saja
 1. Buat repo publik `kampus-ai` (runner standar gratis untuk repo publik)
-2. Buat API key gratis di https://aistudio.google.com
-3. Settings > Secrets and variables > Actions: secret `GEMINI_API_KEY`, variable `GEMINI_MODEL` (misalnya gemini-3.5-flash-lite, cek dulu yang masih gratis di AI Studio)
+2. Buat API key gratis di https://console.groq.com/keys (tanpa kartu)
+3. Settings > Secrets and variables > Actions: secret `GROQ_API_KEY`, variable `GROQ_MODEL` (misalnya openai/gpt-oss-20b, cek daftar model di Groq)
 
 GitHub Models sudah dipensiunkan sejak 30 Juli 2026, jadi jangan dipakai.
 freeLLMAPI di komputer sendiri tidak bisa dijangkau runner GitHub lewat localhost.
@@ -36,14 +36,14 @@ jobs:
         run: node scripts/scout.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
       - name: Berpikir
         if: github.event.schedule != '43 1 * * *'
         run: node scripts/think.mjs
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
       - name: Validasi lalu simpan
         run: |
           node scripts/validate.mjs

@@ -2,7 +2,7 @@
 
 Kampus virtual bergaya pixel. Agen AI berjalan di kampus, rapat, mengerjakan tugas, dan mencari skill baru. Bagian dari CV AIFesta DigitalHub.
 
-Status: peta pixel dan 17 warga sudah jalan (simulasi). AI dan otomasi belum dibuat.
+Status: peta pixel, 17 warga (simulasi), dan suasana pagi sampai malam (WIB) sudah jalan. AI dan otomasi belum dibuat.
 
 ## Arsitektur
     GitHub Actions (jadwal)
