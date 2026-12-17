@@ -1,1 +1,41 @@
-[]
+[
+ {
+  "repo": "YILS-LIN/short-video-factory",
+  "untuk": "gilang",
+  "lisensi": "AGPL-3.0",
+  "bintang": 6501,
+  "skor": 8,
+  "kegunaan": "pembuatan video marketing",
+  "manfaat": "promosi produk cepat",
+  "sampai": "hingga kebutuhan",
+  "status": "aktif",
+  "ditemukan": "2026-12-17",
+  "dicek": "2026-12-17"
+ },
+ {
+  "repo": "mlflow/mlflow",
+  "untuk": "nala",
+  "lisensi": "Apache-2.0",
+  "bintang": 29268,
+  "skor": 9,
+  "kegunaan": "manajemen model AI",
+  "manfaat": "optimasi aplikasi AI",
+  "sampai": "jika masih digunakan",
+  "status": "aktif",
+  "ditemukan": "2026-12-17",
+  "dicek": "2026-12-17"
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "untuk": "nala",
+  "lisensi": "MIT",
+  "bintang": 28551,
+  "skor": 7,
+  "kegunaan": "evaluasi prompt AI",
+  "manfaat": "perbaiki performa model",
+  "sampai": "selama model aktif",
+  "status": "aktif",
+  "ditemukan": "2026-12-17",
+  "dicek": "2026-12-17"
+ }
+]
