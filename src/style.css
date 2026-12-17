@@ -19,3 +19,10 @@ canvas{margin:auto;flex:none;cursor:pointer;border-radius:10px;box-shadow:0 0 0 
 #profil strong{font-weight:600;font-size:13px}
 #profil p{margin:10px 0 6px;font-size:14px;line-height:1.5}
 #tutup{float:right;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
+#bukaRapat{border:0;background:none;color:var(--emas);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+#bukaRapat[hidden],#rapat[hidden]{display:none}
+#rapat{position:fixed;right:12px;top:84px;bottom:74px;width:min(360px,calc(100% - 24px));overflow:auto;background:#17152bf2;border:1px solid #e9c46a77;border-radius:14px;padding:18px;font-size:13px;line-height:1.5}
+#rapat h2{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--emas)}
+#rapat p{margin:8px 0;color:#b9b4d6}
+#rapat ul{list-style:none;padding:0}
+#rapat li{margin-top:8px}
