@@ -54,7 +54,7 @@ Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"rencana":[{"id":"",
   const d1 = await tanya(sistem1, {
     temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
     peserta: peserta.map(profil), mahasiswa: mhs.map(m => ({ id: m.id, nama: m.nama, skill: `${m.skill.repo}: ${m.skill.kegunaan}` }))
-  }, { maks: 4000 });
+  }, { maks: 6000 });
   const sah = new Set([...ids, ...mhs.map(m => m.id)]);
   const obrolan = (Array.isArray(d1.obrolan) ? d1.obrolan : []).filter(o => sah.has(o?.id) && teks(o.teks, 320)).slice(0, 18).map(o => ({ id: o.id, teks: teks(o.teks, 320) }));
   if (obrolan.length < 5 || !teks(d1.tema, 200)) throw new Error('diskusi tidak lengkap');
@@ -68,7 +68,7 @@ Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"rencana":[{"id":"",
 - Rektor memutuskan lulus, revisi, atau tolak. Rektor tidak boleh lulus kalau ada pemeriksa yang bilang tidak aman atau tidak bermanfaat.
 - Skill yang boleh dipakai hanya: ${aktif.map(s => s.repo).join(', ') || '(belum ada)'}.
 Balas JSON saja: {"pemeriksaan":[{"id":"","teks":"","aman":true,"bermanfaat":true}],"rektor":{"teks":"maks 30 kata","putusan":"lulus|revisi|tolak"},"ringkasan":"maks 80 kata","catatan":{"id":"hal yang perlu diingat"}}`;
-  const d2 = await tanya(sistem2, { tema: d1.tema, diskusi: obrolan, rencana: d1.rencana, pemeriksa: pemeriksa.map(profil), rektor: profil(agen.find(a => a.id === 'fesa')) }, { maks: 2000 });
+  const d2 = await tanya(sistem2, { tema: d1.tema, diskusi: obrolan, rencana: d1.rencana, pemeriksa: pemeriksa.map(profil), rektor: profil(agen.find(a => a.id === 'fesa')) }, { maks: 3500 });
   const periksa = (Array.isArray(d2.pemeriksaan) ? d2.pemeriksaan : []).filter(p => pemeriksa.some(x => x.id === p?.id) && teks(p.teks, 300))
     .map(p => ({ id: p.id, teks: teks(p.teks, 300), aman: p.aman === true, bermanfaat: p.bermanfaat === true }));
   let putusan = String(d2.rektor?.putusan).toLowerCase();

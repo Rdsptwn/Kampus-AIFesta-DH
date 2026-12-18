@@ -5,12 +5,12 @@ export const adaKunci = () => !!process.env.GROQ_API_KEY;
 // satu panggilan LLM, balasan JSON. Coba lagi kalau kena limit atau JSON rusak.
 export async function tanya(sistem, pengguna, { maks = 3000 } = {}) {
   let alasan = '';
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST', headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
-          model, response_format: { type: 'json_object' }, max_completion_tokens: maks, temperature: 0.8,
+          model, response_format: { type: 'json_object' }, max_completion_tokens: Math.round(maks * (1 + i * .6)), temperature: 0.8,
           ...(model.includes('gpt-oss') && { reasoning_effort: 'low' }),
           messages: [{ role: 'system', content: sistem }, { role: 'user', content: JSON.stringify(pengguna) }]
         }),
@@ -21,9 +21,15 @@ export async function tanya(sistem, pengguna, { maks = 3000 } = {}) {
         await tidur(Math.min(Number(r.headers.get('retry-after')) || 10, 30) * 1000);
         continue;
       }
+      if (r.status === 400) {
+        const isi = (await r.text()).slice(0, 300);
+        alasan = `Groq 400: ${isi}`;
+        if (/json_validate_failed|max completion tokens|failed_generation/i.test(isi)) { await tidur(2000); continue; }
+        throw new Error(alasan);
+      }
       if (!r.ok) throw new Error(`Groq ${r.status}`);
       return JSON.parse((await r.json()).choices[0].message.content);
-    } catch (e) { alasan = e.message; if (/Groq 4/.test(alasan)) throw e; await tidur(3000); }
+    } catch (e) { alasan = e.message; if (/Groq 4\d\d/.test(alasan) && !/json_validate/.test(alasan)) throw e; await tidur(3000); }
   }
   throw new Error(alasan || 'Groq gagal');
 }
