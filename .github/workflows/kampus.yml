@@ -18,6 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Sinkron repo pemilik
+        run: node scripts/repo.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Rapat
         if: github.event.schedule != '43 1 * * *'
         run: node scripts/think.mjs
