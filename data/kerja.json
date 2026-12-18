@@ -1,11 +1,10 @@
 {
- "id": "20261218090400",
- "sampai": "2026-12-18T09:34:07.061Z",
- "perintah": "kumpul sekarang di ruang rapat",
+ "id": "20261218090612",
+ "sampai": "2026-12-18T09:36:15.141Z",
+ "perintah": "bitcoin kenapa turun terus, ada apa dalam 1 minggu ini? ada yang bisa jelaskan?",
  "tugas": {
-  "mira": "Riset pengguna rapat, buat wireframe, mockup layout ruang rapat, dan design system warna",
-  "kenzo": "Buat halaman HTML tunggal mockup ruang rapat dengan CSS responsif, tanpa JavaScript",
-  "raka": "Susun agenda rapat, catat keputusan akhir, dan buat dokumen Markdown rapat"
+  "fesa": "Tulis ringkasan singkat 200 kata tentang faktor global yang mempengaruhi harga Bitcoin akhir minggu ini",
+  "mira": "Buat mockup halaman informatif 1‑page berisi grafik, berita, dan analisis singkat penurunan Bitcoin"
  },
  "selesai": true
 }

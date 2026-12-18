@@ -1,5 +1,37 @@
 [
  {
+  "id": "20261218090612",
+  "waktu": "2026-12-18T09:06:15.141Z",
+  "perintah": "bitcoin kenapa turun terus, ada apa dalam 1 minggu ini? ada yang bisa jelaskan?",
+  "status": "selesai",
+  "judul": "Penjelasan Penurunan Bitcoin dalam 1 Minggu",
+  "agen": [
+   "fesa",
+   "mira"
+  ],
+  "tugas": {
+   "fesa": "Tulis ringkasan singkat 200 kata tentang faktor global yang mempengaruhi harga Bitcoin akhir minggu ini",
+   "mira": "Buat mockup halaman informatif 1‑page berisi grafik, berita, dan analisis singkat penurunan Bitcoin"
+  },
+  "berkas": [
+   {
+    "oleh": "fesa",
+    "jenis": "draft",
+    "judul": "Ringkasan Faktor Global yang Mempengaruhi Penurunan Harga Bitcoin Akhir Minggu Ini",
+    "file": "data/hasil/20261218090612/fesa.md"
+   },
+   {
+    "oleh": "mira",
+    "jenis": "mockup",
+    "judul": "Bitcoin: Tren Penurunan Mingguan – Analisis & Insight",
+    "file": "data/hasil/20261218090612/mira.html"
+   }
+  ],
+  "putusan": "setuju",
+  "alasan": "Tugas sesuai dengan permintaan dan tidak menyesatkan atau berbahaya.",
+  "ringkasan": "Tugaskan fesa menulis ringkasan 200 kata tentang faktor global menurunkan Bitcoin akhir minggu. Mira membuat mockup satu halaman informatif dengan grafik, berita, dan analisis singkat penurunan."
+ },
+ {
   "id": "20261218090400",
   "waktu": "2026-12-18T09:04:07.061Z",
   "perintah": "kumpul sekarang di ruang rapat",
