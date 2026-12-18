@@ -1,0 +1,45 @@
+[
+ {
+  "nama": "AIFesta-LearnHub",
+  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
+  "deskripsi": "Situs pembelajaran interaktif",
+  "bahasa": "JavaScript",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
+  "diperbarui": "2026-12-18",
+  "commit": [
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis"
+  ],
+  "pemilikAgen": "festi"
+ },
+ {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2026-12-17",
+  "commit": [
+   "Harga: hapus tabel pembanding",
+   "Harga: maskot jadi tambahan berbayar, kartu Web Custom dirapikan, isi paket dan aturan jad",
+   "Kontak: semua tombol seragam seperti WhatsApp, berlabel Email/Instagram/LinkedIn, teks kot"
+  ],
+  "pemilikAgen": "fesa"
+ },
+ {
+  "nama": "super-app-rw",
+  "url": "https://github.com/Rdsptwn/super-app-rw",
+  "deskripsi": "Aplikasi tanggap darurat kebutuhan RT-RW",
+  "bahasa": "Dart",
+  "topik": [],
+  "halaman": "",
+  "diperbarui": "2026-11-12",
+  "commit": [
+   "Kerangka awal Super App RW: login, beranda, panic button, aturan Firestore, CI APK"
+  ],
+  "pemilikAgen": ""
+ }
+]

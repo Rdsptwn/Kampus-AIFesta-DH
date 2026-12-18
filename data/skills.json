@@ -267,5 +267,96 @@
    "alasan": "Ada indikasi file .bat potensi risiko, jadi tidak aman",
    "tanggal": "2026-12-18"
   }
+ },
+ {
+  "repo": "tortoise/aerich",
+  "penemu": "dika",
+  "untuk": "dika",
+  "lisensi": "Apache-2.0",
+  "bintang": 1083,
+  "skor": 9,
+  "homepage": "https://github.com/tortoise/aerich",
+  "kegunaan": "tool migrasi database TortoiseORM",
+  "manfaat": "memudahkan versi db, mengurangi error",
+  "sampai": "selama menggunakan TortoiseORM",
+  "status": "ditolak",
+  "ditemukan": "2026-12-18",
+  "dicek": "2026-12-18",
+  "ulasan": [
+   {
+    "id": "dika",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Tool migrasi database, penting untuk version control. Pastikan backup sebelum run, cek skrip shell. Data tidak disimpan di repositori."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "gas ngoding, aman, skrip shell standar, tidak ada jejak malware"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Lisensi Apache-2.0 baik, tapi ada skrip shell menimbulkan risiko. Hati-hati, verifikasi lebih lanjut."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Satu ulasan menilai tidak aman, sehingga tidak memenuhi syarat semua pemeriksa.",
+   "tanggal": "2026-12-18"
+  }
+ },
+ {
+  "repo": "DBDiff/DBDiff",
+  "penemu": "dika",
+  "untuk": "dika",
+  "lisensi": "MIT",
+  "bintang": 747,
+  "skor": 8,
+  "homepage": "https://dbdiff.dev/",
+  "kegunaan": "membandingkan & migrasi DB multi-supplier",
+  "manfaat": "sinkronisasi schema, audit perubahan",
+  "sampai": "selama proyek multi-db",
+  "status": "ditolak",
+  "ditemukan": "2026-12-18",
+  "dicek": "2026-12-18",
+  "ulasan": [
+   {
+    "id": "dika",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Berpotensi aman tapi ada skrip eksekusi, perlu audit. Data disimpan di repositori publik, cek backup dan penyimpanan."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ngebahas DB sync, aman. Gak ada malware. Gas ngoding, tetep cek CI/CD dan script eksternal."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT, tidak ada pembatasan, tapi skrip eksekusi perlu verifikasi keamanan. Bentar, cek dependensi dan hak cipta sebelum dipakai."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: scripts/smoke-windows-binary.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Satu ulasan menilai tidak aman, jadi tidak disetujui.",
+   "tanggal": "2026-12-18"
+  }
  }
 ]
