@@ -58,13 +58,21 @@ Aturan:
 - Politik netral. Hukum dan keuangan bukan nasihat profesional.
 - "aktivitas": untuk tiap peserta, tempat setelah diskusi, salah satu: ${TEMPAT.join(', ')}, plus kegiatan singkat (maks 6 kata).
 Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"rencana":[{"id":"","tugas":"maks 20 kata"}],"aktivitas":{"id":{"tempat":"","kegiatan":""}}}`;
-  const d1 = await tanya(sistem1, {
-    perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
-    peserta: peserta.map(profil), mahasiswa: mhs.map(m => ({ id: m.id, nama: m.nama, skill: `${m.skill.repo}: ${m.skill.kegunaan}` }))
-  }, { maks: 6000 });
   const sah = new Set([...ids, ...mhs.map(m => m.id)]);
-  const obrolan = (Array.isArray(d1.obrolan) ? d1.obrolan : []).filter(o => sah.has(o?.id) && teks(o.teks, 320)).slice(0, 18).map(o => ({ id: o.id, teks: teks(o.teks, 320) }));
-  if (obrolan.length < 5 || !teks(d1.tema, 200)) throw new Error('diskusi tidak lengkap');
+  // model kadang menulis nama, bukan id: petakan balik supaya ucapan tidak terbuang
+  const peta = new Map([...agen.filter(a => ids.has(a.id)).flatMap(a => [[a.id, a.id], [a.nama.toLowerCase(), a.id], [a.nama.toLowerCase().replace(/^(prof\.|dr\.|coach)\s+/, ''), a.id]]), ...mhs.flatMap(m => [[m.id, m.id], [m.nama.toLowerCase(), m.id]])]);
+  const kenalId = v => peta.get(String(v ?? '').trim().toLowerCase());
+  let d1, obrolan = [], laporan = '';
+  for (let coba = 0; coba < 2 && (obrolan.length < 5 || !teks(d1?.tema, 200)); coba++) {
+    d1 = await tanya(sistem1 + (coba ? '\nPERHATIAN: percobaan sebelumnya tidak lengkap. Wajib isi "tema" dan 14 sampai 18 ucapan, pakai persis id dari daftar peserta.' : ''), {
+      perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
+      peserta: peserta.map(profil), mahasiswa: mhs.map(m => ({ id: m.id, nama: m.nama, skill: `${m.skill.repo}: ${m.skill.kegunaan}` }))
+    }, { maks: 7000 });
+    const mentah = Array.isArray(d1.obrolan) ? d1.obrolan : [];
+    obrolan = mentah.map(o => ({ id: kenalId(o?.id), teks: teks(o?.teks, 320) })).filter(o => o.id && o.teks).slice(0, 18);
+    laporan = `ucapan mentah ${mentah.length}, valid ${obrolan.length}, tema ${teks(d1.tema, 200) ? 'ada' : 'kosong'}, kunci ${Object.keys(d1 || {}).join('/')}`.slice(0, 160);
+  }
+  if (obrolan.length < 5 || !teks(d1.tema, 200)) throw new Error('diskusi tidak lengkap (' + laporan + ')');
 
   // ---- tahap 2: pemeriksaan ahli lalu ACC Rektor
   const bicara = {}; obrolan.forEach(o => bicara[o.id] = (bicara[o.id] || 0) + 1);
