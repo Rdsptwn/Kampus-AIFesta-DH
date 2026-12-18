@@ -20,7 +20,7 @@ const gelap = j => j < 6 || j >= 17.5;
 
 // ---- data
 let state = { siklus: 0, obrolan: [] }, skills = [], warga = [], mhs = [], tamu = null, pilih = null, tur = null;
-let kerja = { tugas: {}, sampai: 0 }, config = { worker: '' }, daftarTamu = [], riwayat = [], staf = null;
+let repos = [], bankObrolan = { pasangan: [], umum: [] }, kerja = { tugas: {}, sampai: 0 }, config = { worker: '' }, daftarTamu = [], riwayat = [], staf = null;
 const kerjaOf = a => kerja.tugas?.[a.id] && Date.parse(kerja.sampai) > Date.now() ? kerja.tugas[a.id] : null;
 const RAPAT = [8.28, 11.28, 14.28, 17.28], jendelaRapat = j => RAPAT.some(s => j >= s && j < s + .6);
 let rapatAktif = false;
@@ -360,6 +360,8 @@ function bukaRuang(id) {
   ruangAktif = id; buka(null); $('#ruang').hidden = false; tutupPanel('rapat', 'skill');
   $('#ruang h2').textContent = RUANG[id].judul; siapkanKanvasRuang($('#kanvasRuang'));
   $('#ruang .platform').replaceChildren(...warga.filter(a => a.pabrik === id && a.platform).map(a => { const e = document.createElement('a'); e.href = a.platform.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = `${a.platform.nama} ↗`; return e; }));
+  const pemilikPabrik = warga.find(a => a.pabrik === id), proyek = repos.filter(r => pemilikPabrik && r.pemilikAgen === pemilikPabrik.id);
+  if (proyek.length) { const w = $('#ruang .platform'); for (const r of proyek) w.append(el('small', `Kegiatan terbaru ${r.nama}: ${(r.commit || []).slice(0, 2).join('; ') || 'belum ada'}`)); }
   for (const b of $('#pilihRuang').children) b.setAttribute('aria-pressed', b.dataset.id === id);
 }
 function tutupPanel(...ids) { for (const id of ids) $('#' + id).hidden = true; if (ids.includes('ruang') && tamu?.dalam) { tamu.dalam = null; tamu.diam = 1e9; } }
@@ -483,17 +485,26 @@ async function muatKerja() {
   } catch {}
 }
 async function muatTamu() { if (!config.worker) return; try { const r = await fetch(config.worker + '/tamu'); if (r.ok) daftarTamu = await r.json(); } catch {} }
+async function muatRepos() { try { const d = await ambil('repos.json'); if (Array.isArray(d)) repos = d; } catch {} }
+async function muatBank() { try { const d = await ambil('obrolan.json'); if (Array.isArray(d.pasangan) && Array.isArray(d.umum)) bankObrolan = d; } catch {} }
 async function muatSkills() { try { const d = await ambil('skills.json'); if (Array.isArray(d)) { skills = d; sinkronMahasiswa(); } } catch {} }
 function tampilSkill() {
   const n = st => skills.filter(s => s.status === st).length;
-  $('#skill p').textContent = skills.length ? `${n('disetujui')} disetujui, ${n('diusulkan')} menunggu, ${n('ditolak')} ditolak, ${n('pensiun')} pensiun. Penilaian dibuat AI, cek sendiri sebelum dipakai.` : 'Belum ada. Pencarian jalan tiap pagi.';
-  const urut = { disetujui: 0, diusulkan: 1, ditolak: 2, pensiun: 3 };
-  $('#skill ul').replaceChildren(...[...skills].sort((a, b) => urut[a.status] - urut[b.status]).map(s => {
+  $('#skill p').textContent = skills.length ? 'Penilaian dibuat AI, cek sendiri sebelum dipakai. Alur: ditemukan dosen, diperiksa ahli bidang, keamanan, dan lisensi, lalu di-ACC Rektor.' : 'Belum ada. Pencarian jalan tiap pagi.';
+  const nm = id => warga.find(w => w.id === id)?.nama || id;
+  const BAGIAN = [['disetujui', 'Lulus', 'Sudah di-ACC Rektor dan tinggal di kost.', 'lulus'], ['diusulkan', 'Pertimbangan / proses', 'Masih menunggu pemeriksaan atau antre kost.', 'proses'], ['ditolak', 'Ditolak', 'Tidak lolos pemeriksaan keamanan, manfaat, atau lisensi.', 'tolak'], ['pensiun', 'Pensiun', 'Diarsipkan, hilang, atau lama tidak diperbarui.', 'pensiun']];
+  const kartu = s => {
     const li = document.createElement('li'), a = document.createElement('a'); a.href = 'https://github.com/' + s.repo; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.repo; li.append(a);
-    const nm = id => warga.find(w => w.id === id)?.nama || id;
-    const baris = [['Status', s.status + (s.risiko ? ` (risiko ${s.risiko})` : '')], ['Ditemukan', nm(s.penemu || s.untuk)], ['Kegunaan', s.kegunaan], ['Manfaat', s.manfaat], ['Pakai sampai', s.sampai], ['Pemeriksaan', (s.ulasan || []).map(u => `${nm(u.id)}: ${u.aman ? 'aman' : 'BAHAYA'}, ${u.bermanfaat ? 'bermanfaat' : 'kurang manfaat'}${u.catatan ? ` ("${u.catatan}")` : ''}`).join('; ')], ['Putusan Rektor', s.putusan ? `${s.putusan.hasil}. ${s.putusan.alasan}` : '']];
+    if (s.sumber === 'raka') li.append(el('span', 'dari Raka', 'chip raka'));
+    const baris = [['Risiko', s.risiko], ['Ditemukan', nm(s.penemu || s.untuk)], ['Dosen pembimbing', nm(s.untuk)], ['Kegunaan', s.kegunaan], ['Manfaat', s.manfaat], ['Pakai sampai', s.sampai], ['Alasan Rektor', s.putusan ? `${s.putusan.alasan}` : s.catatanAntre || ''], ['Catatan keamanan', (s.bendera || []).join('; ')],
+      ['Pemeriksaan', (s.ulasan || []).map(u => `${nm(u.id)}: ${u.aman ? 'aman' : 'BAHAYA'}, ${u.bermanfaat ? 'bermanfaat' : 'kurang manfaat'}${u.catatan ? ` ("${u.catatan}")` : ''}`).join('; ')]];
     for (const [l, v] of baris) if (v) { const d = document.createElement('div'); d.textContent = `${l}: ${v}`; li.append(d); }
     return li;
+  };
+  $('#skillIsi').replaceChildren(...BAGIAN.filter(([st]) => n(st)).map(([st, judul, ket, kelas]) => {
+    const b = el('section', null, 'bagian ' + kelas), ul = document.createElement('ul');
+    b.append(el('h3', `${judul} (${n(st)})`), el('small', ket));
+    ul.append(...skills.filter(s => s.status === st).sort((x, y) => (y.sumber === 'raka') - (x.sumber === 'raka')).map(kartu)); b.append(ul); return b;
   }));
 }
 
@@ -513,20 +524,30 @@ function tampilPerintah() {
     if (r.agen?.length) li.append(el('div', 'Tim: ' + r.agen.map(id => `${nmAgen(id)} (${r.tugas?.[id] || ''})`).join('; '), 'tim'));
     if (r.ringkasan) li.append(el('p', r.ringkasan));
     if (r.alasan) li.append(el('small', 'Rektor: ' + r.alasan));
+    if (r.mahasiswa?.length) li.append(el('div', 'Mahasiswa: ' + r.mahasiswa.map(m => `${m.repo.split('/')[1]} (${{ disetujui: 'lulus', diusulkan: 'diproses', ditolak: 'ditolak', pensiun: 'pensiun' }[m.status] || m.status})`).join(', '), 'tim'));
     const bar = el('div', null, 'platform');
-    for (const b of r.berkas || []) { const t = el('button', `${b.jenis === 'mockup' ? 'Mockup' : 'Draft'} ${nmAgen(b.oleh)}: ${b.judul}`); t.onclick = () => lihat(b); bar.append(t); }
+    for (const b of r.berkas || []) { const t = el('button', `${{ mockup: 'Mockup', slide: 'Slide', draft: 'Draft' }[b.jenis] || 'Berkas'} ${nmAgen(b.oleh)}: ${b.judul}`); t.onclick = () => lihat(b); bar.append(t); }
     li.append(bar); return li;
   }));
   const kerjaan = Object.keys(kerja.tugas || {}).filter(id => kerjaOf({ id }));
   $('#statusKomando').textContent = kerjaan.length ? `Sedang bekerja: ${kerjaan.map(nmAgen).join(', ')}.` : 'Tim siap menerima perintah.';
 }
 async function lihat(b) {
-  if (!/^data\/hasil\/\d{14}\/[a-z]+\.(md|html)$/.test(b.file)) return;
-  $('#lihat').hidden = false; $('#lihat h2').textContent = b.judul; const isi = $('#isiLihat'); isi.replaceChildren(el('p', 'Memuat...'));
+  if (!/^data\/hasil\/\d{14}\/[a-z]+\.(md|html|json)$/.test(b.file)) return;
+  $('#lihat').hidden = false; $('#lihat h2').textContent = b.judul; const isi = $('#isiLihat'); isi.replaceChildren(el('p', 'Memuat...')); $('#lihat .kartu').classList.toggle('lebar', b.jenis === 'slide');
   try {
     const t = await ambil(b.file, true);
-    if (b.jenis === 'mockup') { const f = document.createElement('iframe'); f.setAttribute('sandbox', ''); f.srcdoc = t; f.title = b.judul; isi.replaceChildren(f); }
-    else isi.replaceChildren(el('pre', t));
+    if (b.jenis === 'slide') {
+      const d = JSON.parse(t); if (!Array.isArray(d.slide)) throw 0;
+      Tampil.deck(d, isi);
+    } else if (b.jenis === 'mockup') {
+      const f = document.createElement('iframe'); f.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox'); f.srcdoc = '<base target="_blank">' + t; f.title = b.judul;
+      const u = el('button', 'Unduh HTML', 'unduh'); u.onclick = () => Tampil.simpan(Tampil.namaBerkas(b.judul) + '.html', t, 'text/html');
+      isi.replaceChildren(f, u);
+    } else {
+      const u = el('button', 'Unduh Markdown', 'unduh'); u.onclick = () => Tampil.simpan(Tampil.namaBerkas(b.judul) + '.md', t, 'text/markdown');
+      isi.replaceChildren(Tampil.md(t), u);
+    }
   } catch { isi.replaceChildren(el('p', 'Berkas belum bisa dimuat. Coba lagi sebentar lagi.')); }
 }
 $('#kirim').onclick = async () => {
@@ -624,6 +645,6 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu()]); requestAnimationFrame(gambar);
-  setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); }, 5 * 60000);
+  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank()]); requestAnimationFrame(gambar);
+  setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); }, 5 * 60000);
 });

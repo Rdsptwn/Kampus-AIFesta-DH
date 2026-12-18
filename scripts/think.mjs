@@ -11,6 +11,9 @@ const lama = await baca('data/state.json', { siklus: 0, tema: '', ringkasan: '',
 const ingatan = await baca('data/memory.json', {});
 const skills = await baca('data/skills.json', []);
 const aktif = skills.filter(s => s.status === 'disetujui');
+const repos = await baca('data/repos.json', []);
+const perintahLama = (await baca('data/perintah.json', [])).filter(r => r.status === 'selesai').slice(0, 3).map(r => ({ perintahRaka: r.perintah, judul: r.judul, ringkasan: r.ringkasan, mahasiswaBaru: (r.mahasiswa || []).map(m => `${m.repo}: ${m.status}`) }));
+const proyek = repos.slice(0, 8).map(r => ({ nama: r.nama, deskripsi: r.deskripsi, kegiatanTerbaru: r.commit, pemilik: r.pemilikAgen }));
 const pilihAcak = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
 
 const kaprodi = agen.filter(a => a.jabatan.startsWith('Kaprodi'));
@@ -48,14 +51,15 @@ try {
   const sistem1 = `Ini rapat di Balai Rapat BEM, kelas diskusi dan perencanaan Kampus AIFesta (jasa web, desain, edukasi, riset saham, teknik, kesehatan, olahraga). Semua peserta punya kepribadian, gaya bicara, dan keahlian sendiri (lihat data peserta).
 Aturan:
 - 14 sampai 18 ucapan, tiap ucapan maksimal 35 kata, bahasa Indonesia santai ala anak muda tapi sopan dan mudah dipahami. Jangan kaku seperti laporan.
-- Tiap orang bicara sesuai keahliannya, saling menanggapi, boleh setuju, ragu, atau beda pendapat. Ada candaan ringan dan ajakan ngopi boleh.
+- Tiap ucapan MENYAMBUNG ucapan sebelumnya (menjawab, menanggapi, bertanya balik, atau menambah), jangan berupa pernyataan terpisah. Alur bebas dan alami seperti rapat betulan: boleh melenceng sebentar lalu kembali, setuju, ragu, atau beda pendapat. Candaan ringan dan ajakan ngopi boleh.
+- Rapat berpijak pada kenyataan: "perintahTerakhirRaka" (tindak lanjuti kalau ada), "proyekPengelola" (proyek nyata milik Raka dan Fesa, pakai kegiatan terbaru bila relevan), dan mahasiswa baru. Jangan mengarang kemajuan di luar data.
 - Rektor membuka tema (lanjutkan pekerjaan sebelumnya, atau tema baru bila sudah lulus/ditolak). Dekan dan Kaprodi memberi ide dan rencana. Dr. Nala mengkritik. Mahasiswa (kalau ada) boleh bertanya atau menjelaskan skill-nya.
 - Skill GitHub hanya boleh disebut kalau ada di "skillAktif" orangnya. Kamu hanya menerapkan ilmu skill itu, tidak bisa menjalankan kode. Jangan mengarang fakta, angka, atau klaim sudah mengerjakan sesuatu.
 - Politik netral. Hukum dan keuangan bukan nasihat profesional.
 - "aktivitas": untuk tiap peserta, tempat setelah diskusi, salah satu: ${TEMPAT.join(', ')}, plus kegiatan singkat (maks 6 kata).
 Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"rencana":[{"id":"","tugas":"maks 20 kata"}],"aktivitas":{"id":{"tempat":"","kegiatan":""}}}`;
   const d1 = await tanya(sistem1, {
-    temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
+    perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
     peserta: peserta.map(profil), mahasiswa: mhs.map(m => ({ id: m.id, nama: m.nama, skill: `${m.skill.repo}: ${m.skill.kegunaan}` }))
   }, { maks: 6000 });
   const sah = new Set([...ids, ...mhs.map(m => m.id)]);
@@ -102,6 +106,25 @@ Balas JSON saja: {"pemeriksaan":[{"id":"","teks":"","aman":true,"bermanfaat":tru
   await writeFile(`data/journal/${wib.slice(0, 10)}.md`,
     `\n## ${wib.slice(11, 16)} WIB: ${baru.tema} (${putusan})\n\n` + semua.map(o => `- **${nama(o.id)}:** ${o.teks}`).join('\n') + '\n', { flag: 'a' });
   console.log(`Siklus ${baru.siklus} selesai: ${baru.tema} (${putusan})`);
+
+  // ---- tahap 3 (tidak menggagalkan siklus): bank percakapan santai yang berpijak pada kejadian hari ini
+  try {
+    const kenal = Object.keys(tugas).filter(id => agen.some(a => a.id === id));
+    const pasang = pilihAcak(kenal, 6).map(id => {
+      const a = agen.find(x => x.id === id), sekutu = agen.filter(x => x.id !== id && (x.gedung === a.gedung || x.jabatan.startsWith('Kaprodi') === a.jabatan.startsWith('Kaprodi')));
+      return [id, pilihAcak(sekutu.length ? sekutu : agen.filter(x => x.id !== id), 1)[0].id];
+    });
+    const lihat = id => { const a = agen.find(x => x.id === id); return { id, nama: a.nama, jabatan: a.jabatan, gaya: a.gaya, keahlian: a.tugas, tugasHariIni: tugas[id] || '', celetukan: a.celetuk }; };
+    const b = await tanya(`Kamu penulis percakapan antar karakter di Kampus AIFesta untuk dipajang sebagai gelembung ucapan. Tulis percakapan santai ala anak muda yang natural dan NYAMBUNG: tiap ucapan menanggapi ucapan sebelumnya (menjawab, bertanya balik, menimpali), bukan kalimat terpisah. Bahas hal nyata dari data: tema rapat, tugas hari ini, proyek pengelola, perintah Raka, mahasiswa baru; juga boleh kopi, makan, olahraga, curhat tenggat, candaan, rencana pulang. Variasikan pembuka dan nada (jangan semua diawali "Eh"), tiap orang bicara sesuai gaya dan keahliannya. 4 sampai 7 ucapan per percakapan, maks 22 kata per ucapan. Jangan mengarang fakta di luar data.
+"pasangan": satu percakapan untuk tiap pasangan id yang diberikan. "umum": 4 percakapan tanpa nama khusus, pakai {A} dan {B} untuk nama kedua orang. "tawar":true pada ucapan saat seseorang menyodorkan kopi atau minuman.
+Balas JSON saja: {"pasangan":[{"a":"id","b":"id","topik":"","baris":[{"w":"a","t":"","tawar":false},{"w":"b","t":""}]}],"umum":[{"topik":"","baris":[{"w":"a","t":""}]}]}`,
+      { tema: baru.tema, ringkasan: baru.ringkasan, jamWIB: wib.slice(11, 16), perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, mahasiswaAktif: aktif.slice(0, 6).map(s => `${s.repo}: ${s.kegunaan}`), pasangan: pasang.map(([x, y]) => [lihat(x), lihat(y)]) }, { maks: 5000 });
+    const sahBaris = l => Array.isArray(l) ? l.filter(x => ['a', 'b'].includes(x?.w) && teks(x.t, 260)).slice(0, 8).map(x => ({ w: x.w, t: teks(x.t, 260), ...(x.tawar === true && { tawar: true }) })) : [];
+    const pasangan = (Array.isArray(b.pasangan) ? b.pasangan : []).filter(d => agen.some(x => x.id === d?.a) && agen.some(x => x.id === d?.b) && d.a !== d.b).map(d => ({ a: d.a, b: d.b, topik: teks(d.topik, 80), baris: sahBaris(d.baris) })).filter(d => d.baris.length >= 3);
+    const umum = (Array.isArray(b.umum) ? b.umum : []).map(d => ({ topik: teks(d?.topik, 80), baris: sahBaris(d?.baris) })).filter(d => d.baris.length >= 3);
+    if (pasangan.length + umum.length) await simpan('data/obrolan.json', { waktu: new Date().toISOString(), siklus: baru.siklus, pasangan, umum });
+    console.log(`Bank obrolan: ${pasangan.length} pasangan, ${umum.length} umum.`);
+  } catch (e) { console.log(`::warning::Bank obrolan dilewati: ${e.message}`); }
 } catch (e) {
   await laporGagal(e.message);
 }

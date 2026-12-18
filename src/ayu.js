@@ -38,6 +38,7 @@ function jawabAyu(tanya) {
   if (ada('siapa kamu', 'siapa kau', 'kamu siapa', 'ayu')) return 'Aku Ayu, Humas Kampus AIFesta, pemandu tur kampus.';
   if (ada('jam', 'waktu')) return `Sekarang ${waktu(jamWIB()).toLowerCase()}, sekitar pukul ${String(jamWIB() | 0).padStart(2, '0')}.${String((jamWIB() % 1 * 60) | 0).padStart(2, '0')} WIB.`;
   if (ada('rapat', 'notulen', 'keputusan', 'putusan')) return state.siklus ? `Rapat terakhir ${kapanStr(state.waktu)} WIB membahas "${state.tema}". Putusan Rektor: ${state.putusan}. Detailnya ada di tombol Notulen.` : 'Rapat otomatis belum pernah jalan.';
+  if (ada('proyek', 'portofolio', 'pabrik', 'karya') && repos.length) return 'Proyek nyata di pabrik kampus: ' + repos.slice(0, 5).map(r => `${r.nama}${r.deskripsi ? ' (' + r.deskripsi.slice(0, 60) + ')' : ''}`).join('; ') + '. Klik gedung pabriknya untuk lihat kegiatan terbarunya.';
   if (ada('skill', 'github', 'mahasiswa', 'kost')) { const n = st => skills.filter(s => s.status === st).length; return `Skill dicari dosen tiap pagi, diperiksa ahli bidang, keamanan, dan lisensi, lalu di-ACC Rektor. Sekarang ${n('disetujui')} disetujui dan tinggal di kost, ${n('diusulkan')} menunggu, ${n('ditolak')} ditolak.`; }
   if (ada('jalan', 'kontrol', 'keypad', 'gerak', 'pintu', 'masuk')) return 'Pakai tombol panah atau WASD (atau tombol arah di layar) buat jalan. Dekati pintu gedung, lalu tekan Enter atau tombol Masuk. Q dan E memutar peta.';
   if (ada('parkir', 'mobil')) return 'Parkiran tamu ada di tengah. Mobil tamu yang pernah mengisi buku tamu ikut terparkir di sana.';

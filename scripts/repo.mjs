@@ -1,0 +1,23 @@
+// Menyinkronkan repo publik milik pemilik ke data/repos.json supaya rapat, obrolan, dan perintah berpijak pada proyek nyata.
+// Repo kampus sendiri tidak ikut ditulis supaya alamatnya tidak tersebar.
+import { teks, baca, simpan, urlAman } from './aturan.mjs';
+import { gh } from './periksa.mjs';
+
+const pemilik = (process.env.GITHUB_REPOSITORY || 'Rdsptwn/Kampus-AIFesta-DH').split('/');
+const diri = pemilik[1].toLowerCase();
+const agen = await baca('data/agents.json');
+const lama = await baca('data/repos.json', []);
+const r = await gh(`/users/${pemilik[0]}/repos?per_page=40&sort=pushed&type=owner`);
+if (!r.ok) { console.log(`::warning::Daftar repo tidak terbaca (${r.status}), data lama dipertahankan.`); process.exit(0); }
+const hasil = [];
+for (const d of (await r.json()).filter(d => !d.fork && !d.private && d.name.toLowerCase() !== diri).slice(0, 12)) {
+  let commit = [];
+  try {
+    const c = await gh(`/repos/${d.full_name}/commits?per_page=3`);
+    if (c.ok) commit = (await c.json()).map(x => teks(x.commit.message.split('\n')[0], 90));
+  } catch {}
+  const pabrik = agen.find(a => a.platform && a.platform.url && a.platform.url.toLowerCase().includes(`/${d.name.toLowerCase()}`))?.id || '';
+  hasil.push({ nama: d.name, url: d.html_url, deskripsi: teks(d.description, 160), bahasa: d.language || '', topik: (d.topics || []).slice(0, 5), halaman: urlAman(d.homepage), diperbarui: String(d.pushed_at).slice(0, 10), commit, pemilikAgen: pabrik });
+}
+if (JSON.stringify(hasil) !== JSON.stringify(lama)) await simpan('data/repos.json', hasil);
+console.log(`Repo pemilik: ${hasil.length}`);

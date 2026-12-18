@@ -101,3 +101,13 @@ Pasang sekali di Settings, Secrets and variables, Actions:
 Setelah itu jalankan workflow "Deploy Worker". Alamat Worker otomatis ditulis ke `data/config.json`. Jangan kirim kata sandi atau token ke chat.
 
 Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka membagi tugas, tiap agen mengerjakan sesuai keahlian (draft Markdown atau mockup HTML tanpa JavaScript), Rektor memeriksa lalu memberi ACC. Hasil ada di `data/hasil/` dan riwayatnya di `data/perintah.json`.
+
+
+## Hasil kerja, repo pemilik, dan obrolan (pembaruan)
+
+- **Perintah Raka punya efek nyata.** Repo GitHub yang ditulis di perintah (maks 3) langsung didaftarkan sebagai mahasiswa dengan label "dari Raka", lalu diperiksa (pindai aman, ahli bidang, keamanan, lisensi, ACC Rektor) di jalan yang sama dengan skill hasil scouting. Pagar keamanan tidak dilonggarkan. Kalau kost penuh, statusnya tetap "Pertimbangan / proses".
+- **Daftar Mahasiswa dipisah**: Lulus, Pertimbangan / proses, Ditolak, Pensiun.
+- **Bentuk hasil kerja**: `slide` (presentasi dengan grafik, ikon piksel, tautan, catatan pembicara, bisa diunduh PPTX atau HTML), `mockup` (HTML + SVG, tautan aktif), dan `draft` (Markdown dengan tabel dan tautan, bisa diunduh).
+- **Data nyata, bukan karangan**: sebelum menulis, `scripts/riset.mjs` membaca repo GitHub yang disebut, repo milik pemilik (`data/repos.json`), Wikipedia, dan harga kripto 7 hari dari CoinGecko. Tautan di hasil hanya berasal dari daftar sumber ini (kode S1, S2, ...). Grafik angka hanya dari data itu; grafik buatan AI diberi label "angka contoh".
+- **Repo pemilik**: `scripts/repo.mjs` menyalin daftar repo publik pemilik (tanpa repo kampus ini) beserta kegiatan terbarunya ke `data/repos.json` tiap siklus. Rapat, perintah, obrolan, dan Tanya Ayu memakainya. Kegiatan terbaru tampil di dalam gedung pabrik.
+- **Obrolan**: rapat kini saling menyambung dan mengikuti perintah Raka serta proyek terbaru. Tiap siklus AI juga menulis bank percakapan (`data/obrolan.json`). Di peta, pasangan yang cocok memakai bank itu, sisanya memakai mesin percakapan yang menyambungkan tugas, rapat, proyek, dan bidang masing-masing.
