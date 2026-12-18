@@ -8,11 +8,41 @@
   "kegunaan": "pembuatan video marketing",
   "manfaat": "promosi produk cepat",
   "sampai": "hingga kebutuhan",
-  "status": "diusulkan",
+  "status": "ditolak",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17",
+  "dicek": "2026-12-18",
   "penemu": "gilang",
-  "homepage": ""
+  "homepage": "",
+  "ulasan": [
+   {
+    "id": "gilang",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gaya pesan kuat, naskah kreatif, kampanye marketing cepat. Cocok buat kampus AIFesta, naskah dan konten nempel, aman, produktif."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Hook install npm? Gas ngoding, hati-hati. Skrip aneh, potensi backdoor. Bima cek lebih detail, jangan langsung gunakan."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": false,
+    "aman": false,
+    "catatan": "AGPL-3.0 tinggi, risiko distribusi, privasi data. Boleh dipakai hanya bila memenuhi lisensi, hati-hati."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "hook install npm"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Pindai tingkat tinggi, ada catatan keamanan tidak aman",
+   "tanggal": "2026-12-18"
+  }
  },
  {
   "repo": "mlflow/mlflow",
@@ -23,11 +53,43 @@
   "kegunaan": "manajemen model AI",
   "manfaat": "optimasi aplikasi AI",
   "sampai": "jika masih digunakan",
-  "status": "diusulkan",
+  "status": "ditolak",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17",
+  "dicek": "2026-12-18",
   "penemu": "nala",
-  "homepage": ""
+  "homepage": "",
+  "ulasan": [
+   {
+    "id": "nala",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Data mengandung skrip eksekusi dan curl langsung, bukti keamanan tidak ada. Buktinya apa?"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "gas ngoding, ada make.bat, curl shell, jaga keamanan"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Risiko tinggi: eksekusi berkas, skrip shell, perintah curl/wget langsung ke shell. Perlu verifikasi lebih lanjut."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: docs/api_reference/make.bat",
+   "ada skrip shell",
+   "README menyuruh curl/wget langsung ke shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Tidak ada bukti keamanan, risiko tinggi eksekusi berkas dan shell.",
+   "tanggal": "2026-12-18"
+  }
  },
  {
   "repo": "promptfoo/promptfoo",
@@ -38,10 +100,56 @@
   "kegunaan": "evaluasi prompt AI",
   "manfaat": "perbaiki performa model",
   "sampai": "selama model aktif",
-  "status": "diusulkan",
+  "status": "ditolak",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17",
+  "dicek": "2026-12-18",
   "penemu": "nala",
-  "homepage": ""
+  "homepage": "",
+  "ulasan": [
+   {
+    "id": "nala",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Bukti: 28k bintang, MIT, fitur red teaming. Namun, cek skrip shell/eksekusi dulu."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gas ngoding, repo aman, tidak ada skrip berbahaya atau kunci tersembunyi. Cek terus, tapi ini oke."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Perhatikan skrip dan binari, risiko keamanan tinggi; gunakan di sandbox."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: examples/provider-mlflow-gateway/tests/test_windows_setup.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Satu ulasan menilai tidak aman, sehingga tidak dapat disetujui",
+   "tanggal": "2026-12-18"
+  }
+ },
+ {
+  "repo": "st3v3nmw/obsidian-spaced-repetition",
+  "penemu": "risti",
+  "untuk": "risti",
+  "lisensi": "MIT",
+  "bintang": 2642,
+  "skor": 8,
+  "homepage": "https://stephenmwangi.com/obsidian-spaced-repetition/",
+  "kegunaan": "membuat flashcard otomatis di Obsidian",
+  "manfaat": "mempercepat belajar siswa AIFesta",
+  "sampai": "selama penggunaan Obsidian",
+  "status": "diusulkan",
+  "ditemukan": "2026-12-18",
+  "dicek": "2026-12-18"
  }
 ]
