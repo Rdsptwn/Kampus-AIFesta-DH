@@ -1,5 +1,5 @@
 // Tata letak dunia: kampus di tengah, kost di barat, kawasan PT dan kampus cabang di timur, jalan raya dan perumahan dosen di selatan.
-const W = 96, H = 50, OX = 12, OY = 2, ATAS = 96;
+const W = 96, H = 64, OX = 12, OY = 2, ATAS = 96;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -8,13 +8,20 @@ const GEDUNG = {
   ftkh: kt(28, 8, 10, 8, { nama: 'TEKNOLOGI, KREATIF & HUMANIORA', t: 44, atap: '#3478ab' }),
   talent: kt(3, 20, 7, 5, { nama: 'TALENT', t: 32, atap: '#9563aa' }),
   rnd: kt(30, 20, 7, 5, { nama: 'LAB RnD', t: 32, atap: '#558a77' }),
-  kantin: { x: 16, y: 3, w: 7, h: 5, nama: 'KAFE KAMPUS', t: 30, atap: '#c98a3a' },
+  kantin: { x: 14, y: 3, w: 10, h: 5, nama: 'KAFE KAMPUS', t: 30, atap: '#c98a3a' },
   // kampus cabang di timur
   teknik: { x: 68, y: 3, w: 10, h: 7, nama: 'TEKNIK & ARSITEKTUR', t: 44, atap: '#a0522d' },
   klinik: { x: 82, y: 3, w: 10, h: 7, nama: 'KLINIK & KESEHATAN', t: 40, atap: '#2a9d8f' },
   bem: { x: 68, y: 14, w: 9, h: 6, nama: 'BALAI RAPAT BEM', t: 36, atap: '#d1495b' },
-  gym: { x: 68, y: 23, w: 9, h: 5, nama: 'GYM & SPORT', t: 30, atap: '#e4572e' }
+  gym: { x: 68, y: 23, w: 9, h: 5, nama: 'GYM & SPORT', t: 30, atap: '#e4572e' },
+  // kawasan industri: pabrik platform milik dosen
+  pabrikea: { x: 6, y: 54, w: 16, h: 8, nama: 'PABRIK EA PRO INVESTING', t: 34, atap: '#4b5563', pabrik: true, tembok: '#c8d6cf' },
+  pabriklearn: { x: 40, y: 54, w: 16, h: 8, nama: 'PABRIK LEARNHUB', t: 34, atap: '#475569', pabrik: true, tembok: '#c9d5e6' },
+  pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
 };
+// teras kafe: meja payung dan kursi
+const MEJA_TERAS = [[16, 8], [21, 8], [25, 4], [25, 6]];
+const KURSI_TERAS = MEJA_TERAS.flatMap(([x, y], i) => [[x - 1, y], [x + 1, y]].map(([cx, cy], k) => ({ x: cx, y: cy, meja: [x, y], k, idx: i * 2 + k })));
 const LAP = { x: 80, y: 14, w: 14, h: 13 };
 const TAMAN = kt(14, 9, 12, 10), AIR = kt(18, 12, 4, 4), PARKIR = kt(14, 21, 12, 5);
 const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
@@ -24,10 +31,11 @@ for (let r = 0; r < 4; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x
 for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) RUMAH.push({ x: 2 + 8 * i, y: 38 + 4 * r, w: 4, h: 3, t: 20, idx: r * 11 + i });
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
-const ASPAL = [[0, 32, W, 4], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
+const ASPAL = [[0, 32, W, 4], [0, 50, W, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
 const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6, 17, 28, 2], [6, 16, 2, 1], [32, 16, 2, 1], [6, 19, 2, 1], [32, 19, 2, 1], [17, 11, 6, 1], [17, 16, 6, 1], [17, 11, 1, 6], [22, 11, 1, 6]]
   .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [1, 45, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
-    [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1]]);
+    [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
+    [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
 const dalamJalan = (x, y) => [...ASPAL, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
@@ -35,11 +43,12 @@ const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
 for (let x = 4; x < W; x += 9) LAMPU.push([x, 31]);
+for (const [x, y] of [[13, 53], [31, 53], [47, 53], [64, 53], [82, 53], [93, 53]]) LAMPU.push([x, y]);
 for (const [x, y] of [[67, 9], [77, 12], [91, 12], [67, 28], [78, 28], [93, 28], [67, 20]]) LAMPU.push([x, y]);
 for (const [x, y] of [[16, 12], [16, 14], [23, 12], [23, 14]]) BANGKU.push([x + OX, y + OY]);
 for (const [x, y] of [[16, 10], [17, 10], [22, 10], [23, 10], [16, 17], [17, 17], [22, 17], [23, 17]]) BUNGA.push([x + OX, y + OY]);
@@ -50,6 +59,7 @@ const isi = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i 
 semuaBangunan().forEach(b => isi(b.x, b.y, b.w, b.h));
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
+MEJA_TERAS.forEach(([x, y]) => isi(x, y, 1, 1));
 const bebas = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !padat.has(x + ',' + y);
 
 function jalur(a, b) { // BFS, supaya tidak menembus bangunan
@@ -95,6 +105,26 @@ function tanahStatik(ctx) {
   for (const [x, y] of BUNGA) for (let i = 0; i < 4; i++) { const [a, b] = P(x + .2 + i % 2 * .5, y + .2 + (i >> 1) * .5, 3); lonjong(a, b, 2, 2, ['#ff8fab', '#ffd60a', '#fff', '#c77dff'][(x + i) % 4]); }
 }
 
+function mejaTeras(x, y, i) {
+  const [a, b] = P(x + .5, y + .5), warna = ['#e76f51', '#2a9d8f', '#e9c46a', '#577590'][i % 4];
+  lonjong(a, b + 2, 12, 5.5, '#0003'); g.fillStyle = '#5a3921'; g.fillRect(a - 1.5, b - 9, 3, 10);
+  lonjong(a, b - 10, 11, 5.5, '#b98a5a'); lonjong(a, b - 11, 11, 5.5, '#d9ad78'); mugTeras(a + 3, b - 12); mugTeras(a - 4, b - 11);
+  g.fillStyle = '#7a5234'; g.fillRect(a - 1, b - 40, 2, 31);
+  g.fillStyle = warna; g.beginPath(); g.ellipse(a, b - 40, 19, 8, 0, Math.PI, 0); g.fill(); lonjong(a, b - 40, 19, 3.5, gelapkan(warna, .85));
+  for (const dx of [-12, -4, 4, 12]) { g.strokeStyle = '#ffffff55'; g.lineWidth = 1; g.beginPath(); g.moveTo(a, b - 47); g.lineTo(a + dx, b - 40); g.stroke(); }
+}
+function mugTeras(a, b) { g.fillStyle = '#f4f1de'; g.fillRect(a - 1.5, b - 3, 3, 3); g.fillStyle = '#6b4226'; g.fillRect(a - 1, b - 3, 2, 1); }
+function kursiTeras(x, y) { balok(x + .2, y + .2, .6, .6, 0, 6, '#8d6a4a'); balok(x + .2, y + .2, .6, .15, 6, 17, '#7a5a3c'); }
+function pabrik(b, o = {}) {
+  bangunan(b, { ...o, tembok: b.tembok });
+  const { x, y, w, h, t } = b, now = performance.now();
+  for (const dx of [w - 3, w - 6]) {
+    balok(x + dx, y + 2, 1.5, 1.5, t + 6, t + 38, '#8a5a44'); balok(x + dx - .1, y + 1.9, 1.7, 1.7, t + 38, t + 41, '#3d3d46');
+    for (let i = 0; i < 5; i++) { const f = (now / 2600 + i / 5 + dx * .13) % 1, [sx, sy] = P(x + dx + .75 + f * 1.6, y + 2.75 - f * .6, t + 44 + f * 34); lonjong(sx, sy, 3 + f * 7, 2.4 + f * 5, `rgba(235,235,240,${.55 - f * .5})`); }
+  }
+  balok(x + 1, y + h - .1, 4, .35, 0, 3, '#d9cfb8'); balok(x + w - 6, y + h - .6, 4.5, .6, 0, 7, '#9aa5b1');
+  for (let i = 0; i < 3; i++) balok(x + 2 + i * 1.2, y + h + .2, 1, 1, 0, 9, ['#e76f51', '#2a9d8f', '#e9c46a'][i]);
+}
 function lapangan() {
   const { x, y, w, h } = LAP, g1 = '#e8e8f0', t = .14;
   lantai(x - .3, y - .3, w + .6, h + .6, '#8a8f99'); lantai(x, y, w, h, '#2f7d57');

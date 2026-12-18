@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const layar = $('#layar');
-const LEBAR = (W + H) * 16 + 32, TINGGI = (W + H) * 8 + ATAS + 40, RES = 2;
+const LEBAR = (W + H) * 16 + 32, TINGGI = (W + H) * 8 + ATAS + 40, RES = Math.min(2, Math.sqrt(11e6 / (((W + H) * 16 + 32) * ((W + H) * 8 + ATAS + 40))));
 let dpr = 1, cw = 1, ch = 1, tanahCache = null, tanahRot = -1;
 const cam = { wx: 32, wy: 18, zoom: 1, tx: null, ty: null };
 const jangkar = () => { O.x = (V.rot % 2 ? V.W : V.H) * 16 + 16; O.y = ATAS; };
@@ -31,13 +31,16 @@ const kapanStr = iso => new Date(iso).toLocaleString('id-ID', { timeZone: 'Asia/
 const pendek = repo => repo.split('/')[1].slice(0, 14);
 const warnaDari = s => `hsl(${hash(hashStr(s)) % 360} 55% 52%)`.replace(/hsl\((\d+) 55% 52%\)/, (_, h) => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = `hsl(${h},55%,52%)`; return c.fillStyle; });
 
-function buatAktor(o) { const pos = o.pos; return { rute: [], diam: acak(4000), dalam: null, belakang: false, px: pos[0], py: pos[1], ...o }; }
+const kursiPakai = new Map(), tawarLuar = [];
+function buatAktor(o) { const pos = o.pos, h = hashStr(o.id || 'x'); return { rute: [], diam: acak(4000), dalam: null, belakang: false, px: pos[0], py: pos[1], jit: [(h % 5 - 2) * .1, (Math.floor(h / 5) % 5 - 2) * .1], ...o }; }
 
 // ---- tempat dan rencana harian
 function tujuan(a, tempat) {
   if (tempat === 'rumah' && a.rumah) return { cell: pintu(a.rumah), masuk: 'rumah' };
   if (tempat === 'taman' || tempat === 'rumah') return { cell: titikTaman(), masuk: null };
   if (tempat === 'lapangan') return { cell: sekitar([LAP.x + 1 + acak(LAP.w - 2), LAP.y + 1 + acak(LAP.h - 2)]), masuk: null, main: true };
+  if (tempat === 'pabrik' && a.pabrik) return { cell: pintu(GEDUNG[a.pabrik]), masuk: a.pabrik };
+  if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
   if (tempat === 'bem') return { cell: pintu(GEDUNG.bem), masuk: 'bem' };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
@@ -51,6 +54,8 @@ function rencana(a, j) {
   const r = Math.random();
   if (j < 5.5 || j >= 21.5) return 'rumah';
   if (a.rapat) return 'bem';
+  if (a.pabrik && j < 17.5 && r < .16) return 'pabrik';
+  if (j >= 6.5 && j < 17.5 && a.id !== 'juno' && r < .17) return 'teras';
   if (kerjaOf(a) && j < 17.5) return 'gedung';
   if (a.gedung === 'gym' && j < 17.5 && r < .35) return 'lapangan';
   if (j >= 15.5 && j < 17.5 && r < .18) return 'lapangan';
@@ -68,6 +73,8 @@ function mulai(a, j) {
   if (tempat === 'gedung' && kj) a.aktivitas = { tempat, kegiatan: 'ngerjain: ' + kj.slice(0, 40) };
   if (tempat === 'lapangan') a.aktivitas = { tempat, kegiatan: a.gedung === 'gym' ? 'melatih tim' : 'main bola' };
   if (a.dalam === 'rumah' && tempat === 'rumah') { a.diam = 8000; return; }
+  for (const [i, u] of kursiPakai) if (u === a) kursiPakai.delete(i);
+  a.duduk = null;
   const tj = tujuan(a, tempat);
   if (a.dalam && tj.masuk === a.dalam) { a.diam = a.rapat ? 1e9 : 8000 + acak(20000); return; }
   a.tuju = tj; a.dalam = null; a.ruang = null;
@@ -76,6 +83,7 @@ function mulai(a, j) {
 }
 function tiba(a) {
   const tj = a.tuju;
+  if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
   if (tj?.masuk && (tj.masuk === 'rumah' || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'bem' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
   else a.diam = 2500 + acak(6000);
 }
@@ -93,7 +101,7 @@ function gerak(a, dt, laju) {
   if (jarak <= maju) { a.px = tx; a.py = ty; a.pos = a.rute.shift(); } else { a.px += dx / jarak * maju; a.py += dy / jarak * maju; }
 }
 function langkah(a, dt, j) {
-  if (a.rute.length) { gerak(a, dt, .0022); if (!a.rute.length) { a.pos = [Math.round(a.px), Math.round(a.py)]; if (!a.kendali) tiba(a); } return; }
+  if (a.rute.length) { gerak(a, dt, a.laju || .0022); if (!a.rute.length) { a.pos = [Math.round(a.px), Math.round(a.py)]; if (!a.kendali) tiba(a); } return; }
   if (a.kendali) return;
   if ((a.diam -= dt) < 0) mulai(a, j);
 }
@@ -128,7 +136,7 @@ let parkir = null;
 const NAMA_TOUR = { taman: 'Air mancur', kost: 'Perumahan mahasiswa', pt: 'Kawasan PT' };
 const hitungSkill = st => skills.filter(s => s.status === st).length;
 const LANGKAH = [
-  { cell: () => pintu(GEDUNG.rektorat), teks: () => `Ini Rektorat. Prof. Fesa memimpin, dan Prof. Raka (Mas Ewoks) mengurus repo kampus. Semua rencana harus diperiksa ahli dulu sebelum Rektor ACC.${state.siklus ? ` Rapat terakhir (${kapanStr(state.waktu)} WIB) membahas "${state.tema}", putusannya ${state.putusan}.` : ' Rapat otomatis belum pernah jalan.'}` },
+  { cell: () => pintu(GEDUNG.rektorat), teks: () => `Ini Rektorat. Prof. Fesa memimpin, dan Prof. Raka (Mas Ewoks) mengelola jalannya kampus. Semua rencana harus diperiksa ahli dulu sebelum Rektor ACC.${state.siklus ? ` Rapat terakhir (${kapanStr(state.waktu)} WIB) membahas "${state.tema}", putusannya ${state.putusan}.` : ' Rapat otomatis belum pernah jalan.'}` },
   { cell: () => pintu(GEDUNG.febh), teks: () => `Fakultas Ekonomi, Bisnis dan Hukum, dekannya Prof. Dito. Prodinya: Ekonomi, Manajemen Bisnis, Akuntansi, Perkantoran, dan Hukum. Dito punya platform EA Pro Investing untuk edukasi saham.${state.tugas?.dito ? ` Tugas Dito sekarang: ${state.tugas.dito}.` : ''}` },
   { cell: () => pintu(GEDUNG.ftkh), teks: () => `Fakultas Teknologi, Kreatif dan Humaniora, dekannya Prof. Festi. Prodinya: Pendidikan, IT, DKV, Bahasa, dan Komunikasi. Festi punya AIFesta LearnHub untuk latihan soal.${state.tugas?.festi ? ` Tugas Festi sekarang: ${state.tugas.festi}.` : ''}` },
   { cell: () => pintu(GEDUNG.talent), teks: () => `Kantor Talent. Tiap pagi para dosen mencari skill di GitHub. Skill diperiksa ahli bidang, keamanan, dan lisensi, baru di-ACC Rektor. Saat ini ${hitungSkill('disetujui')} disetujui, ${hitungSkill('diusulkan')} menunggu, ${hitungSkill('ditolak')} ditolak.` },
@@ -137,11 +145,14 @@ const LANGKAH = [
   { cell: () => pintu(GEDUNG.klinik), teks: () => 'Klinik Kampus. dr. Maya dokter umum, dr. Bagas urusan gigi dan gizi, dan Tari psikolog kampus. Kesehatan fisik dan mental tim kami dijaga di sini.' },
   { cell: () => pintu(GEDUNG.bem), teks: () => 'Balai Rapat BEM. Bella ketua BEM dan Fajar menteri keuangan. Tiap jam rapat, para peserta berkumpul di sini untuk membahas rencana, dan Rektor memberi keputusan akhir.' },
   { cell: () => sekitar([LAP.x + 6, LAP.y + 5]), teks: () => 'Lapangan olahraga dan Gym. Coach Rio melatih kebugaran dan Coach Dewi menyiapkan turnamen antarfakultas. Sore hari lapangan rame.' },
-  { cell: () => pintu(GEDUNG.kantin), teks: () => 'Kafe Kampus. Juno, magang merangkap barista, bikin es kopi susu. Banyak ide bagus lahir di sini.' },
+  { cell: () => pintu(GEDUNG.pabrikea), teks: () => 'Kawasan Industri di selatan punya tiga pabrik platform. Ini Pabrik EA Pro Investing milik Prof. Dito, tempat edukasi dan riset saham diproduksi.' },
+  { cell: () => pintu(GEDUNG.pabriklearn), teks: () => 'Pabrik LearnHub milik Prof. Festi. Dari sini paket soal dan jalur belajar diproduksi.' },
+  { cell: () => pintu(GEDUNG.pabrikporto), teks: () => 'Pabrik Portofolio milik Prof. Fesa, tempat portofolio AIFesta DigitalHub dibuat dan dirapikan.' },
+  { cell: () => pintu(GEDUNG.kantin), teks: () => 'Kafe Kampus, lengkap dengan teras luar. Juno, magang merangkap barista, bikin es kopi susu. Banyak ide bagus lahir di sini.' },
   { cell: () => sekitar([AIR.x + 2, AIR.y + AIR.h + 1]), teks: () => 'Air mancur di tengah kampus, tempat nongkrong dan mikir sebelum rapat.' },
   { cell: () => sekitar([5, 16]), teks: () => `Perumahan mahasiswa. Tiap skill yang lolos ACC jadi mahasiswa dan dapat kamar kost. Sekarang ${mhs.length} penghuni dari ${KOST.length} kamar.` },
   { cell: () => sekitar([58, 12]), teks: () => `Kawasan PT. Skill yang punya halaman web sendiri dapat gedung sendiri. Sekarang ada ${mhs.filter(m => m.pt).length} PT dari ${PT.length} lahan.` },
-  { cell: () => sekitar([44, 30]), teks: () => 'Itu tadi keliling kampus. Perumahan dosen ada di selatan, di seberang jalan raya. Silakan jalan-jalan sendiri, atau klik gedung buat lihat dalamnya.' }
+  { cell: () => sekitar([44, 30]), teks: () => 'Itu tadi keliling kampus. Perumahan dosen ada di selatan, di seberang jalan raya. Silakan jalan-jalan sendiri, atau klik gedung buat lihat dalamnya. Kamu juga bisa jalan sendiri pakai panah atau WASD, atau tanya aku apa saja.' }
 ];
 function dekatGuide(c) { const k = sekitar([c[0] + 1, c[1]]); return k[0] === c[0] && k[1] === c[1] ? sekitar([c[0] - 1, c[1]]) : k; }
 function mulaiTur() {
@@ -193,9 +204,10 @@ function majuMobilTamu(dt) {
     if (parkir.y <= depan) {
       parkir.y = depan; parkir.fase = 'selesai';
       const pos = sekitar([parkir.slot, PARKIR.y - 1]);
-      tamu = buatAktor({ id: 'tamu', tipe: 'tamu', no: 3, baju: '#10b981', nama: parkir.nama, jabatan: 'Tamu dari ' + parkir.asal, pos, gedung: 'taman', diam: 1e9, kendali: true });
+      tamu = buatAktor({ id: 'tamu', tipe: 'tamu', no: 3, p: parkir.p, baju: parkir.warna || '#10b981', laju: .0042, nama: parkir.nama, jabatan: 'Tamu dari ' + parkir.asal, pos, gedung: 'taman', diam: 1e9, kendali: true });
       if (parkir.staf) { tamu.jabatan = 'Pengelola (staf)'; sapa(`Selamat datang, ${parkir.nama}. Ruang Komando siap.`); bukaKomando(); }
-      else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}!`); mulaiTur(); }
+      else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}! Panah atau WASD buat jalan, Enter buat masuk pintu.`); mulaiTur(); }
+      $('#dpad').hidden = false; document.body.classList.add('ada-tamu');
     }
   }
 }
@@ -207,7 +219,7 @@ function lapisTanah() {
   const x = c.getContext('2d'); x.setTransform(RES, 0, 0, RES, 0, 0); jangkar(); tanahStatik(x);
   pakai(cv.getContext('2d')); tanahCache = c; tanahRot = V.rot;
 }
-const layarAktor = a => P(a.px + .5, a.py + .5);
+const layarAktor = a => P(a.px + .5 + (a.duduk || a.dalam ? 0 : a.jit?.[0] || 0), a.py + .5 + (a.duduk ? 0 : a.jit?.[1] || 0));
 function balonTeks(sx, sy, teks, y0) {
   g.font = '500 8px Inter, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
   const baris = ['']; for (const k of teks.split(' ')) { const c = (baris.at(-1) + ' ' + k).trim(); if (g.measureText(c).width > 150 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = c; }
@@ -220,7 +232,7 @@ function orang(a, t) {
   const [x, y] = layarAktor(a), jalan = a.rute.length; a.sx = x; a.sy = y;
   lonjong(x, y, 9, 4, '#0005');
   if (a === pilih || a === tamu) { g.strokeStyle = a === tamu ? '#5ef0a0' : '#f7d774'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 11, 5.5, 0, 0, 7); g.stroke(); }
-  g.imageSmoothingEnabled = false; g.drawImage(sprite(a, a.belakang, jalan ? 1 + Math.floor(t / 170) % 2 : 0), x - 10, y - 31);
+  g.imageSmoothingEnabled = false; g.drawImage(sprite(a, a.belakang, a.duduk ? 3 : jalan ? 1 + Math.floor(t / 170) % 2 : 0), x - 10, y - 31 + (a.duduk ? 4 : 0));
   if (a.aktivitas?.kegiatan && !jalan && /ngopi|kopi/.test(a.aktivitas.kegiatan)) { g.fillStyle = '#f4f1de'; g.fillRect(x + 6, y - 15, 4, 4); }
   if (a.tuju?.main && !jalan && !a.dalam) { const k = Math.abs(Math.sin(t / 260 + a.no)); lonjong(x + 12, y + 1, 3, 1.4, '#0004'); lonjong(x + 12, y - 2 - k * 12, 3, 3, '#fff'); g.fillStyle = '#e63946'; g.fillRect(x + 11, y - 3 - k * 12, 2, 1); }
   g.imageSmoothingEnabled = true;
@@ -242,7 +254,7 @@ let lalu = 0, pesanObrolan = { i: -1, sampai: 0 }, celetukSampai = 0;
 function gambar(t) {
   const dt = Math.min(t - lalu, 50); lalu = t;
   const j = jamWIB(), malam = gelap(j), now = t;
-  jangkar(); majuMobilTamu(dt); aturRapat(j);
+  jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
   ubahTur(t, now);
   // kamera
@@ -269,7 +281,9 @@ function gambar(t) {
   for (const [a, u] of ucap) if (u.sampai < t) ucap.delete(a);
 
   const benda = [], T = (x, y, w, h, fn) => { if (lihat(x, y, w, h)) benda.push({ wx: x, wy: y, ww: w, wh: h, gambar: fn }); };
-  for (const b of Object.values(GEDUNG)) T(b.x - .2, b.y - .2, b.w + .4, b.h + .8, () => bangunan(b, { terang: malam }));
+  for (const b of Object.values(GEDUNG)) T(b.x - .2, b.y - .2, b.w + .4, b.h + .8, () => b.pabrik ? pabrik(b, { terang: malam }) : bangunan(b, { terang: malam }));
+  MEJA_TERAS.forEach(([x, y], i) => T(x, y, 1, 1, () => mejaTeras(x, y, i)));
+  KURSI_TERAS.forEach(k => T(k.x + .1, k.y + .1, .8, .8, () => kursiTeras(k.x, k.y)));
   const rumahTerang = new Set([...warga, ...mhs].filter(a => a.dalam === 'rumah').map(a => a.rumah));
   warga.forEach(a => T(a.rumah.x, a.rumah.y, a.rumah.w, a.rumah.h + .5, () => bangunan({ ...a.rumah, atap: a.baju }, { tembok: '#f4ead4', terang: rumahTerang.has(a.rumah) || malam })));
   KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); T(k.x, k.y, k.w, k.h + .5, () => bangunan({ ...k, atap: m ? m.baju : '#8a8f9c' }, { tembok: '#f6efe0', terang: !!m && (malam || rumahTerang.has(k)), mati: !m })); });
@@ -284,13 +298,14 @@ function gambar(t) {
   if (parkir) { const arahX = parkir.fase === 'belok'; T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, '#e11d48', arahX)); }
   for (const a of semua()) if (!a.dalam) T(a.px + .3, a.py + .3, .4, .4, () => orang(a, t));
   urutkan(benda).forEach(b => b.gambar());
+  for (let i = tawarLuar.length - 1; i >= 0; i--) { const q = tawarLuar[i], f = (t - q.mulai) / 3000; if (f > 1) { tawarLuar.splice(i, 1); continue; } const [x1, y1] = layarAktor(q.dari), [x2, y2] = layarAktor(q.ke), e = Math.min(1, f * 1.7); g.fillStyle = '#f4f1de'; g.fillRect(x1 + (x2 - x1) * e - 2, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(x1 + (x2 - x1) * e - 1.5, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 3, 1); }
   suasana(t, j, malam);
 
   // label dan balon
   for (const b of Object.values(GEDUNG)) { const [x, y] = P(b.x + b.w / 2, b.y + b.h, 0); plakat(b.nama, x, y + 14, 8); }
   plakat('PARKIR TAMU', ...P(PARKIR.x + 3, PARKIR.y + PARKIR.h, 0), 8);
   plakat('PERUMAHAN MAHASISWA', ...P(5, 1.2, 0), 9, '#c9f2ff'); plakat('KAWASAN PT', ...P(58.5, 1.2, 0), 9, '#ffe0a8');
-  plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
+  plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
   if (cam.zoom >= .7) {
     for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - 37, 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');
     KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); if (m && lihat(k.x, k.y)) plakat(m.nama, ...P(k.x + 1.5, k.y + 3.1, 0), 6, '#c9f2ff'); });
@@ -338,12 +353,13 @@ function buka(a) {
   jangkar(); cam.tx = a.px + .5; cam.ty = a.py + .5; setTimeout(() => { if (!tur) cam.tx = null; }, 1500);
 }
 function bukaRuang(id) {
+  if (tamu?.dalam) tamu.dalam = null;
   ruangAktif = id; buka(null); $('#ruang').hidden = false; tutupPanel('rapat', 'skill');
   $('#ruang h2').textContent = RUANG[id].judul; siapkanKanvasRuang($('#kanvasRuang'));
-  $('#ruang .platform').replaceChildren(...warga.filter(a => a.gedung === id && a.platform).map(a => { const e = document.createElement('a'); e.href = a.platform.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = `${a.platform.nama} ↗`; return e; }));
+  $('#ruang .platform').replaceChildren(...warga.filter(a => a.pabrik === id && a.platform).map(a => { const e = document.createElement('a'); e.href = a.platform.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = `${a.platform.nama} ↗`; return e; }));
   for (const b of $('#pilihRuang').children) b.setAttribute('aria-pressed', b.dataset.id === id);
 }
-function tutupPanel(...ids) { for (const id of ids) $('#' + id).hidden = true; }
+function tutupPanel(...ids) { for (const id of ids) $('#' + id).hidden = true; if (ids.includes('ruang') && tamu?.dalam) { tamu.dalam = null; tamu.diam = 1e9; } }
 function klikPeta(cx, cy) {
   const [X, Y] = logis(cx, cy);
   const a = semua().filter(a => !a.dalam).find(a => a.sx != null && Math.abs(a.sx - X) < 11 && Y > a.sy - 42 && Y < a.sy + 4);
@@ -383,7 +399,7 @@ cv.addEventListener('wheel', e => { e.preventDefault(); ubahZoom(e.deltaY < 0 ? 
 $('#zoomIn').onclick = () => ubahZoom(1.25); $('#zoomOut').onclick = () => ubahZoom(.8);
 const putar = n => { V.rot = (V.rot + n + 4) % 4; tanahRot = -1; };
 $('#putarKiri').onclick = () => putar(-1); $('#putarKanan').onclick = () => putar(1);
-addEventListener('keydown', e => { if (e.key === 'Escape') { tutupPanel('ruang', 'rapat', 'skill', 'komando', 'tamu', 'lihat'); buka(null); } if (e.key === 'q') putar(-1); if (e.key === 'e') putar(1); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { tutupPanel('ruang', 'rapat', 'skill', 'komando', 'tamu', 'lihat', 'tanya'); buka(null); } if (e.target.matches('input,textarea')) return; if (e.key === 'q') putar(-1); if (e.key === 'e') putar(1); });
 for (const b of document.querySelectorAll('[data-tutup]')) b.onclick = () => tutupPanel(...b.dataset.tutup.split(','));
 $('#tutup').onclick = () => buka(null);
 $('#lewatiTur').onclick = akhiriTur;
@@ -429,7 +445,7 @@ $('#masuk form').onsubmit = async e => {
   if (!adaStaf && config.worker) fetch(config.worker + '/tamu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama: nm, asal }) }).then(() => muatTamu()).catch(() => {});
   $('#masuk').hidden = true; if (adaStaf) $('#bukaKomando').hidden = false;
   const ukuranSlot = Math.min(daftarTamu.filter(q => !(q.n === nm && q.a === asal)).length, 4);
-  parkir = { nama: nm, asal, staf: adaStaf, slot: SLOT[ukuranSlot], x: SLOT[4] + 2.35, y: 33.2, fase: 'masuk' };
+  parkir = { nama: nm, asal, staf: adaStaf, p: $('#gender').value === 'w', warna: $('#warna').value, slot: SLOT[ukuranSlot], x: SLOT[4] + 2.35, y: 33.2, fase: 'masuk' };
   cam.tx = 33; cam.ty = 27; cam.zoom = Math.max(cam.zoom, 1.1);
 };
 
@@ -524,6 +540,74 @@ $('#bukaTamu').onclick = async () => {
   $('#tamu ul').replaceChildren(...daftarTamu.map(q => el('li', `${q.n} dari ${q.a}, ${kapanStr(q.w)} WIB`)));
 };
 setInterval(() => { if (!$('#komando').hidden) muatPerintah(); }, 12000);
+
+// ---- obrolan berpasangan di luar ruangan: yang duduk atau berpapasan saling ngobrol, ada yang menawarkan kopi
+let sosialSampai = 0;
+function sosial(t) {
+  if (t < sosialSampai) return; sosialSampai = t + 1500;
+  const calon = warga.concat(mhs).filter(a => !a.dalam && !a.kendali && !a.rapat && !a.ngobrol && (a.ngobrolLagi || 0) <= t);
+  for (const a of calon) {
+    if (a.ngobrol) continue;
+    const b = calon.find(x => x !== a && !x.ngobrol && Math.hypot(x.px - a.px, x.py - a.py) <= 2.6 && (a.duduk ? x.duduk && x.duduk.meja === a.duduk.meja : !x.duduk));
+    if (b && Math.random() < (a.rute.length && b.rute.length ? .25 : .7)) mulaiNgobrol(a, b, t);
+  }
+}
+function mulaiNgobrol(a, b, t) {
+  const dlg = buatDialog(a, b, a.duduk ? 'kopi' : (a.tuju?.main || b.tuju?.main) ? 'olahraga' : 'santai'), lama = dlg.length * 4200 + 800;
+  for (const x of [a, b]) { x.ngobrol = { mitra: x === a ? b : a }; x.rute = []; x.diam = lama + 500; x.ngobrolLagi = t + lama + 30000; }
+  a.belakang = b.px + b.py < a.px + a.py; b.belakang = a.px + a.py < b.px + b.py;
+  dlg.forEach((l, i) => setTimeout(() => { if (a.ngobrol && b.ngobrol) { const n = performance.now(); ucap.set(l.dari, { teks: l.teks, sampai: n + 4000 }); if (l.tawar) tawarLuar.push({ dari: l.dari, ke: l.ke, mulai: n }); } }, i * 4200));
+  setTimeout(() => { a.ngobrol = b.ngobrol = null; for (const x of [a, b]) if (!x.duduk) x.diam = 500; }, lama);
+}
+
+// ---- kontrol karakter tamu: panah atau WASD atau tombol di layar, dan masuk lewat pintu
+const tombol = { u: false, d: false, l: false, r: false };
+const KUNCI = { ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r' };
+addEventListener('keydown', e => { if (e.target.matches('input,textarea')) return; const k = KUNCI[e.key]; if (k && tamu) { tombol[k] = true; e.preventDefault(); } if ((e.key === 'Enter' || e.key === 'f') && pintuDekat) masukGedung(); });
+addEventListener('keyup', e => { const k = KUNCI[e.key]; if (k) tombol[k] = false; });
+for (const b of document.querySelectorAll('#dpad [data-a]')) { const k = b.dataset.a; b.onpointerdown = e => { e.preventDefault(); tombol[k] = true; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { tombol[k] = false; }; }
+let pintuDekat = null;
+const VEKTOR = { u: [0, -16], d: [0, 16], l: [-16, 0], r: [16, 0] };
+function kendaliTamu() {
+  if (!tamu || tamu.dalam) { $('#aksi').hidden = true; pintuDekat = null; return; }
+  const aktif = ['u', 'd', 'l', 'r'].filter(k => tombol[k]);
+  if (aktif.length && !tamu.rute.length) {
+    if (tur) akhiriTur();
+    tamu.kendali = true; tamu.ngobrol = null; tamu.diam = 1e9;
+    const [fx, fy] = P(tamu.px + .5, tamu.py + .5);
+    let dx = 0, dy = 0;
+    for (const k of aktif.slice(0, 2)) { const [w1, w2] = layarKeDunia(fx + VEKTOR[k][0], fy + VEKTOR[k][1]), [o1, o2] = layarKeDunia(fx, fy); dx += w1 - o1; dy += w2 - o2; }
+    const m = Math.max(Math.abs(dx), Math.abs(dy)) || 1; dx = Math.round(dx / m); dy = Math.round(dy / m);
+    const cx = Math.round(tamu.px), cy = Math.round(tamu.py), nx = cx + dx, ny = cy + dy;
+    if ((dx || dy) && bebas(nx, ny) && (!dx || !dy || bebas(cx + dx, cy) || bebas(cx, cy + dy))) { tamu.rute = [[nx, ny]]; tamu.laju = .0042; }
+  }
+  if (aktif.length || tamu.rute.length) { cam.tx = tamu.px; cam.ty = tamu.py; }
+  // pintu terdekat
+  pintuDekat = null; let jauh = 1.7;
+  for (const [id, b] of Object.entries(GEDUNG)) { const d = pintu(b), j = Math.hypot(tamu.px - d[0], tamu.py - d[1]); if (j < jauh) { jauh = j; pintuDekat = id; } }
+  const btn = $('#aksi'); btn.hidden = !pintuDekat; if (pintuDekat) btn.textContent = 'Masuk ' + RUANG[pintuDekat].judul;
+}
+function masukGedung() {
+  const id = pintuDekat; if (!id || !tamu) return;
+  const d = pintu(GEDUNG[id]); tamu.rute = []; tamu.px = d[0]; tamu.py = d[1];
+  bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false;
+}
+$('#aksi').onclick = masukGedung;
+
+// ---- tanya Ayu
+const TANYA = [];
+function tanyaAyu(q) {
+  q = bersih(q, 200); if (!q) return;
+  const jawab = jawabAyu(q), ayu = warga.find(a => a.id === 'ayu');
+  TANYA.push([q, jawab]); if (TANYA.length > 30) TANYA.shift();
+  $('#chat').replaceChildren(...TANYA.flatMap(([a, b]) => [el('li', a, 'tanyaku'), el('li', b, 'jawabayu')]));
+  $('#chat').lastChild.scrollIntoView({ block: 'end' });
+  if (ayu) ucap.set(ayu, { teks: jawab.slice(0, 110), sampai: performance.now() + 7000 });
+}
+function bukaTanya() { tutupPanel('rapat', 'skill', 'komando', 'tamu'); $('#tanya').hidden = false; if (!TANYA.length) { TANYA.push(['', `Halo${tamu ? ' ' + tamu.nama : ''}! Aku Ayu. Tanya apa saja, misalnya "Siapa Dito?", "Ada apa di klinik?", atau "Gimana cara jalan?".`]); $('#chat').replaceChildren(el('li', TANYA[0][1], 'jawabayu')); } $('#pertanyaan').focus(); }
+$('#tanyaForm').onsubmit = e => { e.preventDefault(); tanyaAyu($('#pertanyaan').value); $('#pertanyaan').value = ''; };
+$('#bukaTanya').onclick = () => $('#tanya').hidden ? bukaTanya() : tutupPanel('tanya');
+$('#tanyaTur').onclick = bukaTanya;
 
 fetch('data/agents.json').then(r => r.json()).then(async data => {
   try { config = { worker: '', ...(await ambil('config.json')) }; if (!/^https:\/\/[\w.-]+\.workers\.dev$/.test(config.worker)) config.worker = ''; } catch {}
