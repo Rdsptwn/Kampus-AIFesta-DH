@@ -1,10 +1,10 @@
 {
- "id": "20261218090612",
- "sampai": "2026-12-18T09:36:15.141Z",
- "perintah": "bitcoin kenapa turun terus, ada apa dalam 1 minggu ini? ada yang bisa jelaskan?",
+ "id": "20261218092505",
+ "sampai": "2026-12-18T09:55:08.389Z",
+ "perintah": "https://github.com/666ghj/MiroFish https://github.com/vercel-labs/skills https://github.com/elder-plinius/G0DM0D3 coba cek 3 repo ini, dan untuk bagian yang mahasiswa, setuju/ tidak setuju itu di pisahin, dibuat section yang lulus , pertimbangan/proses, dan yang di tolak",
  "tugas": {
-  "fesa": "Tulis ringkasan singkat 200 kata tentang faktor global yang mempengaruhi harga Bitcoin akhir minggu ini",
-  "mira": "Buat mockup halaman informatif 1‑page berisi grafik, berita, dan analisis singkat penurunan Bitcoin"
+  "fesa": "Tinjau hasil evaluasi mahasiswa dan buat ringkasan keputusan akhir.",
+  "mira": "Buat mockup halaman UI untuk menampilkan section lulus, pertimbangan, tolak."
  },
  "selesai": true
 }

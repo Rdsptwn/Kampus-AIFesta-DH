@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Mahasiswa</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f4f4f4;color:#333;}
+  .container{max-width:1200px;margin:auto;padding:20px;}
+  h1{font-size:2rem;margin-bottom:1rem;text-align:center;color:#2c3e50;}
+  .section{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  .section h2{font-size:1.5rem;margin-bottom:0.75rem;color:#27ae60;}
+  .section.lulus h2{color:#27ae60;}
+  .section.pertimbangan h2{color:#f39c12;}
+  .section.tolak h2{color:#c0392b;}
+  .list{list-style:none;padding:0;margin:0;}
+  .list li{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+  .list li:last-child{border-bottom:none;}
+  .label{font-weight:bold;}
+  @media (max-width:600px){
+    .list li{flex-direction:column;align-items:flex-start;}
+    .label{margin-bottom:5px;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Hasil Evaluasi Mahasiswa</h1>
+  <div class="section lulus">
+    <h2>Lulus</h2>
+    <ul class="list">
+      <li><span class="label">Nama:</span> <span>Ardi Santoso</span></li>
+      <li><span class="label">NIM:</span> <span>123456789</span></li>
+      <li><span class="label">Kriteria Lulus:</span> <span>Nilai > 80, kehadiran > 90%</span></li>
+    </ul>
+  </div>
+  <div class="section pertimbangan">
+    <h2>Pertimbangan</h2>
+    <ul class="list">
+      <li><span class="label">Nama:</span> <span>Dewi Lestari</span></li>
+      <li><span class="label">NIM:</span> <span>987654321</span></li>
+      <li><span class="label">Alasan:</span> <span>Nilai 78, kehadiran 88%, memerlukan tambahan tugas.</span></li>
+    </ul>
+  </div>
+  <div class="section tolak">
+    <h2>Tolak</h2>
+    <ul class="list">
+      <li><span class="label">Nama:</span> <span>Budi Hartono</span></li>
+      <li><span class="label">NIM:</span> <span>1122334455</span></li>
+      <li><span class="label">Alasan:</span> <span>Nilai 60, kehadiran 70%, tidak memenuhi syarat minimal.</span></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
