@@ -5,14 +5,21 @@ const RUANG = {
   ftkh: { judul: 'Studio Teknologi, Kreatif & Humaniora', dinding: '#cfe0ee', ubin: ['#56627a', '#5d6a83'], karpet: '#2f6f9f', isi: ['meja:1,2', 'meja:4,2', 'meja:7,2', 'kanvas:0,5', 'meja:4,5', 'sofa:7,6', 'server:0,0', 'papan:4,0', 'tanaman:9,0', 'mesinKopi:9,4'] },
   talent: { judul: 'Kantor Talent', dinding: '#e6d5ee', ubin: ['#9b7a5a', '#a68464'], karpet: '#8a5a9e', isi: ['meja:4,2', 'papan:2,0', 'sofa:1,5', 'sofa:6,5', 'rak:0,0', 'tanaman:9,0', 'mesinKopi:8,2'] },
   rnd: { judul: 'Lab RnD', dinding: '#cfe8df', ubin: ['#c9d3d6', '#d5dee1'], karpet: '#4f7d6d', isi: ['lab:1,3', 'lab:6,3', 'lab:3,6', 'server:0,0', 'server:2,0', 'papan:5,0', 'tanaman:9,0', 'mesinKopi:9,6'] },
+  teknik: { judul: 'Studio Teknik & Arsitektur', dinding: '#e3dccb', ubin: ['#9aa0a6', '#a6acb2'], karpet: '#a0522d', isi: ['meja:1,2', 'meja:4,2', 'kanvas:0,5', 'kanvas:2,5', 'papan:4,0', 'rak:0,0', 'rapat:6,5', 'tanaman:9,0', 'server:9,2'] },
+  klinik: { judul: 'Klinik Kampus', dinding: '#dff1ee', ubin: ['#e8efef', '#dce6e6'], karpet: '#2a9d8f', isi: ['kasur:0,2', 'kasur:3,2', 'meja:6,3', 'rak:0,0', 'tanaman:9,0', 'sofa:6,6', 'mesinKopi:9,5'] },
+  bem: { judul: 'Balai Rapat BEM', dinding: '#f2d6d6', ubin: ['#a2744f', '#ad7e57'], karpet: '#d1495b', isi: ['rapatBesar:2,3', 'papan:3,0', 'rak:0,0', 'sofa:0,6', 'tanaman:9,0', 'mesinKopi:8,1', 'sofa:7,6'] },
+  gym: { judul: 'Gym & Sport', dinding: '#e8d5c9', ubin: ['#4a4f5c', '#555b69'], karpet: '#e4572e', isi: ['beban:0,0', 'beban:3,0', 'treadmill:6,1', 'treadmill:8,1', 'tanaman:9,6', 'sofa:0,6', 'mesinKopi:5,6'] },
   kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'mejaBundar:1,3', 'mejaBundar:5,5', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0'] }
 };
-const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2] };
+const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], beban: [3, 1], treadmill: [1, 2] };
 const KEGIATAN = {
   duduk: ['ngetik laporan', 'ngopi sambil mikir', 'baca berkas', 'scroll HP', 'rapihin jadwal'],
   sofa: ['scroll HP', 'ngopi santai', 'ngobrol santai', 'rebahan dikit'],
   berdiri: ['ngopi', 'presentasi', 'ngobrol', 'cek HP'],
-  bar: ['pesan es kopi susu', 'ngopi', 'ngobrol sama barista']
+  bar: ['pesan es kopi susu', 'ngopi', 'ngobrol sama barista'],
+  olahraga: ['angkat beban', 'lari di treadmill', 'stretching', 'push up'],
+  periksa: ['periksa pasien', 'catat rekam medis', 'edukasi hidup sehat'],
+  rapatBem: ['catat notulen', 'presentasi aspirasi', 'ngopi sambil rapat', 'diskusi anggaran']
 };
 const mug = (x, y, z = 14) => { const [a, b] = P(x, y, z); g.fillStyle = '#f4f1de'; g.fillRect(a - 2, b - 4, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(a - 1.5, b - 4, 3, 1); };
 const PERABOT = {
@@ -47,6 +54,10 @@ const PERABOT = {
     PERABOT.mesinKopi(x + .2, y - .05); for (const dx of [1.6, 2.5, 3.2]) mug(x + dx, y + .4, 18);
     kiri(x, y - 1, 4, 1, 22, 42, '#6b4226'); for (let i = 0; i < 6; i++) kiri(x + .2 + i * .6, y - 1, .4, 1, 28, 40, ['#e76f51', '#2a9d8f', '#e9c46a'][i % 3]);
   },
+  rapatBesar(x, y) { balok(x + .2, y + .2, 5.6, 1.6, 0, 13, '#8c5a3c'); for (const dx of [.8, 2.4, 4]) { balok(x + dx, y + .6, .5, .35, 13, 15, '#f4f1de'); mug(x + dx + .9, y + 1.2); } balok(x + 2.7, y + .8, .5, .4, 13, 19, '#e76f51'); },
+  kasur(x, y) { balok(x, y + .05, 2, .9, 0, 9, '#dfe9ea'); balok(x + .05, y + .1, 1.9, .8, 9, 12, '#7ec8c0'); balok(x + .1, y + .15, .55, .7, 12, 15, '#fff'); balok(x, y, 2, .08, 0, 24, '#9fb4b8'); },
+  beban(x, y) { balok(x, y, 3, .7, 0, 30, '#343a52'); for (const dx of [.2, 2.4]) balok(x + dx, y + .15, .3, .5, 14, 26, '#e76f51'); balok(x + .5, y + .3, 2, .12, 20, 22, '#c9ccd8'); for (const dx of [.5, 2.3]) balok(x + dx, y + .2, .2, .35, 15, 27, '#14121f'); },
+  treadmill(x, y) { balok(x + .1, y + .1, .8, 1.8, 0, 7, '#2b2d42'); balok(x + .2, y + .3, .6, 1.4, 7, 8, '#6b7280'); balok(x + .1, y + .1, .8, .15, 7, 32, '#4a4f5c'); kiri(x + .25, y + .1, .5, .15, 22, 30, '#7fe3ff'); },
   mejaBundar(x, y) { const [a, b] = P(x + 1, y + 1, 12); g.fillStyle = '#5a3921'; g.fillRect(a - 2, b, 4, 12); lonjong(a, b + 12, 14, 7, '#0003'); lonjong(a, b, 20, 10, '#9a7048'); lonjong(a, b - 1, 20, 10, '#c49a6c'); mug(x + .6, y + .9, 12); mug(x + 1.4, y + 1.1, 12); }
 };
 function kursi(x, y, belakang) {
@@ -65,6 +76,10 @@ function tempatDuduk(R) {
     if (jenis === 'papan') slot.push({ x: x + 1.5, y: y + 1.2, j: 'berdiri' });
     if (jenis === 'mesinKopi') slot.push({ x: x + .5, y: y + 1.4, j: 'berdiri' });
     if (jenis === 'bar') for (let i = 0; i < 4; i++) slot.push({ x: x + .6 + i, y: y + 1.6, j: 'bar', kursi: 1, belakang: true });
+    if (jenis === 'rapatBesar') for (const dx of [.8, 2.4, 4]) for (const [dy, b] of [[-.3, 0], [2.3, 1]]) slot.push({ x: x + dx + .25, y: y + dy + (b ? -.2 : .5), j: 'rapatBem', kursi: 1, belakang: !!b });
+    if (jenis === 'kasur') slot.push({ x: x + 1, y: y + 1.5, j: 'periksa' });
+    if (jenis === 'beban') for (const dx of [.7, 2.2]) slot.push({ x: x + dx, y: y + 1.4, j: 'olahraga' });
+    if (jenis === 'treadmill') slot.push({ x: x + .5, y: y + .95, j: 'olahraga' });
     if (jenis === 'mejaBundar') for (const [dx, dy, b] of [[.1, .5, 0], [1.9, .5, 0], [1, 2.4, 1]]) slot.push({ x: x + dx, y: y + dy, j: 'duduk', kursi: 1, belakang: !!b });
   }
   return slot;
@@ -114,10 +129,10 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   if (barista) { penghuni.push(barista); barista.slot = -999; barista.kegiatanRuang = 'meracik kopi'; }
   for (const a of penghuni) {
     const s = a === barista ? { x: 6.9, y: .5, j: 'berdiri' } : slot[a.slot] || { x: 1 + (-a.slot % 8), y: 7.2, j: 'berdiri' };
-    const duduk = s.j !== 'berdiri', akt = a.aktivitas;
+    const duduk = !['berdiri', 'olahraga', 'periksa'].includes(s.j), akt = a.aktivitas;
     const kegiatan = akt?.kegiatan || a.kegiatanRuang || 'ngobrol';
     tambah(s.x - .25, s.y - .25, .5, .5, () => {
-      const [sx, sy] = P(s.x, s.y), turun = duduk ? 3 : 0, naik = !duduk && /ngobrol|presentasi/.test(kegiatan) ? Math.max(0, Math.sin(t / 260 + a.no)) * 1.2 : 0;
+      const [sx, sy] = P(s.x, s.y), turun = duduk ? 3 : 0, naik = !duduk && /ngobrol|presentasi|angkat|lari|push|stretch|periksa/.test(kegiatan) ? Math.max(0, Math.sin(t / 260 + a.no)) * 1.2 : 0;
       lonjong(sx, sy + 2, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
       g.drawImage(sprite(a, !!s.belakang, duduk ? 3 : 0), sx - 10, sy - 30 + turun - naik);
       if (/ngopi|kopi/.test(kegiatan)) { g.fillStyle = '#f4f1de'; g.fillRect(sx + 7, sy - 16 + turun, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(sx + 7.5, sy - 16 + turun, 3, 1); for (let i = 0; i < 3; i++) { const f = (t / 900 + i / 3) % 1; g.fillStyle = `rgba(255,255,255,${.7 - f * .7})`; g.fillRect(sx + 8 + Math.sin(f * 6 + i) * 1.5, sy - 18 - f * 9 + turun, 1.4, 1.4); } }
@@ -129,7 +144,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   if (malam) { g.fillStyle = '#10163a33'; g.fillRect(0, 0, 320, 250); for (const x of [3, 7]) cahaya(...P(x, 4, 40), 70, '#ffd98030'); }
   // nama dan kegiatan di atas kepala
   for (const [a, s, kegiatan] of caption) {
-    const [sx, sy] = P(s.x, s.y), y0 = sy - 38 + (s.j !== 'berdiri' ? 3 : 0);
+    const [sx, sy] = P(s.x, s.y), y0 = sy - 38 + (!['berdiri', 'olahraga', 'periksa'].includes(s.j) ? 3 : 0);
     plakat(a.nama, sx, y0, 5.5, '#fff', '#151327cc');
     const u = bicara?.get(a.id);
     if (u) {

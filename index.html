@@ -17,6 +17,8 @@
   <button id="masukRuang">Dalam ruangan</button>
   <button id="bukaRapat" hidden>Notulen</button>
   <button id="bukaSkill">Mahasiswa</button>
+  <button id="bukaTamu">Buku tamu</button>
+  <button id="bukaKomando" hidden>Ruang Komando</button>
 </nav>
 <main id="layar">
   <canvas id="peta" aria-label="Peta kampus pixel"></canvas>
@@ -46,15 +48,22 @@
     <div id="pilihRuang"></div>
   </div>
 </section>
+<section id="komando" class="panel" aria-label="Ruang Komando" hidden><button class="x" data-tutup="komando" aria-label="Tutup">×</button><h2>Ruang Komando</h2><p id="statusKomando"></p>
+  <textarea id="perintah" rows="4" maxlength="1000" placeholder="Contoh: siapkan draft rapat pengajuan dana BEM untuk acara bulan depan, lengkap dengan RAB"></textarea>
+  <button id="kirim">Kirim perintah</button><ul id="riwayat"></ul></section>
+<section id="tamu" class="panel" aria-label="Buku tamu" hidden><button class="x" data-tutup="tamu" aria-label="Tutup">×</button><h2>Buku Tamu</h2><p></p><ul></ul></section>
+<section id="lihat" aria-label="Hasil kerja" hidden><div class="kartu"><button class="x" data-tutup="lihat" aria-label="Tutup">×</button><h2></h2><div id="isiLihat"></div></div></section>
 <div id="sapa" role="status" hidden></div>
 <section id="masuk" aria-label="Buku tamu">
   <form class="kartu">
     <small>Pos Satpam</small>
     <h2>Selamat datang di Kampus AIFesta</h2>
-    <label>Nama kamu<input id="nama" maxlength="16" required autocomplete="nickname"></label>
+    <label>Nama kamu<input id="nama" maxlength="30" required autocomplete="nickname"></label>
     <label>Dari mana?<input id="asal" maxlength="30" required placeholder="kota atau instansi"></label>
+    <label id="barisKunci" hidden>Kata sandi staf<input id="kunci" type="password" autocomplete="current-password"></label>
+    <small id="galat" role="status"></small>
     <button>Parkir dan masuk</button>
-    <small>Hanya disimpan di browser kamu.</small>
+    <small>Nama dan asal tampil di buku tamu publik.</small>
   </form>
 </section>
 <nav id="daftar" aria-label="Daftar warga"></nav>

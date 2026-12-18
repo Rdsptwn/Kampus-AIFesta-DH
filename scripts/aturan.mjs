@@ -2,7 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 export const PUTUSAN = ['lulus', 'revisi', 'tolak'];
-export const TEMPAT = ['gedung', 'kantin', 'taman', 'rektorat', 'rumah'];
+export const TEMPAT = ['gedung', 'kantin', 'taman', 'rektorat', 'rumah', 'lapangan', 'bem'];
 export const STATUS = ['diusulkan', 'disetujui', 'ditolak', 'pensiun'];
 export const teks = (v, maks) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, maks) : '');
 export const baca = async (f, cadangan) => {
