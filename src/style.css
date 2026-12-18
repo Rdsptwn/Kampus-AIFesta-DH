@@ -85,3 +85,7 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #aksi{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:99px;background:#5ef0a0;color:#06281c;padding:12px 22px;box-shadow:0 6px 22px #0008;cursor:pointer}
 .ada-tamu #profil{bottom:210px}
 #masuk .baris{display:flex;gap:10px}#masuk .baris label{flex:1}#masuk select,#masuk input[type=color]{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #ffffff33;background:#0f0e1c;color:inherit;height:42px}
+
+#masuk .mode{display:flex;gap:6px;background:#0f0e1c;border-radius:12px;padding:4px}
+#masuk .mode button{flex:1;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:9px;padding:8px;background:none;color:#b9b4d6;cursor:pointer}
+#masuk .mode button[aria-pressed=true]{background:var(--emas);color:#151327}
