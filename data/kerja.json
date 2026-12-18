@@ -1,0 +1,12 @@
+{
+ "id": "20261218090144",
+ "sampai": "2026-12-18T09:31:48.296Z",
+ "perintah": "rangkum semua kegiatan hari ini ke file .md",
+ "tugas": {
+  "fesa": "Susun ringkasan keputusan akhir dan tema mingguan dalam dokumen Markdown, sertakan highlight penting dan keputusan strategis.",
+  "raka": "Kompilasi aktivitas repo kampus, catat update dan integrasi, tulis summary teknis dalam Markdown.",
+  "fajar": "Catat alokasi dana, laporan keuangan BEM hari ini, buat ringkasan singkat dalam Markdown.",
+  "juno": "Notasi notulen rapat, catat poin penting, rangkum ke satu dokumen Markdown."
+ },
+ "selesai": true
+}
