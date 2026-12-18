@@ -358,5 +358,93 @@
    "alasan": "Satu ulasan menilai tidak aman, jadi tidak disetujui.",
    "tanggal": "2026-12-18"
   }
+ },
+ {
+  "repo": "m3y54m/Embedded-Engineering-Roadmap",
+  "penemu": "ghani",
+  "untuk": "ghani",
+  "lisensi": "CC-BY-SA-4.0",
+  "bintang": 14176,
+  "skor": 8,
+  "homepage": "https://m3y54m.github.io/Embedded-Engineering-Roadmap/",
+  "kegunaan": "Panduan belajar embedded system",
+  "manfaat": "Meningkatkan skill prototipe di AIFesta",
+  "sampai": "Selalu relevan",
+  "status": "disetujui",
+  "ditemukan": "2026-12-18",
+  "dicek": "2026-12-18",
+  "ulasan": [
+   {
+    "id": "ghani",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ini punya roadmap lengkap, cocok buat prototipe AIFesta. Skrip shell aman, tidak ada skrip berbahaya."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo bersih, hanya panduan. Gas ngoding, tetap cek update!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Berlisensi CC-BY-SA-4.0, izin pakai dengan atribusi. Tidak ada masalah hukum, cukup catat sumber. Bentar, pastikan share alike bila diadaptasi."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Repo aman dan bermanfaat, tidak ada skrip berbahaya, roadmap lengkap, dan lisensi jelas",
+   "tanggal": "2026-12-18"
+  }
+ },
+ {
+  "repo": "platformio/platformio-core",
+  "penemu": "ghani",
+  "untuk": "ghani",
+  "lisensi": "Apache-2.0",
+  "bintang": 9708,
+  "skor": 9,
+  "homepage": "https://platformio.org/",
+  "kegunaan": "IDE dan toolchain untuk embedded",
+  "manfaat": "Mudah membangun firmware IoT",
+  "sampai": "Saat platform terupdate",
+  "status": "disetujui",
+  "ditemukan": "2026-12-18",
+  "dicek": "2026-12-18",
+  "ulasan": [
+   {
+    "id": "ghani",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "PlatformIO Core sangat membantu prototipe IoT: cepat build, manajemen library, integrasi IDE, meminimalkan arus pendek, jadi alat andalan engineer."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo publik, lisensi Apache-2.0, tidak ada kode berbahaya. Gas ngoding, tetap jaga CI dan review dependencies."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Cek lisensi Apache-2.0 aman, risiko rendah. Data readme tidak disimpan, hanya dianalisis. Pastikan tidak ada data sensitif."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksa menilai aman dan bermanfaat. Tidak ada indikasi risiko tinggi atau konten berbahaya.",
+   "tanggal": "2026-12-18"
+  }
  }
 ]
