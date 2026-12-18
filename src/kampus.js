@@ -446,7 +446,7 @@ $('#masuk form').onsubmit = async e => {
         const r = await fetch(config.worker + '/masuk', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama, asal, kunci }) });
         const d = await r.json(); if (!r.ok) { $('#galat').textContent = d.galat || 'Gagal masuk.'; return; }
         try { localStorage.setItem('staf', d.token); } catch {}
-      } catch { $('#galat').textContent = 'Server tidak terjangkau.'; return; }
+      } catch (err) { $('#galat').textContent = `Server tidak terjangkau (${err.name}: ${String(err.message).slice(0, 60)}).`; return; }
     }
     adaStaf = true; staf = tokenSimpan();
   }

@@ -31,6 +31,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     const body = req.method === 'POST' ? await req.json().catch(() => null) : null;
 
+    if (pathname === '/' && req.method === 'GET') return new Response('Worker Kampus AIFesta aktif. Sandi staf terpasang: ' + (env.ADMIN_KEY ? 'ya' : 'belum') + '. Token GitHub terpasang: ' + (env.GH_TOKEN ? 'ya' : 'belum') + '.', { headers: { ...cors(req), 'content-type': 'text/plain; charset=utf-8' } });
     if (pathname === '/tamu' && req.method === 'GET') return json(req, JSON.parse(await env.TAMU.get('daftar') || '[]'));
 
     if (pathname === '/tamu' && req.method === 'POST') {
