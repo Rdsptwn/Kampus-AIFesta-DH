@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dashboard Integrasi Repo Mahasiswa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:0;background:#f7f7f7;display:flex;flex-direction:column;align-items:center;}
+header{background:#2c3e50;color:#fff;padding:1rem 0;width:100%;text-align:center;}
+main{max-width:960px;width:100%;padding:1rem;background:#fff;margin-top:-2rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+section{margin-bottom:1.5rem;}
+section h2{font-size:1.25rem;color:#2c3e50;border-bottom:2px solid #ecf0f1;padding-bottom:.5rem;}
+.repo-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
+.repo-item{background:#ecf0f1;border-radius:6px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;}
+.repo-item h3{margin:0 0 .5rem 0;font-size:1rem;color:#34495e;}
+.repo-item p{margin:0;font-size:.9rem;color:#7f8c8d;flex-grow:1;}
+.repo-item a{display:inline-block;margin-top:.5rem;color:#2980b9;text-decoration:none;font-weight:600;}
+@media(max-width:600px){header{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+<header>Dashboard Integrasi Repo Mahasiswa</header>
+<main>
+<section>
+<h2>Repositori Aktif</h2>
+<ul class="repo-list">
+<li class="repo-item">
+<h3>Project A</h3>
+<p>Repo ini berisi kode frontend AIFesta.</p>
+<a href="#">Lihat Detail</a>
+</li>
+<li class="repo-item">
+<h3>Project B</h3>
+<p>Repo backend untuk sistem absensi.</p>
+<a href="#">Lihat Detail</a>
+</li>
+<li class="repo-item">
+<h3>Project C</h3>
+<p>Repositori data analitik kampus.</p>
+<a href="#">Lihat Detail</a>
+</li>
+</ul>
+</section>
+<section>
+<h2>Petunjuk Integrasi</h2>
+<p>Gunakan token akses pribadi untuk autentikasi API. Pastikan token memiliki scope <code>repo</code> dan <code>read:org</code>. Klik <strong>Integrasi</strong> di bawah setiap repo untuk menautkan ke akun mahasiswa.</p>
+</section>
+<section>
+<h2>Kontak Support</h2>
+<p>Jika mengalami kendala, hubungi <a href="mailto:support@aifesta.id">support@aifesta.id</a> atau buka tiket di <a href="#">Sistem Ticketing</a>.</p>
+</section>
+</main>
+</body>
+</html>
