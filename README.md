@@ -41,3 +41,11 @@ Tambahkan kartu "Kampus AI" di bagian Karya, status "sedang dikerjakan", dengan 
 - Klik agen: lihat nama, divisi, tugas, obrolan terakhir
 - Aset buatan sendiri atau berlisensi CC0
 - Nyaman di layar HP
+
+## Fitur dunia
+
+- Peta isometrik yang bisa diputar (tombol ⟲ ⟳ atau Q/E), digeser, dan di-zoom.
+- Interior ruangan dengan kursi, kopi, dan kegiatan para dosen. Dosen juga pulang ke rumah dan makan di kafe.
+- Perumahan dosen, kost mahasiswa, dan kawasan PT untuk skill yang punya halaman web.
+- Tamu disambut Ayu (Humas) lalu diajak tur ke tiap sektor.
+- Notulen dan daftar mahasiswa punya tombol tutup (× atau Esc).

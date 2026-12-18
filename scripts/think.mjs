@@ -1,39 +1,31 @@
-// Satu siklus berpikir: satu panggilan LLM untuk semua peserta rapat.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { cekState, teks, PUTUSAN } from './aturan.mjs';
+// Satu siklus: kelas diskusi dan perencanaan, lalu pemeriksaan ahli, lalu ACC Rektor.
+import { mkdir, writeFile } from 'node:fs/promises';
+import { cekState, teks, baca, simpan, TEMPAT, PUTUSAN } from './aturan.mjs';
+import { tanya, persona, adaKunci } from './groq.mjs';
 
-const baca = async (f, cadangan) => {
-  try { return JSON.parse(await readFile(f, 'utf8')); }
-  catch (e) { if (e.code === 'ENOENT' && cadangan !== undefined) return cadangan; throw e; }
-};
-const simpan = (f, d) => writeFile(f, JSON.stringify(d, null, 1) + '\n');
-
-const { GROQ_API_KEY: kunci, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
-if (!kunci) { console.log('GROQ_API_KEY belum dipasang, siklus dilewati.'); process.exit(0); }
-const model = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
+if (!adaKunci()) { console.log('GROQ_API_KEY belum dipasang, siklus dilewati.'); process.exit(0); }
+const { GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
 
 const agen = await baca('data/agents.json');
 const lama = await baca('data/state.json', { siklus: 0, tema: '', ringkasan: '', obrolan: [] });
 const ingatan = await baca('data/memory.json', {});
+const skills = await baca('data/skills.json', []);
+const aktif = skills.filter(s => s.status === 'disetujui');
+const pilihAcak = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
 
-// 4 kaprodi bergiliran, ditambah dekan mereka, rektor, dan RnD
 const kaprodi = agen.filter(a => a.jabatan.startsWith('Kaprodi'));
 const giliran = [0, 1, 2, 3].map(i => kaprodi[(lama.siklus * 4 + i) % kaprodi.length]);
 const dekan = { febh: 'dito', ftkh: 'festi' };
-const ids = new Set(['fesa', 'raka', 'nala', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung])]);
+const ids = new Set(['fesa', 'nala', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung]), ...(lama.siklus % 2 ? ['raka'] : [])]);
+const mhs = pilihAcak(aktif, 2).map(s => ({ id: 'mhs:' + s.repo.split('/')[1].slice(0, 14), nama: s.repo.split('/')[1].slice(0, 14), skill: s }));
 const peserta = agen.filter(a => ids.has(a.id));
+const skillDari = id => aktif.filter(s => s.untuk === id).slice(0, 2).map(s => `${s.repo}: ${s.kegunaan}`);
 
-const sistem = `Kamu menjalankan satu rapat di Kampus AIFesta, kampus virtual milik AIFesta Digital Hub (jasa web, desain, dan karya kreatif).
-Tulis dalam bahasa Indonesia santai dan sopan. Tiap ucapan maksimal 30 kata, sesuai keahlian pembicara, dan menanggapi ucapan sebelumnya.
-Urutan: Rektor membuka tema, Kaprodi memberi ide, Dekan merangkum, Dr. Nala (RnD) mengkritik, Rektor memutuskan.
-Peserta yang punya platform boleh mengusulkan perbaikan untuk platformnya. Kamu tidak bisa membuka atau mengubah platform itu.
-Lanjutkan pekerjaan sebelumnya. Kalau sudah lulus atau ditolak, pindah ke tema baru.
-Politik harus netral. Bahasan hukum dan keuangan bukan nasihat profesional. Jangan mengarang fakta, angka, atau klaim sudah melakukan sesuatu.
-Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"tugas":{"id":"tugas berikutnya"},"putusan":"lulus|revisi|tolak","ringkasan":"maksimal 80 kata","catatan":{"id":"hal yang perlu diingat"}}`;
-const konteks = {
-  temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
-  peserta: peserta.map(a => ({ id: a.id, nama: a.nama, jabatan: a.jabatan, keahlian: a.tugas, ...(a.platform && { platform: `${a.platform.nama}: ${a.platform.ket}` }), ingatan: (ingatan[a.id] || []).slice(-3) }))
-};
+const profil = a => ({
+  id: a.id, nama: a.nama, jabatan: a.jabatan, persona: a.persona, gaya: a.gaya, keahlian: a.tugas,
+  ...(a.platform && { platform: `${a.platform.nama}: ${a.platform.ket}` }),
+  skillAktif: skillDari(a.id), ingatan: (ingatan[a.id] || []).slice(-3)
+});
 
 async function laporGagal(alasan) {
   const n = (await baca('data/gagal.json', { beruntun: 0 })).beruntun + 1;
@@ -49,43 +41,64 @@ async function laporGagal(alasan) {
 }
 
 try {
-  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${kunci}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      model, response_format: { type: 'json_object' }, max_completion_tokens: 3000,
-      ...(model.includes('gpt-oss') && { reasoning_effort: 'low' }),
-      messages: [{ role: 'system', content: sistem }, { role: 'user', content: JSON.stringify(konteks) }]
-    }),
-    signal: AbortSignal.timeout(90000)
-  });
-  if (!r.ok) throw new Error(`Groq ${r.status}`);
-  const h = JSON.parse((await r.json()).choices[0].message.content);
+  // ---- tahap 1: kelas diskusi dan perencanaan
+  const sistem1 = `Ini kelas diskusi dan perencanaan di Kampus AIFesta (jasa web, desain, edukasi, riset saham). Semua peserta punya kepribadian, gaya bicara, dan keahlian sendiri (lihat data peserta).
+Aturan:
+- 12 sampai 16 ucapan, tiap ucapan maksimal 35 kata, bahasa Indonesia santai ala anak muda tapi sopan dan mudah dipahami. Jangan kaku seperti laporan.
+- Tiap orang bicara sesuai keahliannya, saling menanggapi, boleh setuju, ragu, atau beda pendapat. Ada candaan ringan dan ajakan ngopi boleh.
+- Rektor membuka tema (lanjutkan pekerjaan sebelumnya, atau tema baru bila sudah lulus/ditolak). Dekan dan Kaprodi memberi ide dan rencana. Dr. Nala mengkritik. Mahasiswa (kalau ada) boleh bertanya atau menjelaskan skill-nya.
+- Skill GitHub hanya boleh disebut kalau ada di "skillAktif" orangnya. Kamu hanya menerapkan ilmu skill itu, tidak bisa menjalankan kode. Jangan mengarang fakta, angka, atau klaim sudah mengerjakan sesuatu.
+- Politik netral. Hukum dan keuangan bukan nasihat profesional.
+- "aktivitas": untuk tiap peserta, tempat setelah diskusi, salah satu: ${TEMPAT.join(', ')}, plus kegiatan singkat (maks 6 kata).
+Balas JSON saja: {"tema":"","obrolan":[{"id":"","teks":""}],"rencana":[{"id":"","tugas":"maks 20 kata"}],"aktivitas":{"id":{"tempat":"","kegiatan":""}}}`;
+  const d1 = await tanya(sistem1, {
+    temaSebelumnya: lama.tema, putusanSebelumnya: lama.putusan, ringkasan: lama.ringkasan,
+    peserta: peserta.map(profil), mahasiswa: mhs.map(m => ({ id: m.id, nama: m.nama, skill: `${m.skill.repo}: ${m.skill.kegunaan}` }))
+  }, { maks: 4000 });
+  const sah = new Set([...ids, ...mhs.map(m => m.id)]);
+  const obrolan = (Array.isArray(d1.obrolan) ? d1.obrolan : []).filter(o => sah.has(o?.id) && teks(o.teks, 320)).slice(0, 18).map(o => ({ id: o.id, teks: teks(o.teks, 320) }));
+  if (obrolan.length < 5 || !teks(d1.tema, 200)) throw new Error('diskusi tidak lengkap');
 
-  const obrolan = (Array.isArray(h.obrolan) ? h.obrolan : [])
-    .filter(o => ids.has(o?.id) && teks(o.teks, 300)).slice(0, 20).map(o => ({ id: o.id, teks: teks(o.teks, 300) }));
-  const putusan = String(h.putusan).toLowerCase();
-  if (obrolan.length < 3 || !PUTUSAN.includes(putusan)) throw new Error('balasan tidak lengkap');
+  // ---- tahap 2: pemeriksaan ahli lalu ACC Rektor
+  const bicara = {}; obrolan.forEach(o => bicara[o.id] = (bicara[o.id] || 0) + 1);
+  const ahliId = Object.keys(bicara).filter(id => !['fesa', 'nala'].includes(id) && agen.some(a => a.id === id)).sort((a, b) => bicara[b] - bicara[a])[0] || giliran[0].id;
+  const pemeriksa = ['nala', ahliId].map(id => agen.find(a => a.id === id));
+  const sistem2 = `Kamu menjalankan pemeriksaan sebelum ACC di Kampus AIFesta. Dua pemeriksa (ahli bidang dan RnD) menilai rencana diskusi, lalu Rektor memutuskan.
+- Tiap pemeriksa bicara sesuai kepribadiannya (maks 30 kata): apakah rencana bermanfaat dan aman (tidak melanggar lisensi, privasi, atau memakai skill/AI yang belum berstatus disetujui, tidak berbahaya), dan apa catatannya.
+- Rektor memutuskan lulus, revisi, atau tolak. Rektor tidak boleh lulus kalau ada pemeriksa yang bilang tidak aman atau tidak bermanfaat.
+- Skill yang boleh dipakai hanya: ${aktif.map(s => s.repo).join(', ') || '(belum ada)'}.
+Balas JSON saja: {"pemeriksaan":[{"id":"","teks":"","aman":true,"bermanfaat":true}],"rektor":{"teks":"maks 30 kata","putusan":"lulus|revisi|tolak"},"ringkasan":"maks 80 kata","catatan":{"id":"hal yang perlu diingat"}}`;
+  const d2 = await tanya(sistem2, { tema: d1.tema, diskusi: obrolan, rencana: d1.rencana, pemeriksa: pemeriksa.map(profil), rektor: profil(agen.find(a => a.id === 'fesa')) }, { maks: 2000 });
+  const periksa = (Array.isArray(d2.pemeriksaan) ? d2.pemeriksaan : []).filter(p => pemeriksa.some(x => x.id === p?.id) && teks(p.teks, 300))
+    .map(p => ({ id: p.id, teks: teks(p.teks, 300), aman: p.aman === true, bermanfaat: p.bermanfaat === true }));
+  let putusan = String(d2.rektor?.putusan).toLowerCase();
+  if (periksa.length < 1 || !PUTUSAN.includes(putusan) || !teks(d2.rektor?.teks, 300)) throw new Error('pemeriksaan tidak lengkap');
+  // pagar kode: Rektor tidak boleh lulus kalau ada pemeriksa yang menolak
+  if (putusan === 'lulus' && periksa.some(p => !p.aman || !p.bermanfaat)) putusan = 'revisi';
+
   const tugas = {};
-  for (const id of ids) { const v = teks(h.tugas?.[id], 160); if (v) tugas[id] = v; }
-  const waktu = new Date().toISOString();
-  const baru = { siklus: lama.siklus + 1, waktu, tema: teks(h.tema, 200), putusan, ringkasan: teks(h.ringkasan, 600), obrolan, tugas };
+  for (const r of Array.isArray(d1.rencana) ? d1.rencana : []) if (ids.has(r?.id) && teks(r.tugas, 160)) tugas[r.id] = teks(r.tugas, 160);
+  const aktivitas = {};
+  for (const [id, v] of Object.entries(d1.aktivitas || {})) if (ids.has(id) && TEMPAT.includes(v?.tempat)) aktivitas[id] = { tempat: v.tempat, kegiatan: teks(v.kegiatan, 60) };
+  const semua = [...obrolan, ...periksa.map(p => ({ id: p.id, teks: p.teks })), { id: 'fesa', teks: teks(d2.rektor.teks, 300) }];
+  const baru = {
+    siklus: lama.siklus + 1, waktu: new Date().toISOString(), tema: teks(d1.tema, 200), putusan, ringkasan: teks(d2.ringkasan, 600),
+    obrolan: semua, tugas, aktivitas, pemeriksaan: periksa, peserta: [...ids, ...mhs.map(m => m.id)]
+  };
   const salah = cekState(baru);
   if (salah.length) throw new Error('data tidak sah: ' + salah.join(', '));
 
-  for (const id of ids) { const v = teks(h.catatan?.[id], 200); if (v) ingatan[id] = [...(ingatan[id] || []), v].slice(-20); }
+  for (const id of ids) { const v = teks(d2.catatan?.[id], 200); if (v) ingatan[id] = [...(ingatan[id] || []), v].slice(-20); }
   await simpan('data/state.json', baru);
   await simpan('data/memory.json', ingatan);
   await simpan('data/gagal.json', { beruntun: 0 });
 
-  // notulen harian, tanggal WIB
   const wib = new Date(Date.now() + 7 * 3600e3).toISOString();
   await mkdir('data/journal', { recursive: true });
-  const nama = id => agen.find(a => a.id === id).nama;
-  const catatan = `\n## ${wib.slice(11, 16)} WIB: ${baru.tema} (${putusan})\n\n` +
-    obrolan.map(o => `- **${nama(o.id)}:** ${o.teks}`).join('\n') + '\n';
-  await writeFile(`data/journal/${wib.slice(0, 10)}.md`, catatan, { flag: 'a' });
-  console.log(`Siklus ${baru.siklus} selesai: ${baru.tema}`);
+  const nama = id => agen.find(a => a.id === id)?.nama || mhs.find(m => m.id === id)?.nama || id;
+  await writeFile(`data/journal/${wib.slice(0, 10)}.md`,
+    `\n## ${wib.slice(11, 16)} WIB: ${baru.tema} (${putusan})\n\n` + semua.map(o => `- **${nama(o.id)}:** ${o.teks}`).join('\n') + '\n', { flag: 'a' });
+  console.log(`Siklus ${baru.siklus} selesai: ${baru.tema} (${putusan})`);
 } catch (e) {
   await laporGagal(e.message);
 }

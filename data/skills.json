@@ -8,9 +8,11 @@
   "kegunaan": "pembuatan video marketing",
   "manfaat": "promosi produk cepat",
   "sampai": "hingga kebutuhan",
-  "status": "aktif",
+  "status": "diusulkan",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17"
+  "dicek": "2026-12-17",
+  "penemu": "gilang",
+  "homepage": ""
  },
  {
   "repo": "mlflow/mlflow",
@@ -21,9 +23,11 @@
   "kegunaan": "manajemen model AI",
   "manfaat": "optimasi aplikasi AI",
   "sampai": "jika masih digunakan",
-  "status": "aktif",
+  "status": "diusulkan",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17"
+  "dicek": "2026-12-17",
+  "penemu": "nala",
+  "homepage": ""
  },
  {
   "repo": "promptfoo/promptfoo",
@@ -34,8 +38,10 @@
   "kegunaan": "evaluasi prompt AI",
   "manfaat": "perbaiki performa model",
   "sampai": "selama model aktif",
-  "status": "aktif",
+  "status": "diusulkan",
   "ditemukan": "2026-12-17",
-  "dicek": "2026-12-17"
+  "dicek": "2026-12-17",
+  "penemu": "nala",
+  "homepage": ""
  }
 ]

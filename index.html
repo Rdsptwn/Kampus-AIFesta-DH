@@ -9,34 +9,43 @@
 </head>
 <body>
 <header>
-  <div>
-    <small>AIFesta Digital Hub</small>
-    <h1>Kampus AIFesta</h1>
-  </div>
-  <div class="info">
-    <b id="jam"></b>
-    <small id="status">Simulasi, AI belum tersambung</small>
-    <button id="bukaSkill">Daftar mahasiswa</button>
-    <button id="masukRuang">Lihat dalam ruangan</button>
-    <button id="bukaRapat" hidden>Notulen rapat</button>
-  </div>
+  <div><small>AIFesta Digital Hub</small><h1>Kampus AIFesta</h1></div>
+  <div class="info"><b id="jam"></b><small id="status">Rapat otomatis belum jalan</small></div>
 </header>
-<main id="layar"><canvas id="peta" aria-label="Peta kampus pixel"></canvas></main>
+<nav id="menu" aria-label="Menu">
+  <button id="ulangTur">Tur</button>
+  <button id="masukRuang">Dalam ruangan</button>
+  <button id="bukaRapat" hidden>Notulen</button>
+  <button id="bukaSkill">Mahasiswa</button>
+</nav>
+<main id="layar">
+  <canvas id="peta" aria-label="Peta kampus pixel"></canvas>
+  <div id="alat">
+    <button id="putarKiri" aria-label="Putar kiri" title="Putar kiri (Q)">⟲</button>
+    <button id="putarKanan" aria-label="Putar kanan" title="Putar kanan (E)">⟳</button>
+    <button id="zoomIn" aria-label="Perbesar">+</button>
+    <button id="zoomOut" aria-label="Perkecil">−</button>
+  </div>
+</main>
 <aside id="profil" hidden>
   <button id="tutup" aria-label="Tutup">×</button>
   <h2></h2><strong></strong><p></p><small></small><div class="platform"></div>
 </aside>
-<section id="rapat" aria-label="Notulen rapat" hidden><h2></h2><p></p><ul></ul></section>
+<section id="tur" aria-label="Tur kampus" hidden>
+  <div><b></b> <small></small></div><p></p><button id="lewatiTur">Lewati tur</button>
+</section>
+<section id="rapat" class="panel" aria-label="Notulen rapat" hidden><button class="x" data-tutup="rapat" aria-label="Tutup">×</button><h2></h2><p></p><ul></ul></section>
+<section id="skill" class="panel" aria-label="Daftar mahasiswa" hidden><button class="x" data-tutup="skill" aria-label="Tutup">×</button><h2>Daftar Mahasiswa</h2><p></p><ul></ul></section>
 <section id="ruang" aria-label="Dalam ruangan" hidden>
   <div class="kartu">
-    <button id="tutupRuang" aria-label="Tutup">×</button>
+    <button class="x" data-tutup="ruang" aria-label="Tutup">×</button>
     <h2></h2>
-    <canvas id="kanvasRuang" width="320" height="250"></canvas>
+    <canvas id="kanvasRuang"></canvas>
+    <small id="isiRuang"></small>
     <div class="platform"></div>
     <div id="pilihRuang"></div>
   </div>
 </section>
-<section id="skill" aria-label="Daftar mahasiswa" hidden><h2>Daftar Mahasiswa</h2><p></p><ul></ul></section>
 <div id="sapa" role="status" hidden></div>
 <section id="masuk" aria-label="Buku tamu">
   <form class="kartu">
@@ -51,6 +60,7 @@
 <nav id="daftar" aria-label="Daftar warga"></nav>
 <script src="src/sprite.js"></script>
 <script src="src/iso.js"></script>
+<script src="src/dunia.js"></script>
 <script src="src/dalam.js"></script>
 <script src="src/kampus.js"></script>
 </body>

@@ -69,3 +69,16 @@ jobs:
 - Balasan bukan JSON valid: buang, pakai state lama
 - Gagal 3 kali beruntun: buka GitHub Issue otomatis (perlu izin `issues: write`)
 - Jadwal di repo publik dimatikan kalau 60 hari tanpa aktivitas; cek sesekali apakah masih jalan
+
+## Alur otomatis terbaru
+
+| Jam (WIB) | Tahap | Skrip |
+|---|---|---|
+| 08.17, 11.17, 14.17, 17.17 | Kelas diskusi dan perencanaan. Tiap dosen bicara sesuai persona dan keahliannya. Penguji (Dr. Nala dan ahli bidang) memeriksa keamanan dan manfaat, lalu Rektor memutuskan. Rektor tidak bisa meluluskan kalau ada penguji yang bilang tidak aman. | `scripts/think.mjs` |
+| 08.43 | Dosen mencari skill di GitHub dengan kata kunci masing-masing, lalu menilai sendiri. Hasilnya berstatus `diusulkan`. | `scripts/scout.mjs` |
+| 08.43 | Pemeriksaan: pindai berkas (read-only, kode tidak pernah diunduh atau dijalankan), tiga pemeriksa (ahli bidang, keamanan, lisensi), lalu ACC Rektor. Status jadi `disetujui` atau `ditolak`. | `scripts/review.mjs` |
+
+Skill yang disetujui jadi mahasiswa dan tinggal di kost (maks 14). Yang punya halaman web mendapat gedung PT sendiri (maks 8). Daftar lengkap ada di `data/SKILLS.md`.
+
+Batasan: kuota Groq bisa berubah, dan GitHub menonaktifkan workflow terjadwal setelah 60 hari repo tanpa aktivitas.
+Buku tamu dan parkir hanya tersimpan di browser pengunjung.

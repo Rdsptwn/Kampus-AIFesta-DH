@@ -13,7 +13,7 @@ function sprite(o, belakang, pose) {
   const r = (a, b, w, h, warna) => { x.fillStyle = warna; x.fillRect(a, b, w, h); };
   const n = o.no, kulit = ['#f6cba0', '#e8b084', '#d69a6b', '#f1c08f'][n % 4];
   const rambut = ['#24160f', '#4a2c19', '#15151f', '#6d3b1c', '#8a8a96'][o.id === 'fesa' ? 4 : n % 4];
-  const perempuan = ['festi','sinta','wulan','risti','rara','laras','nadia','ayu','nala'].includes(o.id);
+  const perempuan = o.p ?? ['festi','sinta','wulan','risti','rara','laras','nadia','ayu','nala'].includes(o.id);
   const baju = o.baju, teduh = gelapkan(baju, .72), terang = gelapkan(baju, 1.25);
   const duduk = pose === 3, kiri = pose === 1 ? 2 : 0, kanan = pose === 2 ? 2 : 0;
   // kaki dan sepatu
