@@ -17,6 +17,7 @@
   <button id="masukRuang">Dalam ruangan</button>
   <button id="bukaRapat" hidden>Notulen</button>
   <button id="bukaSkill">Mahasiswa</button>
+  <button id="bukaTanya">Tanya Ayu</button>
   <button id="bukaTamu">Buku tamu</button>
   <button id="bukaKomando" hidden>Ruang Komando</button>
 </nav>
@@ -34,7 +35,7 @@
   <h2></h2><strong></strong><p></p><small></small><div class="platform"></div>
 </aside>
 <section id="tur" aria-label="Tur kampus" hidden>
-  <div><b></b> <small></small></div><p></p><button id="lewatiTur">Lewati tur</button>
+  <div><b></b> <small></small></div><p></p><button id="lewatiTur">Lewati tur</button> <button id="tanyaTur">Tanya Ayu</button>
 </section>
 <section id="rapat" class="panel" aria-label="Notulen rapat" hidden><button class="x" data-tutup="rapat" aria-label="Tutup">×</button><h2></h2><p></p><ul></ul></section>
 <section id="skill" class="panel" aria-label="Daftar mahasiswa" hidden><button class="x" data-tutup="skill" aria-label="Tutup">×</button><h2>Daftar Mahasiswa</h2><p></p><ul></ul></section>
@@ -53,6 +54,10 @@
   <button id="kirim">Kirim perintah</button><ul id="riwayat"></ul></section>
 <section id="tamu" class="panel" aria-label="Buku tamu" hidden><button class="x" data-tutup="tamu" aria-label="Tutup">×</button><h2>Buku Tamu</h2><p></p><ul></ul></section>
 <section id="lihat" aria-label="Hasil kerja" hidden><div class="kartu"><button class="x" data-tutup="lihat" aria-label="Tutup">×</button><h2></h2><div id="isiLihat"></div></div></section>
+<section id="tanya" class="panel" aria-label="Tanya Ayu" hidden><button class="x" data-tutup="tanya" aria-label="Tutup">×</button><h2>Tanya Ayu</h2><ul id="chat"></ul>
+  <form id="tanyaForm"><input id="pertanyaan" maxlength="200" placeholder="Ketik pertanyaanmu" autocomplete="off"><button>Kirim</button></form></section>
+<div id="dpad" hidden><button data-a="u" aria-label="Maju">▲</button><button data-a="l" aria-label="Kiri">◀</button><button data-a="r" aria-label="Kanan">▶</button><button data-a="d" aria-label="Mundur">▼</button></div>
+<button id="aksi" hidden></button>
 <div id="sapa" role="status" hidden></div>
 <section id="masuk" aria-label="Buku tamu">
   <form class="kartu">
@@ -60,6 +65,7 @@
     <h2>Selamat datang di Kampus AIFesta</h2>
     <label>Nama kamu<input id="nama" maxlength="30" required autocomplete="nickname"></label>
     <label>Dari mana?<input id="asal" maxlength="30" required placeholder="kota atau instansi"></label>
+    <div class="baris"><label>Karakter<select id="gender"><option value="p">Pria</option><option value="w">Wanita</option></select></label><label>Warna baju<input id="warna" type="color" value="#10b981"></label></div>
     <label id="barisKunci" hidden>Kata sandi staf<input id="kunci" type="password" autocomplete="current-password"></label>
     <small id="galat" role="status"></small>
     <button>Parkir dan masuk</button>
@@ -69,6 +75,8 @@
 <nav id="daftar" aria-label="Daftar warga"></nav>
 <script src="src/sprite.js"></script>
 <script src="src/iso.js"></script>
+<script src="src/obrol.js"></script>
+<script src="src/ayu.js"></script>
 <script src="src/dunia.js"></script>
 <script src="src/dalam.js"></script>
 <script src="src/kampus.js"></script>

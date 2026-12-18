@@ -21,7 +21,8 @@
    "nama": "Portofolio AIFesta DigitalHub",
    "url": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/index.html",
    "ket": "Portofolio dan karya CV AIFesta DigitalHub"
-  }
+  },
+  "pabrik": "pabrikporto"
  },
  {
   "id": "raka",
@@ -40,12 +41,7 @@
   "cari": [
    "github actions automation",
    "static site generator"
-  ],
-  "platform": {
-   "nama": "Repo Kampus AIFesta",
-   "url": "https://github.com/Rdsptwn/Kampus-AIFesta-DH",
-   "ket": "Kode dan data kampus ini"
-  }
+  ]
  },
  {
   "id": "dito",
@@ -69,7 +65,8 @@
    "nama": "EA Pro Investing",
    "url": "https://rdsptwn.github.io/EAProInvesting/index.html",
    "ket": "Edukasi dan riset saham; bukan ajakan investasi"
-  }
+  },
+  "pabrik": "pabrikea"
  },
  {
   "id": "festi",
@@ -93,7 +90,8 @@
    "nama": "AIFesta LearnHub",
    "url": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
    "ket": "Latihan soal TK sampai kuliah, BUMN, CPNS, TOEFL, dan pembuat CV"
-  }
+  },
+  "pabrik": "pabriklearn"
  },
  {
   "id": "sinta",

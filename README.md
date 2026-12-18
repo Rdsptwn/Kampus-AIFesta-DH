@@ -49,3 +49,10 @@ Tambahkan kartu "Kampus AI" di bagian Karya, status "sedang dikerjakan", dengan 
 - Perumahan dosen, kost mahasiswa, dan kawasan PT untuk skill yang punya halaman web.
 - Tamu disambut Ayu (Humas) lalu diajak tur ke tiap sektor.
 - Notulen dan daftar mahasiswa punya tombol tutup (× atau Esc).
+
+## Interaksi tamu
+
+- Jalan sendiri dengan panah atau WASD (atau tombol arah di layar), lalu tekan Enter atau tombol Masuk di dekat pintu gedung.
+- Tanya Ayu (Humas) soal orang, gedung, rapat, atau skill lewat tombol Tanya Ayu.
+- Kafe punya teras luar. Karakter yang duduk atau berpapasan saling ngobrol dan menawarkan kopi.
+- Kawasan Industri di selatan berisi pabrik EA Pro Investing, LearnHub, dan Portofolio.
