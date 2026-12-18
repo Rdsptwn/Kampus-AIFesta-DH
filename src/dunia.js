@@ -23,6 +23,7 @@ const GEDUNG = {
 const MEJA_TERAS = [[16, 8], [21, 8], [25, 4], [25, 6]];
 const KURSI_TERAS = MEJA_TERAS.flatMap(([x, y], i) => [[x - 1, y], [x + 1, y]].map(([cx, cy], k) => ({ x: cx, y: cy, meja: [x, y], k, idx: i * 2 + k })));
 const LAP = { x: 80, y: 14, w: 14, h: 13 };
+const PARKIR_STAF = { x: 41, y: 3, w: 10, h: 6 }, SLOT_STAF = [3.5, 4.9, 6.3, 7.7];
 const TAMAN = kt(14, 9, 12, 10), AIR = kt(18, 12, 4, 4), PARKIR = kt(14, 21, 12, 5);
 const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
 const KOST = [], PT = [], RUMAH = [];
@@ -43,7 +44,7 @@ const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
@@ -100,6 +101,8 @@ function tanahStatik(ctx) {
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
   for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
   lapangan();
+  lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, PARKIR_STAF.h, '#3a3f4d'); lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, .15, '#e9c46a');
+  for (const y of SLOT_STAF) lantai(PARKIR_STAF.x + 2.6, y - .15, 6.8, .08, '#e8e8f0');
   lantai(PARKIR.x, PARKIR.y, PARKIR.w, PARKIR.h, '#4b4f5e');
   for (const x of [...SLOT, SLOT[4] + 2]) lantai(x - .05, PARKIR.y + .2, .1, 3, '#e8e8f0');
   for (const [x, y] of BUNGA) for (let i = 0; i < 4; i++) { const [a, b] = P(x + .2 + i % 2 * .5, y + .2 + (i >> 1) * .5, 3); lonjong(a, b, 2, 2, ['#ff8fab', '#ffd60a', '#fff', '#c77dff'][(x + i) % 4]); }

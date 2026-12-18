@@ -194,22 +194,24 @@ function ubahTur(t, now) {
   ucap.set(ayu, { teks: teks.split(/(?<=[.!?]) /)[0].slice(0, 90), sampai: tur.sampai });
 }
 
+function selesaiParkir() {
+  const pos = parkir.staf ? sekitar([Math.round(parkir.x + 2.6), Math.round(parkir.y)]) : sekitar([parkir.slot, PARKIR.y - 1]);
+  tamu = buatAktor({ id: 'tamu', tipe: 'tamu', no: 3, p: parkir.p, baju: parkir.warna || '#10b981', laju: .0042, nama: parkir.nama, jabatan: parkir.staf ? 'Pengelola (staf)' : 'Tamu dari ' + parkir.asal, pos, gedung: 'taman', diam: 1e9, kendali: true });
+  if (parkir.staf) { sapa(`Selamat datang, ${parkir.nama}. Ruang Komando siap.`); bukaKomando(); }
+  else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}! Panah atau WASD buat jalan, Enter buat masuk pintu.`); mulaiTur(); }
+  $('#dpad').hidden = false; document.body.classList.add('ada-tamu');
+}
 function majuMobilTamu(dt) {
   if (!parkir) return;
+  if (parkir.staf) { // mobil staf lewat Jl. Industri lalu masuk ke parkir staf di timur rektorat
+    if (parkir.fase === 'masuk') { parkir.y -= dt * .006; if (parkir.y <= parkir.ty) { parkir.y = parkir.ty; parkir.fase = 'belok'; } }
+    else if (parkir.fase === 'belok') { parkir.x -= dt * .004; if (parkir.x <= PARKIR_STAF.x + 4) { parkir.x = PARKIR_STAF.x + 4; parkir.fase = 'selesai'; selesaiParkir(); } }
+    return;
+  }
   const lajur = PARKIR.y + 3.4, depan = PARKIR.y + .5;
   if (parkir.fase === 'masuk') { parkir.y -= dt * .004; if (parkir.y <= lajur) { parkir.y = lajur; parkir.fase = 'belok'; } }
   else if (parkir.fase === 'belok') { parkir.x -= dt * .004; if (parkir.x <= parkir.slot + .35) { parkir.x = parkir.slot + .35; parkir.fase = 'parkir'; } }
-  else if (parkir.fase === 'parkir') {
-    parkir.y -= dt * .002;
-    if (parkir.y <= depan) {
-      parkir.y = depan; parkir.fase = 'selesai';
-      const pos = sekitar([parkir.slot, PARKIR.y - 1]);
-      tamu = buatAktor({ id: 'tamu', tipe: 'tamu', no: 3, p: parkir.p, baju: parkir.warna || '#10b981', laju: .0042, nama: parkir.nama, jabatan: 'Tamu dari ' + parkir.asal, pos, gedung: 'taman', diam: 1e9, kendali: true });
-      if (parkir.staf) { tamu.jabatan = 'Pengelola (staf)'; sapa(`Selamat datang, ${parkir.nama}. Ruang Komando siap.`); bukaKomando(); }
-      else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}! Panah atau WASD buat jalan, Enter buat masuk pintu.`); mulaiTur(); }
-      $('#dpad').hidden = false; document.body.classList.add('ada-tamu');
-    }
-  }
+  else if (parkir.fase === 'parkir') { parkir.y -= dt * .002; if (parkir.y <= depan) { parkir.y = depan; parkir.fase = 'selesai'; selesaiParkir(); } }
 }
 
 // ---- gambar
@@ -295,7 +297,7 @@ function gambar(t) {
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
-  if (parkir) { const arahX = parkir.fase === 'belok'; T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, '#e11d48', arahX)); }
+  if (parkir) { const arahX = parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'; T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.staf ? '#111827' : '#e11d48', arahX)); }
   for (const a of semua()) if (!a.dalam) T(a.px + .3, a.py + .3, .4, .4, () => orang(a, t));
   urutkan(benda).forEach(b => b.gambar());
   for (let i = tawarLuar.length - 1; i >= 0; i--) { const q = tawarLuar[i], f = (t - q.mulai) / 3000; if (f > 1) { tawarLuar.splice(i, 1); continue; } const [x1, y1] = layarAktor(q.dari), [x2, y2] = layarAktor(q.ke), e = Math.min(1, f * 1.7); g.fillStyle = '#f4f1de'; g.fillRect(x1 + (x2 - x1) * e - 2, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(x1 + (x2 - x1) * e - 1.5, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 3, 1); }
@@ -303,6 +305,7 @@ function gambar(t) {
 
   // label dan balon
   for (const b of Object.values(GEDUNG)) { const [x, y] = P(b.x + b.w / 2, b.y + b.h, 0); plakat(b.nama, x, y + 14, 8); }
+  plakat('PARKIR STAF', ...P(PARKIR_STAF.x + 5, PARKIR_STAF.y + PARKIR_STAF.h + .2, 0), 7, '#ffe9a8');
   plakat('PARKIR TAMU', ...P(PARKIR.x + 3, PARKIR.y + PARKIR.h, 0), 8);
   plakat('PERUMAHAN MAHASISWA', ...P(5, 1.2, 0), 9, '#c9f2ff'); plakat('KAWASAN PT', ...P(58.5, 1.2, 0), 9, '#ffe0a8');
   plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
@@ -421,32 +424,39 @@ $('#nama').value = simpanan().nama || ''; $('#asal').value = simpanan().asal || 
 const dikenali = (n, a) => /raka|ewoks/i.test(n) && /bekasi|tambun/i.test(a);
 const tokenSah = t => { const e = Number((t || '').split('.')[0]); return e > Date.now() ? t : null; };
 const tokenSimpan = () => { try { return tokenSah(localStorage.getItem('staf')); } catch { return null; } };
-function cekKunci() { const perlu = dikenali($('#nama').value, $('#asal').value) && !tokenSimpan(); $('#barisKunci').hidden = !perlu; if (dikenali($('#nama').value, $('#asal').value)) $('#galat').textContent = config.worker ? '' : 'Server staf belum aktif, kamu masuk sebagai tamu biasa.'; else $('#galat').textContent = ''; }
-$('#nama').oninput = $('#asal').oninput = cekKunci;
+let modeStaf = false;
+function aturMode(staf) {
+  modeStaf = staf; $('#modeTamu').setAttribute('aria-pressed', !staf); $('#modeStaf').setAttribute('aria-pressed', staf);
+  $('#barisKunci').hidden = !staf || !!tokenSimpan(); $('#galat').textContent = staf && !config.worker ? 'Server staf belum aktif.' : '';
+  $('#masuk form > button:not([type=button])').textContent = staf ? 'Masuk sebagai staf' : 'Parkir dan masuk';
+  $('#masuk h2').textContent = staf ? 'Pintu masuk staf' : 'Selamat datang di Kampus AIFesta';
+}
+$('#modeTamu').onclick = () => aturMode(false); $('#modeStaf').onclick = () => aturMode(true);
 $('#masuk form').onsubmit = async e => {
   e.preventDefault();
   const nama = bersih($('#nama').value, 30), asal = bersih($('#asal').value, 30); if (!nama || !asal) return;
   let adaStaf = false;
-  if (dikenali(nama, asal) && config.worker) {
-    adaStaf = !!tokenSimpan();
-    if (!adaStaf) {
+  if (modeStaf) {
+    if (!config.worker) { $('#galat').textContent = 'Server staf belum aktif.'; return; }
+    if (!dikenali(nama, asal)) { $('#galat').textContent = 'Nama atau asal tidak dikenali sebagai staf.'; return; }
+    if (!tokenSimpan()) {
       const kunci = $('#kunci').value; if (!kunci) { $('#galat').textContent = 'Masukkan kata sandi staf.'; return; }
       $('#galat').textContent = 'Memeriksa...';
       try {
         const r = await fetch(config.worker + '/masuk', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama, asal, kunci }) });
         const d = await r.json(); if (!r.ok) { $('#galat').textContent = d.galat || 'Gagal masuk.'; return; }
-        try { localStorage.setItem('staf', d.token); } catch {} adaStaf = true;
+        try { localStorage.setItem('staf', d.token); } catch {}
       } catch { $('#galat').textContent = 'Server tidak terjangkau.'; return; }
     }
-    staf = tokenSimpan();
+    adaStaf = true; staf = tokenSimpan();
   }
   const nm = bersih(nama, 16);
   try { localStorage.setItem('tamu', JSON.stringify({ nama: nm, asal })); } catch {}
   if (!adaStaf && config.worker) fetch(config.worker + '/tamu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama: nm, asal }) }).then(() => muatTamu()).catch(() => {});
   $('#masuk').hidden = true; if (adaStaf) $('#bukaKomando').hidden = false;
   const ukuranSlot = Math.min(daftarTamu.filter(q => !(q.n === nm && q.a === asal)).length, 4);
-  parkir = { nama: nm, asal, staf: adaStaf, p: $('#gender').value === 'w', warna: $('#warna').value, slot: SLOT[ukuranSlot], x: SLOT[4] + 2.35, y: 33.2, fase: 'masuk' };
-  cam.tx = 33; cam.ty = 27; cam.zoom = Math.max(cam.zoom, 1.1);
+  parkir = { nama: nm, asal, staf: adaStaf, p: $('#gender').value === 'w', warna: $('#warna').value, slot: SLOT[ukuranSlot], x: adaStaf ? 52.35 : SLOT[4] + 2.35, y: 33.2, ty: SLOT_STAF[acak(SLOT_STAF.length)], fase: 'masuk' };
+  if (adaStaf) { cam.tx = 47; cam.ty = 8; cam.zoom = Math.max(cam.zoom, 1.1); } else { cam.tx = 33; cam.ty = 27; cam.zoom = Math.max(cam.zoom, 1.1); }
 };
 
 // data terbaru langsung dari repo, karena commit bot tidak membangun ulang Pages. Parameter waktu menghindari cache CDN.
@@ -614,7 +624,6 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  if (tokenSimpan() && config.worker && dikenali($('#nama').value, $('#asal').value)) $('#bukaKomando').hidden = false;
-  cekKunci(); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu()]); requestAnimationFrame(gambar);
+  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu()]); requestAnimationFrame(gambar);
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); }, 5 * 60000);
 });
