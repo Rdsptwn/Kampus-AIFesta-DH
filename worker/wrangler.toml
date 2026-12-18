@@ -1,0 +1,7 @@
+name = "kampus-aifesta"
+main = "index.mjs"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "TAMU"
+id = "534516d94ced4a99b42814920e5558f8"

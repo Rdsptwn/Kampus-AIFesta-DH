@@ -1,0 +1,34 @@
+name: Perintah Raka
+on:
+  workflow_dispatch:
+    inputs:
+      perintah:
+        description: Perintah dari pengelola (dikirim lewat Worker setelah login)
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: perintah
+jobs:
+  kerja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Agen mengerjakan perintah
+        run: node scripts/perintah.mjs
+        env:
+          PERINTAH: ${{ inputs.perintah }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+      - name: Simpan
+        run: |
+          node scripts/validate.mjs
+          git config user.name "kampus-bot"
+          git config user.email "kampus-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "kampus: hasil perintah"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

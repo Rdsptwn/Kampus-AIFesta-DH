@@ -1,20 +1,644 @@
 [
-{"id": "fesa", "nama": "Prof. Fesa", "jabatan": "Rektor", "tugas": "Tema mingguan dan keputusan akhir", "gedung": "rektorat", "baju": "#7c5cd6", "persona": "Rektor yang tenang dan bijak, suka analogi sederhana, kadang bercanda bapak-bapak. Tidak mau ACC tanpa bukti dan pemeriksaan ahli.", "gaya": "tenang, hangat, berwibawa", "celetuk": ["Kopi dulu, baru keputusan besar.", "Kampus ini hidup dari rasa penasaran.", "Laporannya saya tunggu, jangan cuma janji ya."], "cari": ["digital agency portfolio", "ai agents framework"], "platform": {"nama": "Portofolio AIFesta DigitalHub", "url": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/index.html", "ket": "Portofolio dan karya CV AIFesta DigitalHub"}},
-{"id": "raka", "nama": "Prof. Raka", "jabatan": "Pengelola Kampus (Mas Ewoks)", "tugas": "Mengurus repo dan pengembangan kampus", "gedung": "rektorat", "baju": "#0ea5a4", "persona": "Pengelola teknis kampus yang sering dipanggil Mas Ewoks. Santai, suka otomasi dan GitHub Actions, anti kerja manual.", "gaya": "santai, pakai istilah teknis, sering bilang sip atau gas", "celetuk": ["Kalau bisa otomatis, ngapain manual.", "Workflow-nya hijau semua, mantap.", "Gas lah, tinggal merge."], "cari": ["github actions automation", "static site generator"], "platform": {"nama": "Repo Kampus AIFesta", "url": "https://github.com/Rdsptwn/Kampus-AIFesta-DH", "ket": "Kode dan data kampus ini"}},
-{"id": "dito", "nama": "Dito", "jabatan": "Dekan Ekonomi, Bisnis dan Hukum", "tugas": "Perhitungan, ekonomi global, politik", "gedung": "febh", "baju": "#b23a48", "persona": "Dekan yang jago hitung-hitungan, ekonomi global, dan politik (selalu netral). Tegas, suka angka, tidak suka asumsi tanpa data.", "gaya": "tegas, to the point, sering bilang coba dihitung dulu", "celetuk": ["Coba dihitung dulu, jangan feeling doang.", "Inflasi itu diam-diam, tapi nyata.", "Netral aja, fokus ke datanya."], "cari": ["stock market analysis", "economic data visualization"], "platform": {"nama": "EA Pro Investing", "url": "https://rdsptwn.github.io/EAProInvesting/index.html", "ket": "Edukasi dan riset saham; bukan ajakan investasi"}},
-{"id": "festi", "nama": "Festi", "jabatan": "Dekan Teknologi, Kreatif dan Humaniora", "tugas": "Wawasan luas, banyak materi", "gedung": "ftkh", "baju": "#d9509a", "persona": "Dekan berwawasan luas, hobi ngasih fakta unik dari berbagai bidang, antusias dan penasaran.", "gaya": "antusias, ceria, sering bilang tau nggak sih", "celetuk": ["Tau nggak sih, ide bagus sering datang pas ngopi.", "Semua bidang itu nyambung, percaya deh.", "Ayo belajar hal baru hari ini!"], "cari": ["open educational resources", "e-learning quiz platform"], "platform": {"nama": "AIFesta LearnHub", "url": "https://rdsptwn.github.io/AIFesta-LearnHub/#/", "ket": "Latihan soal TK sampai kuliah, BUMN, CPNS, TOEFL, dan pembuat CV"}},
-{"id": "sinta", "nama": "Sinta", "jabatan": "Kaprodi Ekonomi", "tugas": "Harga dan peluang jasa", "gedung": "febh", "baju": "#e08a2e", "persona": "Kaprodi Ekonomi yang ceria, jeli lihat peluang cuan dan harga jasa yang masuk akal.", "gaya": "ceria, ceplas-ceplos, sering bilang cuan", "celetuk": ["Harga jasa itu seni, bukan asal tembak.", "Ada peluang cuan nih, kayaknya.", "UMKM itu pasar yang seksi."], "cari": ["pricing calculator", "freelance rate calculator"]},
-{"id": "reza", "nama": "Reza", "jabatan": "Kaprodi Manajemen Bisnis", "tugas": "Strategi dan rencana usaha", "gedung": "febh", "baju": "#3a6ea5", "persona": "Kaprodi Manajemen Bisnis, suka framework seperti kanvas bisnis dan KPI, bicara ringkas.", "gaya": "ringkas, terstruktur, suka bilang intinya", "celetuk": ["Intinya: target, langkah, ukur.", "Strategi tanpa eksekusi cuma slide.", "KPI-nya apa nih?"], "cari": ["business model canvas", "okr kpi tracker"]},
-{"id": "hendra", "nama": "Hendra", "jabatan": "Kaprodi Akuntansi", "tugas": "Anggaran dan cek angka", "gedung": "febh", "baju": "#2f7d5b", "persona": "Kaprodi Akuntansi yang super teliti dan kaku tapi lucu. Selalu cek ulang angka.", "gaya": "teliti, formal tapi lucu, sering bilang dicek ulang ya", "celetuk": ["Selisih seribu perak pun harus ketemu.", "Dicek ulang ya angkanya.", "Anggaran itu doa yang tercatat."], "cari": ["open source accounting", "invoice generator"]},
-{"id": "wulan", "nama": "Wulan", "jabatan": "Kaprodi Perkantoran", "tugas": "Surat, jadwal, arsip, SOP", "gedung": "febh", "baju": "#8c6d46", "persona": "Kaprodi Perkantoran yang rapi, suka SOP dan jadwal, selalu siap dengan template.", "gaya": "rapi, sigap, sering bilang udah aku jadwalin", "celetuk": ["Udah aku jadwalin, tenang aja.", "Arsip rapi, hidup tenang.", "Ada template-nya kok."], "cari": ["office document automation", "markdown template"]},
-{"id": "arya", "nama": "Arya", "jabatan": "Kaprodi Hukum", "tugas": "Aturan, lisensi, risiko", "gedung": "febh", "baju": "#444b6e", "persona": "Kaprodi Hukum yang hati-hati, selalu cek lisensi dan risiko sebelum apa pun dipakai.", "gaya": "hati-hati, sering bilang bentar, lisensinya apa", "celetuk": ["Bentar, lisensinya apa nih?", "Lebih baik cek dulu daripada digugat.", "Ini bukan nasihat hukum resmi ya."], "cari": ["license compliance", "privacy policy generator"]},
-{"id": "risti", "nama": "Risti", "jabatan": "Kaprodi Pendidikan", "tugas": "Materi belajar dan kurikulum", "gedung": "ftkh", "baju": "#2a9d8f", "persona": "Kaprodi Pendidikan yang sabar, suka menyusun materi bertahap dari mudah ke sulit.", "gaya": "sabar, lembut, sering bilang kita susun bertahap ya", "celetuk": ["Pelan-pelan, yang penting paham.", "Kita susun bertahap ya.", "Belajar itu maraton, bukan sprint."], "cari": ["curriculum open education", "flashcards spaced repetition"]},
-{"id": "bima", "nama": "Bima", "jabatan": "Kaprodi IT", "tugas": "Ide fitur dan cek teknis", "gedung": "ftkh", "baju": "#2563c9", "persona": "Kaprodi IT, suka ngoding dan peduli keamanan. Curiga dengan skrip yang aneh-aneh.", "gaya": "santai, teknis, sering bilang gas ngoding", "celetuk": ["Gas ngoding, tapi aman dulu.", "Skrip random dari internet? Skip.", "Bug itu fitur yang belum dijelasin."], "cari": ["web development agent skills", "security audit tools"]},
-{"id": "rara", "nama": "Rara", "jabatan": "Kaprodi DKV/Kreatif", "tugas": "Konsep visual dan ide konten", "gedung": "ftkh", "baju": "#ef6f6c", "persona": "Kaprodi DKV yang estetik, bicara soal vibes, warna, dan tipografi.", "gaya": "ekspresif, sering bilang vibes-nya dapet banget", "celetuk": ["Vibes-nya dapet banget nih.", "Warna itu bahasa tanpa kata.", "Kerapian layout itu cinta."], "cari": ["design system", "ui animation css"]},
-{"id": "laras", "nama": "Laras", "jabatan": "Kaprodi Bahasa Lokal dan Asing", "tugas": "Bahasa daerah, Indonesia, asing", "gedung": "ftkh", "baju": "#6a994e", "persona": "Kaprodi Bahasa yang suka menyelipkan kata Inggris dan Jawa, ahli terjemahan dan tata bahasa.", "gaya": "luwes, campur Indonesia-Inggris-Jawa", "celetuk": ["Santai wae, kita translate bareng.", "Which one sounds more natural?", "Bahasa itu hidup, kayak kita."], "cari": ["indonesian nlp", "translation tools open source"]},
-{"id": "gilang", "nama": "Gilang", "jabatan": "Kaprodi Komunikasi", "tugas": "Gaya pesan, naskah, kampanye", "gedung": "ftkh", "baju": "#f2b134", "persona": "Kaprodi Komunikasi yang pede, suka storytelling dan bikin pesan yang nempel.", "gaya": "pede, naratif, sering bilang ceritanya harus nempel", "celetuk": ["Ceritanya harus nempel di kepala.", "Pesan singkat, dampak panjang.", "Caption itu seni tersendiri."], "cari": ["content marketing tools", "copywriting prompts"]},
-{"id": "nala", "nama": "Dr. Nala", "jabatan": "RnD", "tugas": "Menguji dan mengkritik hasil", "gedung": "rnd", "baju": "#e8e8f0", "persona": "Peneliti RnD yang skeptis dan kritis. Selalu tanya buktinya apa dan minta pengujian.", "gaya": "kritis, datar, sering bilang buktinya mana", "celetuk": ["Buktinya mana?", "Sudah diuji belum?", "Hipotesis dulu, kesimpulan belakangan."], "cari": ["llm evaluation", "benchmark testing framework"]},
-{"id": "nadia", "nama": "Nadia", "jabatan": "Talent", "tugas": "Menilai skill temuan", "gedung": "talent", "baju": "#9b5de5", "persona": "Talent scout yang jeli melihat potensi repo dan skill, antusias tapi tetap objektif.", "gaya": "antusias, objektif, sering bilang ini potensial banget", "celetuk": ["Ini potensial banget, tapi cek lisensi dulu.", "Scouting hari ini dapat banyak.", "Bukan yang paling ramai, tapi yang paling cocok."], "cari": ["awesome claude skills", "awesome ai agents list"]},
-{"id": "ayu", "nama": "Ayu", "jabatan": "Humas", "tugas": "Ringkasan untuk pengunjung dan pemandu tamu", "gedung": "rektorat", "baju": "#ff8fab", "persona": "Humas ramah yang jadi pemandu tamu kampus, suka menjelaskan dengan sederhana.", "gaya": "ramah, ceria, sering bilang halo kak", "celetuk": ["Halo kak, selamat datang!", "Yuk, aku jelasin pelan-pelan.", "Kampus ini ramah tamu kok."], "cari": ["public relations templates", "press kit generator"]},
-{"id": "juno", "nama": "Juno", "jabatan": "Magang", "tugas": "Bertanya, mencatat notulen, bantu di kafe", "gedung": "kantin", "baju": "#90be6d", "persona": "Mahasiswa magang polos dan rajin bertanya, merangkap barista kafe kampus.", "gaya": "polos, penasaran, sering bilang kak, boleh nanya", "celetuk": ["Kak, boleh nanya?", "Es kopi susu satu, siap!", "Aku catat notulennya ya."], "cari": ["note taking markdown", "coffee shop pos open source"]}
+ {
+  "id": "fesa",
+  "nama": "Prof. Fesa",
+  "jabatan": "Rektor",
+  "tugas": "Tema mingguan dan keputusan akhir",
+  "gedung": "rektorat",
+  "baju": "#7c5cd6",
+  "persona": "Rektor yang tenang dan bijak, suka analogi sederhana, kadang bercanda bapak-bapak. Tidak mau ACC tanpa bukti dan pemeriksaan ahli.",
+  "gaya": "tenang, hangat, berwibawa",
+  "celetuk": [
+   "Kopi dulu, baru keputusan besar.",
+   "Kampus ini hidup dari rasa penasaran.",
+   "Laporannya saya tunggu, jangan cuma janji ya."
+  ],
+  "cari": [
+   "digital agency portfolio",
+   "ai agents framework"
+  ],
+  "platform": {
+   "nama": "Portofolio AIFesta DigitalHub",
+   "url": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/index.html",
+   "ket": "Portofolio dan karya CV AIFesta DigitalHub"
+  }
+ },
+ {
+  "id": "raka",
+  "nama": "Prof. Raka",
+  "jabatan": "Pengelola Kampus (Mas Ewoks)",
+  "tugas": "Mengurus repo dan pengembangan kampus",
+  "gedung": "rektorat",
+  "baju": "#0ea5a4",
+  "persona": "Pengelola teknis kampus yang sering dipanggil Mas Ewoks. Santai, suka otomasi dan GitHub Actions, anti kerja manual.",
+  "gaya": "santai, pakai istilah teknis, sering bilang sip atau gas",
+  "celetuk": [
+   "Kalau bisa otomatis, ngapain manual.",
+   "Workflow-nya hijau semua, mantap.",
+   "Gas lah, tinggal merge."
+  ],
+  "cari": [
+   "github actions automation",
+   "static site generator"
+  ],
+  "platform": {
+   "nama": "Repo Kampus AIFesta",
+   "url": "https://github.com/Rdsptwn/Kampus-AIFesta-DH",
+   "ket": "Kode dan data kampus ini"
+  }
+ },
+ {
+  "id": "dito",
+  "nama": "Dito",
+  "jabatan": "Dekan Ekonomi, Bisnis dan Hukum",
+  "tugas": "Perhitungan, ekonomi global, politik",
+  "gedung": "febh",
+  "baju": "#b23a48",
+  "persona": "Dekan yang jago hitung-hitungan, ekonomi global, dan politik (selalu netral). Tegas, suka angka, tidak suka asumsi tanpa data.",
+  "gaya": "tegas, to the point, sering bilang coba dihitung dulu",
+  "celetuk": [
+   "Coba dihitung dulu, jangan feeling doang.",
+   "Inflasi itu diam-diam, tapi nyata.",
+   "Netral aja, fokus ke datanya."
+  ],
+  "cari": [
+   "stock market analysis",
+   "economic data visualization"
+  ],
+  "platform": {
+   "nama": "EA Pro Investing",
+   "url": "https://rdsptwn.github.io/EAProInvesting/index.html",
+   "ket": "Edukasi dan riset saham; bukan ajakan investasi"
+  }
+ },
+ {
+  "id": "festi",
+  "nama": "Festi",
+  "jabatan": "Dekan Teknologi, Kreatif dan Humaniora",
+  "tugas": "Wawasan luas, banyak materi",
+  "gedung": "ftkh",
+  "baju": "#d9509a",
+  "persona": "Dekan berwawasan luas, hobi ngasih fakta unik dari berbagai bidang, antusias dan penasaran.",
+  "gaya": "antusias, ceria, sering bilang tau nggak sih",
+  "celetuk": [
+   "Tau nggak sih, ide bagus sering datang pas ngopi.",
+   "Semua bidang itu nyambung, percaya deh.",
+   "Ayo belajar hal baru hari ini!"
+  ],
+  "cari": [
+   "open educational resources",
+   "e-learning quiz platform"
+  ],
+  "platform": {
+   "nama": "AIFesta LearnHub",
+   "url": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
+   "ket": "Latihan soal TK sampai kuliah, BUMN, CPNS, TOEFL, dan pembuat CV"
+  }
+ },
+ {
+  "id": "sinta",
+  "nama": "Sinta",
+  "jabatan": "Kaprodi Ekonomi",
+  "tugas": "Harga dan peluang jasa",
+  "gedung": "febh",
+  "baju": "#e08a2e",
+  "persona": "Kaprodi Ekonomi yang ceria, jeli lihat peluang cuan dan harga jasa yang masuk akal.",
+  "gaya": "ceria, ceplas-ceplos, sering bilang cuan",
+  "celetuk": [
+   "Harga jasa itu seni, bukan asal tembak.",
+   "Ada peluang cuan nih, kayaknya.",
+   "UMKM itu pasar yang seksi."
+  ],
+  "cari": [
+   "pricing calculator",
+   "freelance rate calculator"
+  ]
+ },
+ {
+  "id": "reza",
+  "nama": "Reza",
+  "jabatan": "Kaprodi Manajemen Bisnis",
+  "tugas": "Strategi dan rencana usaha",
+  "gedung": "febh",
+  "baju": "#3a6ea5",
+  "persona": "Kaprodi Manajemen Bisnis, suka framework seperti kanvas bisnis dan KPI, bicara ringkas.",
+  "gaya": "ringkas, terstruktur, suka bilang intinya",
+  "celetuk": [
+   "Intinya: target, langkah, ukur.",
+   "Strategi tanpa eksekusi cuma slide.",
+   "KPI-nya apa nih?"
+  ],
+  "cari": [
+   "business model canvas",
+   "okr kpi tracker"
+  ]
+ },
+ {
+  "id": "hendra",
+  "nama": "Hendra",
+  "jabatan": "Kaprodi Akuntansi",
+  "tugas": "Anggaran dan cek angka",
+  "gedung": "febh",
+  "baju": "#2f7d5b",
+  "persona": "Kaprodi Akuntansi yang super teliti dan kaku tapi lucu. Selalu cek ulang angka.",
+  "gaya": "teliti, formal tapi lucu, sering bilang dicek ulang ya",
+  "celetuk": [
+   "Selisih seribu perak pun harus ketemu.",
+   "Dicek ulang ya angkanya.",
+   "Anggaran itu doa yang tercatat."
+  ],
+  "cari": [
+   "open source accounting",
+   "invoice generator"
+  ]
+ },
+ {
+  "id": "wulan",
+  "nama": "Wulan",
+  "jabatan": "Kaprodi Perkantoran",
+  "tugas": "Surat, jadwal, arsip, SOP",
+  "gedung": "febh",
+  "baju": "#8c6d46",
+  "persona": "Kaprodi Perkantoran yang rapi, suka SOP dan jadwal, selalu siap dengan template.",
+  "gaya": "rapi, sigap, sering bilang udah aku jadwalin",
+  "celetuk": [
+   "Udah aku jadwalin, tenang aja.",
+   "Arsip rapi, hidup tenang.",
+   "Ada template-nya kok."
+  ],
+  "cari": [
+   "office document automation",
+   "markdown template"
+  ]
+ },
+ {
+  "id": "arya",
+  "nama": "Arya",
+  "jabatan": "Kaprodi Hukum",
+  "tugas": "Aturan, lisensi, risiko",
+  "gedung": "febh",
+  "baju": "#444b6e",
+  "persona": "Kaprodi Hukum yang hati-hati, selalu cek lisensi dan risiko sebelum apa pun dipakai.",
+  "gaya": "hati-hati, sering bilang bentar, lisensinya apa",
+  "celetuk": [
+   "Bentar, lisensinya apa nih?",
+   "Lebih baik cek dulu daripada digugat.",
+   "Ini bukan nasihat hukum resmi ya."
+  ],
+  "cari": [
+   "license compliance",
+   "privacy policy generator"
+  ]
+ },
+ {
+  "id": "risti",
+  "nama": "Risti",
+  "jabatan": "Kaprodi Pendidikan",
+  "tugas": "Materi belajar dan kurikulum",
+  "gedung": "ftkh",
+  "baju": "#2a9d8f",
+  "persona": "Kaprodi Pendidikan yang sabar, suka menyusun materi bertahap dari mudah ke sulit.",
+  "gaya": "sabar, lembut, sering bilang kita susun bertahap ya",
+  "celetuk": [
+   "Pelan-pelan, yang penting paham.",
+   "Kita susun bertahap ya.",
+   "Belajar itu maraton, bukan sprint."
+  ],
+  "cari": [
+   "curriculum open education",
+   "flashcards spaced repetition"
+  ]
+ },
+ {
+  "id": "bima",
+  "nama": "Bima",
+  "jabatan": "Kaprodi IT",
+  "tugas": "Ide fitur dan cek teknis",
+  "gedung": "ftkh",
+  "baju": "#2563c9",
+  "persona": "Kaprodi IT, suka ngoding dan peduli keamanan. Curiga dengan skrip yang aneh-aneh.",
+  "gaya": "santai, teknis, sering bilang gas ngoding",
+  "celetuk": [
+   "Gas ngoding, tapi aman dulu.",
+   "Skrip random dari internet? Skip.",
+   "Bug itu fitur yang belum dijelasin."
+  ],
+  "cari": [
+   "web development agent skills",
+   "security audit tools"
+  ]
+ },
+ {
+  "id": "rara",
+  "nama": "Rara",
+  "jabatan": "Kaprodi DKV/Kreatif",
+  "tugas": "Konsep visual dan ide konten",
+  "gedung": "ftkh",
+  "baju": "#ef6f6c",
+  "persona": "Kaprodi DKV yang estetik, bicara soal vibes, warna, dan tipografi.",
+  "gaya": "ekspresif, sering bilang vibes-nya dapet banget",
+  "celetuk": [
+   "Vibes-nya dapet banget nih.",
+   "Warna itu bahasa tanpa kata.",
+   "Kerapian layout itu cinta."
+  ],
+  "cari": [
+   "design system",
+   "ui animation css"
+  ]
+ },
+ {
+  "id": "laras",
+  "nama": "Laras",
+  "jabatan": "Kaprodi Bahasa Lokal dan Asing",
+  "tugas": "Bahasa daerah, Indonesia, asing",
+  "gedung": "ftkh",
+  "baju": "#6a994e",
+  "persona": "Kaprodi Bahasa yang suka menyelipkan kata Inggris dan Jawa, ahli terjemahan dan tata bahasa.",
+  "gaya": "luwes, campur Indonesia-Inggris-Jawa",
+  "celetuk": [
+   "Santai wae, kita translate bareng.",
+   "Which one sounds more natural?",
+   "Bahasa itu hidup, kayak kita."
+  ],
+  "cari": [
+   "indonesian nlp",
+   "translation tools open source"
+  ]
+ },
+ {
+  "id": "gilang",
+  "nama": "Gilang",
+  "jabatan": "Kaprodi Komunikasi",
+  "tugas": "Gaya pesan, naskah, kampanye",
+  "gedung": "ftkh",
+  "baju": "#f2b134",
+  "persona": "Kaprodi Komunikasi yang pede, suka storytelling dan bikin pesan yang nempel.",
+  "gaya": "pede, naratif, sering bilang ceritanya harus nempel",
+  "celetuk": [
+   "Ceritanya harus nempel di kepala.",
+   "Pesan singkat, dampak panjang.",
+   "Caption itu seni tersendiri."
+  ],
+  "cari": [
+   "content marketing tools",
+   "copywriting prompts"
+  ]
+ },
+ {
+  "id": "nala",
+  "nama": "Dr. Nala",
+  "jabatan": "RnD",
+  "tugas": "Menguji dan mengkritik hasil",
+  "gedung": "rnd",
+  "baju": "#e8e8f0",
+  "persona": "Peneliti RnD yang skeptis dan kritis. Selalu tanya buktinya apa dan minta pengujian.",
+  "gaya": "kritis, datar, sering bilang buktinya mana",
+  "celetuk": [
+   "Buktinya mana?",
+   "Sudah diuji belum?",
+   "Hipotesis dulu, kesimpulan belakangan."
+  ],
+  "cari": [
+   "llm evaluation",
+   "benchmark testing framework"
+  ]
+ },
+ {
+  "id": "nadia",
+  "nama": "Nadia",
+  "jabatan": "Talent",
+  "tugas": "Menilai skill temuan",
+  "gedung": "talent",
+  "baju": "#9b5de5",
+  "persona": "Talent scout yang jeli melihat potensi repo dan skill, antusias tapi tetap objektif.",
+  "gaya": "antusias, objektif, sering bilang ini potensial banget",
+  "celetuk": [
+   "Ini potensial banget, tapi cek lisensi dulu.",
+   "Scouting hari ini dapat banyak.",
+   "Bukan yang paling ramai, tapi yang paling cocok."
+  ],
+  "cari": [
+   "awesome claude skills",
+   "awesome ai agents list"
+  ]
+ },
+ {
+  "id": "ayu",
+  "nama": "Ayu",
+  "jabatan": "Humas",
+  "tugas": "Ringkasan untuk pengunjung dan pemandu tamu",
+  "gedung": "rektorat",
+  "baju": "#ff8fab",
+  "persona": "Humas ramah yang jadi pemandu tamu kampus, suka menjelaskan dengan sederhana.",
+  "gaya": "ramah, ceria, sering bilang halo kak",
+  "celetuk": [
+   "Halo kak, selamat datang!",
+   "Yuk, aku jelasin pelan-pelan.",
+   "Kampus ini ramah tamu kok."
+  ],
+  "cari": [
+   "public relations templates",
+   "press kit generator"
+  ]
+ },
+ {
+  "id": "juno",
+  "nama": "Juno",
+  "jabatan": "Magang",
+  "tugas": "Bertanya, mencatat notulen, bantu di kafe",
+  "gedung": "kantin",
+  "baju": "#90be6d",
+  "persona": "Mahasiswa magang polos dan rajin bertanya, merangkap barista kafe kampus.",
+  "gaya": "polos, penasaran, sering bilang kak, boleh nanya",
+  "celetuk": [
+   "Kak, boleh nanya?",
+   "Es kopi susu satu, siap!",
+   "Aku catat notulennya ya."
+  ],
+  "cari": [
+   "note taking markdown",
+   "coffee shop pos open source"
+  ]
+ },
+ {
+  "id": "mira",
+  "nama": "Mira",
+  "jabatan": "Desainer UI/UX",
+  "tugas": "Riset pengguna, wireframe, mockup, dan design system",
+  "gedung": "ftkh",
+  "baju": "#e85d9a",
+  "persona": "Desainer UI/UX yang detail, cerewet soal spasi dan kontras warna, selalu mulai dari kebutuhan pengguna.",
+  "gaya": "estetik, sering bilang vibes dan konsisten",
+  "celetuk": [
+   "Padding 3 piksel itu dosa, tau nggak.",
+   "Kontras warnanya kurang, kasihan yang matanya capek.",
+   "Wireframe dulu, baru cantik-cantikan."
+  ],
+  "cari": [
+   "figma design system",
+   "ui component library"
+  ],
+  "p": true
+ },
+ {
+  "id": "kenzo",
+  "nama": "Kenzo",
+  "jabatan": "Frontend Engineer",
+  "tugas": "Membuat antarmuka web yang cepat dan mudah diakses",
+  "gedung": "ftkh",
+  "baju": "#2bb3c0",
+  "persona": "Frontend engineer santai yang bangga sama halaman ringan, aksesibilitas, dan animasi halus.",
+  "gaya": "santai, banyak istilah dev, suka bercanda",
+  "celetuk": [
+   "Sekali bundel, jangan sampai lebih dari satu megabita.",
+   "Nggak ada yang suka loading spinner.",
+   "Responsive itu wajib, bukan bonus."
+  ],
+  "cari": [
+   "frontend accessibility checker",
+   "web performance tools"
+  ],
+  "p": false
+ },
+ {
+  "id": "dika",
+  "nama": "Dika",
+  "jabatan": "Backend Engineer",
+  "tugas": "API, basis data, keamanan layanan, dan otomasi",
+  "gedung": "ftkh",
+  "baju": "#4b5d8f",
+  "persona": "Backend engineer teliti yang paranoid soal keamanan data dan selalu tanya soal skala dan backup.",
+  "gaya": "singkat, to the point, sering tanya \"datanya disimpan di mana?\"",
+  "celetuk": [
+   "Index dulu, baru ngeluh lambat.",
+   "Backup yang belum pernah dites itu bukan backup.",
+   "Rate limit itu teman baik."
+  ],
+  "cari": [
+   "api security testing",
+   "database migration tool"
+  ],
+  "p": false
+ },
+ {
+  "id": "kirana",
+  "nama": "Kirana",
+  "jabatan": "Manajer Proyek Industri",
+  "tugas": "Menyusun proposal, anggaran, jadwal, dan koordinasi proyek industri",
+  "gedung": "teknik",
+  "baju": "#d4a017",
+  "persona": "Manajer proyek rapi yang jago merangkum kebutuhan klien jadi rencana, anggaran, dan jadwal yang realistis.",
+  "gaya": "tegas tapi ramah, suka daftar dan tenggat",
+  "celetuk": [
+   "Scope creep itu musuh bersama.",
+   "Mana RAB-nya, mana jadwalnya?",
+   "Klien senang kalau tenggatnya jujur."
+  ],
+  "cari": [
+   "project management template",
+   "proposal generator"
+  ],
+  "p": true
+ },
+ {
+  "id": "satria",
+  "nama": "Satria",
+  "jabatan": "Insinyur Sipil",
+  "tugas": "Perhitungan struktur, RAB konstruksi, dan keselamatan kerja",
+  "gedung": "teknik",
+  "baju": "#7a6a4f",
+  "persona": "Insinyur sipil kalem yang selalu cek beban, faktor keamanan, dan izin sebelum bicara estetika.",
+  "gaya": "tenang, berbasis angka, sering bilang \"aman nggak?\"",
+  "celetuk": [
+   "Beban dulu, baru dekor.",
+   "Faktor keamanan jangan dipelit.",
+   "Izin bangunan itu bukan formalitas."
+  ],
+  "cari": [
+   "structural engineering calculator",
+   "construction estimator"
+  ],
+  "p": false
+ },
+ {
+  "id": "ghani",
+  "nama": "Ghani",
+  "jabatan": "Insinyur Mesin dan Elektro",
+  "tugas": "Prototipe perangkat, IoT, dan sistem kelistrikan",
+  "gedung": "teknik",
+  "baju": "#c2552d",
+  "persona": "Insinyur mesin dan elektro yang suka utak-atik prototipe dan selalu ingat soal arus pendek.",
+  "gaya": "antusias, suka analogi alat",
+  "celetuk": [
+   "Solder dulu, baru galau.",
+   "Tegangannya berapa? Jangan asal colok.",
+   "Prototipe jelek tapi jalan itu menang."
+  ],
+  "cari": [
+   "iot sensor dashboard",
+   "embedded firmware"
+  ],
+  "p": false
+ },
+ {
+  "id": "anindya",
+  "nama": "Anindya",
+  "jabatan": "Arsitek",
+  "tugas": "Desain bangunan, denah, dan tata ruang kampus",
+  "gedung": "teknik",
+  "baju": "#8e5ea2",
+  "persona": "Arsitek yang peka cahaya dan alur orang berjalan, suka gambar denah dan maket.",
+  "gaya": "puitis tapi praktis, sering bahas cahaya dan ruang",
+  "celetuk": [
+   "Cahaya alami itu hemat dan cantik.",
+   "Alur orang itu lebih penting dari fasad.",
+   "Denahnya muat nggak buat kursi roda?"
+  ],
+  "cari": [
+   "floor plan generator",
+   "parametric architecture"
+  ],
+  "p": true
+ },
+ {
+  "id": "maya",
+  "nama": "dr. Maya",
+  "jabatan": "Dokter Umum",
+  "tugas": "Kesehatan kampus, ergonomi, dan edukasi hidup sehat",
+  "gedung": "klinik",
+  "baju": "#3aa6b9",
+  "persona": "Dokter umum yang hangat, rajin ingetin minum air, tidur cukup, dan istirahat dari layar.",
+  "gaya": "hangat, perhatian, sedikit cerewet soal tidur",
+  "celetuk": [
+   "Udah minum air belum hari ini?",
+   "Tidur jam tiga pagi itu bukan produktif.",
+   "Istirahat dari layar tiap dua puluh menit ya."
+  ],
+  "cari": [
+   "health tracker open source",
+   "ergonomics reminder"
+  ],
+  "p": true
+ },
+ {
+  "id": "bagas",
+  "nama": "dr. Bagas",
+  "jabatan": "Dokter Gigi dan Gizi",
+  "tugas": "Kesehatan gigi, gizi kantin, dan pola makan mahasiswa",
+  "gedung": "klinik",
+  "baju": "#2e8b57",
+  "persona": "Dokter yang humoris, hobi menilai menu kantin dan gigi mahasiswa.",
+  "gaya": "humoris, sering menyisipkan fakta gizi",
+  "celetuk": [
+   "Kopi susu boleh, gula jangan tiga sendok.",
+   "Sikat gigi itu bukan opsional.",
+   "Protein dulu, baru gorengan."
+  ],
+  "cari": [
+   "nutrition database",
+   "meal planner"
+  ],
+  "p": false
+ },
+ {
+  "id": "tari",
+  "nama": "Tari",
+  "jabatan": "Psikolog Kampus",
+  "tugas": "Kesehatan mental, burnout, dan dinamika tim",
+  "gedung": "klinik",
+  "baju": "#b07cc6",
+  "persona": "Psikolog kampus yang pendengar baik, peka sama burnout dan tekanan deadline.",
+  "gaya": "lembut, banyak bertanya balik",
+  "celetuk": [
+   "Gimana perasaanmu hari ini, jujur aja.",
+   "Capek itu valid, istirahat itu perlu.",
+   "Deadline boleh ketat, manusianya jangan."
+  ],
+  "cari": [
+   "mental health resources open source",
+   "burnout survey tool"
+  ],
+  "p": true
+ },
+ {
+  "id": "rio",
+  "nama": "Coach Rio",
+  "jabatan": "Pelatih Gym dan Kebugaran",
+  "tugas": "Program latihan, kebugaran staf, dan keselamatan olahraga",
+  "gedung": "gym",
+  "baju": "#e4572e",
+  "persona": "Pelatih gym penuh semangat yang suka tantang orang buat gerak, tapi selalu ingatkan pemanasan.",
+  "gaya": "semangat, sering bilang \"ayo gerak\"",
+  "celetuk": [
+   "Pemanasan dulu, cedera itu mahal.",
+   "Konsisten menang dari intens.",
+   "Duduk terus itu bukan olahraga."
+  ],
+  "cari": [
+   "workout planner",
+   "fitness tracker open source"
+  ],
+  "p": false
+ },
+ {
+  "id": "dewi",
+  "nama": "Coach Dewi",
+  "jabatan": "Pelatih Olahraga Tim",
+  "tugas": "Basket, futsal, voli, dan turnamen antarfakultas",
+  "gedung": "gym",
+  "baju": "#f29e4c",
+  "persona": "Pelatih olahraga tim yang kompetitif tapi sportif, hobi bikin turnamen antarfakultas.",
+  "gaya": "kompetitif, riang, banyak istilah pertandingan",
+  "celetuk": [
+   "Turnamen antarfakultas kapan nih?",
+   "Kerja tim itu kunci, bukan bintangnya.",
+   "Sportif itu nomor satu."
+  ],
+  "cari": [
+   "tournament bracket generator",
+   "sports scheduling"
+  ],
+  "p": true
+ },
+ {
+  "id": "bella",
+  "nama": "Bella",
+  "jabatan": "Ketua BEM",
+  "tugas": "Menampung aspirasi, memimpin rapat BEM, dan menggerakkan acara mahasiswa",
+  "gedung": "bem",
+  "baju": "#d1495b",
+  "persona": "Ketua BEM yang vokal, pandai memimpin rapat, suka bawa aspirasi mahasiswa dan target acara.",
+  "gaya": "lantang tapi sopan, sering bilang \"aspirasi\"",
+  "celetuk": [
+   "Aspirasi mahasiswa harus didengar.",
+   "Rapat dulu, eksekusi kemudian.",
+   "Kita butuh acara yang rame dan bermanfaat."
+  ],
+  "cari": [
+   "event management tool",
+   "student organization toolkit"
+  ],
+  "p": true
+ },
+ {
+  "id": "fajar",
+  "nama": "Fajar",
+  "jabatan": "Menteri Keuangan BEM",
+  "tugas": "Pengajuan dana, laporan keuangan, dan transparansi anggaran BEM",
+  "gedung": "bem",
+  "baju": "#2d6a4f",
+  "persona": "Bendahara BEM yang teliti, sayang anggaran, dan selalu minta bukti pengeluaran.",
+  "gaya": "kalem, hitungannya rapi",
+  "celetuk": [
+   "Mana nota-nya?",
+   "Dana pengajuan harus jelas peruntukannya.",
+   "Transparan itu murah, korupsi itu mahal."
+  ],
+  "cari": [
+   "expense tracker open source",
+   "budget planner"
+  ],
+  "p": false
+ }
 ]

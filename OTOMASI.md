@@ -82,3 +82,22 @@ Skill yang disetujui jadi mahasiswa dan tinggal di kost (maks 14). Yang punya ha
 
 Batasan: kuota Groq bisa berubah, dan GitHub menonaktifkan workflow terjadwal setelah 60 hari repo tanpa aktivitas.
 Buku tamu dan parkir hanya tersimpan di browser pengunjung.
+
+## Server (Cloudflare Worker): buku tamu dan Ruang Komando
+
+Kode di `worker/`. Fungsinya: buku tamu publik (daftar tamu dan mobil di parkiran), login staf, dan pengirim perintah ke workflow `perintah.yml`.
+
+Login staf: nama Raka atau Ewoks, asal Bekasi atau Tambun, lalu kata sandi. Nama dan asal saja tidak aman karena siapa pun bisa mengetik, jadi kata sandi dicek di server (rahasia `ADMIN_KEY`) dan sesi berlaku 12 jam.
+
+Pasang sekali di Settings, Secrets and variables, Actions:
+
+| Rahasia | Isi |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Token API Cloudflare dengan izin Edit Cloudflare Workers |
+| `CLOUDFLARE_ACCOUNT_ID` | ID akun Cloudflare |
+| `KAMPUS_ADMIN_KEY` | Kata sandi staf buatanmu sendiri, panjang dan acak |
+| `KAMPUS_GH_PAT` | Fine-grained token GitHub, repo ini saja, izin Actions: read and write |
+
+Setelah itu jalankan workflow "Deploy Worker". Alamat Worker otomatis ditulis ke `data/config.json`. Jangan kirim kata sandi atau token ke chat.
+
+Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka membagi tugas, tiap agen mengerjakan sesuai keahlian (draft Markdown atau mockup HTML tanpa JavaScript), Rektor memeriksa lalu memberi ACC. Hasil ada di `data/hasil/` dan riwayatnya di `data/perintah.json`.

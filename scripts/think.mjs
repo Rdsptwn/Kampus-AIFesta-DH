@@ -15,8 +15,11 @@ const pilihAcak = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n
 
 const kaprodi = agen.filter(a => a.jabatan.startsWith('Kaprodi'));
 const giliran = [0, 1, 2, 3].map(i => kaprodi[(lama.siklus * 4 + i) % kaprodi.length]);
-const dekan = { febh: 'dito', ftkh: 'festi' };
-const ids = new Set(['fesa', 'nala', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung]), ...(lama.siklus % 2 ? ['raka'] : [])]);
+const dekan = { febh: 'dito', ftkh: 'festi' }; // staf teknik, klinik, olahraga ikut lewat giliran staf
+const tetap = new Set(['fesa', 'raka', 'dito', 'festi', 'nala', 'nadia', 'ayu', 'juno', 'bella']);
+const staf = agen.filter(a => !a.jabatan.startsWith('Kaprodi') && !tetap.has(a.id));
+const giliranStaf = [0, 1, 2].map(i => staf[(lama.siklus * 3 + i) % staf.length]);
+const ids = new Set(['fesa', 'nala', 'bella', ...giliran.map(a => a.id), ...giliran.map(a => dekan[a.gedung]).filter(Boolean), ...giliranStaf.map(a => a.id), ...(lama.siklus % 2 ? ['raka'] : [])]);
 const mhs = pilihAcak(aktif, 2).map(s => ({ id: 'mhs:' + s.repo.split('/')[1].slice(0, 14), nama: s.repo.split('/')[1].slice(0, 14), skill: s }));
 const peserta = agen.filter(a => ids.has(a.id));
 const skillDari = id => aktif.filter(s => s.untuk === id).slice(0, 2).map(s => `${s.repo}: ${s.kegunaan}`);
@@ -42,9 +45,9 @@ async function laporGagal(alasan) {
 
 try {
   // ---- tahap 1: kelas diskusi dan perencanaan
-  const sistem1 = `Ini kelas diskusi dan perencanaan di Kampus AIFesta (jasa web, desain, edukasi, riset saham). Semua peserta punya kepribadian, gaya bicara, dan keahlian sendiri (lihat data peserta).
+  const sistem1 = `Ini rapat di Balai Rapat BEM, kelas diskusi dan perencanaan Kampus AIFesta (jasa web, desain, edukasi, riset saham, teknik, kesehatan, olahraga). Semua peserta punya kepribadian, gaya bicara, dan keahlian sendiri (lihat data peserta).
 Aturan:
-- 12 sampai 16 ucapan, tiap ucapan maksimal 35 kata, bahasa Indonesia santai ala anak muda tapi sopan dan mudah dipahami. Jangan kaku seperti laporan.
+- 14 sampai 18 ucapan, tiap ucapan maksimal 35 kata, bahasa Indonesia santai ala anak muda tapi sopan dan mudah dipahami. Jangan kaku seperti laporan.
 - Tiap orang bicara sesuai keahliannya, saling menanggapi, boleh setuju, ragu, atau beda pendapat. Ada candaan ringan dan ajakan ngopi boleh.
 - Rektor membuka tema (lanjutkan pekerjaan sebelumnya, atau tema baru bila sudah lulus/ditolak). Dekan dan Kaprodi memberi ide dan rencana. Dr. Nala mengkritik. Mahasiswa (kalau ada) boleh bertanya atau menjelaskan skill-nya.
 - Skill GitHub hanya boleh disebut kalau ada di "skillAktif" orangnya. Kamu hanya menerapkan ilmu skill itu, tidak bisa menjalankan kode. Jangan mengarang fakta, angka, atau klaim sudah mengerjakan sesuatu.

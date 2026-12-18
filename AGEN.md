@@ -67,3 +67,15 @@ Simpan 20 catatan terakhir per agen ditambah 1 ringkasan panjang. Catatan lama d
 - Dito: [EA Pro Investing](https://rdsptwn.github.io/EAProInvesting/index.html)
 - Festi: [AIFesta LearnHub](https://rdsptwn.github.io/AIFesta-LearnHub/#/)
 - Prof. Raka: [Repo Kampus AIFesta](https://github.com/Rdsptwn/Kampus-AIFesta-DH)
+
+## Kampus cabang dan staf tambahan
+
+| Gedung | Orang | Jobdesk |
+|---|---|---|
+| Studio Teknik & Arsitektur | Kirana (Manajer Proyek Industri), Satria (Insinyur Sipil), Ghani (Mesin dan Elektro), Anindya (Arsitek) | Proposal, anggaran, jadwal, struktur, prototipe, denah |
+| Studio Teknologi, Kreatif & Humaniora | Mira (UI/UX), Kenzo (Frontend), Dika (Backend) | Wireframe, mockup, antarmuka, API, basis data, keamanan |
+| Klinik Kampus | dr. Maya (Dokter Umum), dr. Bagas (Gigi dan Gizi), Tari (Psikolog) | Kesehatan fisik, gizi, kesehatan mental |
+| Gym & Sport, Lapangan | Coach Rio (Kebugaran), Coach Dewi (Olahraga Tim) | Program latihan, turnamen antarfakultas |
+| Balai Rapat BEM | Bella (Ketua BEM), Fajar (Menteri Keuangan) | Aspirasi, pengajuan dana, acara mahasiswa |
+
+Saat jam rapat (sekitar 08.30, 11.30, 14.30, 17.30 WIB) para peserta rapat terakhir berkumpul di Balai Rapat BEM.

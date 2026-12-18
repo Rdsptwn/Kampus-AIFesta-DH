@@ -1,5 +1,5 @@
-// Tata letak dunia: kampus di tengah, kost di barat, kawasan PT di timur, jalan raya dan perumahan dosen di selatan.
-const W = 64, H = 46, OX = 12, OY = 2, ATAS = 96;
+// Tata letak dunia: kampus di tengah, kost di barat, kawasan PT dan kampus cabang di timur, jalan raya dan perumahan dosen di selatan.
+const W = 96, H = 50, OX = 12, OY = 2, ATAS = 96;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -8,19 +8,26 @@ const GEDUNG = {
   ftkh: kt(28, 8, 10, 8, { nama: 'TEKNOLOGI, KREATIF & HUMANIORA', t: 44, atap: '#3478ab' }),
   talent: kt(3, 20, 7, 5, { nama: 'TALENT', t: 32, atap: '#9563aa' }),
   rnd: kt(30, 20, 7, 5, { nama: 'LAB RnD', t: 32, atap: '#558a77' }),
-  kantin: { x: 16, y: 3, w: 7, h: 5, nama: 'KAFE KAMPUS', t: 30, atap: '#c98a3a' }
+  kantin: { x: 16, y: 3, w: 7, h: 5, nama: 'KAFE KAMPUS', t: 30, atap: '#c98a3a' },
+  // kampus cabang di timur
+  teknik: { x: 68, y: 3, w: 10, h: 7, nama: 'TEKNIK & ARSITEKTUR', t: 44, atap: '#a0522d' },
+  klinik: { x: 82, y: 3, w: 10, h: 7, nama: 'KLINIK & KESEHATAN', t: 40, atap: '#2a9d8f' },
+  bem: { x: 68, y: 14, w: 9, h: 6, nama: 'BALAI RAPAT BEM', t: 36, atap: '#d1495b' },
+  gym: { x: 68, y: 23, w: 9, h: 5, nama: 'GYM & SPORT', t: 30, atap: '#e4572e' }
 };
+const LAP = { x: 80, y: 14, w: 14, h: 13 };
 const TAMAN = kt(14, 9, 12, 10), AIR = kt(18, 12, 4, 4), PARKIR = kt(14, 21, 12, 5);
 const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
 const KOST = [], PT = [], RUMAH = [];
 for (let k = 0; k < 7; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: 3 + 4 * k, w: 3, h: 3, t: 20, idx: k * 2 + c });
 for (let r = 0; r < 4; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: 3 + 6 * r, w: 4, h: 4, t: 30, idx: r * 2 + c });
-for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) RUMAH.push({ x: 2 + 7 * i, y: 38 + 4 * r, w: 4, h: 3, t: 20, idx: r * 9 + i });
+for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) RUMAH.push({ x: 2 + 8 * i, y: 38 + 4 * r, w: 4, h: 3, t: 20, idx: r * 11 + i });
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
-const ASPAL = [[0, 32, 64, 4], [10, 2, 2, 30], [52, 2, 2, 30], [37, 28, 2, 4]];
+const ASPAL = [[0, 32, W, 4], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
 const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6, 17, 28, 2], [6, 16, 2, 1], [32, 16, 2, 1], [6, 19, 2, 1], [32, 19, 2, 1], [17, 11, 6, 1], [17, 16, 6, 1], [17, 11, 1, 6], [22, 11, 1, 6]]
-  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, 62, 1], [0, 31, 64, 1], [0, 36, 64, 1]]);
+  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [1, 45, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
+    [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1]]);
 const dalamJalan = (x, y) => [...ASPAL, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
@@ -28,11 +35,12 @@ const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
 for (let x = 4; x < W; x += 9) LAMPU.push([x, 31]);
+for (const [x, y] of [[67, 9], [77, 12], [91, 12], [67, 28], [78, 28], [93, 28], [67, 20]]) LAMPU.push([x, y]);
 for (const [x, y] of [[16, 12], [16, 14], [23, 12], [23, 14]]) BANGKU.push([x + OX, y + OY]);
 for (const [x, y] of [[16, 10], [17, 10], [22, 10], [23, 10], [16, 17], [17, 17], [22, 17], [23, 17]]) BUNGA.push([x + OX, y + OY]);
 for (const k of KOST) BUNGA.push([k.x, k.y + 3]);
@@ -79,13 +87,23 @@ function tanahStatik(ctx) {
   for (const [x, y, w, h] of BATU) lantai(x - .08, y - .08, w + .16, h + .16, '#8f8570');
   for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, .96, .96, (i + j) % 2 ? '#ded3bb' : '#d2c5a8');
   for (let x = 0; x < W; x += 2) lantai(x + .3, 33.95, 1, .1, '#f4d06f');
-  for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); }
-  for (const x of [4, 37]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
+  for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
+  for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
+  lapangan();
   lantai(PARKIR.x, PARKIR.y, PARKIR.w, PARKIR.h, '#4b4f5e');
   for (const x of [...SLOT, SLOT[4] + 2]) lantai(x - .05, PARKIR.y + .2, .1, 3, '#e8e8f0');
   for (const [x, y] of BUNGA) for (let i = 0; i < 4; i++) { const [a, b] = P(x + .2 + i % 2 * .5, y + .2 + (i >> 1) * .5, 3); lonjong(a, b, 2, 2, ['#ff8fab', '#ffd60a', '#fff', '#c77dff'][(x + i) % 4]); }
 }
 
+function lapangan() {
+  const { x, y, w, h } = LAP, g1 = '#e8e8f0', t = .14;
+  lantai(x - .3, y - .3, w + .6, h + .6, '#8a8f99'); lantai(x, y, w, h, '#2f7d57');
+  for (let i = 0; i < h; i += 2) lantai(x, y + i, w, 1, '#2a7450');
+  lantai(x + .5, y + .5, w - 1, h - 1, '#3a8f66'); lantai(x + .5, y + .5, w - 1, t, g1); lantai(x + .5, y + h - .5 - t, w - 1, t, g1);
+  lantai(x + .5, y + .5, t, h - 1, g1); lantai(x + w - .5 - t, y + .5, t, h - 1, g1); lantai(x + .5, y + h / 2 - t / 2, w - 1, t, g1);
+  for (const [cx, cy] of [[x + w / 2, y + h / 2]]) { g.strokeStyle = g1; g.lineWidth = 1.3; g.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2, [px, py] = P(cx + Math.cos(a) * 1.8, cy + Math.sin(a) * 1.8); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+  for (const yy of [y + .5, y + h - 3.5]) { lantai(x + w / 2 - 3, yy, 6, t, g1); lantai(x + w / 2 - 3, yy + 3, 6, t, g1); lantai(x + w / 2 - 3, yy, t, 3, g1); lantai(x + w / 2 + 3 - t, yy, t, 3, g1); }
+}
 function bangunan(b, o = {}) {
   const { x, y, w, h, t } = b, tembok = o.tembok || '#f1e6cf', besar = t > 24, dasar = besar ? 5 : 3;
   lantai(x + .5, y + .5, w + .8, h + .7, '#00000028');
@@ -162,4 +180,4 @@ function mobil(x, y, warna, arahX = true) {
 const MOBIL_RAYA = [['#2563c9', 0, 1, .004], ['#f2b134', 22, 1, .0032], ['#16a34a', 41, 1, .0045], ['#e11d48', 10, -1, .0036], ['#9b5de5', 33, -1, .0042], ['#0ea5a4', 55, -1, .003]];
 function posMobilRaya(m, t) { const L = W + 8, p = ((m[1] + t * m[3] * m[2]) % L + L) % L - 4; return [p, m[2] > 0 ? 32.3 : 33.9]; }
 
-function sinyalWaktu() { /* tempat kait untuk pengujian */ }
+
