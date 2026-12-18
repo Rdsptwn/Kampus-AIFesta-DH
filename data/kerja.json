@@ -1,12 +1,11 @@
 {
- "id": "20261218090144",
- "sampai": "2026-12-18T09:31:48.296Z",
- "perintah": "rangkum semua kegiatan hari ini ke file .md",
+ "id": "20261218090400",
+ "sampai": "2026-12-18T09:34:07.061Z",
+ "perintah": "kumpul sekarang di ruang rapat",
  "tugas": {
-  "fesa": "Susun ringkasan keputusan akhir dan tema mingguan dalam dokumen Markdown, sertakan highlight penting dan keputusan strategis.",
-  "raka": "Kompilasi aktivitas repo kampus, catat update dan integrasi, tulis summary teknis dalam Markdown.",
-  "fajar": "Catat alokasi dana, laporan keuangan BEM hari ini, buat ringkasan singkat dalam Markdown.",
-  "juno": "Notasi notulen rapat, catat poin penting, rangkum ke satu dokumen Markdown."
+  "mira": "Riset pengguna rapat, buat wireframe, mockup layout ruang rapat, dan design system warna",
+  "kenzo": "Buat halaman HTML tunggal mockup ruang rapat dengan CSS responsif, tanpa JavaScript",
+  "raka": "Susun agenda rapat, catat keputusan akhir, dan buat dokumen Markdown rapat"
  },
  "selesai": true
 }
