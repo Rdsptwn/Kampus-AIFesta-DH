@@ -85,9 +85,10 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #tanyaForm{display:flex;gap:8px;position:sticky;bottom:0;background:#17152b;padding-top:6px}
 #tanyaForm input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #ffffff33;background:#0f0e1c;color:inherit}
 #tanyaForm button{font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--emas);color:#151327;padding:0 16px;cursor:pointer}
-#dpad{position:fixed;left:14px;bottom:80px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;z-index:3;touch-action:none;user-select:none}
-#dpad button{border-radius:12px;border:1px solid #e9c46a88;background:#17152bdd;color:var(--emas);font-size:18px;touch-action:none}
-#dpad [data-a=u]{grid-column:2;grid-row:1}#dpad [data-a=l]{grid-column:1;grid-row:2}#dpad [data-a=d]{grid-column:2;grid-row:2}#dpad [data-a=r]{grid-column:3;grid-row:2}
+#dpad{position:fixed;left:18px;bottom:84px;width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,#17152bcc 0 38%,#17152b99 39% 100%);border:2px solid #e9c46a88;box-shadow:inset 0 0 0 14px #ffffff08,0 4px 14px #0008;z-index:3;touch-action:none;user-select:none;cursor:grab}
+#dpad::before{content:"";position:absolute;inset:34px;border-radius:50%;border:1px dashed #e9c46a44}
+#stikKenop{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,#e9c46a 55%,#b88a2a);box-shadow:0 3px 8px #000a;pointer-events:none;transition:transform .08s}
+#dpad.tarik #stikKenop{transition:none}
 #aksi{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:4;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:99px;background:#5ef0a0;color:#06281c;padding:12px 22px;box-shadow:0 6px 22px #0008;cursor:pointer}
 .ada-tamu #profil{bottom:210px}
 #masuk .baris{display:flex;gap:10px}#masuk .baris label{flex:1}#masuk select,#masuk input[type=color]{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid #ffffff33;background:#0f0e1c;color:inherit;height:42px}

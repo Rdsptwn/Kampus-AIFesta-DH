@@ -591,26 +591,38 @@ function mulaiNgobrol(a, b, t) {
   setTimeout(() => { a.ngobrol = b.ngobrol = null; for (const x of [a, b]) if (!x.duduk) x.diam = 500; }, lama);
 }
 
-// ---- kontrol karakter tamu: panah atau WASD atau tombol di layar, dan masuk lewat pintu
+// ---- kontrol karakter tamu: WASD/panah atau joystick di layar (gerak bebas), dan masuk lewat pintu
 const tombol = { u: false, d: false, l: false, r: false };
 const KUNCI = { ArrowUp: 'u', w: 'u', ArrowDown: 'd', s: 'd', ArrowLeft: 'l', a: 'l', ArrowRight: 'r', d: 'r' };
 addEventListener('keydown', e => { if (e.target.matches('input,textarea')) return; const k = KUNCI[e.key]; if (k && tamu) { tombol[k] = true; e.preventDefault(); } if ((e.key === 'Enter' || e.key === 'f') && pintuDekat) masukGedung(); });
 addEventListener('keyup', e => { const k = KUNCI[e.key]; if (k) tombol[k] = false; });
-for (const b of document.querySelectorAll('#dpad [data-a]')) { const k = b.dataset.a; b.onpointerdown = e => { e.preventDefault(); tombol[k] = true; }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => { tombol[k] = false; }; }
+// joystick di layar: geser kenop ke arah mana pun (360 derajat), makin jauh makin cepat
+const stik = { x: 0, y: 0 };
+{
+  const pad = $('#dpad'), kenop = $('#stikKenop'), R = 46;
+  const atur = e => { const r = pad.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), m = Math.hypot(dx, dy) || 1, k = Math.min(m, R) / m; stik.x = dx * k / R; stik.y = dy * k / R; kenop.style.transform = `translate(${dx * k}px,${dy * k}px)`; };
+  const lepas = () => { stik.x = stik.y = 0; kenop.style.transform = ''; pad.classList.remove('tarik'); };
+  pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); pad.classList.add('tarik'); atur(e); };
+  pad.onpointermove = e => { if (pad.classList.contains('tarik')) atur(e); };
+  pad.onpointerup = pad.onpointercancel = lepas;
+}
 let pintuDekat = null;
-const VEKTOR = { u: [0, -16], d: [0, 16], l: [-16, 0], r: [16, 0] };
 function kendaliTamu() {
   if (!tamu || tamu.dalam) { $('#aksi').hidden = true; pintuDekat = null; return; }
-  const aktif = ['u', 'd', 'l', 'r'].filter(k => tombol[k]);
+  // vektor gerak di layar: gabungan joystick dan papan ketik
+  let vx = stik.x + (tombol.r ? 1 : 0) - (tombol.l ? 1 : 0), vy = stik.y + (tombol.d ? 1 : 0) - (tombol.u ? 1 : 0);
+  const mag = Math.min(1, Math.hypot(vx, vy)), aktif = mag > .3 ? [1] : [];
   if (aktif.length && !tamu.rute.length) {
     if (tur) akhiriTur();
     tamu.kendali = true; tamu.ngobrol = null; tamu.diam = 1e9;
-    const [fx, fy] = P(tamu.px + .5, tamu.py + .5);
-    let dx = 0, dy = 0;
-    for (const k of aktif.slice(0, 2)) { const [w1, w2] = layarKeDunia(fx + VEKTOR[k][0], fy + VEKTOR[k][1]), [o1, o2] = layarKeDunia(fx, fy); dx += w1 - o1; dy += w2 - o2; }
-    const m = Math.max(Math.abs(dx), Math.abs(dy)) || 1; dx = Math.round(dx / m); dy = Math.round(dy / m);
+    const [fx, fy] = P(tamu.px + .5, tamu.py + .5), n = Math.hypot(vx, vy);
+    const [w1, w2] = layarKeDunia(fx + vx / n * 16, fy + vy / n * 16), [o1, o2] = layarKeDunia(fx, fy);
+    let dx = w1 - o1, dy = w2 - o2;
+    const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    // delapan arah di grid, dipilih dari sudut terdekat
+    const sudut = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4); dx = Math.round(Math.cos(sudut)); dy = Math.round(Math.sin(sudut));
     const cx = Math.round(tamu.px), cy = Math.round(tamu.py), nx = cx + dx, ny = cy + dy;
-    if ((dx || dy) && bebas(nx, ny) && (!dx || !dy || bebas(cx + dx, cy) || bebas(cx, cy + dy))) { tamu.rute = [[nx, ny]]; tamu.laju = .0042; }
+    if ((dx || dy) && bebas(nx, ny) && (!dx || !dy || bebas(cx + dx, cy) || bebas(cx, cy + dy))) { tamu.rute = [[nx, ny]]; tamu.laju = .0030 + .0022 * mag; }
   }
   if (aktif.length || tamu.rute.length) { cam.tx = tamu.px; cam.ty = tamu.py; }
   // pintu terdekat
@@ -621,7 +633,7 @@ function kendaliTamu() {
 function masukGedung() {
   const id = pintuDekat; if (!id || !tamu) return;
   const d = pintu(GEDUNG[id]); tamu.rute = []; tamu.px = d[0]; tamu.py = d[1];
-  bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false;
+  bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
 }
 $('#aksi').onclick = masukGedung;
 
