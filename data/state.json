@@ -1,127 +1,113 @@
 {
- "siklus": 6,
- "waktu": "2026-12-18T21:31:59.341Z",
+ "siklus": 7,
+ "waktu": "2026-12-19T06:23:32.188Z",
  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
  "putusan": "lulus",
- "ringkasan": "Rencana diskusi menekankan otomatisasi, verifikasi keamanan, backup, dan workshop debugging. Semua tugas terstruktur: update Actions, verifikasi keamanan, workshop, SOP, analisis data, ide kreatif. Semua sudah memenuhi standar keamanan dan manfaat.",
+ "ringkasan": "Dr. Nala menuntut data dan uji keamanan. Bima menekankan skrip CI, lisensi MIT, dan backup. Rektor setuju lulus dengan revisi: validasi data, lisensi, backup cloud.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Bro, Raka, kita udah terima laporan repo mahasiswa nih, tapi masih ada yang belum masuk daftar."
+   "teks": "Selamat datang semua, kita lanjutkan proyek AIFesta-LearnHub dan portofolio digital, tapi dulu kita cek repo mahasiswa."
   },
   {
-   "id": "raka",
-   "teks": "Sip, Prof, saya cek repo, ada yang belum terdaftar karena belum final. Kita bagi ke lulus, pertimbangan, tolak."
+   "id": "bima",
+   "teks": "Mira, Kenzo, Dika, Bima, dan Sinta sudah siap. Repo belum masuk ke daftar, kenapa?"
   },
   {
    "id": "fesa",
-   "teks": "Mantap, Raka. Pastikan tiap section punya dokumen verifikasi, biar jelas bagi mahasiswa."
+   "teks": "Raka bilang repo belum disetujui. Kita perlu pisahin lulus, pertimbangan, tolak."
+  },
+  {
+   "id": "rara",
+   "teks": "Kita bikin section UI di dashboard, vibe-nya harus clean, ga ribet."
+  },
+  {
+   "id": "arya",
+   "teks": "Buat lisensi dulu, pakai MIT agar aman."
+  },
+  {
+   "id": "ghani",
+   "teks": "Kalau ada embedded di repo, cek arus listriknya."
   },
   {
    "id": "nala",
-   "teks": "Bisa tolong cek keamanan repo yang masuk ke lulus? Buktinya belum lengkap."
+   "teks": "Buktikan data, jangan asal-aso. Kita butuh metrics."
   },
   {
-   "id": "dika",
-   "teks": "Gak usah khawatir, Nala. Semua repo lulus sudah ter-migrasi lewat dbmate, backup di Cloud."
+   "id": "bima",
+   "teks": "GitHub Actions sudah terpasang, tapi CI gagal karena script tidak terdaftar."
   },
   {
-   "id": "raka",
-   "teks": "Oke, Dika. Saya update workflow GitHub Actions, otomatis check lint dan unit test."
+   "id": "festi",
+   "teks": "Mira, kamu siap mockup satu halaman Bitcoin? Kita pakai grafik."
   },
   {
-   "id": "fesa",
-   "teks": "Setuju. Kalau ada repo tolak, beri feedback singkat, biar mahasiswa ngerti."
+   "id": "mhs:obsidian-space",
+   "teks": "Saya bisa bikin flashcard otomatis di Obsidian, bantu review dokumen."
   },
   {
-   "id": "sinta",
-   "teks": "Cuan nih, kalau repo tolak kita kasih workshop debugging, biar lebih banyak partisipasi."
-  },
-  {
-   "id": "wulan",
-   "teks": "Udah saya jadwalkan SOP workshop, jadi semua mahasiswa baru punya panduan."
-  },
-  {
-   "id": "dito",
-   "teks": "Coba dihitung dulu, berapa mahasiswa yang belum terdaftar? Ini penting buat anggaran workshop."
-  },
-  {
-   "id": "reza",
-   "teks": "Intinya: 30 mahasiswa belum terdaftar, 20 lulus, 10 tolak. Kita target 90% terdaftar."
+   "id": "mhs:dbmate",
+   "teks": "Saya pakai dbmate buat migrasi DB, bisa bantu update database repo."
   },
   {
    "id": "bella",
-   "teks": "Ayo, mahasiswa, siapin ide-ide kreatif buat workshop, biar lebih engaging."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya, kalau ada bug di repo lulus, kita harus rapat review ASAP."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, Nala. Kita atur meeting harian lewat Slack, supaya semua update."
+   "teks": "Setelah selesai, kita ajak mahasiswa ngopi di kantin sambil bahas progress."
   },
   {
    "id": "fesa",
-   "teks": "Ngopi bareng di kantin, diskusi santai. Kalo ada yang mau share, yaudah."
+   "teks": "Setuju, tapi jangan lupa backup otomatis ke cloud."
+  },
+  {
+   "id": "dito",
+   "teks": "Kita hitung biaya backup dan CI, jangan overspend."
   },
   {
    "id": "nala",
-   "teks": "Buktinya, semua repo lulus diuji keamanan, lint, unit test, dan backup. Tidak ada data sensitif tanpa izin, semua compliance terjaga."
+   "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat."
   },
   {
-   "id": "raka",
-   "teks": "Sip, semua repo terotomasi lewat GitHub Actions, lint, unit test, dan backup dbmate. Proses transparan, aman, dan mendukung produktivitas mahasiswa."
+   "id": "bima",
+   "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud."
   },
   {
    "id": "fesa",
-   "teks": "Semua terverifikasi aman dan bermanfaat. Lulus!"
+   "teks": "Setuju, lulus dengan revisi kecil: validasi data, verifikasi lisensi, dan backup cloud."
   }
  ],
  "tugas": {
-  "raka": "Update GitHub Actions, pisahkan repo ke lulus, pertimbangan, tolak.",
-  "dika": "Verifikasi keamanan repo lulus, backup data, dokumentasi.",
-  "sinta": "Rancang workshop debugging untuk mahasiswa tolak.",
-  "wulan": "Siapkan SOP workshop, jadwal, dan template.",
-  "dito": "Hitung dan laporkan jumlah mahasiswa belum terdaftar.",
-  "bella": "Koordinasi ide kreatif mahasiswa untuk workshop."
+  "fesa": "Tinjau dan update kategori repo mahasiswa",
+  "bima": "Perbaiki CI dan pastikan script terdaftar",
+  "festi": "Buat mockup Bitcoin satu halaman",
+  "bella": "Koordinasi ngopi dan diskusi mahasiswa"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "kantin",
+   "tempat": "rektorat",
    "kegiatan": "ngopi santai"
   },
-  "raka": {
+  "bima": {
    "tempat": "bem",
-   "kegiatan": "meeting harian"
+   "kegiatan": "review CI"
   },
-  "dika": {
-   "tempat": "gedung",
-   "kegiatan": "review keamanan"
-  },
-  "sinta": {
-   "tempat": "taman",
-   "kegiatan": "workshop debugging"
-  },
-  "dito": {
-   "tempat": "rektorat",
-   "kegiatan": "laporan statistik"
+  "festi": {
+   "tempat": "kantin",
+   "kegiatan": "mockup brainstorming"
   },
   "bella": {
    "tempat": "bem",
-   "kegiatan": "koordinasi ide"
+   "kegiatan": "koordinasi ngopi"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Buktinya, semua repo lulus diuji keamanan, lint, unit test, dan backup. Tidak ada data sensitif tanpa izin, semua compliance terjaga.",
+   "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Sip, semua repo terotomasi lewat GitHub Actions, lint, unit test, dan backup dbmate. Proses transparan, aman, dan mendukung produktivitas mahasiswa.",
+   "id": "bima",
+   "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud.",
    "aman": true,
    "bermanfaat": true
   }
@@ -130,15 +116,15 @@
   "fesa",
   "nala",
   "bella",
-  "sinta",
-  "reza",
-  "hendra",
-  "wulan",
+  "arya",
+  "risti",
+  "bima",
+  "rara",
   "dito",
-  "dika",
-  "kirana",
-  "satria",
-  "raka",
+  "festi",
+  "ghani",
+  "anindya",
+  "maya",
   "mhs:obsidian-space",
   "mhs:dbmate"
  ]
