@@ -85,7 +85,7 @@ function bangunMesin(a, b, konteks) {
   };
   let daftarPasang = konteks === 'santai' ? PASANG.santai[w] : PASANG[konteks] || PASANG.santai[w];
   // cuaca Tambun ikut jadi bahan obrolan, dan obrolan "panas" tidak muncul saat sedang hujan
-  if (konteks === 'santai' && typeof Cuaca !== 'undefined') {
+  if (typeof Cuaca !== 'undefined') {
     const jc = Cuaca.kini().jenis, CUACA = {
       hujan: [[`${B}, hujannya deras banget ya. Bawa payung nggak?`, `Nggak ${A}, nunggu reda dulu aja sambil ngobrol.`], [`Wah ${B}, hujan lagi. Enaknya ngopi anget nih.`, `Setuju ${A}, sekalian neduh.`], [`${B}, dengerin deh suara hujannya.`, `Adem ya ${A}, jadi pengen rebahan.`]],
       petir: [[`${B}, tadi petirnya kenceng banget, kaget aku!`, `Sama ${A}! Jangan di dekat jendela dulu deh.`]],
@@ -93,9 +93,13 @@ function bangunMesin(a, b, konteks) {
       panas: [[`${B}, panasnya nyengat banget hari ini.`, `Iya ${A}, minum yang banyak ya, jangan lupa es teh.`], [`Siang ${B}, panas terik gini enaknya di dalam ruangan.`, `Betul ${A}, untung ada kipas dan es.`]],
       kabut: [[`${B}, pagi ini berkabut, jarak pandang pendek.`, `Iya ${A}, hati-hati kalau nyetir.`]]
     };
+    const kj = jc === 'lebat' || jc === 'gerimis' ? 'hujan' : jc;
+    if (konteks === 'olahraga' && ['hujan', 'petir'].includes(kj)) CUACA[kj] = [[`${B}, hujan gini latihannya pindah ke dalam aja ya?`, `Setuju ${A}, jangan sampai kepleset di lapangan.`], [`Wah ${B}, lapangan basah. Kita peregangan di teras aja?`, `Boleh ${A}, sambil nunggu hujan reda.`]];
+    if (konteks === 'olahraga' && kj === 'panas') CUACA.panas = [[`${B}, panas terik gini olahraganya jangan lama-lama ya.`, `Iya ${A}, bawa air minum yang banyak.`]];
+    if (konteks === 'kopi' && ['hujan', 'petir'].includes(kj)) CUACA[kj] = [[`${B}, hujan gini paling enak ngopi anget. Aku bikinin ya?`, `Wah pas banget ${A}, makasih! Sambil dengerin hujan.`]];
+    if (konteks === 'kopi' && kj === 'panas') CUACA.panas = [[`${B}, panas gini kopinya es aja ya? Aku yang traktir.`, `Mau banget ${A}, yang dingin-dingin.`]];
     daftarPasang = daftarPasang.filter(([x]) => !/panas banget/.test(x) || jc === 'panas');
-    if (['gerimis', 'lebat'].includes(jc)) CUACA.gerimis = CUACA.hujan; 
-    if (CUACA[jc === 'lebat' || jc === 'gerimis' ? 'hujan' : jc] && Math.random() < .6) daftarPasang = CUACA[jc === 'lebat' || jc === 'gerimis' ? 'hujan' : jc];
+    if (CUACA[kj] && Math.random() < .65) daftarPasang = CUACA[kj];
   }
   const [bukaA, balasB] = segar('pasang' + konteks + w, daftarPasang);
   tambah(a, bukaA, konteks === 'kopi');

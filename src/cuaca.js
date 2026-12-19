@@ -44,6 +44,14 @@ const Cuaca = (() => {
     if (x.jenis === 'petir') { if (t > kilatNanti) { kilat = 1; kilatNanti = t + 5000 + Math.random() * 9000; setTimeout(() => Suara.petir(), 400 + Math.random() * 900); } }
     if (kilat > .01) { c.fillStyle = `rgba(235,240,255,${kilat * .55})`; c.fillRect(0, 0, w, h); kilat *= Math.pow(.992, dt); }
   }
+  const CELETUK = {
+    hujan: ['Hujannya awet banget ya.', 'Untung bawa payung.', 'Jalanan licin, hati-hati ya.', 'Hujan gini enaknya ngopi.', 'Suara hujannya bikin ngantuk.', 'Genteng bocor nggak ya?'],
+    petir: ['Duh, petirnya bikin kaget!', 'Cabut charger dulu deh, petirnya kenceng.', 'Jangan dekat jendela dulu ya.'],
+    mendung: ['Mendung banget, kayaknya mau hujan.', 'Jemuran udah diangkat belum ya?', 'Langitnya gelap, siap-siap payung.'],
+    panas: ['Panas banget, butuh es teh.', 'Teriknya nyengat, cari tempat teduh dulu.', 'Minum yang banyak ya, jangan sampai dehidrasi.', 'Kipas anginnya kurang kenceng nih.'],
+    kabut: ['Berkabut, jarak pandang pendek.'], cerah: [], berawan: []
+  };
+  const celetuk = () => { const k = kini.jenis === 'lebat' || kini.jenis === 'gerimis' ? 'hujan' : kini.jenis, d = CELETUK[k] || []; return d.length ? d[Math.floor(Math.random() * d.length)] : null; };
   const label = () => (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '');
-  return { muat, lapis, label, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
+  return { muat, lapis, label, celetuk, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
 })();
