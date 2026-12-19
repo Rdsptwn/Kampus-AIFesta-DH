@@ -1,0 +1,752 @@
+[
+ {
+  "siklus": 9,
+  "waktu": "2026-12-19T11:58:14.060Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Pemeriksa Nala menolak tanpa bukti keamanan vercel-labs/skills, Dito setuju dengan persyaratan audit dan SOP. Rektor menuntut revisi bukti audit sebelum ACC.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semuanya! Hari ini kita lanjutkan evaluasi repo mahasiswa dan rencana proyek AIFesta."
+   },
+   {
+    "id": "dito",
+    "teks": "Oke, Raka sudah kasih update, tapi saya masih butuh data keamanan yang jelas sebelum saya setujui."
+   },
+   {
+    "id": "fesa",
+    "teks": "Betul, jadi kita punya 1 lulus, 2 tolak. Kita harus jelaskan pertimbangan keamanan dan manfaatnya."
+   },
+   {
+    "id": "nala",
+    "teks": "Bisa tolong tunjukkan bukti keamanan vercel-labs/skills? Tanpa bukti, saya tetap skeptis."
+   },
+   {
+    "id": "nala",
+    "teks": "Baik, tapi saya ingin audit eksternal. Raka, ada rencana audit?"
+   },
+   {
+    "id": "dito",
+    "teks": "Tentu, anggaran audit minimal 5 juta, saya akan perhitungkan."
+   },
+   {
+    "id": "wulan",
+    "teks": "Tapi jangan lupa SOP audit. Saya sudah siapkan template, tinggal diisi."
+   },
+   {
+    "id": "arya",
+    "teks": "Pastikan lisensi audit software terbuka. Saya cek dulu kalau ada risiko."
+   },
+   {
+    "id": "risti",
+    "teks": "Setelah audit, kita susun materi pelatihan keamanan bagi mahasiswa."
+   },
+   {
+    "id": "mira",
+    "teks": "Saya juga siapkan mockup UI untuk dashboard mahasiswa: lulus, pertimbangan, tolak."
+   },
+   {
+    "id": "bella",
+    "teks": "Kalau begitu, BEM siap koordinasi acara publikasi hasil audit dan workshop."
+   },
+   {
+    "id": "fajar",
+    "teks": "Anggaran BEM juga perlu disesuaikan. Saya akan cek laporan keuangan dan beri rekomendasi."
+   },
+   {
+    "id": "nala",
+    "teks": "Bukti keamanan vercel-labs/skills diperlukan, audit eksternal disarankan, tidak aman tanpa verifikasi."
+   },
+   {
+    "id": "dito",
+    "teks": "Anggaran audit minimal 5 juta, SOP audit lengkap, ekonomi terukur, aman jika perhitungan tepat."
+   },
+   {
+    "id": "fesa",
+    "teks": "Revisi: tambahkan bukti audit dan SOP audit, lalu lulus"
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Bukti keamanan vercel-labs/skills diperlukan, audit eksternal disarankan, tidak aman tanpa verifikasi.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "dito",
+    "teks": "Anggaran audit minimal 5 juta, SOP audit lengkap, ekonomi terukur, aman jika perhitungan tepat.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 8,
+  "waktu": "2026-12-19T11:54:25.913Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "revisi",
+  "ringkasan": "Audit keamanan belum selesai, satu pemeriksa menilai tidak aman dan tidak bermanfaat. Rektor menolak lulus, memerlukan revisi dan verifikasi lebih lanjut.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi semua, kita lanjutkan diskusi tentang AIFesta-LearnHub, portofolio, dan proyek baru. Siap?"
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, Pak. Kita mulai dengan evaluasi repo mahasiswa, ada tiga yang harus dipisah lulus, pertimbangan, tolak."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, Raka? Data keamanan, lisensi, dan backup harus terverifikasi."
+   },
+   {
+    "id": "raka",
+    "teks": "Mira, Kenzo, Dika, Bima, dan Sinta sudah siap, semua mockup, dashboard, API, dan SOP sudah lengkap."
+   },
+   {
+    "id": "sinta",
+    "teks": "Lulus untuk vercel-labs/skills, karena aman dan punya manfaat. G0DM0D3 dan MiroFish ditolak karena kurang bukti keamanan."
+   },
+   {
+    "id": "nala",
+    "teks": "Terima kasih, tapi saya tetap butuh audit keamanan sebelum disetujui."
+   },
+   {
+    "id": "raka",
+    "teks": "Oke, kita kirimkan laporan audit ke Nala. Sementara itu, update lowongan otomatis di LearnHub."
+   },
+   {
+    "id": "festi",
+    "teks": "Keren, Fesa. Saya juga akan update harga dan paket di Porto_AIFesta_Digitalhub, pastikan UI jelas."
+   },
+   {
+    "id": "dito",
+    "teks": "Angka penting. Pastikan data lowongan dan harga terverifikasi, jangan sembarangan."
+   },
+   {
+    "id": "gilang",
+    "teks": "Storytelling penting. Kita pakai narasi yang nempel supaya mahasiswa mau ikut."
+   },
+   {
+    "id": "tari",
+    "teks": "Jangan lupa support mental. Kegiatan ini berat, pastikan ada ruang berekspresi."
+   },
+   {
+    "id": "rio",
+    "teks": "Ayo gerak, jangan lupa pemanasan. Kita bisa adakan workshop kebugaran di lapangan."
+   },
+   {
+    "id": "bella",
+    "teks": "Terima kasih semua. Saya akan koordinasi aspirasi mahasiswa dan target acara ke minggu depan."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, belum aman, belum bermanfaat sampai audit keamanan diselesaikan."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, aman, bermanfaat, namun audit diperlukan untuk konfirmasi keamanan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Terlalu banyak ketidakpastian, perlu revisi sebelum ACC."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, belum aman, belum bermanfaat sampai audit keamanan diselesaikan.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, aman, bermanfaat, namun audit diperlukan untuk konfirmasi keamanan.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 7,
+  "waktu": "2026-12-19T06:23:32.188Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Dr. Nala menuntut data dan uji keamanan. Bima menekankan skrip CI, lisensi MIT, dan backup. Rektor setuju lulus dengan revisi: validasi data, lisensi, backup cloud.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat datang semua, kita lanjutkan proyek AIFesta-LearnHub dan portofolio digital, tapi dulu kita cek repo mahasiswa."
+   },
+   {
+    "id": "bima",
+    "teks": "Mira, Kenzo, Dika, Bima, dan Sinta sudah siap. Repo belum masuk ke daftar, kenapa?"
+   },
+   {
+    "id": "fesa",
+    "teks": "Raka bilang repo belum disetujui. Kita perlu pisahin lulus, pertimbangan, tolak."
+   },
+   {
+    "id": "rara",
+    "teks": "Kita bikin section UI di dashboard, vibe-nya harus clean, ga ribet."
+   },
+   {
+    "id": "arya",
+    "teks": "Buat lisensi dulu, pakai MIT agar aman."
+   },
+   {
+    "id": "ghani",
+    "teks": "Kalau ada embedded di repo, cek arus listriknya."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktikan data, jangan asal-aso. Kita butuh metrics."
+   },
+   {
+    "id": "bima",
+    "teks": "GitHub Actions sudah terpasang, tapi CI gagal karena script tidak terdaftar."
+   },
+   {
+    "id": "festi",
+    "teks": "Mira, kamu siap mockup satu halaman Bitcoin? Kita pakai grafik."
+   },
+   {
+    "id": "mhs:obsidian-space",
+    "teks": "Saya bisa bikin flashcard otomatis di Obsidian, bantu review dokumen."
+   },
+   {
+    "id": "mhs:dbmate",
+    "teks": "Saya pakai dbmate buat migrasi DB, bisa bantu update database repo."
+   },
+   {
+    "id": "bella",
+    "teks": "Setelah selesai, kita ajak mahasiswa ngopi di kantin sambil bahas progress."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, tapi jangan lupa backup otomatis ke cloud."
+   },
+   {
+    "id": "dito",
+    "teks": "Kita hitung biaya backup dan CI, jangan overspend."
+   },
+   {
+    "id": "nala",
+    "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat."
+   },
+   {
+    "id": "bima",
+    "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, lulus dengan revisi kecil: validasi data, verifikasi lisensi, dan backup cloud."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "bima",
+    "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 6,
+  "waktu": "2026-12-18T21:31:59.341Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Rencana diskusi menekankan otomatisasi, verifikasi keamanan, backup, dan workshop debugging. Semua tugas terstruktur: update Actions, verifikasi keamanan, workshop, SOP, analisis data, ide kreatif. Semua sudah memenuhi standar keamanan dan manfaat.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Bro, Raka, kita udah terima laporan repo mahasiswa nih, tapi masih ada yang belum masuk daftar."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, Prof, saya cek repo, ada yang belum terdaftar karena belum final. Kita bagi ke lulus, pertimbangan, tolak."
+   },
+   {
+    "id": "fesa",
+    "teks": "Mantap, Raka. Pastikan tiap section punya dokumen verifikasi, biar jelas bagi mahasiswa."
+   },
+   {
+    "id": "nala",
+    "teks": "Bisa tolong cek keamanan repo yang masuk ke lulus? Buktinya belum lengkap."
+   },
+   {
+    "id": "dika",
+    "teks": "Gak usah khawatir, Nala. Semua repo lulus sudah ter-migrasi lewat dbmate, backup di Cloud."
+   },
+   {
+    "id": "raka",
+    "teks": "Oke, Dika. Saya update workflow GitHub Actions, otomatis check lint dan unit test."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju. Kalau ada repo tolak, beri feedback singkat, biar mahasiswa ngerti."
+   },
+   {
+    "id": "sinta",
+    "teks": "Cuan nih, kalau repo tolak kita kasih workshop debugging, biar lebih banyak partisipasi."
+   },
+   {
+    "id": "wulan",
+    "teks": "Udah saya jadwalkan SOP workshop, jadi semua mahasiswa baru punya panduan."
+   },
+   {
+    "id": "dito",
+    "teks": "Coba dihitung dulu, berapa mahasiswa yang belum terdaftar? Ini penting buat anggaran workshop."
+   },
+   {
+    "id": "reza",
+    "teks": "Intinya: 30 mahasiswa belum terdaftar, 20 lulus, 10 tolak. Kita target 90% terdaftar."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, mahasiswa, siapin ide-ide kreatif buat workshop, biar lebih engaging."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya, kalau ada bug di repo lulus, kita harus rapat review ASAP."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, Nala. Kita atur meeting harian lewat Slack, supaya semua update."
+   },
+   {
+    "id": "fesa",
+    "teks": "Ngopi bareng di kantin, diskusi santai. Kalo ada yang mau share, yaudah."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya, semua repo lulus diuji keamanan, lint, unit test, dan backup. Tidak ada data sensitif tanpa izin, semua compliance terjaga."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, semua repo terotomasi lewat GitHub Actions, lint, unit test, dan backup dbmate. Proses transparan, aman, dan mendukung produktivitas mahasiswa."
+   },
+   {
+    "id": "fesa",
+    "teks": "Semua terverifikasi aman dan bermanfaat. Lulus!"
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya, semua repo lulus diuji keamanan, lint, unit test, dan backup. Tidak ada data sensitif tanpa izin, semua compliance terjaga.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, semua repo terotomasi lewat GitHub Actions, lint, unit test, dan backup dbmate. Proses transparan, aman, dan mendukung produktivitas mahasiswa.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 5,
+  "waktu": "2026-12-18T21:29:30.272Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "revisi",
+  "ringkasan": "Dr. Nala menolak keamanan karena kurang bukti, Mira setuju secara estetika dengan catatan revisi. Rektor memutuskan revisi sebelum ACC.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Wah, masih ada yang belum masuk repo mahasiswa, Raka, apa alasan?"
+   },
+   {
+    "id": "fesa",
+    "teks": "Makasih, Raka. Jadi, kita harus revisi repo dan pisahkan lulus, pertimbangan, tolak."
+   },
+   {
+    "id": "mira",
+    "teks": "Oke, saya akan update mockup UI, bikin section lulus, pertimbangan, tolak sesuai instruksi."
+   },
+   {
+    "id": "kenzo",
+    "teks": "Gak masalah, saya bantu update frontend, pastikan loading cepat dan responsif."
+   },
+   {
+    "id": "bima",
+    "teks": "Pastikan juga ada log keamanan di tiap endpoint, jangan biar skrip aneh-aneh masuk."
+   },
+   {
+    "id": "nala",
+    "teks": "Tapi, bukti verifikasi mahasiswa harus diuji dulu, pakai unit test, ga bisa langsung deploy."
+   },
+   {
+    "id": "festi",
+    "teks": "Kalau udah, kita bisa push ke LearnHub, biar mahasiswa bisa cek progresnya."
+   },
+   {
+    "id": "rara",
+    "teks": "Visualnya tetap konsisten, vibes harus tetap upbeat, biar mahasiswa betah."
+   },
+   {
+    "id": "laras",
+    "teks": "Terjemahan repo harus akurat, jangan sampai ada kata yang salah di dokumentasi."
+   },
+   {
+    "id": "gilang",
+    "teks": "Kampanye update ini perlu narasi yang kuat, cerita tentang manfaat verifikasi."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, mahasiswa baru juga harus diberi briefing, jadi mereka paham sistem."
+   },
+   {
+    "id": "fajar",
+    "teks": "Pastikan anggaran update ini tercatat, dan lapor ke BEM setelah selesai."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setelah selesai, kita demo di rektorat, biar semua pihak puas dan aman."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Unit test lengkap? Tanpa validasi, rencana tidak aman."
+   },
+   {
+    "id": "mira",
+    "teks": "Mockup rapi, user‑centric, tapi belum ada test usability. Aman tapi perlu revisi kecil."
+   },
+   {
+    "id": "fesa",
+    "teks": "Revisi: validasi unit test dan usability, lalu ACC."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Unit test lengkap? Tanpa validasi, rencana tidak aman.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "mira",
+    "teks": "Mockup rapi, user‑centric, tapi belum ada test usability. Aman tapi perlu revisi kecil.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 4,
+  "waktu": "2026-12-18T10:37:32.918Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Rencana verifikasi UI, keamanan, dan KPI disusun dengan CI/CD otomatis, audit SOP, dan bukti log. Semua pihak terlibat memastikan keamanan, lisensi, dan dampak ekonomi positif. Tindak lanjut meliputi audit akhir dan demo.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat, semua lulus! Sekarang waktunya verifikasi final. Kita harus cek UI/UX, keamanan, dan KPI secara teliti."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, Rektor. Repo sudah diatur, GitHub Actions otomatis cek build tiap push. Gak ada kerja manual lagi."
+   },
+   {
+    "id": "dito",
+    "teks": "Coba dihitung dulu, Rektor. KPI yang ditetapkan harus berdampak ekonomi positif. Kita perlu data konkret."
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak sih, kalau desain UI yang baik meningkatkan retention mahasiswa 30%? Kita bisa pakai statistik ini."
+   },
+   {
+    "id": "hendra",
+    "teks": "Dicek ulang ya, Rektor. Anggaran untuk keamanan harus terverifikasi, jangan ada kekurangan."
+   },
+   {
+    "id": "wulan",
+    "teks": "Udah aku jadwalin audit keamanan dan audit KPI. Semua diatur lewat SOP digital."
+   },
+   {
+    "id": "arya",
+    "teks": "Bentang, lisensinya apa? Pastikan semua software open source atau licensinya jelas."
+   },
+   {
+    "id": "risti",
+    "teks": "Kita susun bertahap. Pertama verifikasi UI, kemudian keamanan, lalu KPI. Setiap tahap punya flashcard di Obsidian."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Saya minta log audit, bukti compliance, dan demo UI untuk diuji coba."
+   },
+   {
+    "id": "tari",
+    "teks": "Ada tekanan deadline, tapi jangan lupa jaga burnout. Kita atur sesi ngopi rutin."
+   },
+   {
+    "id": "rio",
+    "teks": "Ayo gerak, Rektor! Sesi latihan singkat di lapangan supaya energi tetap tinggi."
+   },
+   {
+    "id": "dewi",
+    "teks": "Kita bisa adakan turnamen antar fakultas setelah audit selesai. Kompetisi sehat bikin semangat."
+   },
+   {
+    "id": "bella",
+    "teks": "Aspirasi mahasiswa terpenuhi kalau proses lancar. Kita pastikan semua stakeholders terlibat."
+   },
+   {
+    "id": "fesa",
+    "teks": "Baik, mari kita rencanakan verifikasi final, audit, dan implementasi. Setiap departemen punya peran jelas."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Uji coba log audit, demo UI, dan KPI harus terukur. Aman jika data lengkap dan tidak melanggar privasi."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, repo CI/CD terintegrasi, otomatis cek build. Aman karena tidak manual, bermanfaat untuk efisiensi pengembangan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Lulus, namun perlu verifikasi data dan audit keamanan sebelum implementasi akhir."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Uji coba log audit, demo UI, dan KPI harus terukur. Aman jika data lengkap dan tidak melanggar privasi.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, repo CI/CD terintegrasi, otomatis cek build. Aman karena tidak manual, bermanfaat untuk efisiensi pengembangan.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 3,
+  "waktu": "2026-12-18T03:44:34.240Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Rencana digital kampus meliputi UI/UX, keamanan, KPI, tagline multibahasa, kampanye, ergonomi, gizi, dan acara mahasiswa. Semua pemeriksa menilai aman dan bermanfaat, sehingga Rektor memutuskan lulus. Tindak lanjut melibatkan verifikasi final, audit, dan implementasi.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Kita lanjutkan rencana ini, tapi pastikan semua dokumen final udah terverifikasi dan audit keamanan selesai."
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak sih, kalau UI/UX ini bakal memicu engagement 30%? Aku siap share studi kasus."
+   },
+   {
+    "id": "sinta",
+    "teks": "Cuan? Harga jasa desain UI/UX minimal Rp500k per proyek. Kita target 10 klien bulan depan."
+   },
+   {
+    "id": "reza",
+    "teks": "Intinya, kita pakai kanvas bisnis, KPI: user aktif 5k, churn <2%. Kapan rollout?"
+   },
+   {
+    "id": "laras",
+    "teks": "Aku pastiin tagline “DigitalCampus” terjemahkan ke semua bahasa, termasuk Jawa dan English."
+   },
+   {
+    "id": "gilang",
+    "teks": "Ceritanya, kampus ini jadi platform belajar, jadi pesan “Explore, Learn, Grow” harus nempel di semua materi."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya, audit keamanan sudah lengkap? Kalau belum, kita lakukan penetration test."
+   },
+   {
+    "id": "anindya",
+    "teks": "Desain gedung kampus juga harus memperhatikan cahaya alami, supaya user nyaman di ruang belajar."
+   },
+   {
+    "id": "maya",
+    "teks": "Jangan lupa ergonomi: kursi ergonomis, minum air 2L sehari. Kesehatan penting!"
+   },
+   {
+    "id": "bagas",
+    "teks": "Kantin harus menyediakan menu sehat, gizi seimbang, dan gigi tetap kuat. Humor: gigi tetap, gizi tetap!"
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, mahasiswa, kasih aspirasi! Kita atur acara “Campus Tech Talk” di lapangan, plus ngopi santai."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, kalau semua rencana terverifikasi, kita finalisasi dan mulai implementasi."
+   },
+   {
+    "id": "bella",
+    "teks": "Jangan lupa, after meeting kita ke kantin buat ngopi, siapa tahu ide baru muncul!"
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya sudah ada rencana penetration test, jadi aman dan bermanfaat."
+   },
+   {
+    "id": "bella",
+    "teks": "Aspirasi mahasiswa terpenuhi, acara dan kampanye bermanfaat bagi kampus."
+   },
+   {
+    "id": "fesa",
+    "teks": "Semua rencana tervalidasi, aman, dan bermanfaat. ACC disetujui."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya sudah ada rencana penetration test, jadi aman dan bermanfaat.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "bella",
+    "teks": "Aspirasi mahasiswa terpenuhi, acara dan kampanye bermanfaat bagi kampus.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 2,
+  "waktu": "2026-12-18T03:19:38.586Z",
+  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Diskusi mengarah pada persiapan dokumen final, pipeline CI/CD, desain UI/UX, biaya hosting, modul belajar, audit keamanan, dan logo. Semua rencana terverifikasi aman dan bermanfaat. Rektor menyetujui lulus tanpa revisi.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Yuk, kita lanjutkan rencana layanan digital. Semua siap? Saya butuh bukti tiap fitur sebelum ACC."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, sudah ada draft repo, saya atur workflow otomatis. Gak mau kerja manual lagi."
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak sih, kalau visual UX bisa boost engagement? Kita tambahin desain interaktif."
+   },
+   {
+    "id": "arya",
+    "teks": "Bentar, lisensinya apa? Kita harus pastikan semua open-source terdaftar."
+   },
+   {
+    "id": "risti",
+    "teks": "Kita susun materi secara bertahap, mulai dari modul dasar, terus lanjutan."
+   },
+   {
+    "id": "bima",
+    "teks": "Gas ngoding, tapi skrip keamanan harus diuji dulu. Kita pakai CI/CD."
+   },
+   {
+    "id": "rara",
+    "teks": "Vibes-nya dapet banget kalau warna pastel digabung dengan tipografi modern."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Data A/B test? Tanpa pengujian, ide cuma sekadar teori."
+   },
+   {
+    "id": "fesa",
+    "teks": "Kita set timeline, dan tiap milestone harus punya demo. Biar semua paham."
+   },
+   {
+    "id": "raka",
+    "teks": "Repo sudah terpusat, nanti saya push update otomatis ke server."
+   },
+   {
+    "id": "festi",
+    "teks": "Kalau ada modul gratis, siapa yang mau ngasih konten? Kita gali talenta internal."
+   },
+   {
+    "id": "arya",
+    "teks": "Coba dihitung dulu biaya hosting, kalau terlalu tinggi, kita cari sponsor."
+   },
+   {
+    "id": "rara",
+    "teks": "Desain logo baru? Kita buat moodboard di Canva, biar semua setuju."
+   },
+   {
+    "id": "bima",
+    "teks": "Security patch update setiap minggu, dan audit log otomatis."
+   },
+   {
+    "id": "risti",
+    "teks": "Materi harus di-review tiap semester, biar relevan dengan kurikulum."
+   },
+   {
+    "id": "fesa",
+    "teks": "Ok, setuju. Kita rapat lanjutan minggu depan, sampai selesai!"
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Data A/B test? Tanpa pengujian, ide cuma sekadar teori."
+   },
+   {
+    "id": "raka",
+    "teks": "Repo sudah terpusat, nanti saya push update otomatis ke server."
+   },
+   {
+    "id": "fesa",
+    "teks": "Semua rencana sudah tervalidasi dan aman. Lulus tanpa revisi."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Data A/B test? Tanpa pengujian, ide cuma sekadar teori.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "raka",
+    "teks": "Repo sudah terpusat, nanti saya push update otomatis ke server.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
+  "siklus": 1,
+  "waktu": "2026-12-17T13:01:49.616Z",
+  "tema": "Pengembangan Layanan Digital Kampus",
+  "putusan": "lulus",
+  "ringkasan": "Ruang lingkup rencana layanan digital kampus dibahas, ide modul gratis, strategi ekonomi, kritik teknis, dan keputusan final disetujui. Fokus pada akses, biaya, dan kualitas. Pihak terkait siap eksekusi.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi semua, mari kita bahas rencana layanan digital untuk meningkatkan akses mahasiswa ke materi kuliah."
+   },
+   {
+    "id": "sinta",
+    "teks": "Gimana kalau kita tambahkan modul belajar daring gratis? Harga pas untuk mahasiswa, peluang besar bagi kampus."
+   },
+   {
+    "id": "dito",
+    "teks": "Strategi ekonominya masuk akal. Dengan modal minimal, kita bisa menambah pendapatan lewat langganan premium."
+   },
+   {
+    "id": "nala",
+    "teks": "Coba cek data pasar. Pastikan platform user-friendly dan aman, nanti kalau kurang robust, saya beri masukan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setelah masukan, saya putuskan melanjutkan proyek ini. Tim siap eksekusi. Terima kasih semua!"
+   }
+  ],
+  "pemeriksaan": []
+ }
+]

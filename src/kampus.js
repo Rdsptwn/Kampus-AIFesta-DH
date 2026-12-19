@@ -222,13 +222,16 @@ function lapisTanah() {
   pakai(cv.getContext('2d')); tanahCache = c; tanahRot = V.rot;
 }
 const layarAktor = a => P(a.px + .5 + (a.duduk || a.dalam ? 0 : a.jit?.[0] || 0), a.py + .5 + (a.duduk ? 0 : a.jit?.[1] || 0));
-function balonTeks(sx, sy, teks, y0) {
+function balonTeks(sx, sy, teks, y0, ke) {
   g.font = '500 8px Inter, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
   const baris = ['']; for (const k of teks.split(' ')) { const c = (baris.at(-1) + ' ' + k).trim(); if (g.measureText(c).width > 150 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = c; }
-  const w = Math.max(...baris.map(b => g.measureText(b).width)) + 14, h = baris.length * 10 + 9, x = sx - w / 2, y = sy - y0 - h;
+  const kep = ke ? 11 : 0, lebarTeks = Math.max(...baris.map(b => g.measureText(b).width));
+  if (ke) { g.font = '700 7px Inter, system-ui, sans-serif'; } const lebarKep = ke ? g.measureText(ke).width : 0; g.font = '500 8px Inter, system-ui, sans-serif';
+  const w = Math.max(lebarTeks, lebarKep) + 14, h = baris.length * 10 + 9 + kep, x = sx - w / 2, y = sy - y0 - h;
   g.fillStyle = '#fffaf0'; g.strokeStyle = '#e9c46a'; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y, w, h, 6); g.fill(); g.stroke();
   poli('#fffaf0', [sx - 3, y + h - .5], [sx + 3, y + h - .5], [sx, y + h + 4]);
-  g.fillStyle = '#151327'; baris.forEach((b, i) => g.fillText(b, x + 7, y + 9.5 + i * 10));
+  if (ke) { g.fillStyle = '#b45309'; g.font = '700 7px Inter, system-ui, sans-serif'; g.fillText(ke, x + 7, y + 8.5); g.font = '500 8px Inter, system-ui, sans-serif'; }
+  g.fillStyle = '#151327'; baris.forEach((b, i) => g.fillText(b, x + 7, y + 9.5 + kep + i * 10));
 }
 function orang(a, t) {
   const [x, y] = layarAktor(a), jalan = a.rute.length; a.sx = x; a.sy = y;
@@ -274,7 +277,8 @@ function gambar(t) {
   if (state.obrolan.length && t > pesanObrolan.sampai) {
     const i = (pesanObrolan.i + 1) % state.obrolan.length, o = state.obrolan[i], a = cariAktor(o.id);
     pesanObrolan = { i, sampai: t + Math.max(4000, o.teks.length * 75) };
-    if (a && !(a === tur?.ayu)) ucap.set(a, { teks: o.teks, sampai: pesanObrolan.sampai, rapat: true });
+    const sebelum = state.obrolan[(i + state.obrolan.length - 1) % state.obrolan.length], lawan = sebelum && sebelum.id !== o.id ? cariAktor(sebelum.id) : null;
+    if (a && !(a === tur?.ayu)) ucap.set(a, { teks: o.teks, sampai: pesanObrolan.sampai, rapat: true, ke: i > 0 && lawan && !lawan.dalam ? lawan : null });
   }
   if (t > celetukSampai) {
     celetukSampai = t + 3500 + Math.random() * 4000;
@@ -316,7 +320,9 @@ function gambar(t) {
     PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m && lihat(p.x, p.y)) plakat('PT ' + m.nama, ...P(p.x + 2, p.y + 4.2, 0), 6.5, '#ffe0a8'); });
   }
   if (cam.zoom >= 1.25) warga.forEach(a => { if (lihat(a.rumah.x, a.rumah.y)) plakat(a.nama, ...P(a.rumah.x + 2, a.rumah.y + 3.3, 0), 5.5, '#ffd6e5'); });
-  for (const [a, u] of ucap) { if (a === tamu && !u) continue; const [sx, sy] = a.dalam ? P(a.px + .5, a.py + .5, 30) : [a.sx ?? layarAktor(a)[0], a.sy ?? layarAktor(a)[1]]; if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, a.dalam ? 6 : 44); }
+  for (const [a, u] of ucap) { if (a === tamu && !u) continue; const [sx, sy] = a.dalam ? P(a.px + .5, a.py + .5, 30) : [a.sx ?? layarAktor(a)[0], a.sy ?? layarAktor(a)[1]];
+    if (u.ke && !a.dalam && !u.ke.dalam && lihat(a.px, a.py) && u.ke.sx != null) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#f7d774cc'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(u.ke.sx, u.ke.sy - 14); g.stroke(); g.setLineDash([]); g.strokeStyle = '#f7d774'; g.beginPath(); g.ellipse(u.ke.sx, u.ke.sy, 12, 6, 0, 0, 7); g.stroke(); g.restore(); }
+    if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, a.dalam ? 6 : 44, u.ke ? `${a.nama} → ${u.ke.nama}` : null); }
 
   // ruangan terbuka
   if (!$('#ruang').hidden) {
@@ -412,6 +418,7 @@ for (const b of document.querySelectorAll('[data-tutup]')) b.onclick = () => tut
 $('#tutup').onclick = () => buka(null);
 $('#lewatiTur').onclick = akhiriTur;
 $('#masukRuang').onclick = () => bukaRuang(ruangAktif);
+if ($('#pilihRapat')) $('#pilihRapat').onchange = e => { rapatDipilih = +e.target.value; tampilRapat(arsipRapat[rapatDipilih]); };
 $('#bukaRapat').onclick = () => { $('#rapat').hidden = !$('#rapat').hidden; tutupPanel('skill', 'komando', 'tamu'); };
 $('#bukaSkill').onclick = async () => {
   const panel = $('#skill'); panel.hidden = !panel.hidden; if (panel.hidden) return;
@@ -468,15 +475,29 @@ $('#masuk form').onsubmit = async e => {
 const ROOT = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';
 const BASE = ROOT + 'data/';
 async function ambil(f, teksSaja) { const r = await fetch(`${ROOT}${f.includes('/') ? '' : 'data/'}${f}?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) throw 0; return teksSaja ? r.text() : r.json(); }
+let arsipRapat = [], rapatDipilih = 0;
+function tampilRapat(r) {
+  $('#rapat h2').textContent = r.tema;
+  $('#rapat p').textContent = `${kapanStr(r.waktu)} WIB · Putusan Rektor: ${r.putusan}. ${r.ringkasan}`;
+  const nm = id => cariAktor(id)?.nama || id;
+  $('#rapat ul').replaceChildren(...r.obrolan.map(o => { const li = document.createElement('li'), n = document.createElement('b'); n.textContent = nm(o.id) + ': '; li.append(n, o.teks); return li; }),
+    ...(r.pemeriksaan || []).map(p => { const li = document.createElement('li'); li.textContent = `Pemeriksaan ${nm(p.id)}: ${p.aman ? 'aman' : 'TIDAK aman'}, ${p.bermanfaat ? 'bermanfaat' : 'kurang bermanfaat'}.`; li.className = 'periksa'; return li; }));
+}
+function isiPilihanRapat() {
+  const sel = $('#pilihRapat'); if (!sel) return;
+  const hari = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long' });
+  const jam = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  sel.replaceChildren(...arsipRapat.map((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${hari.format(new Date(r.waktu))} ${jam.format(new Date(r.waktu)).replace(':', '.')} · ${r.tema.slice(0, 50)}`; return o; }));
+  sel.value = rapatDipilih; sel.hidden = arsipRapat.length < 2;
+  $('#rapatCatatan').textContent = arsipRapat.length > 1 ? `${arsipRapat.length} rapat tersimpan (maksimal 31 hari terakhir).` : '';
+}
 async function muatState() {
   try { const s = await ambil('state.json'); if (Array.isArray(s.obrolan)) state = s; } catch { return; }
   if (!state.siklus) return;
   $('#status').textContent = `Rapat terakhir ${kapanStr(state.waktu)} WIB`;
-  $('#rapat h2').textContent = state.tema;
-  $('#rapat p').textContent = `Putusan Rektor: ${state.putusan}. ${state.ringkasan}`;
-  const nm = id => cariAktor(id)?.nama || id;
-  $('#rapat ul').replaceChildren(...state.obrolan.map(o => { const li = document.createElement('li'), n = document.createElement('b'); n.textContent = nm(o.id) + ': '; li.append(n, o.teks); return li; }),
-    ...(state.pemeriksaan || []).map(p => { const li = document.createElement('li'); li.textContent = `Pemeriksaan ${nm(p.id)}: ${p.aman ? 'aman' : 'TIDAK aman'}, ${p.bermanfaat ? 'bermanfaat' : 'kurang bermanfaat'}.`; li.className = 'periksa'; return li; }));
+  try { const a = await ambil('rapat.json'); if (Array.isArray(a) && a.length) arsipRapat = a; } catch {}
+  if (!arsipRapat.length || arsipRapat[0].siklus < state.siklus) arsipRapat = [state, ...arsipRapat.filter(r => r.siklus !== state.siklus)];
+  rapatDipilih = Math.min(rapatDipilih, arsipRapat.length - 1); isiPilihanRapat(); tampilRapat(arsipRapat[rapatDipilih]);
   $('#bukaRapat').hidden = false;
 }
 async function muatKerja() {
@@ -630,7 +651,7 @@ function mulaiNgobrol(a, b, t) {
   const dlg = buatDialog(a, b, a.duduk ? 'kopi' : (a.tuju?.main || b.tuju?.main) ? 'olahraga' : 'santai'), lama = dlg.length * 4200 + 800;
   for (const x of [a, b]) { x.ngobrol = { mitra: x === a ? b : a }; x.rute = []; x.diam = lama + 500; x.ngobrolLagi = t + lama + 30000; }
   a.belakang = b.px + b.py < a.px + a.py; b.belakang = a.px + a.py < b.px + b.py;
-  dlg.forEach((l, i) => setTimeout(() => { if (a.ngobrol && b.ngobrol) { const n = performance.now(); ucap.set(l.dari, { teks: l.teks, sampai: n + 4000 }); if (l.tawar) tawarLuar.push({ dari: l.dari, ke: l.ke, mulai: n }); } }, i * 4200));
+  dlg.forEach((l, i) => setTimeout(() => { if (a.ngobrol && b.ngobrol) { const n = performance.now(); ucap.set(l.dari, { teks: l.teks, sampai: n + 4000, ke: l.ke }); if (l.tawar) tawarLuar.push({ dari: l.dari, ke: l.ke, mulai: n }); } }, i * 4200));
   setTimeout(() => { a.ngobrol = b.ngobrol = null; for (const x of [a, b]) if (!x.duduk) x.diam = 500; }, lama);
 }
 
