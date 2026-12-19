@@ -143,3 +143,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Rapat dadakan: staf menulis topik di Ruang Komando lalu menekan "Panggil rapat dadakan". Worker menyimpan di KV (`/dadakan`), semua pengunjung membacanya tiap 20 detik. Yang dipanggil: yang disebut namanya, yang bidangnya nyambung dengan topik, Rektor selalu, atau semua jika ada kata "semua". Mereka naik mobil dari rumah dan tiba dalam sekitar 1 sampai 3 menit di Gedung Rapat Utama, rapat sampai waktu habis (default 20 menit), lalu pulang naik mobil. Tombol "Bubarkan" menghentikan lebih awal. Uji tanpa Worker: `?dadakan=topik&cepat=10`.
 - Rapat terjadwal sekarang juga memakai Gedung Rapat Utama, bukan Balai Rapat BEM.
 - Worker perlu dideploy ulang agar rute `/dadakan` aktif: workflow Deploy Worker jalan otomatis saat merge ke main.
+
+## Perumahan KPR, garasi, dan lahan parkir
+- Rumah dosen: dua deret (34 rumah), tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya. Mobil pemilik terlihat di garasi kalau sedang di rumah, dan hilang kalau sedang dipakai.
+- Mobil hanya jalan di petak beraspal (`ASPAL_CELL`, `jalurMobil` di `src/dunia.js`). Rapat dadakan: jalan ke garasi, nyetir ke lahan parkir Gedung Rapat Utama (32 petak, `SLOT_PARKIR`), jalan kaki ke gedung. Mobil tetap terparkir selama rapat, lalu pulangnya nyetir balik ke garasi.

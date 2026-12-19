@@ -86,8 +86,7 @@ function mulai(a, j) {
   if (!a.rute.length) tiba(a);
 }
 function tiba(a) {
-  if (a.mobil) { a.mobil = false; a.laju = a.lajuAsli; a.lajuAsli = undefined; }
-  if (a.dadakan?.fase === 'jalan') { a.dalam = 'dpr'; a.diam = 1e9; a.dadakan.fase = 'rapat'; return; }
+  if (a.dadakan && lanjutDadakan(a)) return;
   const tj = a.tuju;
   if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
   if (tj?.masuk && (tj.masuk === 'rumah' || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
@@ -281,7 +280,7 @@ function balonTeks(sx, sy, teks, y0, ke) {
 }
 function orang(a, t) {
   const [x, y] = layarAktor(a), jalan = a.rute.length; a.sx = x; a.sy = y;
-  if (a.mobil) { mobil(a.px - .5, a.py - .3, /^#/.test(a.baju) ? a.baju : '#2563c9', a.arahX !== false); return; }
+  if (a.mobil) { const ax = a.arahX !== false; mobil(ax ? a.px - .5 : a.px - .15, ax ? a.py - .15 : a.py - .5, /^#/.test(a.baju) ? a.baju : '#2563c9', ax); return; }
   lonjong(x, y, 9, 4, '#0005');
   if (a === pilih || a === tamu) { g.strokeStyle = a === tamu ? '#5ef0a0' : '#f7d774'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 11, 5.5, 0, 0, 7); g.stroke(); }
   g.imageSmoothingEnabled = false; g.drawImage(sprite(a, a.belakang, a.duduk ? 3 : jalan ? 1 + Math.floor(t / 170) % 2 : 0), x - 10, y - 31 + (a.duduk ? 4 : 0));
@@ -342,6 +341,7 @@ function gambarIsi(t) {
   KURSI_TERAS.forEach(k => T(k.x + .1, k.y + .1, .8, .8, () => kursiTeras(k.x, k.y)));
   const rumahTerang = new Set([...warga, ...mhs].filter(a => a.dalam === 'rumah').map(a => a.rumah));
   warga.forEach(a => T(a.rumah.x, a.rumah.y, a.rumah.w, a.rumah.h + .5, () => bangunan({ ...a.rumah, atap: a.baju }, { tembok: '#f4ead4', terang: rumahTerang.has(a.rumah) || malam })));
+  garasiGambar(T, t);
   KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); T(k.x, k.y, k.w, k.h + .5, () => bangunan({ ...k, atap: m ? m.baju : '#8a8f9c' }, { tembok: '#f6efe0', terang: !!m && (malam || rumahTerang.has(k)), mati: !m })); });
   PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m) T(p.x, p.y, p.w, p.h + .5, () => { bangunan({ ...p, atap: m.baju }, { tembok: '#dfe6ee', terang: malam }); const [lx, ly] = P(p.x + p.w / 2 + 1.2, p.y + p.h + .9, 8); lencanaLogo(g, lx, ly, 8, logoPT(m)); }); else T(p.x, p.y, p.w, p.h, () => { lantai(p.x + .2, p.y + .2, p.w - .4, p.h - .4, '#cfc6ac'); lantai(p.x + .2, p.y + .2, p.w - .4, .15, '#b5523b'); }); });
   for (const [x, y] of POHON) T(x + .1, y + .1, .8, .8, () => pohon(x, y));

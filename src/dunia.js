@@ -42,22 +42,33 @@ for (let k = 0; k < 7; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x
 for (let r = 0; r < 4; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: 3 + 6 * r, w: 4, h: 4, t: 30, idx: r * 2 + c });
 for (let k = 0; k < barisKost; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: Y_EKSTRA + 4 * k, w: 3, h: 3, t: 20, idx: KOST_DASAR + k * 2 + c });
 for (let r = 0; r < barisPT; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: Y_EKSTRA + 6 * r, w: 4, h: 4, t: 30, idx: PT_DASAR + r * 2 + c });
-for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) RUMAH.push({ x: 2 + 8 * i, y: 38 + 4 * r, w: 4, h: 3, t: 20, idx: r * 11 + i });
+// perumahan dosen ala KPR: dua deret rumah, tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya
+// deret utara menghadap jalan raya utara (y32-35), deret selatan menghadap jalan raya selatan (y50-51)
+for (let i = 0; i < 34; i++) {
+  const baris = i < 17 ? 0 : 1, k = baris ? i - 17 : i, x = 2 + 5 * k, y = baris ? 44 : 37, gx = x + 3;
+  RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris, sel: [gx, baris ? 45 : 38] });
+}
+// lahan parkir besar untuk Gedung Rapat Utama: 4 deret x 8 petak (32 mobil), lorong keluar di timur
+const LOT = { x: 22, y: 52, w: 18, h: 11 };
+const SLOT_PARKIR = Array.from({ length: 32 }, (_, k) => [LOT.x + 2 * (k % 8), [52, 54, 58, 60][k >> 3]]);
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
 const ASPAL = [[0, 32, W, 4], [0, 50, W, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
 const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6, 17, 28, 2], [6, 16, 2, 1], [32, 16, 2, 1], [6, 19, 2, 1], [32, 19, 2, 1], [17, 11, 6, 1], [17, 16, 6, 1], [17, 11, 1, 6], [22, 11, 1, 6]]
-  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [1, 45, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
+  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
     [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
 ASPAL.push([0, 63, W, 2]);
-BATU.push([30, 52, 4, 11], [PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
+BATU.push([PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
   const tinggi = H - Y_EKSTRA - 1;
   if (barisKost) ASPAL.push([10, Y_EKSTRA, 2, tinggi]), BATU.push([4, Y_EKSTRA, 2, tinggi]);
   if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi], [64, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
 }
-const dalamJalan = (x, y) => [...ASPAL, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
+// aspal yang digambar di atas trotoar: jalan masuk rumah, garasi, lorong barat, dan lahan parkir
+const ASPAL_ATAS = [[0, 36, 2, 15], [LOT.x, LOT.y, LOT.w, LOT.h]];
+for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, 36, 2, 1]);
+const dalamJalan = (x, y) => [...ASPAL, ...ASPAL_ATAS, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
 const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; };
@@ -69,7 +80,7 @@ for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
 for (let x = 4; x < W; x += 9) LAMPU.push([x, 31]);
-for (const [x, y] of [[13, 53], [31, 53], [47, 53], [64, 53], [82, 53], [93, 53]]) LAMPU.push([x, y]);
+for (const [x, y] of [[13, 53], [40, 53], [47, 53], [64, 53], [82, 53], [93, 53]]) LAMPU.push([x, y]);
 for (const [x, y] of [[67, 9], [77, 12], [91, 12], [67, 28], [78, 28], [93, 28], [67, 20]]) LAMPU.push([x, y]);
 for (const [x, y] of [[16, 12], [16, 14], [23, 12], [23, 14]]) BANGKU.push([x + OX, y + OY]);
 for (const [x, y] of [[16, 10], [17, 10], [22, 10], [23, 10], [16, 17], [17, 17], [22, 17], [23, 17]]) BUNGA.push([x + OX, y + OY]);
@@ -104,6 +115,21 @@ function jalur(a, b) { // BFS, supaya tidak menembus bangunan
   }
   return [];
 }
+// jaringan jalan khusus mobil: hanya petak beraspal
+const ASPAL_CELL = new Set();
+for (const [x, y, w, h] of [...ASPAL, ...ASPAL_ATAS]) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) ASPAL_CELL.add(i + ',' + j);
+function jalurMobil(a, b) {
+  const k = p => p[0] + ',' + p[1];
+  if (!ASPAL_CELL.has(k(b))) return [];
+  const asal = new Map([[k(a), null]]), antre = [a];
+  for (let n = 0; n < antre.length; n++) {
+    const p = antre[n];
+    if (p[0] === b[0] && p[1] === b[1]) { const hasil = []; for (let q = p; asal.get(k(q)); q = asal.get(k(q))) hasil.unshift(q); return hasil; }
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = [p[0] + dx, p[1] + dy]; if (ASPAL_CELL.has(k(q)) && !asal.has(k(q))) { asal.set(k(q), p); antre.push(q); } }
+  }
+  return [];
+}
+function aspalTerdekat(x, y) { let t = null, m = 1e9; for (const c of ASPAL_CELL) { const [i, j] = c.split(',').map(Number), d = Math.abs(i - x) + Math.abs(j - y); if (d < m) { m = d; t = [i, j]; } } return t; }
 const acak = n => Math.floor(Math.random() * n);
 function sekitar(c) { // petak bebas terdekat dari c
   for (let r = 0; r < 6; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) if (Math.max(Math.abs(dx), Math.abs(dy)) === r && bebas(c[0] + dx, c[1] + dy)) return [c[0] + dx, c[1] + dy];
@@ -125,6 +151,11 @@ function tanahStatik(ctx) {
   for (const [x, y, w, h] of ASPAL) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, 1.02, 1.02, (i + j) % 2 ? '#4b4f5e' : '#4f5362');
   for (const [x, y, w, h] of BATU) lantai(x - .08, y - .08, w + .16, h + .16, '#8f8570');
   for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, .96, .96, (i + j) % 2 ? '#ded3bb' : '#d2c5a8');
+  for (const [x, y, w, h] of ASPAL_ATAS) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, 1.02, 1.02, (i + j) % 2 ? '#4b4f5e' : '#4f5362');
+  for (const y of [52, 54, 58, 60]) for (let c = 0; c <= 8; c++) lantai(LOT.x + 2 * c - .05, y + .05, .1, 1.9, '#e8e8f0');
+  for (const y of [52, 56, 58, 62]) lantai(LOT.x, y - .02, 16, .06, '#f4d06f');
+  for (let y = LOT.y; y < LOT.y + LOT.h; y += 2) lantai(38.95, y + .2, .1, 1, '#f4d06f');
+  for (const r of RUMAH) lantai(r.gx + .9, r.baris ? r.gy : r.gy + 2.5, .2, .5, '#00000033');
   for (let x = 0; x < W; x += 2) lantai(x + .3, 33.95, 1, .1, '#f4d06f');
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
   for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f');
