@@ -257,7 +257,8 @@ function suasana(t, j, malam) {
 
 const MOBIL_TAMU = ['#7c3aed', '#0891b2', '#ea580c', '#65a30d', '#db2777', '#475569'];
 let lalu = 0, pesanObrolan = { i: -1, sampai: 0 }, celetukSampai = 0;
-function gambar(t) {
+function gambar(t) { try { gambarIsi(t); } catch (e) { console.error('Gagal menggambar satu frame:', e); requestAnimationFrame(gambar); } }
+function gambarIsi(t) {
   const dt = Math.min(t - lalu, 50); lalu = t;
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
@@ -480,7 +481,7 @@ function tampilRapat(r) {
   $('#rapat h2').textContent = r.tema;
   $('#rapat p').textContent = `${kapanStr(r.waktu)} WIB · Putusan Rektor: ${r.putusan}. ${r.ringkasan}`;
   const nm = id => cariAktor(id)?.nama || id;
-  $('#rapat ul').replaceChildren(...r.obrolan.map(o => { const li = document.createElement('li'), n = document.createElement('b'); n.textContent = nm(o.id) + ': '; li.append(n, o.teks); return li; }),
+  $('#rapat ul').replaceChildren(...r.obrolan.map((o, i) => { const li = document.createElement('li'), n = document.createElement('b'), pb = r.obrolan[i - 1]; n.textContent = `${nm(o.id)} → ${i === 0 ? 'semua peserta' : pb.id === o.id ? 'melanjutkan' : nm(pb.id)}: `; li.append(n, o.teks); return li; }),
     ...(r.pemeriksaan || []).map(p => { const li = document.createElement('li'); li.textContent = `Pemeriksaan ${nm(p.id)}: ${p.aman ? 'aman' : 'TIDAK aman'}, ${p.bermanfaat ? 'bermanfaat' : 'kurang bermanfaat'}.`; li.className = 'periksa'; return li; }));
 }
 function isiPilihanRapat() {
