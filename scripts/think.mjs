@@ -4,6 +4,9 @@ import { cekState, teks, baca, simpan, tidur, TEMPAT, PUTUSAN } from './aturan.m
 import { tanya, persona, adaKunci } from './groq.mjs';
 process.env.KUOTA_KATEGORI = 'rapat';
 
+// Hari Minggu kampus libur: rapat terjadwal dilewati (rapat dadakan dipanggil staf lewat Worker, bukan lewat sini).
+const hariWIB = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short' }).format(new Date());
+if (hariWIB === 'Sun' && process.env.GITHUB_EVENT_NAME === 'schedule') { console.log('Hari Minggu, kampus libur. Rapat terjadwal dilewati.'); process.exit(0); }
 if (!adaKunci()) { console.log('GROQ_API_KEY belum dipasang, siklus dilewati.'); process.exit(0); }
 const { GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
 
