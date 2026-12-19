@@ -132,3 +132,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - **Logo gedung PT**: skill mahasiswa yang punya halaman web dicarikan logonya (disimpan di `data/logo-skill.json`, maksimal 8 pencarian baru per siklus), tampil sebagai lencana di depan gedung PT dan di kartu profil mahasiswa. Kalau tidak ada logo, lencana menampilkan huruf awal.
 - **Identitas kampus**: setiap gedung berbendera logo kampus di atapnya, dan lambang yang sama ada di dinding dalam tiap ruang (pabrik memakai logo proyeknya sendiri).
 - **Peta melebar otomatis**: kapasitas dasar 14 kost dan 8 PT. Saat mahasiswa lulus atau PT melebihi itu, peta bertambah ke selatan dengan jalan baru, "Perumahan Mahasiswa II" dan "Kawasan PT II" (satu baris lahan per dua penghuni baru, plus satu baris cadangan; batas 30 baris kost dan 10 baris PT). `index.html` membaca `data/skills.json` dulu, mengisi `window.KAPASITAS`, baru memuat berkas peta berurutan. Jumlah pabrik tetap tiga, sesuai pemilik platform.
+
+## Taman perumahan & Gedung Rapat Utama
+- `src/taman.js`: taman hijau (kolam ikan, air mancur, taman bermain, taman burung, jalur jogging), NPC anak/jogger/petugas, burung terbang, ikan koi. Semua dibuat di browser, tanpa data/aksi tambahan.
+- Gedung Rapat Utama (`GEDUNG.dpr`, ruang dalam `RUANG.dpr`) dengan petugas/pengurus di plaza depan.
+- Lahan kosong kost/PT selalu tampil (minimal 4 baris kost, 3 baris PT) dan melebar otomatis.

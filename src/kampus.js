@@ -257,6 +257,7 @@ function lambangKampus(c, sx, sy, r) {
   c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, sx - r, sy - r, r * 2, r * 2); c.restore();
 }
 function benderaKampus(b) {
+  if (b.dpr) return;
   const besar = b.t > 24, cx = b.x + b.w / 2, cy = b.y + b.h / 2, z0 = b.t + (besar ? 14 : 8), tinggi = besar ? 26 : 20;
   balok(cx - .08, cy - .08, .16, .16, z0, z0 + tinggi, '#3d3d46');
   const [sx, sy] = P(cx, cy, z0 + tinggi + 10); g.fillStyle = '#e9c46a'; g.fillRect(sx - 15, sy + 12, 30, 3); lambangKampus(g, sx, sy, 15);
@@ -302,6 +303,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
+  tamanUpdate(dt, t, j);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -328,7 +330,7 @@ function gambarIsi(t) {
   for (const [a, u] of ucap) if (u.sampai < t) ucap.delete(a);
 
   const benda = [], T = (x, y, w, h, fn) => { if (lihat(x, y, w, h)) benda.push({ wx: x, wy: y, ww: w, wh: h, gambar: fn }); };
-  for (const b of Object.values(GEDUNG)) T(b.x - .2, b.y - .2, b.w + .4, b.h + .8, () => b.pabrik ? pabrik(b, { terang: malam }) : bangunan(b, { terang: malam }));
+  for (const b of Object.values(GEDUNG)) T(b.x - .2, b.y - .2, b.w + .4, b.h + .8, () => b.pabrik ? pabrik(b, { terang: malam }) : b.dpr ? gedungRapat(b, { terang: malam }) : bangunan(b, { terang: malam }));
   MEJA_TERAS.forEach(([x, y], i) => T(x, y, 1, 1, () => mejaTeras(x, y, i)));
   KURSI_TERAS.forEach(k => T(k.x + .1, k.y + .1, .8, .8, () => kursiTeras(k.x, k.y)));
   const rumahTerang = new Set([...warga, ...mhs].filter(a => a.dalam === 'rumah').map(a => a.rumah));
@@ -339,12 +341,14 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
+  tamanGambar(T, t, malam, j);
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
   if (parkir) { const arahX = parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'; T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.staf ? '#111827' : '#e11d48', arahX)); }
   for (const a of semua()) if (!a.dalam) T(a.px + .3, a.py + .3, .4, .4, () => orang(a, t));
   urutkan(benda).forEach(b => b.gambar());
+  burungLangit(t, j);
   for (let i = tawarLuar.length - 1; i >= 0; i--) { const q = tawarLuar[i], f = (t - q.mulai) / 3000; if (f > 1) { tawarLuar.splice(i, 1); continue; } const [x1, y1] = layarAktor(q.dari), [x2, y2] = layarAktor(q.ke), e = Math.min(1, f * 1.7); g.fillStyle = '#f4f1de'; g.fillRect(x1 + (x2 - x1) * e - 2, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(x1 + (x2 - x1) * e - 1.5, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 3, 1); }
   suasana(t, j, malam);
 
@@ -790,7 +794,7 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank(), muatLogoSkill()]); requestAnimationFrame(gambar);
+  mulaiTaman(); aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank(), muatLogoSkill()]); requestAnimationFrame(gambar);
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);
   setInterval(() => { if (tokenSimpan()) muatPerintah(); }, 45000);
 });

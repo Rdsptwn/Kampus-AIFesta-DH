@@ -7,6 +7,7 @@ const RUANG = {
   rnd: { judul: 'Lab RnD', dinding: '#cfe8df', ubin: ['#c9d3d6', '#d5dee1'], karpet: '#4f7d6d', isi: ['lab:1,3', 'lab:6,3', 'lab:3,6', 'server:0,0', 'server:2,0', 'papan:5,0', 'tanaman:9,0', 'mesinKopi:9,6'] },
   teknik: { judul: 'Studio Teknik & Arsitektur', dinding: '#e3dccb', ubin: ['#9aa0a6', '#a6acb2'], karpet: '#a0522d', isi: ['meja:1,2', 'meja:4,2', 'kanvas:0,5', 'kanvas:2,5', 'papan:4,0', 'rak:0,0', 'rapat:6,5', 'tanaman:9,0', 'server:9,2'] },
   klinik: { judul: 'Klinik Kampus', dinding: '#dff1ee', ubin: ['#e8efef', '#dce6e6'], karpet: '#2a9d8f', isi: ['kasur:0,2', 'kasur:3,2', 'meja:6,3', 'rak:0,0', 'tanaman:9,0', 'sofa:6,6', 'mesinKopi:9,5'] },
+  dpr: { judul: 'Gedung Rapat Utama', dinding: '#efe6d2', ubin: ['#8b7355', '#96795a'], karpet: '#7a1f2b', isi: ['rapatBesar:2,2', 'rapatBesar:2,5', 'papan:3,0', 'rak:0,0', 'tanaman:9,0', 'tanaman:9,7', 'sofa:0,6'] },
   bem: { judul: 'Balai Rapat BEM', dinding: '#f2d6d6', ubin: ['#a2744f', '#ad7e57'], karpet: '#d1495b', isi: ['rapatBesar:2,3', 'papan:3,0', 'rak:0,0', 'sofa:0,6', 'tanaman:9,0', 'mesinKopi:8,1', 'sofa:7,6'] },
   gym: { judul: 'Gym & Sport', dinding: '#e8d5c9', ubin: ['#4a4f5c', '#555b69'], karpet: '#e4572e', isi: ['beban:0,0', 'beban:3,0', 'treadmill:6,1', 'treadmill:8,1', 'tanaman:9,6', 'sofa:0,6', 'mesinKopi:5,6'] },
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },

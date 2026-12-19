@@ -2,9 +2,10 @@
 // Peta melebar ke selatan sendiri: kalau mahasiswa lulus atau PT melebihi kapasitas dasar (14 kost, 8 PT), baris lahan baru dibangun
 // (index.html membaca data skill dulu dan mengisi window.KAPASITAS sebelum berkas ini dimuat).
 const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
-const barisKost = Math.min(30, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0), barisPT = Math.min(10, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0);
+// lahan kosong langsung tampil: minimal 4 baris kost dan 3 baris PT tambahan sudah disiapkan, lalu bertambah sesuai kebutuhan
+const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(10, Math.max(3, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0));
 const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
-const W = 96, H = 64 + (EKSTRA ? Y_EKSTRA - 64 + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96;
+const H_DASAR = 114, W = 96, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -20,6 +21,8 @@ const GEDUNG = {
   bem: { x: 68, y: 14, w: 9, h: 6, nama: 'BALAI RAPAT BEM', t: 36, atap: '#d1495b' },
   gym: { x: 68, y: 23, w: 9, h: 5, nama: 'GYM & SPORT', t: 30, atap: '#e4572e' },
   // kawasan industri: pabrik platform milik dosen
+  // gedung rapat utama (mirip gedung dewan) di selatan, dengan halaman depan untuk petugas dan pengurus
+  dpr: { x: 18, y: 67, w: 32, h: 11, nama: 'GEDUNG RAPAT UTAMA', t: 50, atap: '#8a7a4a', tembok: '#efe6d2', dpr: true },
   pabrikea: { x: 6, y: 54, w: 16, h: 8, nama: 'PABRIK EA PRO INVESTING', t: 34, atap: '#4b5563', pabrik: true, tembok: '#c8d6cf' },
   pabriklearn: { x: 40, y: 54, w: 16, h: 8, nama: 'PABRIK LEARNHUB', t: 34, atap: '#475569', pabrik: true, tembok: '#c9d5e6' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
@@ -28,6 +31,9 @@ const GEDUNG = {
 const MEJA_TERAS = [[16, 8], [21, 8], [25, 4], [25, 6]];
 const KURSI_TERAS = MEJA_TERAS.flatMap(([x, y], i) => [[x - 1, y], [x + 1, y]].map(([cx, cy], k) => ({ x: cx, y: cy, meja: [x, y], k, idx: i * 2 + k })));
 const LAP = { x: 80, y: 14, w: 14, h: 13 };
+// taman perumahan hijau: jalur lari, kolam ikan, air mancur, taman bermain, dan taman burung
+const TH = { x: 14, y: 87, w: 36, h: 25 }, KOLAM = { x: 17, y: 91, w: 11, h: 7 }, AIR2 = { x: 31, y: 94, w: 4, h: 4 }, MAIN = { x: 37, y: 91, w: 10, h: 8 }, BURUNG = { x: 17, y: 101, w: 10, h: 8 };
+const PLAZA = { x: 14, y: 78, w: 40, h: 6 };
 const PARKIR_STAF = { x: 41, y: 3, w: 10, h: 6 }, SLOT_STAF = [3.5, 4.9, 6.3, 7.7];
 const TAMAN = kt(14, 9, 12, 10), AIR = kt(18, 12, 4, 4), PARKIR = kt(14, 21, 12, 5);
 const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
@@ -44,8 +50,10 @@ const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6,
   .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [1, 45, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
     [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
+ASPAL.push([0, 63, W, 2]);
+BATU.push([30, 52, 4, 11], [PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
-  ASPAL.push([0, 63, W, 2]); const tinggi = H - Y_EKSTRA - 1;
+  const tinggi = H - Y_EKSTRA - 1;
   if (barisKost) ASPAL.push([10, Y_EKSTRA, 2, tinggi]), BATU.push([4, Y_EKSTRA, 2, tinggi]);
   if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi], [64, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
 }
@@ -56,7 +64,7 @@ const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, TH, 1) || dlm(x, y, PLAZA, 1) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
@@ -66,12 +74,20 @@ for (const [x, y] of [[67, 9], [77, 12], [91, 12], [67, 28], [78, 28], [93, 28],
 for (const [x, y] of [[16, 12], [16, 14], [23, 12], [23, 14]]) BANGKU.push([x + OX, y + OY]);
 for (const [x, y] of [[16, 10], [17, 10], [22, 10], [23, 10], [16, 17], [17, 17], [22, 17], [23, 17]]) BUNGA.push([x + OX, y + OY]);
 for (const k of KOST) BUNGA.push([k.x, k.y + 3]);
+// pohon, lampu, dan bangku di taman hijau serta halaman gedung rapat
+for (const [x, y] of [[18, 89], [20, 89], [24, 89], [26, 89], [33, 90], [35, 90], [32, 100], [34, 100], [37, 101], [40, 101], [43, 101], [46, 101], [37, 104], [40, 106], [44, 105], [46, 107], [30, 103], [32, 106], [28, 107], [34, 108], [45, 90], [38, 90], [18, 100], [27, 100]]) POHON.push([x, y]);
+for (const [x, y] of [[16, 80], [52, 80], [24, 82], [44, 82], [29, 79], [33, 79]]) POHON.push([x, y]);
+for (const [x, y] of [[16, 87], [48, 87], [16, 110], [48, 110], [29, 99], [31, 99], [36, 99]]) LAMPU.push([x, y]);
+for (const [x, y] of [[28, 92], [28, 95], [36, 92], [36, 96], [31, 100], [34, 100]]) BANGKU.push([x, y]);
+for (const [x, y] of [[20, 99], [24, 99], [38, 99], [44, 99], [18, 108], [25, 108]]) BUNGA.push([x, y]);
 
 const padat = new Set();
 const isi = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) padat.add(i + ',' + j); };
 semuaBangunan().forEach(b => isi(b.x, b.y, b.w, b.h));
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
+isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
+for (const [px, py] of [[38, 92], [42, 94], [39, 96], [44, 97]]) isi(px, py, 2, 2);
 MEJA_TERAS.forEach(([x, y]) => isi(x, y, 1, 1));
 const bebas = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !padat.has(x + ',' + y);
 
@@ -111,13 +127,21 @@ function tanahStatik(ctx) {
   for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, .96, .96, (i + j) % 2 ? '#ded3bb' : '#d2c5a8');
   for (let x = 0; x < W; x += 2) lantai(x + .3, 33.95, 1, .1, '#f4d06f');
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
-  if (EKSTRA) { for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f'); for (let y = Y_EKSTRA; y < H - 2; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
+  for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f');
+  if (EKSTRA) { for (let y = Y_EKSTRA; y < H - 2; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
   for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
   lapangan();
   lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, PARKIR_STAF.h, '#3a3f4d'); lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, .15, '#e9c46a');
   for (const y of SLOT_STAF) lantai(PARKIR_STAF.x + 2.6, y - .15, 6.8, .08, '#e8e8f0');
   lantai(PARKIR.x, PARKIR.y, PARKIR.w, PARKIR.h, '#4b4f5e');
   for (const x of [...SLOT, SLOT[4] + 2]) lantai(x - .05, PARKIR.y + .2, .1, 3, '#e8e8f0');
+  // taman hijau: rumput lebih segar, tepi kolam, bak pasir, lantai karet, dan kandang burung
+  lantai(TH.x, TH.y, TH.w, TH.h, '#5fb857'); for (let i = 0; i < TH.w; i++) for (let j = 0; j < TH.h; j++) if (hash(i * 31 + j * 17 + 5) % 5 === 0) lantai(TH.x + i, TH.y + j, 1, 1, '#6fc664');
+  for (const [x, y, w, h] of BATU) if (x >= 14 && y >= 87) { lantai(x - .08, y - .08, w + .16, h + .16, '#a89d86'); for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, .96, .96, (i + j) % 2 ? '#e8d7b8' : '#dfcca6'); }
+  lantai(KOLAM.x - .4, KOLAM.y - .4, KOLAM.w + .8, KOLAM.h + .8, '#a39a88'); lantai(KOLAM.x - .15, KOLAM.y - .15, KOLAM.w + .3, KOLAM.h + .3, '#d8cfb9'); lantai(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h, '#2c86c4'); lantai(KOLAM.x + .4, KOLAM.y + .4, KOLAM.w - .8, KOLAM.h - .8, '#3fa0dc');
+  lantai(AIR2.x - .8, AIR2.y - .8, AIR2.w + 1.6, AIR2.h + 1.6, '#e2d8c1');
+  lantai(MAIN.x - .3, MAIN.y - .3, MAIN.w + .6, MAIN.h + .6, '#7a6f5c'); lantai(MAIN.x, MAIN.y, MAIN.w, MAIN.h, '#c9564b'); lantai(MAIN.x + .5, MAIN.y + .5, MAIN.w - 1, MAIN.h - 1, '#e0a25a'); lantai(MAIN.x + 1, MAIN.y + 1, 3.6, 2.6, '#f1d9a0');
+  lantai(BURUNG.x - .4, BURUNG.y - .4, BURUNG.w + .8, BURUNG.h + .8, '#9a8f78'); lantai(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h, '#4aa14a');
   for (const [x, y] of BUNGA) for (let i = 0; i < 4; i++) { const [a, b] = P(x + .2 + i % 2 * .5, y + .2 + (i >> 1) * .5, 3); lonjong(a, b, 2, 2, ['#ff8fab', '#ffd60a', '#fff', '#c77dff'][(x + i) % 4]); }
 }
 
@@ -179,7 +203,7 @@ function bangunan(b, o = {}) {
       balok(px - 1.3, y + h - .1, 2.6, .5, t - 4, t, '#fffaf0');
     } else { panel('S', x, y, w, h, w / 2 - .45, w / 2 + .45, 3, 14, '#6b4226'); balok(px - .7, y + h, 1.4, .35, 0, 2, '#d9cfb8'); }
   }
-  atap(x, y, w, h, t, besar ? 24 : 10, b.atap || o.atap || '#b5523b', besar ? .4 : .3);
+  if (!o.tanpaAtap) atap(x, y, w, h, t, besar ? 24 : 10, b.atap || o.atap || '#b5523b', besar ? .4 : .3);
   if (b.menara) {
     const mx = x + w / 2 - 1, my = y + h / 2 - 1;
     balok(mx, my, 2, 2, t + 12, t + 46, tembok);
@@ -204,8 +228,8 @@ function lampu(x, y, malam) {
   g.fillStyle = '#2b2d42'; g.fillRect(a - 1, b - 24, 2, 25); g.fillRect(a - 3, b, 6, 2);
   lonjong(a, b - 26, 3.5, 4, malam ? '#fff1a8' : '#e5ecf2');
 }
-function airMancur(t) {
-  const { x, y, w, h } = AIR, [a, b] = P(x + w / 2, y + h / 2);
+function airMancur(t, kolam = AIR) {
+  const { x, y, w, h } = kolam, [a, b] = P(x + w / 2, y + h / 2);
   lonjong(a, b + 3, 66, 33, '#9d917d'); lonjong(a, b - 2, 66, 33, '#e4dac4'); lonjong(a, b - 1, 56, 28, '#2f7fbd'); lonjong(a, b + 1, 52, 25, '#44a3dc');
   for (let i = 0; i < 3; i++) { const f = (t / 1600 + i / 3) % 1; g.strokeStyle = `rgba(220,246,255,${1 - f})`; g.lineWidth = 1; g.beginPath(); g.ellipse(a, b, 10 + f * 42, 5 + f * 21, 0, 0, 7); g.stroke(); }
   g.fillStyle = '#c9bfa8'; g.fillRect(a - 5, b - 22, 10, 22); lonjong(a, b - 22, 19, 9, '#e4dac4'); lonjong(a, b - 23, 15, 6, '#59b4e8');
