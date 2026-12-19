@@ -251,6 +251,16 @@ function plangPabrik(b) {
   const [sx, sy] = P(px + 1.8, py + .1, 24); lencanaLogo(g, sx, sy, 14, id);
 }
 
+// ---- identitas kampus: bendera berlogo di atap tiap gedung dan lambang di dinding tiap ruang
+function lambangKampus(c, sx, sy, r) {
+  const im = ambilGambar('assets/logo.svg'); if (!im) return;
+  c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, sx - r, sy - r, r * 2, r * 2); c.restore();
+}
+function benderaKampus(b) {
+  const besar = b.t > 24, cx = b.x + b.w / 2, cy = b.y + b.h / 2, z0 = b.t + (besar ? 14 : 8), tinggi = besar ? 26 : 20;
+  balok(cx - .08, cy - .08, .16, .16, z0, z0 + tinggi, '#3d3d46');
+  const [sx, sy] = P(cx, cy, z0 + tinggi + 10); g.fillStyle = '#e9c46a'; g.fillRect(sx - 15, sy + 12, 30, 3); lambangKampus(g, sx, sy, 15);
+}
 function balonTeks(sx, sy, teks, y0, ke) {
   g.font = '500 8px Inter, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
   const baris = ['']; for (const k of teks.split(' ')) { const c = (baris.at(-1) + ' ' + k).trim(); if (g.measureText(c).width > 150 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = c; }
