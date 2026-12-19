@@ -177,6 +177,7 @@ function bangunan(b, o = {}) {
     }
     atap(mx, my, 2, 2, t + 46, 24, b.atap, .2, 1);
   }
+  if (b.nama && !b.pabrik && typeof benderaKampus === 'function') benderaKampus(b);
 }
 function pohon(x, y) {
   const [a, b] = P(x + .5, y + .5);
