@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-18",
+  "dicek": "2026-12-19",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-18",
+  "dicek": "2026-12-19",
   "ulasan": [
    {
     "id": "dika",
@@ -372,7 +372,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-18",
+  "dicek": "2026-12-19",
   "ulasan": [
    {
     "id": "ghani",
@@ -417,7 +417,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-18",
+  "dicek": "2026-12-19",
   "ulasan": [
    {
     "id": "ghani",
@@ -445,6 +445,98 @@
    "hasil": "setuju",
    "alasan": "Semua pemeriksa menilai aman dan bermanfaat. Tidak ada indikasi risiko tinggi atau konten berbahaya.",
    "tanggal": "2026-12-18"
+  }
+ },
+ {
+  "repo": "DuarteSantos8/openGym",
+  "penemu": "maya",
+  "untuk": "maya",
+  "lisensi": "AGPL-3.0",
+  "bintang": 27018,
+  "skor": 10,
+  "homepage": "https://opengym.ch/",
+  "kegunaan": "Pelacak latihan dan kebugaran berbasis tubuh, integrasi dengan perangkat wearable",
+  "manfaat": "Meningkatkan kebugaran mahasiswa, data personalizable",
+  "sampai": "Berjalan terus, pembaruan rutin",
+  "status": "ditolak",
+  "ditemukan": "2026-12-19",
+  "dicek": "2026-12-19",
+  "ulasan": [
+   {
+    "id": "maya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "OpenGym cocok buat mahasiswa, membantu kebugaran, ergonomi. Pastikan data pribadi aman, tidak ada data sensitif di repo. Selalu periksa lisensi AGPL-3.0"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Gas ngoding, ada binary & shell script, potensi malware, cek lebih lanjut!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "AGPL-3.0 copyleft, eksekusi, dan skrip shell menimbulkan risiko lisensi dan keamanan."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: frontend/android/gradle/wrapper/gradle-wrapper.jar, frontend/android/gradlew.bat",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Dampak keamanan tinggi, skrip shell dan binari dapat berbahaya, sehingga tidak dapat ACC",
+   "tanggal": "2026-12-19"
+  }
+ },
+ {
+  "repo": "Snouzy/workout-cool",
+  "penemu": "maya",
+  "untuk": "maya",
+  "lisensi": "MIT",
+  "bintang": 8751,
+  "skor": 8,
+  "homepage": "https://workout.cool/",
+  "kegunaan": "Platform pelatihan modern, database latihan lengkap",
+  "manfaat": "Memudahkan rencana latihan kampus",
+  "sampai": "Berjalan terus, update berkala",
+  "status": "ditolak",
+  "ditemukan": "2026-12-19",
+  "dicek": "2026-12-19",
+  "ulasan": [
+   {
+    "id": "maya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Platform ini mendukung kesehatan kampus, ergonomi, dan edukasi hidup sehat. Fitur pelatihan modern, database latihan lengkap, cocok untuk program fitness kampus."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Script shell dan npm hook curang, ga aman buat kampus. Gas ngoding, cek lebih lanjut."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Risiko script shell dan hook npm, cek ulang keamanan."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "ada skrip shell",
+   "hook install npm"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Pemeriksaan menemukan skrip shell dan npm hook yang berpotensi tidak aman; tidak dapat ACC tanpa bukti keamanan yang memadai",
+   "tanggal": "2026-12-19"
   }
  }
 ]
