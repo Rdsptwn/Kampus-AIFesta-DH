@@ -675,5 +675,50 @@
    "alasan": "Pindai tinggi, keamanan dan manfaat tidak terjamin",
    "tanggal": "2026-12-19"
   }
+ },
+ {
+  "repo": "shmuelzon/home-assistant-floor-plan",
+  "penemu": "anindya",
+  "untuk": "anindya",
+  "lisensi": "MIT",
+  "bintang": 1159,
+  "skor": 8,
+  "homepage": "",
+  "kegunaan": "Membuat denah 3D interaktif dengan kontrol lampu",
+  "manfaat": "Optimasi pencahayaan dan monitoring ruang AIFesta",
+  "sampai": "Saat proyek digitalisasi ruang selesai",
+  "status": "disetujui",
+  "ditemukan": "2026-12-19",
+  "dicek": "2026-12-19",
+  "ulasan": [
+   {
+    "id": "anindya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Plugin ini memberi pandangan 3D, kontrol lampu, dan optimasi pencahayaan—fitur vital bagi desain ruang AIFesta."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Kaprodi Bima: GitHub ini bersih, lisensi MIT, tidak ada skrip berbahaya. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Lisensi MIT, risiko rendah. Bisa dipakai, hanya pelajari konsep tanpa salin kode."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Repo aman, bermanfaat, dan teruji. Semua pemeriksa setuju, tidak ada risiko tinggi.",
+   "tanggal": "2026-12-19"
+  },
+  "panduan": "data/panduan/shmuelzon__home-assistant-floor-plan.md",
+  "panduanOleh": "anindya"
  }
 ]

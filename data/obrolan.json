@@ -1,7 +1,111 @@
 {
- "waktu": "2026-12-19T11:54:49.124Z",
- "siklus": 8,
+ "waktu": "2026-12-19T11:58:28.968Z",
+ "siklus": 9,
  "pasangan": [
+  {
+   "a": "wulan",
+   "b": "gilang",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Wulan, aku udah cek repo MiroFish dan G0DM0D3, keduanya ditolak karena bukti keamanan belum lengkap."
+    },
+    {
+     "w": "b",
+     "t": "Gilang, iya, vercel-labs/skills lolos. Kamu mau aku kirimkan summarynya lewat chat?"
+    },
+    {
+     "w": "a",
+     "t": "Mau, tapi sebelum itu, ada kopi? Aku lagi ngelihat SOP audit yang harus disiapkan.",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Sip, kopi deh, sambil ngebahas timeline proyek AIFesta-LearnHub yang update lowongan otomatis."
+    },
+    {
+     "w": "a",
+     "t": "Wulan, aku setuju buat pisahin section mahasiswa lulus, pertimbangan, tolak. Biar jelas di dashboard."
+    },
+    {
+     "w": "b",
+     "t": "Gilang, nanti aku share mockup UI yang kamu buat, biar mahasiswa baru tau statusnya dengan jelas."
+    }
+   ]
+  },
+  {
+   "a": "mira",
+   "b": "laras",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Mira, sudah cek hasil review repo?"
+    },
+    {
+     "w": "b",
+     "t": "Kita pakai mockup baru, lulus dan tolak di UI. Cek juga vercel-labs/skills."
+    },
+    {
+     "w": "a",
+     "t": "Sih, vercel-labs disetujui, tapi MiroFish ditolak. Biar ga bingung, beri section 'pertimbangan'."
+    },
+    {
+     "w": "b",
+     "t": "Oke, nanti aku update dashboard. By the way, kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi hitam, 200k, langsung ke meja kerja."
+    },
+    {
+     "w": "b",
+     "t": "Thanks, sambil minum, kita review tugas hari ini: update lowongan otomatis di AIFesta."
+    },
+    {
+     "w": "a",
+     "t": "Gak lupa, deadline revisi audit Rektor besok. Kita harus rapat lebih awal."
+    }
+   ]
+  },
+  {
+   "a": "fajar",
+   "b": "raka",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Kita liat, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills lulus, Rektor butuh bukti audit lagi"
+    },
+    {
+     "w": "b",
+     "t": "Sip, aku cek repo, buat section lulus, pertimbangan, dan tolak, lalu kirim ke Rektor"
+    },
+    {
+     "w": "a",
+     "t": "Gimana ya, Raka, kenapa repo mahasiswa belum masuk daftar?"
+    },
+    {
+     "w": "b",
+     "t": "Biar semua terpisah, nanti bisa review lebih mudah, ga usah repotkan satu file"
+    },
+    {
+     "w": "a",
+     "t": "Kita update EAProInvesting: live dan sync 24 jam, sudah siap deploy?"
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi perlu cek cache-bust, nanti aku push lagi, kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Kopi deh, sambil nunggu update, sambil curhat deadline tugas hari ini"
+    }
+   ]
+  },
   {
    "a": "raka",
    "b": "satria",
@@ -99,6 +203,48 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal Mahasiswa",
+   "baris": [
+    {
+     "w": "b",
+     "t": "{B}: Iya, cuma vercel-labs/skills yang lolos, sisanya ditolak karena kurang bukti keamanan."
+    },
+    {
+     "w": "b",
+     "t": "{B}: Siap, buat section lulus dulu, lalu tulis alasan tiap tolak, supaya mahasiswa ngerti."
+    },
+    {
+     "w": "b",
+     "t": "{B}: Rektor minta revisi bukti audit sebelum ACC, jadi harus cepat."
+    },
+    {
+     "w": "a",
+     "t": "{A}: Sip, saya update di repo GitHub, kasih tau kalau sudah selesai. Makasih!"
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola EAProInvesting",
+   "baris": [
+    {
+     "w": "b",
+     "t": "{B}: Iya, commit baru nambahin cache-bust asset version, jadi data fresh."
+    },
+    {
+     "w": "b",
+     "t": "{B}: Gak, semua sync berjalan normal, tapi nanti cek log."
+    },
+    {
+     "w": "a",
+     "t": "{A}: Oke, saya cek. Kalau ada issue, kabari Dito dulu."
+    },
+    {
+     "w": "b",
+     "t": "{B}: Thanks, {A}. Kalau ada update lagi, kabari di channel."
+    }
+   ]
+  },
   {
    "topik": "Audit keamanan layanan digital kampus",
    "baris": [
