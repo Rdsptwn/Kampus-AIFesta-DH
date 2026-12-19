@@ -1,7 +1,79 @@
 {
- "waktu": "2026-12-19T12:24:48.483Z",
- "siklus": 10,
+ "waktu": "2026-12-19T13:20:14.954Z",
+ "siklus": 11,
  "pasangan": [
+  {
+   "a": "anindya",
+   "b": "tari",
+   "topik": "Evaluasi Proposal Mahasiswa & Rencana Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, tadi Dr. Nala bilang vercel-labs/skills oke, tapi MiroFish dan G0DM0D3 tolak karena keamanan"
+    },
+    {
+     "w": "b",
+     "t": "Gua liat, Raka memang minta pisahin lulus dan tolak, jadi kita buat section itu dulu"
+    },
+    {
+     "w": "a",
+     "t": "Buat mockup UI, saya udah di Figma, mau share link?"
+    },
+    {
+     "w": "b",
+     "t": "Oke, kasih link, nanti Bima review, tapi jangan lupa sertakan bukti audit di lulus"
+    },
+    {
+     "w": "a",
+     "t": "Sip, akan tambahin audit, tapi ada deadline minggu ini, kan?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, deadline 30, tapi kalau tim cukup fokus, bisa selesai. Gimana kabar kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Ada kopi susu? Aku butuh energi untuk finalisasi mockup"
+    }
+   ]
+  },
+  {
+   "a": "ghani",
+   "b": "nala",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, tadi Dito bilang audit di vercel-labs/skills sudah disetujui, tapi Rektor minta bukti keamanan dulu."
+    },
+    {
+     "w": "b",
+     "t": "Bisa gak aku cek log auditnya? Kalau kurang, aku siap rewrite. Sementara itu, MiroFish masih ditolak karena risk tinggi."
+    },
+    {
+     "w": "a",
+     "t": "Udah cek, auditnya lengkap. Jadi kita bisa push ke repo utama. Tapi Ganes, ada mahasiswa baru yang belum masuk daftar."
+    },
+    {
+     "w": "b",
+     "t": "Iya, 666ghj/MiroFish dan elder-plinius/G0DM0D3 tetap ditolak. Kita pisahin section lulus, pertimbangan, dan tolak di dashboard."
+    },
+    {
+     "w": "a",
+     "t": "Oke, nanti Mira dan Dika bikin mockup UI. Aku bantu prototyping keamanan embedded, supaya gak ada lagi kejanggalan."
+    },
+    {
+     "w": "b",
+     "t": "Santai, Ghani. Tapi inget, bukti keamanan harus diupload sebelum ACC. Dan jangan lupa cek CI pipeline di super-app-rw."
+    },
+    {
+     "w": "a",
+     "t": "Siap, Nala. Aku akan upload audit, update CI, dan kasih update via Slack. Jangan lupa ngasih kopi kalau jam 22:20 sudah masuk.",
+     "tawar": true
+    }
+   ]
+  },
   {
    "a": "bella",
    "b": "bagas",
