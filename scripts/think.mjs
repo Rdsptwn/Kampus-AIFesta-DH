@@ -1,7 +1,8 @@
 // Satu siklus: kelas diskusi dan perencanaan, lalu pemeriksaan ahli, lalu ACC Rektor.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { cekState, teks, baca, simpan, TEMPAT, PUTUSAN } from './aturan.mjs';
+import { cekState, teks, baca, simpan, tidur, TEMPAT, PUTUSAN } from './aturan.mjs';
 import { tanya, persona, adaKunci } from './groq.mjs';
+process.env.KUOTA_KATEGORI = 'rapat';
 
 if (!adaKunci()) { console.log('GROQ_API_KEY belum dipasang, siklus dilewati.'); process.exit(0); }
 const { GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
@@ -115,24 +116,38 @@ Balas JSON saja: {"pemeriksaan":[{"id":"","teks":"","aman":true,"bermanfaat":tru
     `\n## ${wib.slice(11, 16)} WIB: ${baru.tema} (${putusan})\n\n` + semua.map(o => `- **${nama(o.id)}:** ${o.teks}`).join('\n') + '\n', { flag: 'a' });
   console.log(`Siklus ${baru.siklus} selesai: ${baru.tema} (${putusan})`);
 
-  // ---- tahap 3 (tidak menggagalkan siklus): bank percakapan santai yang berpijak pada kejadian hari ini
+  // ---- tahap 3 (tidak menggagalkan siklus): bank percakapan santai yang berpijak pada kejadian hari ini.
+  // Dipecah jadi panggilan kecil (satu percakapan per panggilan) karena model gratis menjawab pendek kalau diminta banyak sekaligus,
+  // dan hasilnya MENUMPUK di data/obrolan.json (bukan menimpa) supaya bank makin kaya dari hari ke hari.
   try {
     const kenal = Object.keys(tugas).filter(id => agen.some(a => a.id === id));
-    const pasang = pilihAcak(kenal, 6).map(id => {
+    const pasang = pilihAcak(kenal, 3).map(id => {
       const a = agen.find(x => x.id === id), sekutu = agen.filter(x => x.id !== id && (x.gedung === a.gedung || x.jabatan.startsWith('Kaprodi') === a.jabatan.startsWith('Kaprodi')));
       return [id, pilihAcak(sekutu.length ? sekutu : agen.filter(x => x.id !== id), 1)[0].id];
     });
     const lihat = id => { const a = agen.find(x => x.id === id); return { id, nama: a.nama, jabatan: a.jabatan, gaya: a.gaya, keahlian: a.tugas, tugasHariIni: tugas[id] || '', celetukan: a.celetuk }; };
-    const b = await tanya(`Kamu penulis percakapan antar karakter di Kampus AIFesta untuk dipajang sebagai gelembung ucapan. Tulis percakapan santai ala anak muda yang natural dan NYAMBUNG: tiap ucapan menanggapi ucapan sebelumnya (menjawab, bertanya balik, menimpali), bukan kalimat terpisah. Bahas hal nyata dari data: tema rapat, tugas hari ini, proyek pengelola, perintah Raka, mahasiswa baru; juga boleh kopi, makan, olahraga, curhat tenggat, candaan, rencana pulang. Variasikan pembuka dan nada (jangan semua diawali "Eh"), tiap orang bicara sesuai gaya dan keahliannya. WAJIB 5 sampai 7 ucapan per percakapan (bergantian a dan b), maks 22 kata per ucapan. Kolom \"w\" hanya boleh huruf a atau b (a = orang pertama, b = orang kedua), BUKAN nama atau id. Jangan mengarang fakta di luar data.
-"pasangan": tepat satu percakapan untuk SETIAP pasangan yang diberikan (jumlahnya sama). "umum": 4 percakapan tanpa nama khusus, pakai {A} dan {B} untuk nama kedua orang. "tawar":true pada ucapan saat seseorang menyodorkan kopi atau minuman.
-Balas JSON saja: {"pasangan":[{"a":"id","b":"id","topik":"","baris":[{"w":"a","t":"","tawar":false},{"w":"b","t":""}]}],"umum":[{"topik":"","baris":[{"w":"a","t":""}]}]}`,
-      { tema: baru.tema, ringkasan: baru.ringkasan, jamWIB: wib.slice(11, 16), perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, mahasiswaAktif: aktif.slice(0, 6).map(s => `${s.repo}: ${s.kegunaan}`), pasangan: pasang.map(([x, y]) => [lihat(x), lihat(y)]) }, { maks: 5000 });
-    const sahBaris = (l, da, db) => (Array.isArray(l) ? l : []).map(x => { const v = String(x?.w ?? x?.dari ?? x?.pembicara ?? '').trim().toLowerCase(); return { ...x, w: v === da ? 'a' : v === db ? 'b' : v.slice(0, 1) }; }).map(x => ({ w: x.w, t: teks(x?.t ?? x?.teks ?? x?.ucapan, 260), tawar: x?.tawar === true })).filter(x => ['a', 'b'].includes(x.w) && x.t).slice(0, 8).map(x => ({ w: x.w, t: x.t, ...(x.tawar && { tawar: true }) }));
-    console.log(`Bank mentah: kunci ${Object.keys(b || {}).join('/')}, pasangan ${Array.isArray(b?.pasangan) ? b.pasangan.length : '-'}, umum ${Array.isArray(b?.umum) ? b.umum.length : '-'}, contoh ${JSON.stringify(b?.pasangan?.[0] ?? b?.umum?.[0] ?? null).slice(0, 220)}`);
-    const pasangan = (Array.isArray(b.pasangan) ? b.pasangan : []).filter(d => agen.some(x => x.id === d?.a) && agen.some(x => x.id === d?.b) && d.a !== d.b).map(d => ({ a: d.a, b: d.b, topik: teks(d.topik, 80), baris: sahBaris(d.baris, d.a, d.b) })).filter(d => d.baris.length >= 3);
-    const umum = (Array.isArray(b.umum) ? b.umum : []).map(d => ({ topik: teks(d?.topik, 80), baris: sahBaris(d?.baris) })).filter(d => d.baris.length >= 3);
-    if (pasangan.length + umum.length) await simpan('data/obrolan.json', { waktu: new Date().toISOString(), siklus: baru.siklus, pasangan, umum });
-    console.log(`Bank obrolan: ${pasangan.length} pasangan, ${umum.length} umum.`);
+    const konteks = { tema: baru.tema, ringkasan: baru.ringkasan, jamWIB: wib.slice(11, 16), perintahTerakhirRaka: perintahLama, proyekPengelola: proyek, mahasiswaAktif: aktif.slice(0, 6).map(s => `${s.repo}: ${s.kegunaan}`) };
+    const aturanDialog = `Tulis SATU percakapan santai ala anak muda yang natural dan NYAMBUNG: tiap ucapan menanggapi ucapan sebelumnya (menjawab, bertanya balik, menimpali), bukan kalimat terpisah. Bahas hal nyata dari data (tema rapat, tugas hari ini, proyek pengelola, perintah Raka, mahasiswa baru), boleh juga kopi, makan, olahraga, curhat tenggat, candaan. Variasikan pembuka (jangan selalu "Eh"). WAJIB 5 sampai 7 ucapan bergantian a dan b, maks 22 kata per ucapan. Kolom "w" hanya huruf a atau b (a = orang pertama, b = orang kedua), BUKAN nama. "tawar":true pada ucapan saat seseorang menyodorkan kopi atau minuman. Jangan mengarang fakta di luar data.`;
+    const sahBaris = (l, da, db) => (Array.isArray(l) ? l : []).map(x => { const v = String(x?.w ?? x?.dari ?? x?.pembicara ?? '').trim().toLowerCase(); return { w: da && v === da ? 'a' : db && v === db ? 'b' : v.slice(0, 1), t: teks(x?.t ?? x?.teks ?? x?.ucapan, 260), tawar: x?.tawar === true }; }).filter(x => ['a', 'b'].includes(x.w) && x.t).slice(0, 8).map(x => ({ w: x.w, t: x.t, ...(x.tawar && { tawar: true }) }));
+    const baruPas = [], baruUmum = [];
+    for (const [x, y] of pasang) {
+      try {
+        const b = await tanya(`${aturanDialog}\nBalas JSON saja: {"topik":"","baris":[{"w":"a","t":"","tawar":false},{"w":"b","t":""}]}`, { ...konteks, orangA: lihat(x), orangB: lihat(y) }, { maks: 1200, kategori: 'obrolan' });
+        const baris = sahBaris(b.baris ?? b.percakapan, x, y);
+        if (baris.length >= 4) baruPas.push({ a: x, b: y, topik: teks(b.topik, 80), baris });
+      } catch (e) { console.log(`::warning::Percakapan ${x}-${y} dilewati: ${e.message}`); }
+      await tidur(1500);
+    }
+    try {
+      const b = await tanya(`${aturanDialog}\nKali ini dua orang umum tanpa nama khusus: sebut mereka {A} dan {B} di dalam ucapan. Buat 2 percakapan berbeda topik. Balas JSON saja: {"umum":[{"topik":"","baris":[{"w":"a","t":""},{"w":"b","t":""}]}]}`, konteks, { maks: 2200, kategori: 'obrolan' });
+      for (const d of (Array.isArray(b.umum) ? b.umum : [])) { const baris = sahBaris(d?.baris); if (baris.length >= 4) baruUmum.push({ topik: teks(d.topik, 80), baris }); }
+    } catch (e) { console.log(`::warning::Percakapan umum dilewati: ${e.message}`); }
+    const lama = await baca('data/obrolan.json', { pasangan: [], umum: [] });
+    const kunci = d => (d.a ? d.a + d.b : '') + d.baris[0].t.slice(0, 30);
+    const gabung = (n, l, maks) => { const lihatKunci = new Set(); return [...n, ...(Array.isArray(l) ? l : [])].filter(d => { const k = kunci(d); if (lihatKunci.has(k)) return false; lihatKunci.add(k); return true; }).slice(0, maks); };
+    const pasangan = gabung(baruPas, lama.pasangan, 40), umum = gabung(baruUmum, lama.umum, 24);
+    if (baruPas.length + baruUmum.length) await simpan('data/obrolan.json', { waktu: new Date().toISOString(), siklus: baru.siklus, pasangan, umum });
+    console.log(`Bank obrolan: +${baruPas.length} pasangan, +${baruUmum.length} umum (total ${pasangan.length}/${umum.length}).`);
   } catch (e) { console.log(`::warning::Bank obrolan dilewati: ${e.message}`); }
 } catch (e) {
   await laporGagal(e.message);

@@ -96,3 +96,14 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #masuk .mode{display:flex;gap:6px;background:#0f0e1c;border-radius:12px;padding:4px}
 #masuk .mode button{flex:1;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:9px;padding:8px;background:none;color:#b9b4d6;cursor:pointer}
 #masuk .mode button[aria-pressed=true]{background:var(--emas);color:#151327}
+
+.kecil{font-size:12px;color:#9a95bd;margin:6px 0}
+#komando .cari{display:flex;gap:6px;margin:10px 0}#komando .cari input{flex:1}
+#komando input,#komando select,#ngobrolForm input{font:inherit;background:#0f0d20;color:#f1ecff;border:1px solid #e9c46a55;border-radius:8px;padding:7px 9px}
+#beriTahu,#lagiRiwayat,#riwayat .revisi{font:inherit;font-size:12px;background:#2b2750;color:#f1ecff;border:1px solid #f7d77466;border-radius:8px;padding:5px 9px;cursor:pointer}
+#riwayat .platform{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ngobrolForm{display:flex;gap:6px;margin-top:10px}#ngobrolForm input{flex:1;min-width:0}#ngobrolForm button{font:inherit;background:#e9c46a;color:#17152b;border:0;border-radius:8px;padding:0 12px;cursor:pointer}
+#jawabAgen{font-size:13px;background:#ffffff10;border-radius:8px;padding:8px 10px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17152bf2;border:1px solid #f7d774;color:#f1ecff;border-radius:10px;padding:10px 16px;z-index:9;max-width:min(90vw,420px);box-shadow:0 6px 20px #000a}
+#menu button[aria-pressed=true]{background:#e9c46a;color:#17152b}
+.panduan{font:inherit;font-size:12px;margin-top:6px;background:#2b2750;color:#f1ecff;border:1px solid #6ee7a888;border-radius:8px;padding:4px 9px;cursor:pointer}
