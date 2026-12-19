@@ -1,0 +1,160 @@
+// Taman Perumahan Hijau dan Gedung Rapat Utama: kolam ikan, air mancur, taman bermain, taman burung, jalur lari,
+// burung terbang, anak-anak bermain, pelari, dan petugas di halaman gedung rapat. Semua tokoh di sini hanya penghias (bukan agen).
+const NPC = [], BURUNG_TERBANG = [], IKAN = [], BURUNG_KANDANG = [];
+const ucapNpc = ['Wiii, tinggi lagi!', 'Gantian dong!', 'Kejar aku!', 'Ayo main perosotan!', 'Lihat, ada burung!', 'Aku menang!', 'Hihi, goyang terus!'];
+const ucapLari = ['Fiuh, tinggal dua putaran.', 'Pagi yang segar!', 'Semangat, jangan berhenti!', 'Napas dulu, napas.'];
+const ucapPetugas = ['Selamat datang di Gedung Rapat Utama.', 'Mohon tertib ya.', 'Peserta rapat silakan masuk.', 'Tolong tunjukkan undangannya.', 'Parkir kendaraan di sisi kanan.', 'Rapat dimulai sebentar lagi.'];
+const jam01 = () => jamWIB();
+
+function mulaiTaman() {
+  const warna = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f78c6b', '#9b5de5', '#f15bb5', '#00bbf9'];
+  // anak-anak: 2 di ayunan, 2 di jungkat-jungkit, 1 di komidi putar, 3 berlarian
+  warna.forEach((b, i) => NPC.push({ jenis: 'anak', id: 'anak' + i, nama: 'Anak', no: i, p: i % 2 === 0, baju: b, peran: ['ayun', 'ayun', 'jungkat', 'jungkat', 'putar', 'lari', 'lari', 'lari'][i], px: MAIN.x + 1 + i % 4, py: MAIN.y + 1 + (i >> 2) * 5, rute: [], diam: 500 + i * 900, belakang: false, dalam: null, skala: .72 }));
+  // pelari di jalur lari mengelilingi taman
+  [['#e11d48', .0, false], ['#2563eb', .34, true], ['#16a34a', .68, false]].forEach(([b, f, p], i) => NPC.push({ jenis: 'pelari', id: 'pelari' + i, nama: 'Pelari', no: i + 2, p, baju: b, f, px: 16, py: 89, rute: [1], diam: 0, belakang: false, dalam: null, skala: .95, kec: .000030 + i * .000004 }));
+  // petugas dan pengurus di halaman depan gedung rapat
+  [[22, 79.2, '#1d3557', 'Satpam', 0], [46, 79.2, '#1d3557', 'Satpam', 1], [28, 80.4, '#7a1f2b', 'Protokol', 2], [40, 80.4, '#7a1f2b', 'Protokol', 3], [34, 81.4, '#3a3a52', 'Pengurus', 4], [31, 82.6, '#3a3a52', 'Pengurus', 5], [37, 82.6, '#5b3a29', 'Humas', 6], [34, 79.4, '#1d3557', 'Petugas', 7]]
+    .forEach(([x, y, b, n, i]) => NPC.push({ jenis: 'petugas', id: 'petugas' + i, nama: n, no: i + 1, p: i === 2 || i === 5, baju: b, px: x, py: y, rute: [], diam: 3000 + i * 1500, belakang: false, dalam: null, skala: 1 }));
+  for (let i = 0; i < 16; i++) BURUNG_TERBANG.push({ cx: 14 + Math.random() * 40, cy: 70 + Math.random() * 38, rx: 6 + Math.random() * 14, ry: 4 + Math.random() * 9, z: 46 + Math.random() * 40, f: Math.random() * 6.3, kec: (.00045 + Math.random() * .0004) * (Math.random() < .5 ? 1 : -1), w: ['#3a3a4a', '#f4f1de', '#6c757d', '#e9c46a'][i % 4] });
+  for (let i = 0; i < 7; i++) BURUNG_TERBANG.push({ cx: 10 + Math.random() * 70, cy: 8 + Math.random() * 40, rx: 14 + Math.random() * 18, ry: 8 + Math.random() * 10, z: 60 + Math.random() * 30, f: Math.random() * 6.3, kec: (.0003 + Math.random() * .0003) * (Math.random() < .5 ? 1 : -1), w: '#4a4a5a' });
+  for (let i = 0; i < 9; i++) IKAN.push({ f: Math.random() * 6.3, kec: .0004 + Math.random() * .0004, ax: 3.5 + Math.random() * 1.8, ay: 2 + Math.random() * 1.2, w: ['#ff7b2c', '#f4f1de', '#ffb703', '#e63946', '#2b2d42'][i % 5], b: ['#f4f1de', '#ff7b2c', '#2b2d42', '#fff', '#ffb703'][i % 5], u: .8 + Math.random() * .6 });
+  const wb = ['#e63946', '#06d6a0', '#ffb703', '#118ab2', '#9b5de5', '#f15bb5', '#ff7b2c', '#2ec4b6'];
+  for (let i = 0; i < 8; i++) BURUNG_KANDANG.push({ x: BURUNG.x + 1 + Math.random() * (BURUNG.w - 2), y: BURUNG.y + 1 + Math.random() * (BURUNG.h - 2), z: 6 + Math.random() * 20, tx: 0, ty: 0, tz: 10, w: wb[i], f: Math.random() * 6.3 });
+}
+
+function ucapkan(n, daftar, t) { if (!ucap.has(n) && Math.random() < .012) ucap.set(n, { teks: daftar[acak(daftar.length)], sampai: t + 3600 }); }
+function tamanUpdate(dt, t, j) {
+  const siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
+  for (const n of NPC) {
+    n.aktif = n.jenis === 'petugas' ? j >= 7 && j < 20 : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    if (!n.aktif) continue;
+    if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
+    else if (n.jenis === 'anak') {
+      if (n.peran === 'lari') {
+        if (n.rute.length) { const [tx, ty] = n.rute[0], dx = tx - n.px, dy = ty - n.py, d = Math.hypot(dx, dy), m = dt * .0034; n.belakang = dx + dy < 0; if (d <= m) { n.px = tx; n.py = ty; n.rute.shift(); } else { n.px += dx / d * m; n.py += dy / d * m; } }
+        else if ((n.diam -= dt) < 0) { const c = [MAIN.x + acak(MAIN.w), MAIN.y + acak(MAIN.h)]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], c); n.diam = 1500 + acak(4000); }
+      }
+      ucapkan(n, ucapNpc, t);
+    } else ucapkan(n, ucapPetugas, t);
+  }
+}
+
+// ---------- gambar
+function airMancur2(t) { airMancur(t, AIR2); }
+function ikanKolam(t) {
+  const cx = KOLAM.x + KOLAM.w / 2, cy = KOLAM.y + KOLAM.h / 2;
+  for (const [dx, dy, r] of [[-3.5, -1.8, 9], [3, 2, 8], [-1, 2.2, 7], [4, -2, 6]]) { const [a, b] = P(cx + dx, cy + dy); lonjong(a, b, r + 1, (r + 1) / 2, '#2a8a4a'); lonjong(a, b, r, r / 2, '#3fae5f'); if (r > 7) { lonjong(a, b - 1, 2.5, 1.5, '#ffd6e5'); lonjong(a, b - 1, 1, .6, '#ffb703'); } }
+  for (let i = 0; i < 3; i++) { const f = (t / 2400 + i / 3) % 1, [a, b] = P(cx + 1.5, cy - .8); g.strokeStyle = `rgba(230,246,255,${.5 - f * .5})`; g.lineWidth = 1; g.beginPath(); g.ellipse(a, b, 4 + f * 26, 2 + f * 13, 0, 0, 7); g.stroke(); }
+  for (const k of IKAN) {
+    const a1 = t * k.kec + k.f, a2 = a1 + .08, x1 = cx + Math.cos(a1) * k.ax, y1 = cy + Math.sin(a1 * 1.3) * k.ay, x2 = cx + Math.cos(a2) * k.ax, y2 = cy + Math.sin(a2 * 1.3) * k.ay;
+    const [sx, sy] = P(x1, y1), [tx, ty] = P(x2, y2), ang = Math.atan2(ty - sy, tx - sx), goyang = Math.sin(t / 130 + k.f * 5) * .5;
+    g.save(); g.translate(sx, sy); g.rotate(ang);
+    g.fillStyle = k.w; g.beginPath(); g.ellipse(0, 0, 8 * k.u, 3.2 * k.u, 0, 0, 7); g.fill();
+    g.fillStyle = k.b; g.beginPath(); g.ellipse(1, -.5, 3.4 * k.u, 1.6 * k.u, 0, 0, 7); g.fill();
+    g.fillStyle = k.w; g.beginPath(); g.moveTo(-7 * k.u, 0); g.lineTo(-12 * k.u, -3 * k.u + goyang * 3); g.lineTo(-12 * k.u, 3 * k.u + goyang * 3); g.closePath(); g.fill();
+    g.fillStyle = '#111'; g.fillRect(5.5 * k.u, -1.2, 1, 1);
+    g.restore();
+  }
+}
+function ayunan(x, y, t) {
+  for (const dx of [0, 1.9]) { balok(x + dx, y, .14, .14, 0, 20, '#e63946'); balok(x + dx, y + 1.8, .14, .14, 0, 20, '#e63946'); }
+  balok(x - .05, y - .05, 2.1, .14, 20, 22, '#c1121f'); balok(x - .05, y + 1.75, 2.1, .14, 20, 22, '#c1121f'); balok(x, y + .85, 2, .14, 20, 22, '#c1121f');
+  [0, 1].forEach(i => {
+    const ay = Math.sin(t / 520 + i * 1.7) * .7, [tx, ty] = P(x + .5 + i * .9, y + .9, 20), [sx, sy] = P(x + .5 + i * .9, y + .9 + ay, 7 + Math.abs(ay) * 2);
+    g.strokeStyle = '#444'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx - 3, ty); g.lineTo(sx - 3, sy); g.moveTo(tx + 3, ty); g.lineTo(sx + 3, sy); g.stroke(); g.fillStyle = '#ffb703'; g.fillRect(sx - 5, sy, 10, 2);
+  });
+}
+function perosotan(x, y) {
+  balok(x, y, .6, 1.4, 0, 16, '#3a86ff'); balok(x + .6, y + .35, 1.4, .6, 0, 3, '#3a86ff');
+  poli('#ffbe0b', P(x + .6, y + .3, 16), P(x + .6, y + 1.0, 16), P(x + 2.1, y + 1.0, 1), P(x + 2.1, y + .3, 1)); poli('#fb8500', P(x + .6, y + .3, 16), P(x + .6, y + .36, 16), P(x + 2.1, y + .36, 1), P(x + 2.1, y + .3, 1));
+  for (let i = 0; i < 4; i++) balok(x - .05, y + .2 + i * .3, .1, .3, i * 4, i * 4 + 3, '#8d99ae');
+}
+function jungkat(x, y, t) {
+  const a = Math.sin(t / 700) * 5, [px, py] = P(x + 1, y + 1, 3), [lx, ly] = P(x + .2, y + .8, 3), [rx, ry] = P(x + 1.8, y + 1.2, 3);
+  g.fillStyle = '#6c757d'; g.beginPath(); g.moveTo(px - 4, py + 4); g.lineTo(px + 4, py + 4); g.lineTo(px, py - 2); g.closePath(); g.fill();
+  g.strokeStyle = '#8338ec'; g.lineWidth = 3; g.beginPath(); g.moveTo(lx, ly - a); g.lineTo(rx, ry + a); g.stroke();
+  lonjong(lx, ly - a + 1, 3, 1.5, '#ff006e'); lonjong(rx, ry + a + 1, 3, 1.5, '#ff006e');
+}
+function komidiPutar(x, y, t) {
+  const [a, b] = P(x + 1, y + 1, 4); lonjong(a, b + 4, 24, 12, '#0003'); g.fillStyle = '#555'; g.fillRect(a - 2, b - 4, 4, 8);
+  for (let i = 0; i < 6; i++) { const s0 = t / 900 + i * Math.PI / 3, s1 = s0 + Math.PI / 3; g.fillStyle = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f78c6b', '#9b5de5'][i]; g.beginPath(); g.moveTo(a, b); for (let k = 0; k <= 6; k++) { const s = s0 + (s1 - s0) * k / 6; g.lineTo(a + Math.cos(s) * 22, b + Math.sin(s) * 11); } g.closePath(); g.fill(); }
+  for (let i = 0; i < 3; i++) { const s = t / 900 + i * 2.09; g.strokeStyle = '#ddd'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a + Math.cos(s) * 17, b + Math.sin(s) * 8.5); g.lineTo(a + Math.cos(s) * 17, b + Math.sin(s) * 8.5 - 10); g.stroke(); }
+}
+function kandangBurung(t, malam) {
+  const { x, y, w, h } = BURUNG, z = 36;
+  for (const [tx, ty] of [[BURUNG.x + 2, BURUNG.y + 2], [BURUNG.x + 7, BURUNG.y + 3], [BURUNG.x + 4, BURUNG.y + 6]]) pohon(tx, ty);
+  balok(x + 2.5, y + 4.5, 3, .3, 0, 3, '#7a5234'); balok(x + 6, y + 1.5, .3, 3, 0, 8, '#7a5234');
+  for (const b of BURUNG_KANDANG) {
+    if (malam) continue;
+    if (Math.hypot(b.tx - b.x, b.ty - b.y) < .3 || Math.random() < .004) { b.tx = x + 1 + Math.random() * (w - 2); b.ty = y + 1 + Math.random() * (h - 2); b.tz = 5 + Math.random() * 24; }
+    b.x += (b.tx - b.x) * .008; b.y += (b.ty - b.y) * .008; b.z += (b.tz - b.z) * .008;
+    const [sx, sy] = P(b.x, b.y, b.z), k = Math.sin(t / 90 + b.f * 6) * 3;
+    g.fillStyle = b.w; g.fillRect(sx - 2, sy - 1, 4, 3); g.fillRect(sx + 1, sy - 2, 2, 2); g.strokeStyle = b.w; g.lineWidth = 1.2; g.beginPath(); g.moveTo(sx - 1, sy - 1); g.lineTo(sx - 4, sy - 3 - k); g.moveTo(sx + 1, sy - 1); g.lineTo(sx + 4, sy - 3 - k); g.stroke();
+  }
+  const c = '#ffffff1f';
+  for (const s of 'SENW') { const [nx, ny] = arah(s); muka(s, x - .1, y - .1, w + .2, h + .2, 0, z, c); }
+  for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) balok(px - .15, py - .15, .3, .3, 0, z + 2, '#55606e');
+  for (const s of [[x, y, w, .1], [x, y + h, w, .1], [x, y, .1, h], [x + w, y, .1, h]]) balok(s[0] - .05, s[1] - .05, s[2] + .1, s[3] + .1, z, z + 1.5, '#55606e');
+  lantai(x, y, w, h, '#ffffff14', z + 1.5);
+}
+function burungLangit(t, j) {
+  if (j < 5.5 || j >= 18.2 || Cuaca.kini().hujan > .5) return;
+  g.lineWidth = 1.4;
+  for (const b of BURUNG_TERBANG) {
+    const a = t * b.kec + b.f, x = b.cx + Math.cos(a) * b.rx, y = b.cy + Math.sin(a) * b.ry, z = b.z + Math.sin(a * 2.3) * 5;
+    const [sx, sy] = P(x, y, z), k = Math.sin(t / 110 + b.f * 9) * 3.2;
+    if (sx < -20 || sx > LEBAR + 20) continue;
+    g.strokeStyle = b.w; g.beginPath(); g.moveTo(sx - 5, sy - 2 - k); g.lineTo(sx, sy); g.lineTo(sx + 5, sy - 2 - k); g.stroke();
+    lonjong(...P(x, y, 0), 3, 1.2, '#0002');
+  }
+}
+function gambarNpc(n, t) {
+  const [x, y] = n.jenis === 'pelari' ? P(n.px, n.py) : P(n.px + .5, n.py + .5);
+  let yy = y, xx = x, pose = n.jenis === 'pelari' || n.rute?.length ? 1 + Math.floor(t / (n.jenis === 'pelari' ? 130 : 160)) % 2 : 0;
+  n.sx = x; n.sy = y;
+  if (n.jenis === 'anak') {
+    if (n.peran === 'ayun') { const i = n.id === 'anak0' ? 0 : 1, ay = Math.sin(t / 520 + i * 1.7) * .7; [xx, yy] = P(AYUN[0] + .5 + i * .9, AYUN[1] + .9 + ay, 8 + Math.abs(ay) * 2); yy += 6; pose = 3; n.px = AYUN[0] + .5 + i * .9 - .5; n.py = AYUN[1] + .9 + ay - .5; }
+    else if (n.peran === 'jungkat') { const i = n.id === 'anak2' ? 0 : 1, a = Math.sin(t / 700) * 5; [xx, yy] = i ? P(JUNGKAT[0] + 1.8, JUNGKAT[1] + 1.2, 3) : P(JUNGKAT[0] + .2, JUNGKAT[1] + .8, 3); yy += (i ? a : -a) - 4; pose = 3; n.px = JUNGKAT[0] + (i ? 1.3 : -.3); n.py = JUNGKAT[1] + .7; }
+    else if (n.peran === 'putar') { const s = t / 900 + 1; [xx, yy] = P(PUTAR[0] + 1, PUTAR[1] + 1, 5); xx += Math.cos(s) * 13; yy += Math.sin(s) * 6.5 - 2; pose = 3; n.px = PUTAR[0] + .5; n.py = PUTAR[1] + .5; }
+    else if (!n.rute.length) yy += -Math.abs(Math.sin(t / 260 + n.no)) * 3;
+  }
+  if (n.jenis === 'pelari') yy += -Math.abs(Math.sin(t / 130 + n.no)) * 2;
+  n.sx = xx; n.sy = yy;
+  const k = n.skala; lonjong(xx, y, 8 * k, 3.5 * k, '#0004'); g.imageSmoothingEnabled = false;
+  g.drawImage(sprite(n, n.belakang, pose), xx - 10 * k, yy - 31 * k, 20 * k, 32 * k); g.imageSmoothingEnabled = true;
+  if (n.jenis === 'petugas' && n.nama === 'Satpam') { g.fillStyle = '#ffd166'; g.fillRect(xx - 3, yy - 20 * k, 6, 2); }
+  if (n.jenis === 'petugas' && n.nama !== 'Satpam') { g.fillStyle = '#f4f1de'; g.fillRect(xx + 6, yy - 17 * k, 4, 6); }
+}
+const AYUN = [38, 92], JUNGKAT = [39, 96], PUTAR = [44, 97], PEROSOT = [42, 94];
+
+function gedungRapat(b, o = {}) {
+  const { x, y, w, h, t } = b, cx = x + w / 2, cy = y + h / 2;
+  balok(x - 2, y - .5, w + 4, h + 3.5, 0, 2, '#cfc6b0'); balok(x - 1.2, y - .3, w + 2.4, h + 2.5, 2, 4, '#d9d0ba');
+  bangunan(b, { tembok: b.tembok, terang: o.terang, tanpaAtap: true });
+  balok(x - .4, y - .4, w + .8, h + .8, t, t + 3, '#cdbf9c'); balok(x + .3, y + .3, w - .6, h - .6, t + 3, t + 5, '#a89a74');
+  balok(cx - 5, cy - 3.5, 10, 7, t + 5, t + 14, '#efe6d2'); for (const dx of [-5, 4.6]) for (const dy of [-3.5, 3.1]) balok(cx + dx, cy + dy, .4, .4, t + 5, t + 14, '#faf5e6');
+  for (const dx of [-12, 12]) balok(cx + dx - 2.5, cy - 2.5, 5, 5, t + 5, t + 11, '#efe6d2'), balok(cx + dx - 3, cy - 3, 6, 6, t + 11, t + 13, '#cdbf9c');
+  // serambi berpilar di depan
+  const n = 12, jarak = (w - 3) / (n - 1);
+  balok(x + 1, y + h + .1, w - 2, 1.4, 4, 6, '#e2d8c1');
+  for (let i = 0; i < n; i++) balok(x + 1.5 + i * jarak, y + h + .4, .7, .7, 6, t - 8, '#faf5e6');
+  balok(x + .6, y + h + .1, w - 1.2, 1.7, t - 8, t - 4, '#e2d8c1'); balok(x + .2, y + h, w - .4, 2, t - 4, t - 2, '#cdbf9c');
+  // kubah di tengah atap
+  const [a, c] = P(cx, cy, t + 14);
+  lonjong(a, c + 4, 72, 31, '#0002'); g.fillStyle = '#b9a56a'; g.beginPath(); g.ellipse(a, c, 64, 28, 0, 0, Math.PI); g.fill();
+  for (let i = 0; i < 6; i++) { g.fillStyle = gelapkan('#e9d28a', 1 - i * .06); g.beginPath(); g.ellipse(a, c - 4 - i * 6, 60 - i * 8, 26 - i * 3.4, 0, Math.PI, 0); g.fill(); }
+  g.fillStyle = '#f2e2a4'; g.beginPath(); g.ellipse(a, c - 38, 14, 6, 0, Math.PI, 0); g.fill(); g.fillStyle = '#8a7a4a'; g.fillRect(a - 2, c - 52, 4, 14);
+  g.fillStyle = '#e63946'; g.fillRect(a + 2, c - 52, 12, 4); g.fillStyle = '#fff'; g.fillRect(a + 2, c - 48, 12, 4);
+  // tiang bendera merah putih di halaman
+  for (const fx of [x + 2, x + w - 2]) { const [px, py] = P(fx, y + h + 4, 0); g.fillStyle = '#9aa5b1'; g.fillRect(px - 1, py - 70, 2, 70); g.fillStyle = '#e63946'; g.fillRect(px + 1, py - 70, 16, 5); g.fillStyle = '#fff'; g.fillRect(px + 1, py - 65, 16, 5); }
+}
+function tamanGambar(T, t, malam, j) {
+  T(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h, () => ikanKolam(t));
+  T(AIR2.x, AIR2.y, AIR2.w, AIR2.h, () => airMancur2(t));
+  T(AYUN[0], AYUN[1], 2, 2, () => ayunan(AYUN[0], AYUN[1], t));
+  T(PEROSOT[0], PEROSOT[1], 2.2, 1.4, () => perosotan(PEROSOT[0], PEROSOT[1]));
+  T(JUNGKAT[0], JUNGKAT[1], 2, 2, () => jungkat(JUNGKAT[0], JUNGKAT[1], t));
+  T(PUTAR[0], PUTAR[1], 2, 2, () => komidiPutar(PUTAR[0], PUTAR[1], t));
+  T(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h, () => kandangBurung(t, malam));
+  for (const n of NPC) if (n.aktif) T((n.jenis === 'pelari' ? n.px - .5 : n.px) + .3, (n.jenis === 'pelari' ? n.py - .5 : n.py) + .3, .4, .4, () => gambarNpc(n, t));
+}
