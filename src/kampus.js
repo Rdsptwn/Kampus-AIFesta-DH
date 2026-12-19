@@ -353,6 +353,7 @@ function gambarIsi(t) {
   plakat('PARKIR STAF', ...P(PARKIR_STAF.x + 5, PARKIR_STAF.y + PARKIR_STAF.h + .2, 0), 7, '#ffe9a8');
   plakat('PARKIR TAMU', ...P(PARKIR.x + 3, PARKIR.y + PARKIR.h, 0), 8);
   plakat('PERUMAHAN MAHASISWA', ...P(5, 1.2, 0), 9, '#c9f2ff'); plakat('KAWASAN PT', ...P(58.5, 1.2, 0), 9, '#ffe0a8');
+  if (EKSTRA) { if (barisKost) plakat('PERUMAHAN MAHASISWA II', ...P(5, Y_EKSTRA - .8, 0), 9, '#c9f2ff'); if (barisPT) plakat('KAWASAN PT II', ...P(58.5, Y_EKSTRA - .8, 0), 9, '#ffe0a8'); }
   plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
   if (cam.zoom >= .7) {
     for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - (Cuaca.kini().hujan > 0 ? 52 : 37), 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');

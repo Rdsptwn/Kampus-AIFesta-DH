@@ -1,5 +1,10 @@
 // Tata letak dunia: kampus di tengah, kost di barat, kawasan PT dan kampus cabang di timur, jalan raya dan perumahan dosen di selatan.
-const W = 96, H = 64, OX = 12, OY = 2, ATAS = 96;
+// Peta melebar ke selatan sendiri: kalau mahasiswa lulus atau PT melebihi kapasitas dasar (14 kost, 8 PT), baris lahan baru dibangun
+// (index.html membaca data skill dulu dan mengisi window.KAPASITAS sebelum berkas ini dimuat).
+const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
+const barisKost = Math.min(30, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0), barisPT = Math.min(10, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0);
+const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
+const W = 96, H = 64 + (EKSTRA ? Y_EKSTRA - 64 + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -29,6 +34,8 @@ const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
 const KOST = [], PT = [], RUMAH = [];
 for (let k = 0; k < 7; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: 3 + 4 * k, w: 3, h: 3, t: 20, idx: k * 2 + c });
 for (let r = 0; r < 4; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: 3 + 6 * r, w: 4, h: 4, t: 30, idx: r * 2 + c });
+for (let k = 0; k < barisKost; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: Y_EKSTRA + 4 * k, w: 3, h: 3, t: 20, idx: KOST_DASAR + k * 2 + c });
+for (let r = 0; r < barisPT; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: Y_EKSTRA + 6 * r, w: 4, h: 4, t: 30, idx: PT_DASAR + r * 2 + c });
 for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) RUMAH.push({ x: 2 + 8 * i, y: 38 + 4 * r, w: 4, h: 3, t: 20, idx: r * 11 + i });
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
@@ -37,6 +44,11 @@ const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6,
   .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [1, 45, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
     [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
+if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
+  ASPAL.push([0, 63, W, 2]); const tinggi = H - Y_EKSTRA - 1;
+  if (barisKost) ASPAL.push([10, Y_EKSTRA, 2, tinggi]), BATU.push([4, Y_EKSTRA, 2, tinggi]);
+  if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi], [64, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
+}
 const dalamJalan = (x, y) => [...ASPAL, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
@@ -99,6 +111,7 @@ function tanahStatik(ctx) {
   for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lantai(i, j, .96, .96, (i + j) % 2 ? '#ded3bb' : '#d2c5a8');
   for (let x = 0; x < W; x += 2) lantai(x + .3, 33.95, 1, .1, '#f4d06f');
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
+  if (EKSTRA) { for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f'); for (let y = Y_EKSTRA; y < H - 2; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
   for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
   lapangan();
   lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, PARKIR_STAF.h, '#3a3f4d'); lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, .15, '#e9c46a');
