@@ -14,7 +14,7 @@ async function adaGambar(u) {
   } catch { return ''; }
 }
 export async function cariLogo(halaman) {
-  const dasar = urlAman(halaman); if (!dasar) return '';
+  const dasar = urlAman(halaman); if (!dasar || /^https:\/\/(www\.)?github\.com\//i.test(dasar)) return '';
   const calon = [];
   try {
     const r = await fetch(dasar, { signal: AbortSignal.timeout(8000) });
@@ -23,8 +23,6 @@ export async function cariLogo(halaman) {
       const tag = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]).filter(t => /rel=["'][^"']*(icon|apple-touch-icon)[^"']*["']/i.test(t));
       const href = t => (t.match(/href=["']([^"']+)["']/i) || [])[1];
       for (const t of tag.sort((a, b) => (/svg/i.test(b) ? 1 : 0) - (/svg/i.test(a) ? 1 : 0))) if (href(t)) calon.push(href(t));
-      const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
-      if (og) calon.push(og[1]);
     }
   } catch {}
   for (const n of ['favicon.svg', 'logo.svg', 'assets/logo.svg', 'assets/brand/logo.svg', 'img/logo.png', 'img/logo.svg', 'assets/logo.png', 'favicon.png', 'favicon.ico']) calon.push(n);
@@ -55,3 +53,14 @@ for (const m of await baca('data/repos-manual.json', [])) {
 }
 if (JSON.stringify(hasil) !== JSON.stringify(lama)) await simpan('data/repos.json', hasil);
 console.log(`Repo pemilik: ${hasil.length}`);
+
+// Logo skill mahasiswa yang punya halaman web (untuk plang gedung PT): cache di data/logo-skill.json, maksimal 8 pencarian baru per siklus.
+try {
+  const skills = await baca('data/skills.json', []), peta = await baca('data/logo-skill.json', {});
+  let baru = 0;
+  for (const k of Array.isArray(skills) ? skills : []) {
+    if (k.status !== 'disetujui' || !k.homepage || !/^[\w.-]+\/[\w.-]+$/.test(k.repo || '') || k.repo in peta || baru >= 8) continue;
+    peta[k.repo] = await cariLogo(k.homepage); baru++;
+  }
+  if (baru) { await simpan('data/logo-skill.json', peta); console.log(`Logo skill: ${baru} dicari.`); }
+} catch (e) { console.log(`::warning::Logo skill dilewati: ${e.message}`); }

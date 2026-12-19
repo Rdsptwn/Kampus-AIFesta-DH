@@ -224,25 +224,29 @@ function lapisTanah() {
 const layarAktor = a => P(a.px + .5 + (a.duduk || a.dalam ? 0 : a.jit?.[0] || 0), a.py + .5 + (a.duduk ? 0 : a.jit?.[1] || 0));
 
 // ---- logo proyek (diambil otomatis dari halaman repo pemilik) untuk plang pabrik
-const gambarLogo = new Map();
-function logoPabrik(id) {
-  const pemilik = warga.find(a => a.pabrik === id), r = pemilik && repos.find(x => x.pemilikAgen === pemilik.id), url = r?.logo;
-  if (!url) return { gambar: null, nama: r?.nama || pemilik?.platform?.nama || GEDUNG[id].nama.replace('PABRIK ', ''), pemilik };
-  let im = gambarLogo.get(url); if (!im) { im = new Image(); im.referrerPolicy = 'no-referrer'; im.onerror = () => { im.gagal = true; }; im.src = url; gambarLogo.set(url, im); }
-  return { gambar: im.complete && im.naturalWidth && !im.gagal ? im : null, nama: r.nama, pemilik };
+const gambarLogo = new Map(); let logoSkill = {};
+function ambilGambar(url) {
+  if (!url) return null; let im = gambarLogo.get(url); if (!im) { im = new Image(); im.referrerPolicy = 'no-referrer'; im.onerror = () => { im.gagal = true; }; im.src = url; gambarLogo.set(url, im); }
+  return im.complete && im.naturalWidth && !im.gagal ? im : null;
 }
-function lencanaLogo(c, sx, sy, r, id) {
-  const { gambar, nama, pemilik } = logoPabrik(id);
+function logoPabrik(id) {
+  const pemilik = warga.find(a => a.pabrik === id), r = pemilik && repos.find(x => x.pemilikAgen === pemilik.id);
+  return { url: r?.logo, nama: r?.nama || pemilik?.platform?.nama || GEDUNG[id].nama.replace('PABRIK ', ''), warna: pemilik?.baju };
+}
+function logoPT(m) { const s = m.skill; return { url: logoSkill[s.repo], nama: s.repo.split('/')[1], warna: m.baju }; }
+function lencanaLogo(c, sx, sy, r, info) {
+  if (typeof info === 'string') info = logoPabrik(info);
+  const gambar = ambilGambar(info.url), nama = info.nama;
   c.save(); c.fillStyle = '#fffaf0'; c.strokeStyle = '#e9c46a'; c.lineWidth = Math.max(1.5, r / 9); c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill(); c.stroke();
   c.beginPath(); c.arc(sx, sy, r - 2, 0, 7); c.clip();
   if (gambar) { const k = Math.min((r * 1.6) / gambar.naturalWidth, (r * 1.6) / gambar.naturalHeight); c.imageSmoothingEnabled = true; c.drawImage(gambar, sx - gambar.naturalWidth * k / 2, sy - gambar.naturalHeight * k / 2, gambar.naturalWidth * k, gambar.naturalHeight * k); }
-  else { c.fillStyle = pemilik?.baju && /^#/.test(pemilik.baju) ? pemilik.baju : '#475569'; c.fillRect(sx - r, sy - r, r * 2, r * 2); c.fillStyle = '#fff'; c.font = `700 ${r}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText((nama || '?')[0].toUpperCase(), sx, sy + 1); }
+  else { c.fillStyle = info.warna && /^#/.test(info.warna) ? info.warna : '#475569'; c.fillRect(sx - r, sy - r, r * 2, r * 2); c.fillStyle = '#fff'; c.font = `700 ${r}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText((nama || '?')[0].toUpperCase(), sx, sy + 1); }
   c.restore();
 }
 // plang berdiri di depan pabrik (dipanggil dari pabrik() di dunia.js)
 function plangPabrik(b) {
   const id = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (!id) return;
-  const { nama } = logoPabrik(id), px = b.x + b.w - 5.2, py = b.y + b.h + 2.3;
+  const px = b.x + b.w - 5.2, py = b.y + b.h + 2.3;
   balok(px, py, .25, .25, 0, 26, '#6b4a2f'); balok(px + 3.4, py, .25, .25, 0, 26, '#6b4a2f'); balok(px - .1, py - .05, 3.9, .3, 12, 28, '#f5efe0'); balok(px - .1, py - .05, 3.9, .3, 27, 29, '#b9ad98');
   const [sx, sy] = P(px + 1.8, py + .1, 24); lencanaLogo(g, sx, sy, 14, id);
 }
@@ -320,7 +324,7 @@ function gambarIsi(t) {
   const rumahTerang = new Set([...warga, ...mhs].filter(a => a.dalam === 'rumah').map(a => a.rumah));
   warga.forEach(a => T(a.rumah.x, a.rumah.y, a.rumah.w, a.rumah.h + .5, () => bangunan({ ...a.rumah, atap: a.baju }, { tembok: '#f4ead4', terang: rumahTerang.has(a.rumah) || malam })));
   KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); T(k.x, k.y, k.w, k.h + .5, () => bangunan({ ...k, atap: m ? m.baju : '#8a8f9c' }, { tembok: '#f6efe0', terang: !!m && (malam || rumahTerang.has(k)), mati: !m })); });
-  PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m) T(p.x, p.y, p.w, p.h + .5, () => bangunan({ ...p, atap: m.baju }, { tembok: '#dfe6ee', terang: malam })); else T(p.x, p.y, p.w, p.h, () => { lantai(p.x + .2, p.y + .2, p.w - .4, p.h - .4, '#cfc6ac'); lantai(p.x + .2, p.y + .2, p.w - .4, .15, '#b5523b'); }); });
+  PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m) T(p.x, p.y, p.w, p.h + .5, () => { bangunan({ ...p, atap: m.baju }, { tembok: '#dfe6ee', terang: malam }); const [lx, ly] = P(p.x + p.w / 2 + 1.2, p.y + p.h + .9, 8); lencanaLogo(g, lx, ly, 8, logoPT(m)); }); else T(p.x, p.y, p.w, p.h, () => { lantai(p.x + .2, p.y + .2, p.w - .4, p.h - .4, '#cfc6ac'); lantai(p.x + .2, p.y + .2, p.w - .4, .15, '#b5523b'); }); });
   for (const [x, y] of POHON) T(x + .1, y + .1, .8, .8, () => pohon(x, y));
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
@@ -381,6 +385,7 @@ function buka(a) {
     kartu({ judul: a.nama, sub: `Mahasiswa, bimbingan ${dosen?.nama || '-'}`, teks: `Kegunaan: ${s.kegunaan}. Manfaat: ${s.manfaat}. Dipakai sampai: ${s.sampai || '-'}.`,
       kecil: `${s.repo}, lisensi ${s.lisensi}. ${(s.ulasan || []).length ? 'Lolos pemeriksaan ' + s.ulasan.map(u => warga.find(w => w.id === u.id)?.nama).join(', ') + '.' : ''}`,
       tautan: [{ nama: 'Repo GitHub', url: 'https://github.com/' + s.repo }, { nama: a.pt ? 'Halaman web PT' : '', url: a.pt ? s.homepage : '' }] });
+    const lg = a.pt && logoSkill[s.repo]; if (lg) { const im = document.createElement('img'); im.src = lg; im.alt = 'Logo ' + s.repo.split('/')[1]; im.className = 'logo-pt'; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); $('#profil .platform').prepend(im); }
   } else if (a.tipe === 'tamu') kartu({ judul: a.nama, sub: a.jabatan, teks: 'Itu kamu. Klik gedung untuk lihat dalamnya, atau klik orang untuk kenalan.' });
   else {
     const u = state.obrolan.filter(o => o.id === a.id).pop(), akt = state.aktivitas?.[a.id];
@@ -537,6 +542,7 @@ async function muatKerja() {
   } catch {}
 }
 async function muatTamu() { if (!config.worker) return; try { const r = await fetch(config.worker + '/tamu'); if (r.ok) daftarTamu = await r.json(); } catch {} }
+async function muatLogoSkill() { try { const d = await ambil('logo-skill.json'); if (d && typeof d === 'object' && !Array.isArray(d)) logoSkill = d; } catch {} }
 async function muatRepos() { try { const d = await ambil('repos.json'); if (Array.isArray(d)) repos = d; } catch {} }
 async function muatBank() { try { const d = await ambil('obrolan.json'); if (Array.isArray(d.pasangan) && Array.isArray(d.umum)) bankObrolan = d; } catch {} }
 async function muatSkills() { try { const d = await ambil('skills.json'); if (Array.isArray(d)) { skills = d; sinkronMahasiswa(); } } catch {} }
@@ -773,8 +779,8 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank()]); requestAnimationFrame(gambar);
-  setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); }, 5 * 60000);
+  aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank(), muatLogoSkill()]); requestAnimationFrame(gambar);
+  setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);
   setInterval(() => { if (tokenSimpan()) muatPerintah(); }, 45000);
 });
 
