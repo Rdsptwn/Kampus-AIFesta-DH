@@ -340,7 +340,7 @@ function kartu({ judul, sub, teks, kecil, tautan = [] }) {
   $('#profil .platform').replaceChildren(...tautan.filter(t => t.url).map(t => { const e = document.createElement('a'); e.href = t.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = t.nama + ' ↗'; return e; }));
 }
 function buka(a) {
-  pilih = a; if (!a) { $('#profil').hidden = true; return; }
+  pilih = a; $('#jawabAgen').hidden = true; $('#ngobrolForm').hidden = true; if (!a) { $('#profil').hidden = true; return; }
   if (a.tipe === 'mhs') {
     const s = a.skill, dosen = warga.find(w => w.id === s.untuk);
     kartu({ judul: a.nama, sub: `Mahasiswa, bimbingan ${dosen?.nama || '-'}`, teks: `Kegunaan: ${s.kegunaan}. Manfaat: ${s.manfaat}. Dipakai sampai: ${s.sampai || '-'}.`,
@@ -352,6 +352,7 @@ function buka(a) {
     kartu({ judul: a.nama, sub: a.jabatan, teks: 'Tugas: ' + (state.tugas?.[a.id] || a.tugas),
       kecil: u ? `“${u.teks}”` : (state.siklus ? 'Belum ikut rapat terakhir.' : 'Obrolan muncul setelah rapat pertama.'), tautan: a.platform ? [{ nama: a.platform.nama, url: a.platform.url }] : [] });
     if (akt?.kegiatan) $('#profil small').textContent += ` Rencana: ${akt.kegiatan}.`;
+    $('#ngobrolForm').hidden = false; $('#ngobrolIsi').placeholder = 'Ngobrol dengan ' + a.nama.replace(/^(Prof\.|Dr\.|dr\.|Coach)\s+/, ''); $('#ngobrolIsi').value = '';
   }
   jangkar(); cam.tx = a.px + .5; cam.ty = a.py + .5; setTimeout(() => { if (!tur) cam.tx = null; }, 1500);
 }
@@ -499,6 +500,7 @@ function tampilSkill() {
     const baris = [['Risiko', s.risiko], ['Ditemukan', nm(s.penemu || s.untuk)], ['Dosen pembimbing', nm(s.untuk)], ['Kegunaan', s.kegunaan], ['Manfaat', s.manfaat], ['Pakai sampai', s.sampai], ['Alasan Rektor', s.putusan ? `${s.putusan.alasan}` : s.catatanAntre || ''], ['Catatan keamanan', (s.bendera || []).join('; ')],
       ['Pemeriksaan', (s.ulasan || []).map(u => `${nm(u.id)}: ${u.aman ? 'aman' : 'BAHAYA'}, ${u.bermanfaat ? 'bermanfaat' : 'kurang manfaat'}${u.catatan ? ` ("${u.catatan}")` : ''}`).join('; ')]];
     for (const [l, v] of baris) if (v) { const d = document.createElement('div'); d.textContent = `${l}: ${v}`; li.append(d); }
+    if (s.panduan) { const b = el('button', 'Panduan dari dosen', 'panduan'); b.onclick = () => lihat({ jenis: 'draft', judul: 'Panduan ' + s.repo.split('/')[1], file: s.panduan }); li.append(b); }
     return li;
   };
   $('#skillIsi').replaceChildren(...BAGIAN.filter(([st]) => n(st)).map(([st, judul, ket, kelas]) => {
@@ -514,10 +516,21 @@ const el = (tag, teks, kelas) => { const e = document.createElement(tag); if (te
 function bukaKomando() { if (!tokenSimpan()) return; $('#komando').hidden = false; tutupPanel('rapat', 'skill', 'tamu'); muatPerintah(); }
 async function muatPerintah() {
   try { const d = await ambil('perintah.json'); if (Array.isArray(d)) riwayat = d; } catch {}
-  await muatKerja(); tampilPerintah();
+  await muatKerja(); tampilPerintah(); muatKuota(); cekSelesai();
+}
+let tampilBanyak = 12, statusLama = null;
+const NAMA_JENIS = { mockup: 'Mockup', slide: 'Slide', draft: 'Draft' };
+function cocokCari(r, q, jenis) {
+  if (jenis && !(r.berkas || []).some(b => b.jenis === jenis)) return false;
+  if (!q) return true;
+  const gudang = [r.perintah, r.judul, r.ringkasan, ...(r.agen || []).map(nmAgen), ...(r.berkas || []).map(b => b.judul)].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(k => gudang.includes(k));
 }
 function tampilPerintah() {
-  $('#riwayat').replaceChildren(...riwayat.slice(0, 8).map(r => {
+  const q = $('#cariRiwayat').value.trim(), jenis = $('#filterJenis').value, cocok = riwayat.filter(r => cocokCari(r, q, jenis));
+  $('#lagiRiwayat').hidden = cocok.length <= tampilBanyak;
+  $('#riwayat').replaceChildren(...(cocok.length ? cocok.slice(0, tampilBanyak) : [el('li', 'Tidak ada perintah yang cocok.')]).map(r => {
+    if (!r.id) return r;
     const li = el('li'), kepala = el('div', null, 'kepala');
     kepala.append(el('b', r.judul || r.perintah.slice(0, 60)), el('span', r.status === 'selesai' ? (r.putusan === 'setuju' ? 'selesai, di-ACC' : 'selesai, revisi') : r.status, 'chip ' + r.status));
     li.append(kepala, el('small', `${kapanStr(r.waktu)} WIB. Perintah: ${r.perintah}`));
@@ -525,15 +538,36 @@ function tampilPerintah() {
     if (r.ringkasan) li.append(el('p', r.ringkasan));
     if (r.alasan) li.append(el('small', 'Rektor: ' + r.alasan));
     if (r.mahasiswa?.length) li.append(el('div', 'Mahasiswa: ' + r.mahasiswa.map(m => `${m.repo.split('/')[1]} (${{ disetujui: 'lulus', diusulkan: 'diproses', ditolak: 'ditolak', pensiun: 'pensiun' }[m.status] || m.status})`).join(', '), 'tim'));
-    const bar = el('div', null, 'platform');
-    for (const b of r.berkas || []) { const t = el('button', `${{ mockup: 'Mockup', slide: 'Slide', draft: 'Draft' }[b.jenis] || 'Berkas'} ${nmAgen(b.oleh)}: ${b.judul}`); t.onclick = () => lihat(b); bar.append(t); }
-    li.append(bar); return li;
+    for (const b of r.berkas || []) {
+      const bar = el('div', null, 'platform'), t = el('button', `${NAMA_JENIS[b.jenis] || 'Berkas'} ${nmAgen(b.oleh)}: ${b.judul}`); t.onclick = () => { Suara.klik(); lihat(b); }; bar.append(t);
+      const rv = el('button', 'Revisi', 'revisi'); rv.title = 'Minta ' + nmAgen(b.oleh) + ' memperbaiki hasil ini';
+      rv.onclick = () => { $('#perintah').value = `[REVISI ${r.id}/${b.oleh}] `; $('#perintah').focus(); $('#statusKomando').textContent = `Tulis apa yang mau diperbaiki dari "${b.judul}", lalu kirim. ${nmAgen(b.oleh)} akan merevisinya.`; };
+      bar.append(rv); li.append(bar);
+    }
+    return li;
   }));
   const kerjaan = Object.keys(kerja.tugas || {}).filter(id => kerjaOf({ id }));
   $('#statusKomando').textContent = kerjaan.length ? `Sedang bekerja: ${kerjaan.map(nmAgen).join(', ')}.` : 'Tim siap menerima perintah.';
 }
+$('#cariRiwayat').oninput = $('#filterJenis').onchange = () => { tampilBanyak = 12; tampilPerintah(); };
+$('#lagiRiwayat').onclick = () => { tampilBanyak += 12; tampilPerintah(); };
+async function muatKuota() {
+  try { const d = await ambil('kuota.json'); const nm = { rapat: 'rapat', obrolan: 'obrolan', scout: 'cari skill', review: 'periksa skill', perintah: 'perintah' };
+    $('#kuota').textContent = 'Jatah AI hari ini (reset 07.00 WIB): ' + Object.keys(d.jatah || {}).map(k => `${nm[k] || k} ${d.utama?.[k] || 0}/${d.jatah[k]}${d.cadangan?.[k] ? ` (+${d.cadangan[k]} cadangan)` : ''}`).join(', ') + '. Kalau jatah utama habis, kampus memakai model cadangan.'; } catch { $('#kuota').textContent = ''; }
+}
+// pemberitahuan saat perintah selesai (hanya untuk staf yang sedang login)
+function toast(teks) { const t = el('div', teks, 'toast'); document.body.append(t); setTimeout(() => t.remove(), 9000); }
+function cekSelesai() {
+  const sekarang = Object.fromEntries(riwayat.map(r => [r.id, r.status]));
+  if (statusLama) for (const r of riwayat) if (statusLama[r.id] === 'dikerjakan' && r.status !== 'dikerjakan') {
+    const pesan = r.status === 'selesai' ? `Perintah selesai: ${r.judul || r.perintah.slice(0, 50)}` : `Perintah gagal: ${r.ringkasan || r.perintah.slice(0, 50)}`;
+    toast(pesan); Suara.ding(); try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Kampus AIFesta', { body: pesan }); } catch {}
+  }
+  statusLama = sekarang;
+}
+$('#beriTahu').onclick = async () => { try { const h = await Notification.requestPermission(); $('#beriTahu').textContent = h === 'granted' ? 'Pemberitahuan aktif' : 'Pemberitahuan ditolak browser'; } catch { $('#beriTahu').textContent = 'Browser tidak mendukung'; } };
 async function lihat(b) {
-  if (!/^data\/hasil\/\d{14}\/[a-z]+\.(md|html|json)$/.test(b.file)) return;
+  if (!/^data\/(hasil\/\d{14}\/[a-z]+\.(md|html|json)|panduan\/[\w.-]+\.md)$/.test(b.file)) return;
   $('#lihat').hidden = false; $('#lihat h2').textContent = b.judul; const isi = $('#isiLihat'); isi.replaceChildren(el('p', 'Memuat...')); $('#lihat .kartu').classList.toggle('lebar', b.jenis === 'slide');
   try {
     const t = await ambil(b.file, true);
@@ -633,22 +667,46 @@ function kendaliTamu() {
 function masukGedung() {
   const id = pintuDekat; if (!id || !tamu) return;
   const d = pintu(GEDUNG[id]); tamu.rute = []; tamu.px = d[0]; tamu.py = d[1];
-  bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
+  Suara.pintu(); bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
 }
 $('#aksi').onclick = masukGedung;
 
 // ---- tanya Ayu
 const TANYA = [];
-function tanyaAyu(q) {
+// Tanya ke AI lewat Worker (dibatasi per pengunjung dan per hari). Gagal atau habis jatah: kembali ke jawaban aturan.
+let aiSisa = null, aiMati = false;
+async function tanyaAI(pertanyaan, agen) {
+  if (aiMati || aiSisa === 0 || !config.worker) return null;
+  try {
+    const tk = tokenSimpan(), r = await fetch(config.worker + '/tanya', { method: 'POST', headers: { 'content-type': 'application/json', ...(tk && { authorization: 'Bearer ' + tk }) }, body: JSON.stringify({ pertanyaan, agen }), signal: AbortSignal.timeout(15000) });
+    const d = await r.json();
+    if (r.status === 503) { aiMati = true; return null; }
+    if (r.status === 429) { aiSisa = 0; return { habis: true }; }
+    if (!r.ok) return null;
+    aiSisa = d.sisa; return d;
+  } catch { return null; }
+}
+async function tanyaAyu(q) {
   q = bersih(q, 200); if (!q) return;
-  const jawab = jawabAyu(q), ayu = warga.find(a => a.id === 'ayu');
-  TANYA.push([q, jawab]); if (TANYA.length > 30) TANYA.shift();
-  $('#chat').replaceChildren(...TANYA.flatMap(([a, b]) => [el('li', a, 'tanyaku'), el('li', b, 'jawabayu')]));
-  $('#chat').lastChild.scrollIntoView({ block: 'end' });
-  if (ayu) ucap.set(ayu, { teks: jawab.slice(0, 110), sampai: performance.now() + 7000 });
+  const ayu = warga.find(a => a.id === 'ayu'), baris = [q, '...', ''];
+  TANYA.push(baris); if (TANYA.length > 30) TANYA.shift();
+  const gambarChat = () => { $('#chat').replaceChildren(...TANYA.flatMap(([a, b, c]) => [el('li', a, 'tanyaku'), el('li', b + (c ? ` ${c}` : ''), 'jawabayu')])); $('#chat').lastChild.scrollIntoView({ block: 'end' }); };
+  gambarChat();
+  const ai = await tanyaAI(q, '');
+  if (ai?.jawab) { baris[1] = ai.jawab; baris[2] = `(dijawab AI, sisa ${ai.sisa}x hari ini)`; }
+  else { baris[1] = jawabAyu(q); if (ai?.habis) baris[2] = '(jatah AI hari ini habis, ini jawaban bawaan)'; else baris[2] = ''; }
+  gambarChat();
+  if (ayu) ucap.set(ayu, { teks: baris[1].slice(0, 110), sampai: performance.now() + 7000 });
 }
 function bukaTanya() { tutupPanel('rapat', 'skill', 'komando', 'tamu'); $('#tanya').hidden = false; if (!TANYA.length) { TANYA.push(['', `Halo${tamu ? ' ' + tamu.nama : ''}! Aku Ayu. Tanya apa saja, misalnya "Siapa Dito?", "Ada apa di klinik?", atau "Gimana cara jalan?".`]); $('#chat').replaceChildren(el('li', TANYA[0][1], 'jawabayu')); } $('#pertanyaan').focus(); }
-$('#tanyaForm').onsubmit = e => { e.preventDefault(); tanyaAyu($('#pertanyaan').value); $('#pertanyaan').value = ''; };
+$('#ngobrolForm').onsubmit = async e => {
+  e.preventDefault(); const a = pilih, q = bersih($('#ngobrolIsi').value, 200); if (!a || ['mhs', 'tamu'].includes(a.tipe) || !q) return; $('#ngobrolIsi').value = '';
+  const j = $('#jawabAgen'); j.hidden = false; j.textContent = '...';
+  const ai = await tanyaAI(q, a.id);
+  const teksJawab = ai?.jawab || `${a.celetuk?.length ? a.celetuk[Math.floor(Math.random() * a.celetuk.length)] : 'Hehe, iya juga ya.'}${ai?.habis ? ' (jatah AI hari ini habis, ini jawaban bawaan)' : ' (mode ringkas, AI sedang tidak tersedia)'}`;
+  j.textContent = `${a.nama}: ${teksJawab}${ai?.jawab ? ` (sisa ${ai.sisa}x)` : ''}`; ucap.set(a, { teks: teksJawab.slice(0, 110), sampai: performance.now() + 7000 });
+};
+$('#tanyaForm').onsubmit = e => { e.preventDefault(); const q = $('#pertanyaan').value; $('#pertanyaan').value = ''; tanyaAyu(q); };
 $('#bukaTanya').onclick = () => $('#tanya').hidden ? bukaTanya() : tutupPanel('tanya');
 $('#tanyaTur').onclick = bukaTanya;
 
@@ -659,4 +717,11 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
   aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank()]); requestAnimationFrame(gambar);
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); }, 5 * 60000);
+  setInterval(() => { if (tokenSimpan()) muatPerintah(); }, 45000);
 });
+
+// ---- suara dan bahasa
+$('#bukaSuara').onclick = () => { const nyala = Suara.ganti(); $('#bukaSuara').setAttribute('aria-pressed', nyala); $('#bukaSuara').textContent = Bahasa.ambil() === 'en' ? (nyala ? 'Sound: on' : 'Sound') : (nyala ? 'Suara: nyala' : 'Suara'); };
+$('#ubahBahasa').onclick = () => { const b = Bahasa.ganti(); $('#ubahBahasa').textContent = b === 'en' ? 'ID' : 'EN'; $('#bukaSuara').textContent = b === 'en' ? (Suara.nyala() ? 'Sound: on' : 'Sound') : (Suara.nyala() ? 'Suara: nyala' : 'Suara'); };
+if (Bahasa.ambil() === 'en') { Bahasa.terapkan(); $('#ubahBahasa').textContent = 'ID'; }
+for (const b of document.querySelectorAll('#menu button, #alat button')) b.addEventListener('click', () => Suara.klik());

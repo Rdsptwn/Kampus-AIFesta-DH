@@ -1,16 +1,19 @@
 import { tidur } from './aturan.mjs';
+import { ambilJatah } from './kuota.mjs';
 export const model = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
+export const modelCadangan = process.env.GROQ_MODEL_CADANGAN || 'llama-3.1-8b-instant';
 export const adaKunci = () => !!process.env.GROQ_API_KEY;
 
 // satu panggilan LLM, balasan JSON. Coba lagi kalau kena limit atau JSON rusak.
-export async function tanya(sistem, pengguna, { maks = 3000 } = {}) {
-  let alasan = '';
-  for (let i = 0; i < 4; i++) {
+export async function tanya(sistem, pengguna, { maks = 3000, kategori = process.env.KUOTA_KATEGORI || 'rapat' } = {}) {
+  let alasan = '', pakai = (await ambilJatah(kategori)) === 'utama' ? model : modelCadangan;
+  for (let i = 0; i < 5; i++) {
+    const model = pakai;
     try {
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST', headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
-          model, response_format: { type: 'json_object' }, max_completion_tokens: Math.round(maks * (1 + i * .6)), temperature: 0.8,
+          model, response_format: { type: 'json_object' }, max_completion_tokens: Math.round(maks * (1 + Math.min(i, 3) * .6)), temperature: 0.8,
           ...(model.includes('gpt-oss') && { reasoning_effort: 'low' }),
           messages: [{ role: 'system', content: sistem }, { role: 'user', content: JSON.stringify(pengguna) }]
         }),
@@ -18,6 +21,8 @@ export async function tanya(sistem, pengguna, { maks = 3000 } = {}) {
       });
       if (r.status === 429 || r.status >= 500) {
         alasan = `Groq ${r.status}`;
+        // kuota harian model utama habis atau macet berulang: alihkan ke model cadangan
+        if (model !== modelCadangan && (i >= 1 || /per day|harian/i.test((await r.clone().text()).slice(0, 400)))) { pakai = modelCadangan; console.log(`::notice::Beralih ke model cadangan (${modelCadangan})`); continue; }
         await tidur(Math.min(Number(r.headers.get('retry-after')) || 10, 30) * 1000);
         continue;
       }

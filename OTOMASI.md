@@ -111,3 +111,13 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - **Data nyata, bukan karangan**: sebelum menulis, `scripts/riset.mjs` membaca repo GitHub yang disebut, repo milik pemilik (`data/repos.json`), Wikipedia, dan harga kripto 7 hari dari CoinGecko. Tautan di hasil hanya berasal dari daftar sumber ini (kode S1, S2, ...). Grafik angka hanya dari data itu; grafik buatan AI diberi label "angka contoh".
 - **Repo pemilik**: `scripts/repo.mjs` menyalin daftar repo publik pemilik (tanpa repo kampus ini) beserta kegiatan terbarunya ke `data/repos.json` tiap siklus. Rapat, perintah, obrolan, dan Tanya Ayu memakainya. Kegiatan terbaru tampil di dalam gedung pabrik.
 - **Obrolan**: rapat kini saling menyambung dan mengikuti perintah Raka serta proyek terbaru. Tiap siklus AI juga menulis bank percakapan (`data/obrolan.json`). Di peta, pasangan yang cocok memakai bank itu, sisanya memakai mesin percakapan yang menyambungkan tugas, rapat, proyek, dan bidang masing-masing.
+
+## Pembaruan: kuota, AI Ayu, revisi, dan fitur lain
+
+- **Kuota Groq per jenis** (`scripts/kuota.mjs`, catatan di `data/kuota.json`, reset 07.00 WIB): rapat 36, obrolan 16, scout 12, review 18, perintah 30 panggilan per hari. Jatah habis atau kena batas harian, otomatis pindah ke model cadangan `llama-3.1-8b-instant`. Satu jenis tidak bisa menghabiskan jatah jenis lain.
+- **Bank obrolan menumpuk**: tiap siklus membuat beberapa percakapan kecil (per pasangan agen + umum) dan menambahkannya ke `data/obrolan.json` (maks 40 pasangan, 24 umum, tanpa duplikat).
+- **Gambar di slide**: hanya foto dari Wikipedia/Wikimedia yang ditemukan riset, selalu dengan kredit dan tautan sumber. Tidak ada gambar buatan AI.
+- **Aturan penolakan skill**: ditolak hanya bila berisiko tinggi atau ada pemeriksa yang menilai tidak aman. Yang aman dan bermanfaat lulus kalau Rektor setuju, sisanya antre. Skill yang lulus dibuatkan panduan dengan kata sendiri di `data/panduan/` (kodenya tidak pernah diunduh atau dijalankan).
+- **Revisi hasil**: tulis di Ruang Komando `[REVISI <id>/<agen>] perubahan yang diminta` (tombol Revisi di riwayat mengisinya otomatis).
+- **Tanya Ayu dan ngobrol dengan agen pakai AI**: lewat Worker `/tanya`. Pasang kunci Groq sebagai GitHub secret `KAMPUS_GROQ_KEY`; workflow `worker.yml` meneruskannya sebagai secret Worker `GROQ_KEY`. Batas 3 pertanyaan per pengunjung per hari (staf 30), 120 per hari total. Tanpa kunci atau kuota habis, jatuh ke jawaban berbasis aturan.
+- **Riwayat dan pencarian hasil kerja**, **edit teks slide** (hanya di layar, ikut terunduh), **suara/musik** (mati secara bawaan), **notifikasi saat perintah selesai**, dan **tombol bahasa ID/EN** (hanya teks antarmuka).

@@ -20,6 +20,8 @@
   <button id="bukaTanya">Tanya Ayu</button>
   <button id="bukaTamu">Buku tamu</button>
   <button id="bukaKomando" hidden>Ruang Komando</button>
+  <button id="bukaSuara" aria-pressed="false">Suara</button>
+  <button id="ubahBahasa" title="Ganti bahasa antarmuka / Switch language">EN</button>
 </nav>
 <main id="layar">
   <canvas id="peta" aria-label="Peta kampus pixel"></canvas>
@@ -33,6 +35,7 @@
 <aside id="profil" hidden>
   <button id="tutup" aria-label="Tutup">×</button>
   <h2></h2><strong></strong><p></p><small></small><div class="platform"></div>
+  <form id="ngobrolForm" hidden><input id="ngobrolIsi" maxlength="200" placeholder="Ngobrol dengan dia" autocomplete="off"><button>Kirim</button></form><p id="jawabAgen" hidden></p>
 </aside>
 <section id="tur" aria-label="Tur kampus" hidden>
   <div><b></b> <small></small></div><p></p><button id="lewatiTur">Lewati tur</button> <button id="tanyaTur">Tanya Ayu</button>
@@ -51,7 +54,10 @@
 </section>
 <section id="komando" class="panel" aria-label="Ruang Komando" hidden><button class="x" data-tutup="komando" aria-label="Tutup">×</button><h2>Ruang Komando</h2><p id="statusKomando"></p>
   <textarea id="perintah" rows="4" maxlength="1000" placeholder="Contoh: siapkan draft rapat pengajuan dana BEM untuk acara bulan depan, lengkap dengan RAB"></textarea>
-  <button id="kirim">Kirim perintah</button><ul id="riwayat"></ul></section>
+  <button id="kirim">Kirim perintah</button> <button id="beriTahu" type="button">Beri tahu saat selesai</button>
+  <p id="kuota" class="kecil"></p>
+  <div class="cari"><input id="cariRiwayat" type="search" maxlength="60" placeholder="Cari perintah, tim, atau hasil" autocomplete="off"><select id="filterJenis" aria-label="Jenis hasil"><option value="">Semua</option><option value="slide">Slide</option><option value="mockup">Mockup</option><option value="draft">Draft</option></select></div>
+  <ul id="riwayat"></ul><button id="lagiRiwayat" type="button" hidden>Tampilkan lebih banyak</button></section>
 <section id="tamu" class="panel" aria-label="Buku tamu" hidden><button class="x" data-tutup="tamu" aria-label="Tutup">×</button><h2>Buku Tamu</h2><p></p><ul></ul></section>
 <section id="lihat" aria-label="Hasil kerja" hidden><div class="kartu"><button class="x" data-tutup="lihat" aria-label="Tutup">×</button><h2></h2><div id="isiLihat"></div></div></section>
 <section id="tanya" class="panel" aria-label="Tanya Ayu" hidden><button class="x" data-tutup="tanya" aria-label="Tutup">×</button><h2>Tanya Ayu</h2><ul id="chat"></ul>
@@ -77,6 +83,8 @@
 <script src="src/sprite.js"></script>
 <script src="src/iso.js"></script>
 <script src="src/tampil.js"></script>
+<script src="src/suara.js"></script>
+<script src="src/bahasa.js"></script>
 <script src="src/obrol.js"></script>
 <script src="src/ayu.js"></script>
 <script src="src/dunia.js"></script>

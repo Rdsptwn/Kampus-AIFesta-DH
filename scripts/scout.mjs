@@ -1,6 +1,7 @@
 // Tiap dosen mencari dan menilai skill dengan kepribadiannya sendiri. Hanya membaca README, tidak pernah menjalankan kode temuan.
 import { teks, baca, simpan, urlAman, tulisDaftar } from './aturan.mjs';
 import { tanya, persona, adaKunci } from './groq.mjs';
+process.env.KUOTA_KATEGORI = 'scout';
 
 if (!adaKunci()) { console.log('GROQ_API_KEY belum dipasang, dilewati.'); process.exit(0); }
 const HARI = 86400e3, tgl = d => new Date(d).toISOString().slice(0, 10), hariIni = tgl(Date.now());

@@ -8,7 +8,7 @@ export const urlRepo = s => [...new Set([...String(s).matchAll(/github\.com\/([\
 
 export async function riset(perintah, repoPemilik = []) {
   const sumber = [], fakta = [], dataset = {};
-  const tambah = (judul, url) => { const u = urlAman(url); if (!u) return null; let s = sumber.find(x => x.url === u); if (!s) { s = { id: 'S' + (sumber.length + 1), judul: teks(judul, 100), url: u }; sumber.push(s); } return s.id; };
+  const tambah = (judul, url, gambar) => { const u = urlAman(url); if (!u) return null; let s = sumber.find(x => x.url === u); if (!s) { s = { id: 'S' + (sumber.length + 1), judul: teks(judul, 100), url: u }; sumber.push(s); } const g = urlAman(gambar); if (g && /^https:\/\/upload\.wikimedia\.org\//.test(g)) s.gambar = g; return s.id; };
 
   // 1. repo GitHub yang disebut di perintah
   for (const r of urlRepo(perintah)) {
@@ -46,9 +46,9 @@ export async function riset(perintah, repoPemilik = []) {
   const kata = teks(perintah.replace(/https?:\/\/\S+/g, ' ').replace(/[^\p{L}\p{N} ]/gu, ' '), 120);
   if (kata.length > 8) for (const bhs of ['id', 'en']) {
     try {
-      const r = await get(`https://${bhs}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(kata)}&gsrlimit=2&prop=extracts|info&inprop=url&exintro=1&explaintext=1&exchars=700&format=json`);
+      const r = await get(`https://${bhs}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(kata)}&gsrlimit=2&prop=extracts|info|pageimages&inprop=url&exintro=1&explaintext=1&exchars=700&piprop=thumbnail&pithumbsize=640&format=json`);
       const pages = r.ok ? Object.values((await r.json()).query?.pages || {}) : [];
-      for (const p of pages.sort((a, b) => a.index - b.index)) if (p.extract) { const id = tambah(`Wikipedia: ${p.title}`, p.fullurl); fakta.push({ sumber: id, teks: `${p.title}: ${teks(p.extract, 600)}` }); }
+      for (const p of pages.sort((a, b) => a.index - b.index)) if (p.extract) { const id = tambah(`Wikipedia: ${p.title}`, p.fullurl, p.thumbnail?.source); fakta.push({ sumber: id, teks: `${p.title}: ${teks(p.extract, 600)}` }); }
       if (pages.length) break;
     } catch {}
   }
