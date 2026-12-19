@@ -121,3 +121,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - **Revisi hasil**: tulis di Ruang Komando `[REVISI <id>/<agen>] perubahan yang diminta` (tombol Revisi di riwayat mengisinya otomatis).
 - **Tanya Ayu dan ngobrol dengan agen pakai AI**: lewat Worker `/tanya`. Pasang kunci Groq sebagai GitHub secret `KAMPUS_GROQ_KEY`; workflow `worker.yml` meneruskannya sebagai secret Worker `GROQ_KEY`. Batas 3 pertanyaan per pengunjung per hari (staf 30), 120 per hari total. Tanpa kunci atau kuota habis, jatuh ke jawaban berbasis aturan.
 - **Riwayat dan pencarian hasil kerja**, **edit teks slide** (hanya di layar, ikut terunduh), **suara/musik** (mati secara bawaan), **notifikasi saat perintah selesai**, dan **tombol bahasa ID/EN** (hanya teks antarmuka).
+
+## Cuaca dan suara
+- **Cuaca Tambun, Bekasi** (`src/cuaca.js`): dibaca langsung dari browser lewat Open-Meteo (tanpa kunci, diperbarui tiap 10 menit). Hujan, hujan lebat, petir, mendung, berkabut, dan panas terik tampil di peta, tampil di jam bagian atas, dan jadi bahan obrolan agen. Untuk mencoba: tambahkan `?cuaca=hujan` (juga `petir`, `lebat`, `gerimis`, `mendung`, `kabut`, `panas`, `cerah`) di alamat.
+- **Suara**: musik kotak musik yang lebih riang (malam lebih pelan), suara hujan dan petir mengikuti cuaca, dan penggeser volume yang muncul saat suara dinyalakan (diingat di browser).

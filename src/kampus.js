@@ -326,7 +326,8 @@ function gambar(t) {
     const daftar = penghuni.map(a => a.nama).join(', ');
     if ($('#isiRuang').textContent !== daftar) $('#isiRuang').textContent = daftar ? 'Di dalam: ' + daftar : 'Ruangan kosong.';
   }
-  const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB`;
+  { const c2 = cv.getContext('2d'); c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); Cuaca.lapis(c2, t, dt, cv.width, cv.height, !gelap(j)); c2.restore(); }
+  const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}`;
   if ($('#jam').textContent !== teks) $('#jam').textContent = teks;
   requestAnimationFrame(gambar);
 }
@@ -721,7 +722,9 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
 });
 
 // ---- suara dan bahasa
-$('#bukaSuara').onclick = () => { const nyala = Suara.ganti(); $('#bukaSuara').setAttribute('aria-pressed', nyala); $('#bukaSuara').textContent = Bahasa.ambil() === 'en' ? (nyala ? 'Sound: on' : 'Sound') : (nyala ? 'Suara: nyala' : 'Suara'); };
+$('#volSuara').value = Math.round(Suara.volume() * 100); $('#volSuara').oninput = e => Suara.atur(e.target.value / 100);
+Cuaca.aturKabar(k => Suara.cuaca(k)); Cuaca.muat(); setInterval(Cuaca.muat, 600000);
+$('#bukaSuara').onclick = () => { const nyala = Suara.ganti(); $('#volSuara').hidden = !nyala; Suara.cuaca(Cuaca.kini()); $('#bukaSuara').setAttribute('aria-pressed', nyala); $('#bukaSuara').textContent = Bahasa.ambil() === 'en' ? (nyala ? 'Sound: on' : 'Sound') : (nyala ? 'Suara: nyala' : 'Suara'); };
 $('#ubahBahasa').onclick = () => { const b = Bahasa.ganti(); $('#ubahBahasa').textContent = b === 'en' ? 'ID' : 'EN'; $('#bukaSuara').textContent = b === 'en' ? (Suara.nyala() ? 'Sound: on' : 'Sound') : (Suara.nyala() ? 'Suara: nyala' : 'Suara'); };
 if (Bahasa.ambil() === 'en') { Bahasa.terapkan(); $('#ubahBahasa').textContent = 'ID'; }
 for (const b of document.querySelectorAll('#menu button, #alat button')) b.addEventListener('click', () => Suara.klik());

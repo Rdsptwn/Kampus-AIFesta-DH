@@ -1,0 +1,49 @@
+// Cuaca nyata untuk Tambun, Bekasi (data Open-Meteo, tanpa kunci). Kalau di sana hujan, di kampus hujan; kalau panas terik, kampus ikut terik.
+// Untuk mencoba tampilan: tambahkan ?cuaca=hujan (cerah, berawan, mendung, kabut, gerimis, hujan, lebat, petir, panas) di alamat.
+const Cuaca = (() => {
+  const URL_API = 'https://api.open-meteo.com/v1/forecast?latitude=-6.2625&longitude=107.0535&current=temperature_2m,weather_code,cloud_cover,precipitation&timezone=Asia%2FJakarta';
+  const NAMA = { cerah: 'Cerah', panas: 'Panas terik', berawan: 'Berawan', mendung: 'Mendung', kabut: 'Berkabut', gerimis: 'Gerimis', hujan: 'Hujan', lebat: 'Hujan lebat', petir: 'Hujan petir' };
+  const PAKSA = new URLSearchParams(location.search).get('cuaca');
+  let kini = { jenis: 'cerah', suhu: null, awan: .1, hujan: 0, nyata: false }, kabar = () => {}, tetes = [], awan = [], kilat = 0, kilatNanti = 0;
+  const dariKode = (kode, awanPersen, suhu, curah) => {
+    let jenis = awanPersen > 75 ? 'mendung' : awanPersen > 35 ? 'berawan' : suhu >= 32 ? 'panas' : 'cerah';
+    if (kode >= 95) jenis = 'petir'; else if (kode === 65 || kode === 82 || kode === 67 || curah >= 4) jenis = 'lebat';
+    else if (kode === 63 || kode === 81 || kode === 61 || kode === 80 || kode === 66 || curah >= .7) jenis = 'hujan'; else if (kode >= 51 && kode <= 57) jenis = 'gerimis';
+    else if (kode === 45 || kode === 48) jenis = 'kabut';
+    return jenis;
+  };
+  function isi(jenis, suhu, nyata) {
+    const hujan = { gerimis: .25, hujan: .6, lebat: .95, petir: 1 }[jenis] || 0, awan = { cerah: .05, panas: .05, berawan: .45, kabut: .5, mendung: .8, gerimis: .85, hujan: .9, lebat: 1, petir: 1 }[jenis];
+    const baru = { jenis, suhu, awan, hujan, nyata }; const beda = baru.jenis !== kini.jenis; kini = baru; if (beda) kabar(kini);
+  }
+  async function muat() {
+    if (PAKSA && NAMA[PAKSA]) { isi(PAKSA, PAKSA === 'panas' ? 34 : 28, false); return; }
+    try {
+      const r = await fetch(URL_API, { cache: 'no-store' }); if (!r.ok) throw 0; const c = (await r.json()).current;
+      isi(dariKode(c.weather_code, c.cloud_cover, c.temperature_2m, c.precipitation || 0), Math.round(c.temperature_2m), true);
+    } catch {}
+  }
+  function lapis(c, t, dt, w, h, siang) {
+    const x = kini;
+    // warna suasana: mendung membuat kampus lebih suram, panas terik membuat hangat dan berkilau
+    if (x.jenis === 'panas' && siang) { c.fillStyle = 'rgba(255,196,80,.10)'; c.fillRect(0, 0, w, h); const g = c.createRadialGradient(w * .85, 0, 10, w * .85, 0, h * .9); g.addColorStop(0, 'rgba(255,240,170,.35)'); g.addColorStop(1, 'rgba(255,240,170,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+    const gelapAwan = x.awan * (x.hujan ? .30 : .18); if (gelapAwan > .02 && x.jenis !== 'panas') { c.fillStyle = `rgba(52,66,92,${gelapAwan})`; c.fillRect(0, 0, w, h); }
+    if (x.jenis === 'kabut') { c.fillStyle = 'rgba(225,230,236,.34)'; c.fillRect(0, 0, w, h); }
+    // awan yang bergeser
+    while (awan.length < 7) awan.push({ x: Math.random() * 1.4 - .2, y: Math.random() * .5, r: .12 + Math.random() * .16, v: .004 + Math.random() * .008 });
+    if (x.awan > .3) for (const a of awan) { a.x += a.v * dt / 1000; if (a.x > 1.3) a.x = -.3; const cx = a.x * w, cy = a.y * h, r = a.r * w, g = c.createRadialGradient(cx, cy, r * .1, cx, cy, r); const gl = x.hujan ? '70,82,104' : '235,240,248'; g.addColorStop(0, `rgba(${gl},${x.awan * .38})`); g.addColorStop(1, `rgba(${gl},0)`); c.fillStyle = g; c.fillRect(cx - r, cy - r, r * 2, r * 2); }
+    // hujan
+    if (x.hujan > 0) {
+      const target = Math.round(90 + x.hujan * 420 * Math.min(1, w * h / 900000 + .4)); while (tetes.length < target) tetes.push({ x: Math.random() * (w + 200), y: Math.random() * h, v: .9 + Math.random() * .6, l: 9 + Math.random() * 12 }); tetes.length = Math.min(tetes.length, target);
+      c.strokeStyle = `rgba(205,225,250,${.5 + x.hujan * .3})`; c.lineWidth = 1.6; c.beginPath();
+      for (const p of tetes) { p.y += p.v * dt * .95; p.x -= p.v * dt * .22; if (p.y > h) { p.y = -20; p.x = Math.random() * (w + 200); } if (p.x < -20) p.x += w + 200; c.moveTo(p.x, p.y); c.lineTo(p.x + p.l * .22, p.y - p.l); }
+      c.stroke();
+      c.fillStyle = 'rgba(200,225,250,.28)'; for (let i = 0; i < 6 + x.hujan * 14; i++) { const sx = Math.random() * w, sy = h * (.25 + Math.random() * .75); c.beginPath(); c.ellipse(sx, sy, 3 + Math.random() * 3, 1.2, 0, 0, 6.3); c.fill(); }
+    }
+    // kilat
+    if (x.jenis === 'petir') { if (t > kilatNanti) { kilat = 1; kilatNanti = t + 5000 + Math.random() * 9000; setTimeout(() => Suara.petir(), 400 + Math.random() * 900); } }
+    if (kilat > .01) { c.fillStyle = `rgba(235,240,255,${kilat * .55})`; c.fillRect(0, 0, w, h); kilat *= Math.pow(.992, dt); }
+  }
+  const label = () => (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '');
+  return { muat, lapis, label, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
+})();
