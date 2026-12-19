@@ -1,13 +1,11 @@
 {
- "id": "20261218093141",
- "sampai": "2026-12-18T10:01:45.934Z",
- "perintah": "kenapa yang repo nggk langsung di masukinj ke daftar mahasiswa?",
+ "id": "20261219071206",
+ "sampai": "2026-12-19T07:43:46.779Z",
+ "perintah": "https://github.com/666ghj/MiroFish https://github.com/vercel-labs/skills https://github.com/elder-plinius/G0DM0D3 coba cek 3 repo ini, dan untuk bagian yang mahasiswa, setuju/ tidak setuju itu di pisahin, dibuat section yang lulus , pertimbangan/proses, dan yang di tolak",
  "tugas": {
-  "mira": "Rancang mockup halaman onboarding repo mahasiswa",
-  "kenzo": "Bangun halaman integrasi repo dengan dashboard mahasiswa",
-  "dika": "Tuliskan draft panduan API dan autentikasi untuk repo mahasiswa",
-  "bima": "Susun draft dokumentasi teknis pengelolaan repo mahasiswa",
-  "sinta": "Buat draft SOP pelaporan masalah repo mahasiswa"
+  "festi": "Buat slide ringkasan evaluasi 3 repo, bagi section lulus, pertimbangan, tolak",
+  "sinta": "Draft SOP proses penyaringan mahasiswa, termasuk kriteria lulus dan tolak",
+  "mira": "Mockup halaman web interaktif menampilkan hasil evaluasi tiap repo"
  },
  "selesai": true
 }

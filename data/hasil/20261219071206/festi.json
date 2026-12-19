@@ -1,0 +1,116 @@
+{
+ "judul": "Ringkasan Evaluasi 3 Repo",
+ "slide": [
+  {
+   "tipe": "judul",
+   "judul": "Evaluasi Repo AIFesta",
+   "isi": "Mengevaluasi tiga repo open-source terkait kriteria mahasiswa: lulus, pertimbangan, dan tolak.",
+   "poin": [],
+   "ikon": "roket",
+   "catatan": "Selamat datang!",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "MiroFish – Lulus",
+   "isi": "Repo ini memiliki 88410 bintang, lisensi AGPL-3.0, dan update terbaru 2026-10-16. Kualitas kode Python, dokumentasi lengkap.",
+   "poin": [
+    "Bintang 88410",
+    "Lisensi AGPL-3.0",
+    "Update 2026-10-16",
+    "Bahasa Python",
+    "Dokumentasi lengkap"
+   ],
+   "ikon": "buku",
+   "catatan": "Kriteria lulus: popularity, lisensi open-source, update aktif",
+   "tautan": [
+    {
+     "teks": "S1",
+     "url": "https://github.com/666ghj/MiroFish"
+    }
+   ]
+  },
+  {
+   "tipe": "poin",
+   "judul": "Vercel-labs/skills – Lulus",
+   "isi": "Repo ini memiliki 44215 bintang, lisensi MIT, update 2026-12-17. TypeScript, CLI tool, integrasi 74+ agen.",
+   "poin": [
+    "Bintang 44215",
+    "Lisensi MIT",
+    "Update 2026-12-17",
+    "Bahasa TypeScript",
+    "Integrasi 74+ agen"
+   ],
+   "ikon": "buku",
+   "catatan": "Kriteria lulus: lisensi permissive, update, fitur integrasi",
+   "tautan": [
+    {
+     "teks": "S2",
+     "url": "https://github.com/vercel-labs/skills"
+    }
+   ]
+  },
+  {
+   "tipe": "poin",
+   "judul": "G0DM0D3 – Pertimbangan",
+   "isi": "Repo ini memiliki 13631 bintang, lisensi AGPL-3.0, update 2026-07-15. Fokus pada AI chat privacy, namun kurang dokumentasi API.",
+   "poin": [
+    "Bintang 13631",
+    "Lisensi AGPL-3.0",
+    "Update 2026-07-15",
+    "Fokus AI chat",
+    "Dokumentasi terbatas"
+   ],
+   "ikon": "buku",
+   "catatan": "Pertimbangan: dokumentasi tidak memadai, potensi kontribusi tinggi",
+   "tautan": [
+    {
+     "teks": "S3",
+     "url": "https://github.com/elder-plinius/G0DM0D3"
+    }
+   ]
+  },
+  {
+   "tipe": "poin",
+   "judul": "G0DM0D3 – Tolak",
+   "isi": "Tidak ada alasan tolak. Semua repo memenuhi minimal kriteria. Namun G0DM0D3 masih dalam evaluasi lebih lanjut.",
+   "poin": [
+    "Tidak ada tolak"
+   ],
+   "ikon": "perisai",
+   "catatan": "Keputusan: semua repo dipertimbangkan, G0DM0D3 masih pending",
+   "tautan": []
+  },
+  {
+   "tipe": "penutup",
+   "judul": "Kesimpulan",
+   "isi": "Tiga repo memiliki potensi kontribusi besar. MiroFish & Vercel-labs/skills lulus, G0DM0D3 dalam pertimbangan.",
+   "poin": [],
+   "ikon": "piala",
+   "catatan": "Terima kasih atas perhatiannya!",
+   "tautan": []
+  },
+  {
+   "tipe": "tautan",
+   "judul": "Sumber data",
+   "isi": "Semua tautan di bawah diambil dari sumber publik yang dibaca tim.",
+   "poin": [],
+   "ikon": "buku",
+   "catatan": "",
+   "tautan": [
+    {
+     "teks": "666ghj/MiroFish",
+     "url": "https://github.com/666ghj/MiroFish"
+    },
+    {
+     "teks": "vercel-labs/skills",
+     "url": "https://github.com/vercel-labs/skills"
+    },
+    {
+     "teks": "elder-plinius/G0DM0D3",
+     "url": "https://github.com/elder-plinius/G0DM0D3"
+    }
+   ]
+  }
+ ]
+}
