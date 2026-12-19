@@ -1,7 +1,11 @@
-// Cuaca nyata untuk Tambun, Bekasi (data Open-Meteo, tanpa kunci). Kalau di sana hujan, di kampus hujan; kalau panas terik, kampus ikut terik.
+// Cuaca nyata di tempat pengunjung (data Open-Meteo, tanpa kunci). Lokasi diambil dari kolom "Dari mana?" saat masuk (dicari lewat geocoding Open-Meteo),
+// kalau tidak ketemu dipakai lokasi perangkat (setelah izin), dan kalau tetap gagal dipakai Tambun, Bekasi. Hujan di sana berarti hujan di kampus.
 // Untuk mencoba tampilan: tambahkan ?cuaca=hujan (cerah, berawan, mendung, kabut, gerimis, hujan, lebat, petir, panas) di alamat.
 const Cuaca = (() => {
-  const URL_API = 'https://api.open-meteo.com/v1/forecast?latitude=-6.2625&longitude=107.0535&current=temperature_2m,weather_code,cloud_cover,precipitation&timezone=Asia%2FJakarta';
+  const TAMBUN = { lat: -6.2625, lon: 107.0535, nama: 'Tambun' };
+  let lokasi = TAMBUN;
+  try { const t = JSON.parse(localStorage.getItem('lokasiCuaca') || 'null'); if (t && Math.abs(t.lat) <= 90 && Math.abs(t.lon) <= 180 && typeof t.nama === 'string') lokasi = { lat: +t.lat, lon: +t.lon, nama: t.nama.slice(0, 40) }; } catch {}
+  const urlApi = () => `https://api.open-meteo.com/v1/forecast?latitude=${lokasi.lat}&longitude=${lokasi.lon}&current=temperature_2m,weather_code,cloud_cover,precipitation&timezone=auto`;
   const NAMA = { cerah: 'Cerah', panas: 'Panas terik', berawan: 'Berawan', mendung: 'Mendung', kabut: 'Berkabut', gerimis: 'Gerimis', hujan: 'Hujan', lebat: 'Hujan lebat', petir: 'Hujan petir' };
   const PAKSA = new URLSearchParams(location.search).get('cuaca');
   let kini = { jenis: 'cerah', suhu: null, awan: .1, hujan: 0, nyata: false }, kabar = () => {}, tetes = [], awan = [], kilat = 0, kilatNanti = 0;
@@ -19,7 +23,7 @@ const Cuaca = (() => {
   async function muat() {
     if (PAKSA && NAMA[PAKSA]) { isi(PAKSA, PAKSA === 'panas' ? 34 : 28, false); return; }
     try {
-      const r = await fetch(URL_API, { cache: 'no-store' }); if (!r.ok) throw 0; const c = (await r.json()).current;
+      const r = await fetch(urlApi(), { cache: 'no-store' }); if (!r.ok) throw 0; const c = (await r.json()).current;
       isi(dariKode(c.weather_code, c.cloud_cover, c.temperature_2m, c.precipitation || 0), Math.round(c.temperature_2m), true);
     } catch {}
   }
@@ -52,6 +56,21 @@ const Cuaca = (() => {
     kabut: ['Berkabut, jarak pandang pendek.'], cerah: [], berawan: []
   };
   const celetuk = () => { const k = kini.jenis === 'lebat' || kini.jenis === 'gerimis' ? 'hujan' : kini.jenis, d = CELETUK[k] || []; return d.length ? d[Math.floor(Math.random() * d.length)] : null; };
-  const label = () => (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '');
-  return { muat, lapis, label, celetuk, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
+  const label = () => (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '') + (lokasi.nama ? ` · ${lokasi.nama}` : '');
+  function pakaiLokasi(l) { lokasi = l; try { localStorage.setItem('lokasiCuaca', JSON.stringify(l)); } catch {} muat(); }
+  // dari kolom "Dari mana?": cari kotanya, kalau tidak ketemu coba lokasi perangkat
+  async function dariAsal(asal) {
+    const q = String(asal || '').trim().slice(0, 60);
+    if (q && !/^(pengelola|staf|raka)$/i.test(q)) {
+      try {
+        const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=id&format=json`), h = (await r.json()).results?.[0];
+        if (h && isFinite(h.latitude) && isFinite(h.longitude)) { pakaiLokasi({ lat: h.latitude, lon: h.longitude, nama: String(h.name || q).slice(0, 40) }); return true; }
+      } catch {}
+    }
+    return new Promise(ok => {
+      if (!navigator.geolocation) return ok(false);
+      navigator.geolocation.getCurrentPosition(p => { pakaiLokasi({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), nama: 'lokasimu' }); ok(true); }, () => ok(false), { timeout: 6000, maximumAge: 3600e3 });
+    });
+  }
+  return { muat, lapis, label, celetuk, dariAsal, lokasi: () => lokasi, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
 })();
