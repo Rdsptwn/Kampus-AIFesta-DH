@@ -1,7 +1,71 @@
 {
- "waktu": "2026-12-19T06:23:33.520Z",
- "siklus": 7,
+ "waktu": "2026-12-19T11:54:49.124Z",
+ "siklus": 8,
  "pasangan": [
+  {
+   "a": "raka",
+   "b": "satria",
+   "topik": "Lanjutan Pengembangan Layanan Digital Kampus",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Udah tau gak, audit keamanan MiroFish masih pending, Rektor menolak lulus."
+    },
+    {
+     "w": "b",
+     "t": "Kalo gitu, Raka, kasih tau tim revisi, aku cek repo vercel-labs, aman sih."
+    },
+    {
+     "w": "a",
+     "t": "Sip, tapi G0DM0D3 juga ditolak, jadi harus pisahin section lulus dan tolak."
+    },
+    {
+     "w": "b",
+     "t": "Aku siap bantu mockup UI, buat dashboard yang jelas memisahkan mahasiswa."
+    },
+    {
+     "w": "a",
+     "t": "Nah, sambil ngebahas, mau kopi? ☕️",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Sip, kopi deh, biar fokus ngebenerin kode."
+    }
+   ]
+  },
+  {
+   "a": "tari",
+   "b": "ghani",
+   "topik": "Review repo mahasiswa dan update proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gimana perasaanmu, Raka, soal MiroFish ditolak?"
+    },
+    {
+     "w": "b",
+     "t": "Serius, masih ngerasa stuck, tapi saya udah cek dan vercel-labs di lulus, tinggal update dokumen."
+    },
+    {
+     "w": "a",
+     "t": "Kalau harus revisi, apa yang perlu dicek dulu?"
+    },
+    {
+     "w": "b",
+     "t": "Security docs dan bukti manfaat, plus update mockup UI supaya lulus/ditolak terpisah."
+    },
+    {
+     "w": "a",
+     "t": "Bisa saya bantu buat section di UI?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Thanks, ayo kerja bareng, nanti ngasih kopi di break!"
+    }
+   ]
+  },
   {
    "a": "fesa",
    "b": "nala",
@@ -34,5 +98,72 @@
    ]
   }
  ],
- "umum": []
+ "umum": [
+  {
+   "topik": "Audit keamanan layanan digital kampus",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Aku cek laporan audit, masih banyak kelemahan keamanan nih."
+    },
+    {
+     "w": "b",
+     "t": "Ya, Rektor menolak lulus, harus revisi lebih detail."
+    },
+    {
+     "w": "a",
+     "t": "Gue bakal kirimkan draft revisi, tambah bukti mitigasi."
+    },
+    {
+     "w": "b",
+     "t": "Bisa bantu cek ulang? Kita butuh verifikasi tambahan."
+    },
+    {
+     "w": "a",
+     "t": "Tapi jangan lupa, mahasiswa baru belum masuk daftar."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Raka bilang kenapa repo belum masuk?"
+    },
+    {
+     "w": "a",
+     "t": "Karena belum diverifikasi, jadi masih dalam proses."
+    }
+   ]
+  },
+  {
+   "topik": "Review repo mahasiswa dan kategori lulus/tolak",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Mira, vercel-labs/skills lulus, tapi MiroFish dan G0DM0D3 tolak."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, karena tidak ada bukti keamanan yang memadai."
+    },
+    {
+     "w": "a",
+     "t": "Gue sudah pisahin ke section lulus, pertimbangan, dan tolak."
+    },
+    {
+     "w": "b",
+     "t": "Mantap, Fesa bisa bantu update UI mockup."
+    },
+    {
+     "w": "a",
+     "t": "Gue udah upload mockup di repo, check ya."
+    },
+    {
+     "w": "b",
+     "t": "Sudah liat, tampilannya jelas terpisah, siap dipresentasi."
+    },
+    {
+     "w": "a",
+     "t": "Kita kirim ke Raka, biar dia lanjutkan keputusan."
+    }
+   ]
+  }
+ ]
 }

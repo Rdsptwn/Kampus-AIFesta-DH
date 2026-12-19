@@ -1,113 +1,109 @@
 {
- "siklus": 7,
- "waktu": "2026-12-19T06:23:32.188Z",
+ "siklus": 8,
+ "waktu": "2026-12-19T11:54:25.913Z",
  "tema": "Lanjutan Pengembangan Layanan Digital Kampus",
- "putusan": "lulus",
- "ringkasan": "Dr. Nala menuntut data dan uji keamanan. Bima menekankan skrip CI, lisensi MIT, dan backup. Rektor setuju lulus dengan revisi: validasi data, lisensi, backup cloud.",
+ "putusan": "revisi",
+ "ringkasan": "Audit keamanan belum selesai, satu pemeriksa menilai tidak aman dan tidak bermanfaat. Rektor menolak lulus, memerlukan revisi dan verifikasi lebih lanjut.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat datang semua, kita lanjutkan proyek AIFesta-LearnHub dan portofolio digital, tapi dulu kita cek repo mahasiswa."
+   "teks": "Selamat pagi semua, kita lanjutkan diskusi tentang AIFesta-LearnHub, portofolio, dan proyek baru. Siap?"
   },
   {
-   "id": "bima",
-   "teks": "Mira, Kenzo, Dika, Bima, dan Sinta sudah siap. Repo belum masuk ke daftar, kenapa?"
-  },
-  {
-   "id": "fesa",
-   "teks": "Raka bilang repo belum disetujui. Kita perlu pisahin lulus, pertimbangan, tolak."
-  },
-  {
-   "id": "rara",
-   "teks": "Kita bikin section UI di dashboard, vibe-nya harus clean, ga ribet."
-  },
-  {
-   "id": "arya",
-   "teks": "Buat lisensi dulu, pakai MIT agar aman."
-  },
-  {
-   "id": "ghani",
-   "teks": "Kalau ada embedded di repo, cek arus listriknya."
+   "id": "raka",
+   "teks": "Sip, Pak. Kita mulai dengan evaluasi repo mahasiswa, ada tiga yang harus dipisah lulus, pertimbangan, tolak."
   },
   {
    "id": "nala",
-   "teks": "Buktikan data, jangan asal-aso. Kita butuh metrics."
+   "teks": "Buktinya mana, Raka? Data keamanan, lisensi, dan backup harus terverifikasi."
   },
   {
-   "id": "bima",
-   "teks": "GitHub Actions sudah terpasang, tapi CI gagal karena script tidak terdaftar."
+   "id": "raka",
+   "teks": "Mira, Kenzo, Dika, Bima, dan Sinta sudah siap, semua mockup, dashboard, API, dan SOP sudah lengkap."
+  },
+  {
+   "id": "sinta",
+   "teks": "Lulus untuk vercel-labs/skills, karena aman dan punya manfaat. G0DM0D3 dan MiroFish ditolak karena kurang bukti keamanan."
+  },
+  {
+   "id": "nala",
+   "teks": "Terima kasih, tapi saya tetap butuh audit keamanan sebelum disetujui."
+  },
+  {
+   "id": "raka",
+   "teks": "Oke, kita kirimkan laporan audit ke Nala. Sementara itu, update lowongan otomatis di LearnHub."
   },
   {
    "id": "festi",
-   "teks": "Mira, kamu siap mockup satu halaman Bitcoin? Kita pakai grafik."
-  },
-  {
-   "id": "mhs:obsidian-space",
-   "teks": "Saya bisa bikin flashcard otomatis di Obsidian, bantu review dokumen."
-  },
-  {
-   "id": "mhs:dbmate",
-   "teks": "Saya pakai dbmate buat migrasi DB, bisa bantu update database repo."
-  },
-  {
-   "id": "bella",
-   "teks": "Setelah selesai, kita ajak mahasiswa ngopi di kantin sambil bahas progress."
-  },
-  {
-   "id": "fesa",
-   "teks": "Setuju, tapi jangan lupa backup otomatis ke cloud."
+   "teks": "Keren, Fesa. Saya juga akan update harga dan paket di Porto_AIFesta_Digitalhub, pastikan UI jelas."
   },
   {
    "id": "dito",
-   "teks": "Kita hitung biaya backup dan CI, jangan overspend."
+   "teks": "Angka penting. Pastikan data lowongan dan harga terverifikasi, jangan sembarangan."
+  },
+  {
+   "id": "gilang",
+   "teks": "Storytelling penting. Kita pakai narasi yang nempel supaya mahasiswa mau ikut."
+  },
+  {
+   "id": "tari",
+   "teks": "Jangan lupa support mental. Kegiatan ini berat, pastikan ada ruang berekspresi."
+  },
+  {
+   "id": "rio",
+   "teks": "Ayo gerak, jangan lupa pemanasan. Kita bisa adakan workshop kebugaran di lapangan."
+  },
+  {
+   "id": "bella",
+   "teks": "Terima kasih semua. Saya akan koordinasi aspirasi mahasiswa dan target acara ke minggu depan."
   },
   {
    "id": "nala",
-   "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat."
+   "teks": "Buktinya mana, belum aman, belum bermanfaat sampai audit keamanan diselesaikan."
   },
   {
-   "id": "bima",
-   "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud."
+   "id": "raka",
+   "teks": "Sip, aman, bermanfaat, namun audit diperlukan untuk konfirmasi keamanan."
   },
   {
    "id": "fesa",
-   "teks": "Setuju, lulus dengan revisi kecil: validasi data, verifikasi lisensi, dan backup cloud."
+   "teks": "Terlalu banyak ketidakpastian, perlu revisi sebelum ACC."
   }
  ],
  "tugas": {
-  "fesa": "Tinjau dan update kategori repo mahasiswa",
-  "bima": "Perbaiki CI dan pastikan script terdaftar",
-  "festi": "Buat mockup Bitcoin satu halaman",
-  "bella": "Koordinasi ngopi dan diskusi mahasiswa"
+  "raka": "Kirim audit keamanan repo ke Dr. Nala",
+  "dito": "Verifikasi data lowongan dan harga",
+  "rio": "Rancang workshop kebugaran di lapangan",
+  "tari": "Sediakan ruang berekspresi untuk mahasiswa"
  },
  "aktivitas": {
-  "fesa": {
+  "raka": {
+   "tempat": "bem",
+   "kegiatan": "koordinasi audit keamanan"
+  },
+  "dito": {
    "tempat": "rektorat",
-   "kegiatan": "ngopi santai"
+   "kegiatan": "verifikasi data"
   },
-  "bima": {
+  "rio": {
+   "tempat": "lapangan",
+   "kegiatan": "workshop kebugaran"
+  },
+  "tari": {
    "tempat": "bem",
-   "kegiatan": "review CI"
-  },
-  "festi": {
-   "tempat": "kantin",
-   "kegiatan": "mockup brainstorming"
-  },
-  "bella": {
-   "tempat": "bem",
-   "kegiatan": "koordinasi ngopi"
+   "kegiatan": "ruang berekspresi"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Berikan data metrics, uji keamanan, dan verifikasi lisensi. Tanpa bukti, tidak aman atau bermanfaat.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Buktinya mana, belum aman, belum bermanfaat sampai audit keamanan diselesaikan.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "bima",
-   "teks": "Pastikan skrip CI terdaftar, cek keamanan, gunakan MIT license, dan backup otomatis ke cloud.",
+   "id": "raka",
+   "teks": "Sip, aman, bermanfaat, namun audit diperlukan untuk konfirmasi keamanan.",
    "aman": true,
    "bermanfaat": true
   }
@@ -116,16 +112,17 @@
   "fesa",
   "nala",
   "bella",
-  "arya",
-  "risti",
-  "bima",
-  "rara",
-  "dito",
+  "laras",
+  "gilang",
+  "sinta",
+  "reza",
   "festi",
-  "ghani",
-  "anindya",
-  "maya",
-  "mhs:obsidian-space",
-  "mhs:dbmate"
+  "dito",
+  "bagas",
+  "tari",
+  "rio",
+  "raka",
+  "mhs:skills",
+  "mhs:Embedded-Engin"
  ]
 }
