@@ -19,5 +19,10 @@ for (const d of (await r.json()).filter(d => !d.fork && !d.private && d.name.toL
   const pabrik = agen.find(a => a.platform && a.platform.url && a.platform.url.toLowerCase().includes(`/${d.name.toLowerCase()}`))?.id || '';
   hasil.push({ nama: d.name, url: d.html_url, deskripsi: teks(d.description, 160), bahasa: d.language || '', topik: (d.topics || []).slice(0, 5), halaman: urlAman(d.homepage), diperbarui: String(d.pushed_at).slice(0, 10), commit, pemilikAgen: pabrik });
 }
+// Repo private tidak terbaca API publik: entri manual di data/repos-manual.json (hanya deskripsi dan halaman publik) ikut digabung.
+for (const m of await baca('data/repos-manual.json', [])) {
+  if (!/^[\w.-]+$/.test(m?.nama || '') || !/^https:\/\//.test(m.url || '') || hasil.some(h => h.nama.toLowerCase() === m.nama.toLowerCase())) continue;
+  hasil.push({ nama: m.nama, url: m.url, deskripsi: teks(m.deskripsi, 160), bahasa: teks(m.bahasa, 30), topik: (m.topik || []).slice(0, 5).map(t => teks(t, 30)), halaman: urlAman(m.halaman), diperbarui: teks(m.diperbarui, 10), commit: [], pemilikAgen: teks(m.pemilikAgen, 20) });
+}
 if (JSON.stringify(hasil) !== JSON.stringify(lama)) await simpan('data/repos.json', hasil);
 console.log(`Repo pemilik: ${hasil.length}`);
