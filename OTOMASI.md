@@ -125,3 +125,4 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Cuaca dan suara
 - **Cuaca Tambun, Bekasi** (`src/cuaca.js`): dibaca langsung dari browser lewat Open-Meteo (tanpa kunci, diperbarui tiap 10 menit). Hujan, hujan lebat, petir, mendung, berkabut, dan panas terik tampil di peta, tampil di jam bagian atas, dan jadi bahan obrolan agen. Untuk mencoba: tambahkan `?cuaca=hujan` (juga `petir`, `lebat`, `gerimis`, `mendung`, `kabut`, `panas`, `cerah`) di alamat.
 - **Suara**: musik kotak musik yang lebih riang (malam lebih pelan), suara hujan dan petir mengikuti cuaca, dan penggeser volume yang muncul saat suara dinyalakan (diingat di browser).
+- Saat hujan agen berpayung (warna sesuai bajunya), celetukan dan obrolan mereka ikut cuaca, dan saat tur pengunjung berjalan secepat Ayu sambil Ayu menjelaskan tempat tujuan di sebelahnya.

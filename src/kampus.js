@@ -158,13 +158,13 @@ function dekatGuide(c) { const k = sekitar([c[0] + 1, c[1]]); return k[0] === c[
 function mulaiTur() {
   const ayu = warga.find(a => a.id === 'ayu'); if (!ayu || !tamu) return;
   tur = { i: -1, fase: 'jemput', sampai: 0, ayu };
-  ayu.kendali = true; tamu.kendali = true; ayu.dalam = null; ayu.aktivitas = null;
+  ayu.kendali = true; tamu.kendali = true; ayu.dalam = null; ayu.aktivitas = null; tamu.lajuAsli = tamu.laju; tamu.laju = ayu.laju || .0022;
   ayu.rute = jalur([Math.round(ayu.px), Math.round(ayu.py)], sekitar([tamu.pos[0] + 1, tamu.pos[1]]));
   $('#tur').hidden = false; $('#tur b').textContent = 'Ayu, Humas'; $('#tur p').textContent = 'Ayu lagi jalan ke parkiran buat menyambut...';
 }
 function akhiriTur() {
   if (!tur) return;
-  tur.ayu.kendali = false; tur.ayu.diam = 3000; if (tamu) { tamu.kendali = false; tamu.diam = 3000; }
+  tur.ayu.kendali = false; tur.ayu.diam = 3000; if (tamu) { tamu.kendali = false; tamu.diam = 3000; if (tamu.lajuAsli) tamu.laju = tamu.lajuAsli; }
   tur = null; $('#tur').hidden = true; cam.tx = null;
 }
 function ubahTur(t, now) {
@@ -184,7 +184,7 @@ function ubahTur(t, now) {
     const c = LANGKAH[i].cell();
     ayu.rute = jalur([Math.round(ayu.px), Math.round(ayu.py)], c);
     tamu.rute = jalur([Math.round(tamu.px), Math.round(tamu.py)], dekatGuide(c));
-    $('#tur p').textContent = 'Yuk, ikut aku ke sini...'; $('#tur small').textContent = `Langkah ${i + 1} dari ${LANGKAH.length}`;
+    const ket = LANGKAH[i].teks(); $('#tur p').textContent = ket; $('#tur small').textContent = `Langkah ${i + 1} dari ${LANGKAH.length} · jalan bareng Ayu`; ucap.set(ayu, { teks: ket.split(/(?<=[.!?]) /)[0].slice(0, 90), sampai: now + 6000 });
     return;
   }
   // tiba di tempat: jelaskan
@@ -235,6 +235,7 @@ function orang(a, t) {
   lonjong(x, y, 9, 4, '#0005');
   if (a === pilih || a === tamu) { g.strokeStyle = a === tamu ? '#5ef0a0' : '#f7d774'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 11, 5.5, 0, 0, 7); g.stroke(); }
   g.imageSmoothingEnabled = false; g.drawImage(sprite(a, a.belakang, a.duduk ? 3 : jalan ? 1 + Math.floor(t / 170) % 2 : 0), x - 10, y - 31 + (a.duduk ? 4 : 0));
+  if (!a.dalam && Cuaca.kini().hujan > 0) { const uy = y - 35 + (a.duduk ? 4 : 0); g.fillStyle = a.baju && /^#/.test(a.baju) ? a.baju : '#e11d48'; g.beginPath(); g.arc(x, uy, 14, Math.PI, 0); g.closePath(); g.fill(); g.strokeStyle = '#0006'; g.lineWidth = 1; g.stroke(); g.strokeStyle = '#2b2b33'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, uy); g.lineTo(x, uy + 14); g.stroke(); g.fillStyle = '#fff6'; g.fillRect(x - 6, uy - 8, 3, 2); }
   if (a.aktivitas?.kegiatan && !jalan && /ngopi|kopi/.test(a.aktivitas.kegiatan)) { g.fillStyle = '#f4f1de'; g.fillRect(x + 6, y - 15, 4, 4); }
   if (a.tuju?.main && !jalan && !a.dalam) { const k = Math.abs(Math.sin(t / 260 + a.no)); lonjong(x + 12, y + 1, 3, 1.4, '#0004'); lonjong(x + 12, y - 2 - k * 12, 3, 3, '#fff'); g.fillStyle = '#e63946'; g.fillRect(x + 11, y - 3 - k * 12, 2, 1); }
   g.imageSmoothingEnabled = true;
@@ -278,7 +279,7 @@ function gambar(t) {
   if (t > celetukSampai) {
     celetukSampai = t + 3500 + Math.random() * 4000;
     const kandidat = warga.filter(a => !a.dalam && a.celetuk && !ucap.has(a) && a !== tur?.ayu);
-    if (kandidat.length) { const a = kandidat[acak(kandidat.length)], kj = kerjaOf(a); ucap.set(a, { teks: kj && Math.random() < .6 ? 'Lagi ngerjain: ' + kj.slice(0, 60) : a.celetuk[acak(a.celetuk.length)], sampai: t + 4200 }); }
+    if (kandidat.length) { const a = kandidat[acak(kandidat.length)], kj = kerjaOf(a); const cc = Math.random() < .4 ? Cuaca.celetuk() : null; ucap.set(a, { teks: cc || (kj && Math.random() < .6 ? 'Lagi ngerjain: ' + kj.slice(0, 60) : a.celetuk[acak(a.celetuk.length)]), sampai: t + 4200 }); }
   }
   for (const [a, u] of ucap) if (u.sampai < t) ucap.delete(a);
 
@@ -310,7 +311,7 @@ function gambar(t) {
   plakat('PERUMAHAN MAHASISWA', ...P(5, 1.2, 0), 9, '#c9f2ff'); plakat('KAWASAN PT', ...P(58.5, 1.2, 0), 9, '#ffe0a8');
   plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
   if (cam.zoom >= .7) {
-    for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - 37, 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');
+    for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - (Cuaca.kini().hujan > 0 ? 52 : 37), 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');
     KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); if (m && lihat(k.x, k.y)) plakat(m.nama, ...P(k.x + 1.5, k.y + 3.1, 0), 6, '#c9f2ff'); });
     PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m && lihat(p.x, p.y)) plakat('PT ' + m.nama, ...P(p.x + 2, p.y + 4.2, 0), 6.5, '#ffe0a8'); });
   }
@@ -490,6 +491,7 @@ async function muatTamu() { if (!config.worker) return; try { const r = await fe
 async function muatRepos() { try { const d = await ambil('repos.json'); if (Array.isArray(d)) repos = d; } catch {} }
 async function muatBank() { try { const d = await ambil('obrolan.json'); if (Array.isArray(d.pasangan) && Array.isArray(d.umum)) bankObrolan = d; } catch {} }
 async function muatSkills() { try { const d = await ambil('skills.json'); if (Array.isArray(d)) { skills = d; sinkronMahasiswa(); } } catch {} }
+let tabSkill = 'disetujui';
 function tampilSkill() {
   const n = st => skills.filter(s => s.status === st).length;
   $('#skill p').textContent = skills.length ? 'Penilaian dibuat AI, cek sendiri sebelum dipakai. Alur: ditemukan dosen, diperiksa ahli bidang, keamanan, dan lisensi, lalu di-ACC Rektor.' : 'Belum ada. Pencarian jalan tiap pagi.';
@@ -504,11 +506,17 @@ function tampilSkill() {
     if (s.panduan) { const b = el('button', 'Panduan dari dosen', 'panduan'); b.onclick = () => lihat({ jenis: 'draft', judul: 'Panduan ' + s.repo.split('/')[1], file: s.panduan }); li.append(b); }
     return li;
   };
-  $('#skillIsi').replaceChildren(...BAGIAN.filter(([st]) => n(st)).map(([st, judul, ket, kelas]) => {
-    const b = el('section', null, 'bagian ' + kelas), ul = document.createElement('ul');
-    b.append(el('h3', `${judul} (${n(st)})`), el('small', ket));
-    ul.append(...skills.filter(s => s.status === st).sort((x, y) => (y.sumber === 'raka') - (x.sumber === 'raka')).map(kartu)); b.append(ul); return b;
-  }));
+  const ada = BAGIAN.filter(([st]) => n(st));
+  if (!ada.some(([st]) => st === tabSkill)) tabSkill = ada[0]?.[0] || 'disetujui';
+  const bar = el('div', null, 'tabskill'); bar.setAttribute('role', 'tablist');
+  for (const [st, judul, , kelas] of BAGIAN) {
+    const t = el('button', `${judul.split(' /')[0]} (${n(st)})`, 'tab ' + kelas); t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', st === tabSkill); t.disabled = !n(st);
+    t.onclick = () => { tabSkill = st; Suara.klik(); tampilSkill(); }; bar.append(t);
+  }
+  const [st, judul, ket, kelas] = BAGIAN.find(x => x[0] === tabSkill), b = el('section', null, 'bagian ' + kelas), ul = document.createElement('ul');
+  b.append(el('h3', `${judul} (${n(st)})`), el('small', ket));
+  ul.append(...skills.filter(x => x.status === st).sort((x, y) => (y.sumber === 'raka') - (x.sumber === 'raka')).map(kartu)); b.append(ul);
+  $('#skillIsi').replaceChildren(...(skills.length ? [bar, b] : []));
 }
 
 // ---- Ruang Komando (staf) dan buku tamu
