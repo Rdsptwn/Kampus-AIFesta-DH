@@ -118,3 +118,5 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #skill .tab[aria-selected=true].proses{background:#f7d774;color:#2b2200;border-color:#f7d774}
 #skill .tab[aria-selected=true].tolak{background:#f87171;color:#2d0707;border-color:#f87171}
 #skill .tab[aria-selected=true].pensiun{background:#9a95bd;color:#141225;border-color:#9a95bd}
+
+#pilihRapat{width:100%;margin:6px 0 2px;padding:7px 9px;border-radius:8px;background:#201d3a;color:#f3efe2;border:1px solid #e9c46a55;font:inherit;font-size:13px}#pilihRapat[hidden]{display:none}#rapatCatatan{color:#9a95bd;display:block}

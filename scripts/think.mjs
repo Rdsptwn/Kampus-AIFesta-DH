@@ -106,6 +106,12 @@ Balas JSON saja: {"pemeriksaan":[{"id":"","teks":"","aman":true,"bermanfaat":tru
 
   for (const id of ids) { const v = teks(d2.catatan?.[id], 200); if (v) ingatan[id] = [...(ingatan[id] || []), v].slice(-20); }
   await simpan('data/state.json', baru);
+  // arsip notulen: disimpan 31 hari supaya bisa dibuka lagi dari situs
+  try {
+    const batas = Date.now() - 31 * 864e5, arsip = (await baca('data/rapat.json', [])).filter(r => r?.siklus !== baru.siklus && Date.parse(r.waktu) > batas);
+    arsip.unshift({ siklus: baru.siklus, waktu: baru.waktu, tema: baru.tema, putusan: baru.putusan, ringkasan: baru.ringkasan, obrolan: baru.obrolan, pemeriksaan: baru.pemeriksaan });
+    await simpan('data/rapat.json', arsip);
+  } catch (e) { console.log(`::warning::Arsip notulen dilewati: ${e.message}`); }
   await simpan('data/memory.json', ingatan);
   await simpan('data/gagal.json', { beruntun: 0 });
 
