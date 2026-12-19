@@ -115,6 +115,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   lantai(2.5, 3.5, 5, 3.5, R.karpet + 'aa');
   balok(-.15, -.15, Wd + .15, .15, 0, 4, '#5a3921');
 
+  if (id.startsWith('pabrik') && typeof lencanaLogo === 'function') { const [lx, ly] = P(6.5, 0, 52); lencanaLogo(g, lx, ly, 14, id); }
   const slot = tempatDuduk(R), terpakai = new Set(), benda = [];
   const tambah = (x, y, w, h, fn) => benda.push({ wx: x, wy: y, ww: w, wh: h, gambar: fn });
   for (const s of R.isi) { const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis]; tambah(x, y, w, h, () => PERABOT[jenis](x, y)); }

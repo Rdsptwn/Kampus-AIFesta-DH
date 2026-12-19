@@ -127,6 +127,7 @@ function pabrik(b, o = {}) {
   }
   balok(x + 1, y + h - .1, 4, .35, 0, 3, '#d9cfb8'); balok(x + w - 6, y + h - .6, 4.5, .6, 0, 7, '#9aa5b1');
   for (let i = 0; i < 3; i++) balok(x + 2 + i * 1.2, y + h + .2, 1, 1, 0, 9, ['#e76f51', '#2a9d8f', '#e9c46a'][i]);
+  if (typeof plangPabrik === 'function') plangPabrik(b);
 }
 function lapangan() {
   const { x, y, w, h } = LAP, g1 = '#e8e8f0', t = .14;

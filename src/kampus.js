@@ -222,6 +222,31 @@ function lapisTanah() {
   pakai(cv.getContext('2d')); tanahCache = c; tanahRot = V.rot;
 }
 const layarAktor = a => P(a.px + .5 + (a.duduk || a.dalam ? 0 : a.jit?.[0] || 0), a.py + .5 + (a.duduk ? 0 : a.jit?.[1] || 0));
+
+// ---- logo proyek (diambil otomatis dari halaman repo pemilik) untuk plang pabrik
+const gambarLogo = new Map();
+function logoPabrik(id) {
+  const pemilik = warga.find(a => a.pabrik === id), r = pemilik && repos.find(x => x.pemilikAgen === pemilik.id), url = r?.logo;
+  if (!url) return { gambar: null, nama: r?.nama || pemilik?.platform?.nama || GEDUNG[id].nama.replace('PABRIK ', ''), pemilik };
+  let im = gambarLogo.get(url); if (!im) { im = new Image(); im.referrerPolicy = 'no-referrer'; im.onerror = () => { im.gagal = true; }; im.src = url; gambarLogo.set(url, im); }
+  return { gambar: im.complete && im.naturalWidth && !im.gagal ? im : null, nama: r.nama, pemilik };
+}
+function lencanaLogo(c, sx, sy, r, id) {
+  const { gambar, nama, pemilik } = logoPabrik(id);
+  c.save(); c.fillStyle = '#fffaf0'; c.strokeStyle = '#e9c46a'; c.lineWidth = Math.max(1.5, r / 9); c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(sx, sy, r - 2, 0, 7); c.clip();
+  if (gambar) { const k = Math.min((r * 1.6) / gambar.naturalWidth, (r * 1.6) / gambar.naturalHeight); c.imageSmoothingEnabled = true; c.drawImage(gambar, sx - gambar.naturalWidth * k / 2, sy - gambar.naturalHeight * k / 2, gambar.naturalWidth * k, gambar.naturalHeight * k); }
+  else { c.fillStyle = pemilik?.baju && /^#/.test(pemilik.baju) ? pemilik.baju : '#475569'; c.fillRect(sx - r, sy - r, r * 2, r * 2); c.fillStyle = '#fff'; c.font = `700 ${r}px Inter, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText((nama || '?')[0].toUpperCase(), sx, sy + 1); }
+  c.restore();
+}
+// plang berdiri di depan pabrik (dipanggil dari pabrik() di dunia.js)
+function plangPabrik(b) {
+  const id = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (!id) return;
+  const { nama } = logoPabrik(id), px = b.x + b.w - 5.2, py = b.y + b.h + 2.3;
+  balok(px, py, .25, .25, 0, 26, '#6b4a2f'); balok(px + 3.4, py, .25, .25, 0, 26, '#6b4a2f'); balok(px - .1, py - .05, 3.9, .3, 12, 28, '#f5efe0'); balok(px - .1, py - .05, 3.9, .3, 27, 29, '#b9ad98');
+  const [sx, sy] = P(px + 1.8, py + .1, 24); lencanaLogo(g, sx, sy, 14, id);
+}
+
 function balonTeks(sx, sy, teks, y0, ke) {
   g.font = '500 8px Inter, system-ui, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
   const baris = ['']; for (const k of teks.split(' ')) { const c = (baris.at(-1) + ' ' + k).trim(); if (g.measureText(c).width > 150 && baris.at(-1)) baris.push(k); else baris[baris.length - 1] = c; }
