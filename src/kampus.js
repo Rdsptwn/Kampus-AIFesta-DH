@@ -322,8 +322,9 @@ function gambarIsi(t) {
   }
   if (cam.zoom >= 1.25) warga.forEach(a => { if (lihat(a.rumah.x, a.rumah.y)) plakat(a.nama, ...P(a.rumah.x + 2, a.rumah.y + 3.3, 0), 5.5, '#ffd6e5'); });
   for (const [a, u] of ucap) { if (a === tamu && !u) continue; const [sx, sy] = a.dalam ? P(a.px + .5, a.py + .5, 30) : [a.sx ?? layarAktor(a)[0], a.sy ?? layarAktor(a)[1]];
-    if (u.ke && !a.dalam && !u.ke.dalam && lihat(a.px, a.py) && u.ke.sx != null) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#f7d774cc'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(u.ke.sx, u.ke.sy - 14); g.stroke(); g.setLineDash([]); g.strokeStyle = '#f7d774'; g.beginPath(); g.ellipse(u.ke.sx, u.ke.sy, 12, 6, 0, 0, 7); g.stroke(); g.restore(); }
-    if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, a.dalam ? 6 : 44, u.ke ? `${a.nama} → ${u.ke.nama}` : null); }
+    const jauh = u.ke && Math.hypot(a.px - u.ke.px, a.py - u.ke.py) > 4 || (u.ke && (a.dalam !== u.ke.dalam));
+    if (u.ke && !jauh && !a.dalam && !u.ke.dalam && lihat(a.px, a.py) && u.ke.sx != null) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#f7d774cc'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(u.ke.sx, u.ke.sy - 14); g.stroke(); g.setLineDash([]); g.strokeStyle = '#f7d774'; g.beginPath(); g.ellipse(u.ke.sx, u.ke.sy, 12, 6, 0, 0, 7); g.stroke(); g.restore(); }
+    if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, a.dalam ? 6 : 44, u.ke ? `${jauh ? '☎ ' : ''}${a.nama} → ${u.ke.nama}${jauh ? ' (lewat telepon)' : ''}` : null); }
 
   // ruangan terbuka
   if (!$('#ruang').hidden) {
