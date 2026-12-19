@@ -491,6 +491,7 @@ async function muatTamu() { if (!config.worker) return; try { const r = await fe
 async function muatRepos() { try { const d = await ambil('repos.json'); if (Array.isArray(d)) repos = d; } catch {} }
 async function muatBank() { try { const d = await ambil('obrolan.json'); if (Array.isArray(d.pasangan) && Array.isArray(d.umum)) bankObrolan = d; } catch {} }
 async function muatSkills() { try { const d = await ambil('skills.json'); if (Array.isArray(d)) { skills = d; sinkronMahasiswa(); } } catch {} }
+let tabSkill = 'disetujui';
 function tampilSkill() {
   const n = st => skills.filter(s => s.status === st).length;
   $('#skill p').textContent = skills.length ? 'Penilaian dibuat AI, cek sendiri sebelum dipakai. Alur: ditemukan dosen, diperiksa ahli bidang, keamanan, dan lisensi, lalu di-ACC Rektor.' : 'Belum ada. Pencarian jalan tiap pagi.';
@@ -505,11 +506,17 @@ function tampilSkill() {
     if (s.panduan) { const b = el('button', 'Panduan dari dosen', 'panduan'); b.onclick = () => lihat({ jenis: 'draft', judul: 'Panduan ' + s.repo.split('/')[1], file: s.panduan }); li.append(b); }
     return li;
   };
-  $('#skillIsi').replaceChildren(...BAGIAN.filter(([st]) => n(st)).map(([st, judul, ket, kelas]) => {
-    const b = el('section', null, 'bagian ' + kelas), ul = document.createElement('ul');
-    b.append(el('h3', `${judul} (${n(st)})`), el('small', ket));
-    ul.append(...skills.filter(s => s.status === st).sort((x, y) => (y.sumber === 'raka') - (x.sumber === 'raka')).map(kartu)); b.append(ul); return b;
-  }));
+  const ada = BAGIAN.filter(([st]) => n(st));
+  if (!ada.some(([st]) => st === tabSkill)) tabSkill = ada[0]?.[0] || 'disetujui';
+  const bar = el('div', null, 'tabskill'); bar.setAttribute('role', 'tablist');
+  for (const [st, judul, , kelas] of BAGIAN) {
+    const t = el('button', `${judul.split(' /')[0]} (${n(st)})`, 'tab ' + kelas); t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', st === tabSkill); t.disabled = !n(st);
+    t.onclick = () => { tabSkill = st; Suara.klik(); tampilSkill(); }; bar.append(t);
+  }
+  const [st, judul, ket, kelas] = BAGIAN.find(x => x[0] === tabSkill), b = el('section', null, 'bagian ' + kelas), ul = document.createElement('ul');
+  b.append(el('h3', `${judul} (${n(st)})`), el('small', ket));
+  ul.append(...skills.filter(x => x.status === st).sort((x, y) => (y.sumber === 'raka') - (x.sumber === 'raka')).map(kartu)); b.append(ul);
+  $('#skillIsi').replaceChildren(...(skills.length ? [bar, b] : []));
 }
 
 // ---- Ruang Komando (staf) dan buku tamu
