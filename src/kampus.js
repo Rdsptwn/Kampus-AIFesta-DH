@@ -421,7 +421,7 @@ function buka(a) {
 function bukaRuang(id) {
   if (tamu?.dalam) tamu.dalam = null;
   ruangAktif = id; buka(null); $('#ruang').hidden = false; tutupPanel('rapat', 'skill');
-  $('#ruang h2').textContent = RUANG[id].judul; siapkanKanvasRuang($('#kanvasRuang'));
+  $('#ruang h2').textContent = RUANG[id].judul; siapkanKanvasRuang($('#kanvasRuang'), id);
   $('#ruang .platform').replaceChildren(...warga.filter(a => a.pabrik === id && a.platform).map(a => { const e = document.createElement('a'); e.href = a.platform.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = `${a.platform.nama} ↗`; return e; }));
   const pemilikPabrik = warga.find(a => a.pabrik === id), proyek = repos.filter(r => pemilikPabrik && r.pemilikAgen === pemilikPabrik.id);
   if (proyek.length) { const w = $('#ruang .platform'); for (const r of proyek) w.append(el('small', `Kegiatan terbaru ${r.nama}: ${(r.commit || []).slice(0, 2).join('; ') || 'belum ada'}`)); }
@@ -480,7 +480,7 @@ $('#bukaSkill').onclick = async () => {
 };
 $('#ulangTur').onclick = () => { if (tamu && !tur) { tamu.rute = []; mulaiTur(); } else if (!tamu) sapa('Isi nama dulu dan parkir ya.'); };
 for (const id of Object.keys(RUANG)) { const b = document.createElement('button'); b.dataset.id = id; b.textContent = RUANG[id].judul.replace(/^(Ruang|Studio|Kantor|Lab) /, ''); b.onclick = () => bukaRuang(id); $('#pilihRuang').append(b); }
-addEventListener('resize', () => { ukur(); if (!$('#ruang').hidden) siapkanKanvasRuang($('#kanvasRuang')); });
+addEventListener('resize', () => { ukur(); if (!$('#ruang').hidden) siapkanKanvasRuang($('#kanvasRuang'), ruangAktif); });
 function ukur() { dpr = Math.min(devicePixelRatio || 1, 2); cw = layar.clientWidth; ch = layar.clientHeight; cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px'; }
 
 // buku tamu: hanya disimpan di browser pengunjung
