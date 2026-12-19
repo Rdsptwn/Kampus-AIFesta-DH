@@ -54,6 +54,20 @@ export default {
       return json(req, { token: await buatToken(env) });
     }
 
+    // Rapat dadakan: staf memanggil, semua pengunjung membaca lewat GET lalu agen berkumpul di Gedung Rapat Utama.
+    if (pathname === '/dadakan' && req.method === 'GET') return json(req, JSON.parse(await env.TAMU.get('dadakan') || 'null'));
+    if (pathname === '/dadakan' && req.method === 'POST') {
+      if (!(await cekToken(req, env))) return json(req, { galat: 'belum login' }, 401);
+      if (body?.batal) { await env.TAMU.delete('dadakan'); return json(req, { ok: true }); }
+      const topik = bersih(body?.topik, 120);
+      if (topik.length < 3) return json(req, { galat: 'topik terlalu pendek' }, 400);
+      if (!batas(terakhir, 'dadakan', 15)) return json(req, { galat: 'tunggu 15 detik antar panggilan' }, 429);
+      const menit = Math.min(60, Math.max(5, Math.round(Number(body?.menit)) || 20)), mulai = Date.now();
+      const d = { id: mulai.toString(36), topik, mulai, sampai: mulai + menit * 60e3 };
+      await env.TAMU.put('dadakan', JSON.stringify(d), { expirationTtl: menit * 60 + 120 });
+      return json(req, d, 201);
+    }
+
     if (pathname === '/perintah' && req.method === 'POST') {
       if (!(await cekToken(req, env))) return json(req, { galat: 'belum login' }, 401);
       const p = bersih(body?.perintah, 1000);

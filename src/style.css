@@ -124,3 +124,6 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 .merek{display:flex;align-items:center;gap:10px}.merek .logo{width:40px;height:40px;image-rendering:pixelated;flex:none}@media(max-width:520px){.merek .logo{width:32px;height:32px}}
 
 #profil .logo-pt{display:block;width:56px;height:56px;object-fit:contain;background:#fffaf0;border:2px solid #e9c46a;border-radius:12px;padding:4px;margin:4px 0 8px}
+
+#dadakan { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 30; max-width: min(92vw, 640px); padding: 7px 16px; border-radius: 999px; background: #7a1f2b; color: #fff4d6; border: 1px solid #f7d774; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px #0006; animation: kedip 2.2s ease-in-out infinite; }
+@keyframes kedip { 50% { box-shadow: 0 0 0 4px #f7d77455; } }

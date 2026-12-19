@@ -138,7 +138,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   // obrolan berpasangan: tiap orang yang punya lawan bicara ngobrol bergantian, yang sendirian mengerjakan kegiatannya
   const kunci = penghuni.map(a => a.id + ':' + a.slot).sort().join('|') + (barista ? 'b' : '');
   if (!SOSIAL[id] || SOSIAL[id].kunci !== kunci) {
-    const bebas = penghuni.filter(a => a.slot >= 0), pasang = [], konteks = { kantin: 'kopi', gym: 'olahraga' }[id] || 'santai';
+    const bebas = id === 'dpr' ? [] : penghuni.filter(a => a.slot >= 0), pasang = [], konteks = { kantin: 'kopi', gym: 'olahraga' }[id] || 'santai';
     const jarak = (a, b) => Math.hypot(slot[a.slot].x - slot[b.slot].x, slot[a.slot].y - slot[b.slot].y);
     while (bebas.length > 1) {
       const a = bebas.shift(); let b = bebas.reduce((m, x) => jarak(a, x) < jarak(a, m) ? x : m, bebas[0]); bebas.splice(bebas.indexOf(b), 1);

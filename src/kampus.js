@@ -22,7 +22,7 @@ const gelap = j => j < 6 || j >= 17.5;
 let state = { siklus: 0, obrolan: [] }, skills = [], warga = [], mhs = [], tamu = null, pilih = null, tur = null;
 let repos = [], bankObrolan = { pasangan: [], umum: [] }, kerja = { tugas: {}, sampai: 0 }, config = { worker: '' }, daftarTamu = [], riwayat = [], staf = null;
 const kerjaOf = a => kerja.tugas?.[a.id] && Date.parse(kerja.sampai) > Date.now() ? kerja.tugas[a.id] : null;
-const RAPAT = [8.28, 11.28, 14.28, 17.28], jendelaRapat = j => RAPAT.some(s => j >= s && j < s + .6);
+const RAPAT = [8.28, 11.28, 14.28, 17.28], jendelaRapat = j => !mingguan() && RAPAT.some(s => j >= s && j < s + .6);
 let rapatAktif = false;
 const ucap = new Map();                    // aktor -> {teks, sampai}
 const semua = () => [...warga, ...mhs, ...(tamu ? [tamu] : [])];
@@ -42,6 +42,8 @@ function tujuan(a, tempat) {
   if (tempat === 'pabrik' && a.pabrik) return { cell: pintu(GEDUNG[a.pabrik]), masuk: a.pabrik };
   if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
   if (tempat === 'bem') return { cell: pintu(GEDUNG.bem), masuk: 'bem' };
+  if (tempat === 'dpr') return { cell: pintu(GEDUNG.dpr), masuk: 'dpr' };
+  if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
   if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym'][acak(7)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
@@ -52,8 +54,9 @@ function tujuan(a, tempat) {
 function rencana(a, j) {
   if (a.tipe === 'tamu') return ['taman', 'gedungLain', 'kantin', 'taman'][acak(4)];
   const r = Math.random();
+  if (mingguan()) { if (j < 6.5 || j >= 21.5) return 'rumah'; return j < 8 ? (r < .5 ? 'rumah' : 'tamanHijau') : j >= 11.5 && j < 13.5 && r < .3 ? 'kantin' : r < .35 ? 'rumah' : r < .75 ? 'tamanHijau' : r < .85 ? 'taman' : r < .93 ? 'lapangan' : 'kantin'; }
   if (j < 5.5 || j >= 21.5) return 'rumah';
-  if (a.rapat) return 'bem';
+  if (a.rapat) return 'dpr';
   if (a.pabrik && j < 17.5 && r < .16) return 'pabrik';
   if (j >= 6.5 && j < 17.5 && a.id !== 'juno' && r < .17) return 'teras';
   if (kerjaOf(a) && j < 17.5) return 'gedung';
@@ -71,6 +74,7 @@ function mulai(a, j) {
   const tempat = rencana(a, j), kj = kerjaOf(a);
   a.aktivitas = state.aktivitas?.[a.id] && state.aktivitas[a.id].tempat === tempat ? state.aktivitas[a.id] : null;
   if (tempat === 'gedung' && kj) a.aktivitas = { tempat, kegiatan: 'ngerjain: ' + kj.slice(0, 40) };
+  if (tempat === 'tamanHijau') a.aktivitas = { tempat, kegiatan: 'libur, jalan santai di taman hijau' };
   if (tempat === 'lapangan') a.aktivitas = { tempat, kegiatan: a.gedung === 'gym' ? 'melatih tim' : 'main bola' };
   if (a.dalam === 'rumah' && tempat === 'rumah') { a.diam = 8000; return; }
   for (const [i, u] of kursiPakai) if (u === a) kursiPakai.delete(i);
@@ -82,22 +86,24 @@ function mulai(a, j) {
   if (!a.rute.length) tiba(a);
 }
 function tiba(a) {
+  if (a.mobil) { a.mobil = false; a.laju = a.lajuAsli; a.lajuAsli = undefined; }
+  if (a.dadakan?.fase === 'jalan') { a.dalam = 'dpr'; a.diam = 1e9; a.dadakan.fase = 'rapat'; return; }
   const tj = a.tuju;
   if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
-  if (tj?.masuk && (tj.masuk === 'rumah' || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'bem' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
+  if (tj?.masuk && (tj.masuk === 'rumah' || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
   else a.diam = 2500 + acak(6000);
 }
 function aturRapat(j) {
   const r = jendelaRapat(j); if (r === rapatAktif) return; rapatAktif = r;
   const ikut = new Set(state.peserta || []);
   for (const a of warga) {
-    if (r && (ikut.has(a.id) || a.gedung === 'bem') && a !== tur?.ayu && !a.kendali) { a.rapat = true; a.rute = []; a.diam = 0; if (a.dalam !== 'bem') a.dalam = null; }
+    if (r && (ikut.has(a.id) || a.gedung === 'bem') && a !== tur?.ayu && !a.kendali) { a.rapat = true; a.rute = []; a.diam = 0; if (a.dalam !== 'dpr') a.dalam = null; }
     else if (!r && a.rapat) { a.rapat = false; a.diam = acak(4000); }
   }
 }
 function gerak(a, dt, laju) {
   const [tx, ty] = a.rute[0], dx = tx - a.px, dy = ty - a.py, jarak = Math.hypot(dx, dy), maju = dt * laju;
-  a.belakang = dx + dy < 0;
+  a.belakang = dx + dy < 0; a.arahX = Math.abs(dx) >= Math.abs(dy);
   if (jarak <= maju) { a.px = tx; a.py = ty; a.pos = a.rute.shift(); } else { a.px += dx / jarak * maju; a.py += dy / jarak * maju; }
 }
 function langkah(a, dt, j) {
@@ -275,6 +281,7 @@ function balonTeks(sx, sy, teks, y0, ke) {
 }
 function orang(a, t) {
   const [x, y] = layarAktor(a), jalan = a.rute.length; a.sx = x; a.sy = y;
+  if (a.mobil) { mobil(a.px - .5, a.py - .3, /^#/.test(a.baju) ? a.baju : '#2563c9', a.arahX !== false); return; }
   lonjong(x, y, 9, 4, '#0005');
   if (a === pilih || a === tamu) { g.strokeStyle = a === tamu ? '#5ef0a0' : '#f7d774'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 11, 5.5, 0, 0, 7); g.stroke(); }
   g.imageSmoothingEnabled = false; g.drawImage(sprite(a, a.belakang, a.duduk ? 3 : jalan ? 1 + Math.floor(t / 170) % 2 : 0), x - 10, y - 31 + (a.duduk ? 4 : 0));
@@ -303,7 +310,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j);
+  tamanUpdate(dt, t, j); dadakanUpdate(dt, t, j);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -316,7 +323,7 @@ function gambarIsi(t) {
   const lihat = (x, y, w = 1, h = 1) => { const [sx, sy] = P(x + w / 2, y + h / 2); return Math.abs(sx - fx) < cw / 2 / cam.zoom + 140 && Math.abs(sy - fy) < ch / 2 / cam.zoom + 160; };
 
   // suara: obrolan rapat bergilir, dan celetukan
-  if (state.obrolan.length && t > pesanObrolan.sampai) {
+  if (state.obrolan.length && !mingguan() && !dadakan && t > pesanObrolan.sampai) {
     const i = (pesanObrolan.i + 1) % state.obrolan.length, o = state.obrolan[i], a = cariAktor(o.id);
     pesanObrolan = { i, sampai: t + Math.max(4000, o.teks.length * 75) };
     const sebelum = state.obrolan[(i + state.obrolan.length - 1) % state.obrolan.length], lawan = sebelum && sebelum.id !== o.id ? cariAktor(sebelum.id) : null;
@@ -380,7 +387,7 @@ function gambarIsi(t) {
     if ($('#isiRuang').textContent !== daftar) $('#isiRuang').textContent = daftar ? 'Di dalam: ' + daftar : 'Ruangan kosong.';
   }
   { const c2 = cv.getContext('2d'); c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); Cuaca.lapis(c2, t, dt, cv.width, cv.height, !gelap(j)); c2.restore(); }
-  const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}`;
+  const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}${mingguan() ? ' · Libur Minggu' : ''}`;
   if ($('#jam').textContent !== teks) $('#jam').textContent = teks;
   requestAnimationFrame(gambar);
 }
