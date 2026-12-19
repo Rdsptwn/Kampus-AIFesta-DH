@@ -27,28 +27,57 @@ function pesertaDadakan(topik) {
   return hasil.filter(a => !a.kendali && a !== tur?.ayu);
 }
 
-function berangkat(a, tempat, naikMobil) {
+// ---- perjalanan: jalan ke garasi, nyetir lewat aspal ke lahan parkir, jalan kaki ke gedung. Pulangnya kebalikannya.
+const slotParkir = a => SLOT_PARKIR[a.no % SLOT_PARKIR.length];
+function jalanKaki(a, cell, masuk = null) {
   for (const [i, u] of kursiPakai) if (u === a) kursiPakai.delete(i);
-  a.duduk = null; a.ruang = null; a.ngobrol = null;
-  const tj = tempat === 'dpr' ? { cell: pintu(GEDUNG.dpr), masuk: 'dpr' } : tujuan(a, tempat);
-  a.tuju = tj; a.dalam = null;
-  a.rute = jalur([Math.round(a.px), Math.round(a.py)], tj.cell); a.diam = 0;
-  if (naikMobil && a.rute.length) { a.mobil = true; a.lajuAsli = a.laju; a.laju = .0075; }
-  if (!a.rute.length) tiba(a);
+  a.duduk = null; a.ruang = null; a.ngobrol = null; a.dalam = null; a.tuju = { cell, masuk }; a.diam = 0;
+  a.rute = jalur([Math.round(a.px), Math.round(a.py)], cell);
+  return a.rute.length > 0;
+}
+function nyetir(a, dari, ke) {
+  a.px = dari[0]; a.py = dari[1]; a.pos = dari.slice(); a.mobil = true; a.mobilDi = 'jalan';
+  if (a.lajuAsli === undefined) a.lajuAsli = a.laju ?? null; a.laju = .0075;
+  a.rute = jalurMobil(dari, ke); a.diam = 0;
+  if (!a.rute.length) { a.px = ke[0]; a.py = ke[1]; a.pos = ke.slice(); }
+  return a.rute.length > 0;
+}
+function turunMobil(a) { a.mobil = false; if (a.lajuAsli !== undefined) { a.laju = a.lajuAsli ?? undefined; a.lajuAsli = undefined; } }
+function berangkatGarasi(a) {
+  const d = a.dadakan, dirumah = a.dalam === 'rumah';
+  d.fase = 'kegarasi'; d.awal = dirumah ? a.rumah.sel : aspalTerdekat(Math.round(a.px), Math.round(a.py)) || a.rumah.sel;
+  if (!jalanKaki(a, d.awal)) lanjutDadakan(a);
+}
+// dipanggil dari tiba() saat rute selesai; true berarti sudah ditangani di sini
+function lanjutDadakan(a) {
+  const d = a.dadakan; if (!d) return false;
+  const sl = slotParkir(a);
+  switch (d.fase) {
+    case 'kegarasi': if (d.batal) { a.dadakan = null; return false; } d.fase = 'nyetir'; if (!nyetir(a, d.awal, sl)) lanjutDadakan(a); return true;
+    case 'nyetir': turunMobil(a); a.mobilDi = 'parkir'; if (d.batal) { d.fase = 'kemobil'; return lanjutDadakan(a); }
+      d.fase = 'kegedung'; if (!jalanKaki(a, pintu(GEDUNG.dpr), 'dpr')) lanjutDadakan(a); return true;
+    case 'kegedung': if (d.batal) { d.fase = 'kemobil'; return lanjutDadakan(a); } a.dalam = 'dpr'; a.diam = 1e9; d.fase = 'rapat'; return true;
+    case 'kemobil': d.fase = 'pulang'; if (!nyetir(a, sl, a.rumah.sel)) lanjutDadakan(a); return true;
+    case 'pulang': turunMobil(a); a.mobilDi = 'garasi'; d.fase = 'kerumah'; if (!jalanKaki(a, pintu(a.rumah), 'rumah')) { a.dadakan = null; return false; } return true;
+    case 'kerumah': a.dadakan = null; return false;
+  }
+  return false;
 }
 
 function mulaiDadakan(d) {
   dadakan = d; d.peserta = pesertaDadakan(d.topik).map(a => a.id);
   const sekarang = performance.now();
-  for (const a of warga) if (d.peserta.includes(a.id)) a.dadakan = { fase: 'siap', jalan: sekarang + (45000 + acak(120000)) / SKALA };
+  for (const a of warga) if (d.peserta.includes(a.id)) a.dadakan = { fase: 'siap', jalan: sekarang + (30000 + acak(100000)) / SKALA };
   sapa(`Rapat dadakan: ${d.topik}. ${d.peserta.length} orang dipanggil ke Gedung Rapat Utama.`);
   banner();
 }
 function akhiriDadakan(segera) {
   const sekarang = performance.now();
   for (const a of warga) if (a.dadakan) {
-    if (a.dadakan.fase === 'rapat' || a.dadakan.fase === 'jalan') a.dadakan = { fase: 'bubar', jalan: sekarang + (segera ? 0 : acak(25000) / SKALA) };
-    else if (a.dadakan.fase === 'siap') a.dadakan = null;
+    const f = a.dadakan.fase;
+    if (f === 'rapat') a.dadakan = { fase: 'bubar', jalan: sekarang + (segera ? 0 : acak(25000) / SKALA) };
+    else if (f === 'siap') a.dadakan = null;
+    else if (['kegarasi', 'nyetir', 'kegedung'].includes(f)) a.dadakan.batal = true;
   }
   dadakan = null; banner(); sapa('Rapat dadakan selesai. Semua pulang.');
 }
@@ -78,9 +107,10 @@ function dadakanUpdate(dt, t, j) {
   for (const a of warga) {
     const d = a.dadakan; if (!d) continue;
     if (d.fase === 'siap' && sekarang >= d.jalan && !a.kendali) {
-      d.fase = 'jalan'; berangkat(a, 'dpr', true); ucap.set(a, { teks: 'Siap, saya berangkat ke Gedung Rapat Utama!', sampai: sekarang + 4000 });
+      berangkatGarasi(a); ucap.set(a, { teks: 'Siap, saya berangkat ke Gedung Rapat Utama!', sampai: sekarang + 4000 });
     } else if (d.fase === 'bubar' && sekarang >= d.jalan) {
-      a.dadakan = null; a.rapat = false; berangkat(a, 'rumah', true);
+      a.rapat = false; a.dalam = null; d.fase = 'kemobil'; a.diam = 0;
+      if (!jalanKaki(a, slotParkir(a))) lanjutDadakan(a);
     }
   }
   if (dadakan) {
@@ -123,4 +153,19 @@ function dadakanUpdate(dt, t, j) {
     try { await fetch(config.worker + '/dadakan', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk }, body: JSON.stringify({ batal: true }) }); muatDadakan(); } catch {}
   };
 }
+}
+
+// garasi tiap rumah (mobil terparkir kalau pemiliknya di rumah) dan mobil yang diparkir di lahan Gedung Rapat Utama
+function garasiGambar(T, t) {
+  for (const a of warga) {
+    const r = a.rumah; if (!r) continue;
+    T(r.gx - .1, r.gy - .1, 2.2, 3.2, () => {
+      const { gx, gy, baris } = r, belakang = baris ? gy : gy + 2.8;
+      balok(gx, belakang, 2, .2, 0, 16, '#e9dfc7'); balok(gx + 1.85, gy, .15, 3, 0, 12, '#e9dfc7');
+      if (a.mobilDi !== 'jalan' && a.mobilDi !== 'parkir') mobil(gx + .35, gy + .5, /^#/.test(a.baju) ? a.baju : '#2563c9', false);
+      for (const [px, py] of baris ? [[gx, gy + 2.8], [gx + 1.8, gy + 2.8]] : [[gx, gy], [gx + 1.8, gy]]) balok(px, py, .2, .2, 0, 20, '#d9cfb8');
+      for (const by of [gy, gy + 1.4, gy + 2.8]) balok(gx, by, 2, .12, 20, 22, '#7a5a3a');
+    });
+    if (a.mobilDi === 'parkir') { const [sx, sy] = slotParkir(a); T(sx + .35, sy, 1.3, 2, () => mobil(sx + .35, sy, /^#/.test(a.baju) ? a.baju : '#2563c9', false)); }
+  }
 }
