@@ -1,5 +1,6 @@
 // Menyinkronkan repo publik milik pemilik ke data/repos.json supaya rapat, obrolan, dan perintah berpijak pada proyek nyata.
 // Repo kampus sendiri tidak ikut ditulis supaya alamatnya tidak tersebar.
+// Fork milik pemilik ikut dibaca (mis. repo yang dilanjutkan dari akun lama).
 import { teks, baca, simpan, urlAman } from './aturan.mjs';
 import { gh } from './periksa.mjs';
 
@@ -10,7 +11,7 @@ const lama = await baca('data/repos.json', []);
 const r = await gh(`/users/${pemilik[0]}/repos?per_page=40&sort=pushed&type=owner`);
 if (!r.ok) { console.log(`::warning::Daftar repo tidak terbaca (${r.status}), data lama dipertahankan.`); process.exit(0); }
 const hasil = [];
-for (const d of (await r.json()).filter(d => !d.fork && !d.private && d.name.toLowerCase() !== diri).slice(0, 12)) {
+for (const d of (await r.json()).filter(d => !d.private && d.name.toLowerCase() !== diri).slice(0, 12)) {
   let commit = [];
   try {
     const c = await gh(`/repos/${d.full_name}/commits?per_page=3`);
