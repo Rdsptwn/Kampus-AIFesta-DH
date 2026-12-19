@@ -491,6 +491,7 @@ $('#masuk form').onsubmit = async e => {
   }
   const nm = bersih(nama, 16);
   try { localStorage.setItem('tamu', JSON.stringify({ nama: nm, asal })); } catch {}
+  Cuaca.dariAsal(asal);
   if (!adaStaf && config.worker) fetch(config.worker + '/tamu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama: nm, asal }) }).then(() => muatTamu()).catch(() => {});
   $('#masuk').hidden = true; if (adaStaf) $('#bukaKomando').hidden = false;
   const ukuranSlot = Math.min(daftarTamu.filter(q => !(q.n === nm && q.a === asal)).length, 4);
