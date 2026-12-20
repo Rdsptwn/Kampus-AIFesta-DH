@@ -170,3 +170,6 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Anak-anak di taman bicara lebih sering dan lebih luas: ucapan umum, sesuai peran (ayunan/jungkat-jungkit/komidi putar/lari), sesuai waktu (pagi/siang/sore), menyapa agen yang lewat, dan berkomentar saat momen kasih makan ikan/burung.
 - Anak 'lari' sering menjelajah ke titik taman kampus (`titikTaman()`), dan ikut menonton saat Pak Taman memberi makan.
 - Petugas tetap pendiam (muncul hanya dekat rapat). Semua otomatis, tidak perlu perawatan.
+
+## Tampilan HP
+- Di layar ≤640px: header ringkas, menu & tombol lebih kecil, joystick lebih kecil dan disembunyikan saat tur, kartu tur/profil/panel dibatasi tingginya dan tidak saling menimpa, input 16px (anti zoom iOS), mode landscape HP punya tata letak sendiri.

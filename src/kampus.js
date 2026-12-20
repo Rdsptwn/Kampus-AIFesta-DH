@@ -165,12 +165,12 @@ function mulaiTur() {
   tur = { i: -1, fase: 'jemput', sampai: 0, ayu };
   ayu.kendali = true; tamu.kendali = true; ayu.dalam = null; ayu.aktivitas = null; tamu.lajuAsli = tamu.laju; tamu.laju = ayu.laju || .0022;
   ayu.rute = jalur([Math.round(ayu.px), Math.round(ayu.py)], sekitar([tamu.pos[0] + 1, tamu.pos[1]]));
-  $('#tur').hidden = false; $('#tur b').textContent = 'Ayu, Humas'; $('#tur p').textContent = 'Ayu lagi jalan ke parkiran buat menyambut...';
+  $('#tur').hidden = false; document.body.classList.add('tur-jalan'); $('#tur b').textContent = 'Ayu, Humas'; $('#tur p').textContent = 'Ayu lagi jalan ke parkiran buat menyambut...';
 }
 function akhiriTur() {
   if (!tur) return;
   tur.ayu.kendali = false; tur.ayu.diam = 3000; if (tamu) { tamu.kendali = false; tamu.diam = 3000; if (tamu.lajuAsli) tamu.laju = tamu.lajuAsli; }
-  tur = null; $('#tur').hidden = true; cam.tx = null;
+  tur = null; $('#tur').hidden = true; document.body.classList.remove('tur-jalan'); cam.tx = null;
 }
 function ubahTur(t, now) {
   if (!tur) return;
