@@ -180,3 +180,4 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 @media (max-width: 640px) { .panel h2, .kartu h2, #profil h2 { font-size: 18px; } }
 #umum ul{list-style:none;padding:0;margin-top:10px}#umum li{border-top:1px solid #ffffff1a;padding:10px 0;line-height:1.5}#umum li b{display:block;color:var(--emas);font-size:14px}
 #acaraInfo{background:#1f4d3a!important;top:112px!important}#dadakan:not([hidden])~#acaraInfo{top:150px!important}
+#misi ul{list-style:none;padding:0;margin-top:10px}#misi li{border-top:1px solid #ffffff1a;padding:10px 0;line-height:1.5}#misi li.ok{opacity:.6;text-decoration:line-through}

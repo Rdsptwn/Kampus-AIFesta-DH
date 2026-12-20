@@ -183,3 +183,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Dekor hari besar mengikuti tanggal otomatis: Agustus (umbul-umbul merah putih), 15-26 Desember (pohon dan lampu Natal), 31 Des-1 Jan (kembang api), Ramadan dan Idulfitri (lampion, ketupat) dihitung dari kalender Hijriah di browser, jadi tidak perlu diubah tiap tahun.
 - Uji coba: `?acara=upacara|lomba|wisuda` dan `?dekor=natal|tahunbaru|merdeka|ramadan|lebaran` (tambah `&jam=7.3`).
 - Menambah acara: tambah satu objek di `EVENTS` dalam `src/acara.js` (dan gambar propnya di `panggungAcara`). Papan Pengumuman otomatis menampilkan acara hari ini dan acara berikutnya.
+
+## Hubungan antar agen dan misi pengunjung
+- Tiap kali dua warga ngobrol, hubungan mereka naik (kenal, teman, sahabat). Teman dan sahabat saling menyapa dengan kalimat khusus; pasangan satu divisi tertentu jadi "saingan sehat" (stabil, dihitung dari id). Kartu profil menampilkan suasana hati (dari putusan rapat, jam, acara) dan teman dekat. Disimpan di localStorage pengunjung, tanpa server.
+- Menu Misi: 10 misi otomatis terdeteksi (kenalan, masuk gedung, lihat koi/burung/pakan, air mancur, Gedung Rapat Utama, papan pengumuman, buku tamu, acara). Lencana: 3 misi, 6 misi, 10 misi. Menambah misi: tambah satu objek di `MISI` (`src/hubungan.js`) dan panggil `misiTandai('id')` di tempat yang sesuai.
