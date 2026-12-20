@@ -1,14 +1,9 @@
 {
- "hari": "2026-12-19",
+ "hari": "2026-12-20",
  "utama": {
-  "rapat": 10,
-  "obrolan": 16,
-  "scout": 10,
-  "review": 10
+  "scout": 3
  },
- "cadangan": {
-  "obrolan": 4
- },
+ "cadangan": {},
  "jatah": {
   "rapat": 36,
   "obrolan": 16,
