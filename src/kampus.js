@@ -38,6 +38,7 @@ function buatAktor(o) { const pos = o.pos, h = hashStr(o.id || 'x'); return { ru
 function tujuan(a, tempat) {
   if (tempat === 'rumah' && a.rumah) return { cell: pintu(a.rumah), masuk: 'rumah' };
   if (tempat === 'taman' || tempat === 'rumah') return { cell: titikTaman(), masuk: null };
+  if (tempat === 'acara') return { cell: slotAcara(a, acaraNow), masuk: null };
   if (tempat === 'lapangan') return { cell: sekitar([LAP.x + 1 + acak(LAP.w - 2), LAP.y + 1 + acak(LAP.h - 2)]), masuk: null, main: true };
   if (tempat === 'pabrik') { const id = a.pabrik || Object.keys(GEDUNG).filter(k => GEDUNG[k].pabrik)[acak(3)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
@@ -54,6 +55,7 @@ function tujuan(a, tempat) {
 function rencana(a, j) {
   if (a.tipe === 'tamu') return ['taman', 'gedungLain', 'kantin', 'taman'][acak(4)];
   const r = Math.random();
+  if (acaraNow && !a.rapat && j >= 5.5 && j < 21.5) return 'acara';
   if (mingguan()) { if (j < 6.5 || j >= 21.5) return 'rumah'; return j < 8 ? (r < .5 ? 'rumah' : 'tamanHijau') : j >= 11.5 && j < 13.5 && r < .3 ? 'kantin' : r < .35 ? 'rumah' : r < .75 ? 'tamanHijau' : r < .85 ? 'taman' : r < .93 ? 'lapangan' : 'kantin'; }
   if (j < 5.5 || j >= 21.5) return 'rumah';
   if (a.rapat) return 'dpr';
@@ -309,7 +311,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); dadakanUpdate(dt, t, j);
+  tamanUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -696,7 +698,7 @@ setInterval(() => { if (!$('#komando').hidden) muatPerintah(); }, 12000);
 // ---- obrolan berpasangan di luar ruangan: yang duduk atau berpapasan saling ngobrol, ada yang menawarkan kopi
 let sosialSampai = 0;
 function sosial(t) {
-  if (t < sosialSampai) return; sosialSampai = t + 1500;
+  if (t < sosialSampai || acaraNow?.id === 'upacara') return; sosialSampai = t + 1500;
   const calon = warga.concat(mhs).filter(a => !a.dalam && !a.kendali && !a.rapat && !a.ngobrol && (a.ngobrolLagi || 0) <= t);
   for (const a of calon) {
     if (a.ngobrol) continue;
