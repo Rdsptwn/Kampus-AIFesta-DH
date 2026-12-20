@@ -25,6 +25,9 @@ const GEDUNG = {
   dpr: { x: 18, y: 67, w: 32, h: 11, nama: 'GEDUNG RAPAT UTAMA', t: 50, atap: '#8a7a4a', tembok: '#efe6d2', dpr: true },
   pabrikea: { x: 6, y: 54, w: 16, h: 8, nama: 'PABRIK EA PRO INVESTING', t: 34, atap: '#4b5563', pabrik: true, tembok: '#c8d6cf' },
   pabriklearn: { x: 40, y: 54, w: 16, h: 8, nama: 'PABRIK LEARNHUB', t: 34, atap: '#475569', pabrik: true, tembok: '#c9d5e6' },
+  // kawasan inovasi di antara pabrik: perpustakaan dan lab data
+  perpus: { x: 56, y: 55, w: 7, h: 6, nama: 'PERPUSTAKAAN', t: 36, atap: '#8e5a3c', tembok: '#efe3cf' },
+  labdata: { x: 65, y: 55, w: 7, h: 6, nama: 'LAB DATA & AI', t: 36, atap: '#2f6fb0', tembok: '#dbe7f2' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
 };
 // teras kafe: meja payung dan kursi

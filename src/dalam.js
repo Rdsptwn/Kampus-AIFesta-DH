@@ -10,6 +10,8 @@ const RUANG = {
   dpr: { judul: 'Gedung Rapat Utama', dinding: '#efe6d2', ubin: ['#d8cdb4', '#c9bb9c'], karpet: '#7a1f2b', W: 32, H: 24, T: 110, isi: [] },
   bem: { judul: 'Balai Rapat BEM', dinding: '#f2d6d6', ubin: ['#a2744f', '#ad7e57'], karpet: '#d1495b', isi: ['rapatBesar:2,3', 'papan:3,0', 'rak:0,0', 'sofa:0,6', 'tanaman:9,0', 'mesinKopi:8,1', 'sofa:7,6'] },
   gym: { judul: 'Gym & Sport', dinding: '#e8d5c9', ubin: ['#4a4f5c', '#555b69'], karpet: '#e4572e', isi: ['beban:0,0', 'beban:3,0', 'treadmill:6,1', 'treadmill:8,1', 'tanaman:9,6', 'sofa:0,6', 'mesinKopi:5,6'] },
+  perpus: { judul: 'Perpustakaan Kampus', dinding: '#f1e6d2', ubin: ['#a07850', '#aa8158'], karpet: '#8e5a3c', isi: ['rak:0,0', 'rak:2,0', 'rak:4,0', 'rak:6,0', 'rak:8,0', 'meja:1,3', 'meja:4,3', 'meja:7,3', 'sofa:0,6', 'meja:4,6', 'tanaman:9,6', 'papan:7,6'] },
+  labdata: { judul: 'Lab Data & AI', dinding: '#d6e4f1', ubin: ['#c3cfd9', '#ced9e2'], karpet: '#2f6fb0', isi: ['server:0,0', 'server:2,0', 'server:4,0', 'lab:1,3', 'lab:6,3', 'meja:4,6', 'papan:7,0', 'tanaman:9,6', 'mesinKopi:9,3'] },
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
