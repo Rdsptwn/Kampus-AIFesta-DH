@@ -177,3 +177,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## NPC tambahan dan papan pengumuman
 - Tukang Kebun (07.00-16.00, tidak saat hujan) berjalan ke pohon terdekat dan menyiram. Satpam Ronda (17.30-06.30) keliling taman, plaza, dan parkiran dengan senter.
 - Papan Pengumuman (papan 3D di trotoar dekat parkir tamu + tombol "Pengumuman") dirangkai otomatis dari data: putusan rapat terakhir, jadwal rapat, rapat dadakan, jumlah mahasiswa, cuaca. Fungsi `daftarPengumuman()` di `src/acara.js`; fitur baru cukup menambah item ke daftar itu.
+
+## Acara kampus dan dekor hari besar (otomatis)
+- Jadwal tetap (WIB): Upacara Bendera Senin 07.00, Lomba Antar Divisi (tarik tambang) Jumat 15.00, Wisuda Mahasiswa Sabtu 10.00. Semua warga (dan mahasiswa) berkumpul di Lapangan Olahraga; Minggu tetap libur. Upacara HUT RI tiap 17 Agustus pukul 08.00 (juga saat Minggu).
+- Dekor hari besar mengikuti tanggal otomatis: Agustus (umbul-umbul merah putih), 15-26 Desember (pohon dan lampu Natal), 31 Des-1 Jan (kembang api), Ramadan dan Idulfitri (lampion, ketupat) dihitung dari kalender Hijriah di browser, jadi tidak perlu diubah tiap tahun.
+- Uji coba: `?acara=upacara|lomba|wisuda` dan `?dekor=natal|tahunbaru|merdeka|ramadan|lebaran` (tambah `&jam=7.3`).
+- Menambah acara: tambah satu objek di `EVENTS` dalam `src/acara.js` (dan gambar propnya di `panggungAcara`). Papan Pengumuman otomatis menampilkan acara hari ini dan acara berikutnya.
