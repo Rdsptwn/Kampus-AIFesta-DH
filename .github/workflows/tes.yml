@@ -1,0 +1,27 @@
+name: Tes asap
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['src/**', 'index.html', 'data/**', 'tests/**', 'worker/**', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Jalankan tes
+        run: node tests/smoke.mjs

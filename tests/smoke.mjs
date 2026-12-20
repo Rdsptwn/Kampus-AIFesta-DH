@@ -1,0 +1,64 @@
+// Tes asap: sintaks semua JS, JSON valid, dan halaman terbuka tanpa error di beberapa mode (HP, acara, dekor, malam, Minggu).
+import { createServer } from 'node:http';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { extname, join, normalize } from 'node:path';
+import { chromium, devices } from 'playwright';
+
+const gagal = [];
+const cek = (ok, pesan) => { if (!ok) { gagal.push(pesan); console.error('GAGAL:', pesan); } else console.log('ok   :', pesan); };
+
+// 1. sintaks JS
+for (const d of ['src', 'scripts', 'worker', 'tests']) for (const f of existsSync(d) ? readdirSync(d) : []) if (/\.m?js$/.test(f)) {
+  try { execFileSync('node', ['--check', join(d, f)], { stdio: 'pipe' }); cek(true, `sintaks ${d}/${f}`); } catch (e) { cek(false, `sintaks ${d}/${f}: ${e.stderr}`); }
+}
+// 2. JSON valid
+for (const f of readdirSync('data')) if (f.endsWith('.json')) { try { JSON.parse(readFileSync('data/' + f, 'utf8')); cek(true, `json data/${f}`); } catch (e) { cek(false, `json data/${f}: ${e.message}`); } }
+
+// 3. server statis lokal
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const srv = createServer((q, r) => {
+  const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const f = '.' + (p === '/' ? '/index.html' : p);
+  if (!existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'content-type': MIME[extname(f)] || 'application/octet-stream' }); r.end(readFileSync(f));
+}).listen(0);
+const base = `http://localhost:${srv.address().port}/index.html`;
+
+// 4. halaman
+const browser = await chromium.launch();
+const skenario = [
+  ['desktop biasa', {}, '?jam=10'],
+  ['HP (iPhone 13)', devices['iPhone 13'], '?jam=10'],
+  ['malam', {}, '?jam=22'],
+  ['hari Minggu', {}, '?hari=minggu&jam=10'],
+  ['rapat dadakan lokal', {}, '?jam=10&dadakan=Tes%20otomatis&cepat=6'],
+  ['acara upacara', {}, '?acara=upacara&jam=7.3'],
+  ['acara lomba', {}, '?acara=lomba&jam=15.3'],
+  ['acara wisuda', {}, '?acara=wisuda&jam=10.5'],
+  ['dekor natal', {}, '?dekor=natal&jam=19'],
+  ['dekor tahun baru', {}, '?dekor=tahunbaru&jam=22'],
+  ['dekor merdeka', {}, '?dekor=merdeka&jam=11'],
+  ['dekor lebaran', {}, '?dekor=lebaran&jam=19'],
+];
+for (const [nama, dev, q] of skenario) {
+  const ctx = await browser.newContext(dev), p = await ctx.newPage(), err = [];
+  p.on('pageerror', e => err.push(e.message));
+  p.on('console', m => { if (m.type() === 'error' && /Gagal menggambar/.test(m.text())) err.push(m.text()); });
+  try {
+    await p.goto(base + q, { waitUntil: 'load' });
+    await p.waitForSelector('#masuk input', { state: 'visible', timeout: 15000 });
+    await p.fill('#masuk input >> nth=0', 'Tes'); await p.fill('#masuk input >> nth=1', 'CI');
+    await p.click('text=Parkir dan masuk'); await p.waitForTimeout(5000);
+    const info = await p.evaluate(() => ({ warga: warga.length, gedung: Object.keys(GEDUNG).length, perpus: !!GEDUNG.perpus, npc: NPC.length, bukaMisi: !!document.querySelector('#bukaMisi'), umum: typeof daftarPengumuman === 'function' ? daftarPengumuman().length : 0 }));
+    cek(info.warga >= 30 && info.perpus && info.bukaMisi && info.umum > 0, `${nama}: dunia termuat (${JSON.stringify(info)})`);
+    if (nama === 'desktop biasa') { // klik menu utama tidak boleh error
+      for (const id of ['#bukaUmum', '#bukaMisi', '#bukaMisi']) { await p.click(id); await p.waitForTimeout(300); }
+    }
+  } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
+  cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);
+  await ctx.close();
+}
+await browser.close(); srv.close();
+if (gagal.length) { console.error(`\n${gagal.length} tes gagal`); process.exit(1); }
+console.log('\nSemua tes lolos');
