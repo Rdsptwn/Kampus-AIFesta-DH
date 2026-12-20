@@ -7,7 +7,7 @@ const RUANG = {
   rnd: { judul: 'Lab RnD', dinding: '#cfe8df', ubin: ['#c9d3d6', '#d5dee1'], karpet: '#4f7d6d', isi: ['lab:1,3', 'lab:6,3', 'lab:3,6', 'server:0,0', 'server:2,0', 'papan:5,0', 'tanaman:9,0', 'mesinKopi:9,6'] },
   teknik: { judul: 'Studio Teknik & Arsitektur', dinding: '#e3dccb', ubin: ['#9aa0a6', '#a6acb2'], karpet: '#a0522d', isi: ['meja:1,2', 'meja:4,2', 'kanvas:0,5', 'kanvas:2,5', 'papan:4,0', 'rak:0,0', 'rapat:6,5', 'tanaman:9,0', 'server:9,2'] },
   klinik: { judul: 'Klinik Kampus', dinding: '#dff1ee', ubin: ['#e8efef', '#dce6e6'], karpet: '#2a9d8f', isi: ['kasur:0,2', 'kasur:3,2', 'meja:6,3', 'rak:0,0', 'tanaman:9,0', 'sofa:6,6', 'mesinKopi:9,5'] },
-  dpr: { judul: 'Gedung Rapat Utama', dinding: '#efe6d2', ubin: ['#d8cdb4', '#c9bb9c'], karpet: '#7a1f2b', W: 24, H: 15, T: 100, isi: [] },
+  dpr: { judul: 'Gedung Rapat Utama', dinding: '#efe6d2', ubin: ['#d8cdb4', '#c9bb9c'], karpet: '#7a1f2b', W: 32, H: 24, T: 110, isi: [] },
   bem: { judul: 'Balai Rapat BEM', dinding: '#f2d6d6', ubin: ['#a2744f', '#ad7e57'], karpet: '#d1495b', isi: ['rapatBesar:2,3', 'papan:3,0', 'rak:0,0', 'sofa:0,6', 'tanaman:9,0', 'mesinKopi:8,1', 'sofa:7,6'] },
   gym: { judul: 'Gym & Sport', dinding: '#e8d5c9', ubin: ['#4a4f5c', '#555b69'], karpet: '#e4572e', isi: ['beban:0,0', 'beban:3,0', 'treadmill:6,1', 'treadmill:8,1', 'tanaman:9,6', 'sofa:0,6', 'mesinKopi:5,6'] },
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
@@ -73,12 +73,6 @@ function kursi(x, y, belakang) {
 // tempat orang berada, diturunkan dari isi ruangan
 function tempatDuduk(R) {
   const slot = [];
-  if (R.W) { // meja presidium, mimbar di tengah, tiang lampu
-    const [cx, cy] = PUSAT_DPR;
-    tambah(6, 2.4, 12, 1, () => { balok(6, 2.4, 12, .9, 0, 9, '#6b4a2f'); balok(6, 2.4, 12, .12, 9, 10, '#a9825a'); for (let i = 0; i < 6; i++) balok(8.2 + i * 1.5 - .25, 2.5, .5, .08, 9, 11, '#ddd'); });
-    tambah(cx - .6, cy - .4, 1.2, .8, () => { balok(cx - .7, cy - .45, 1.4, .9, 0, 12, '#6b4a2f'); balok(cx - .7, cy - .45, 1.4, .12, 12, 13, '#a9825a'); const [mx, my] = P(cx, cy, 13); g.strokeStyle = '#222'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx - 2, my - 8); g.stroke(); g.fillStyle = '#222'; g.fillRect(mx - 4, my - 10, 3, 3); });
-    for (const [px, py] of [[1.2, 1.2], [Wd - 1.2, 1.2], [1.2, Hd - 1.2], [Wd - 1.2, Hd - 1.2]]) tambah(px - .3, py - .3, .6, .6, () => { balok(px - .35, py - .35, .7, .7, 0, 84, '#d9cfb8'); balok(px - .45, py - .45, .9, .9, 0, 6, '#bfb398'); });
-  }
   for (const s of R.isi) {
     const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number);
     if (jenis === 'meja') slot.push({ x: x + .9, y: y - .45, j: 'duduk', kursi: 1 });
@@ -107,11 +101,14 @@ function siapkanKanvasRuang(el, id) {
   el.style.width = (el.width / dpr) + 'px'; el.style.height = (el.height / dpr) + 'px';
 }
 // tempat duduk gedung rapat utama: meja presidium di utara, lalu tiga lingkaran kursi mengelilingi mimbar di tengah
-const PUSAT_DPR = [12, 9.3];
+const PUSAT_DPR = [16, 12.5];
+const RING_DPR = [[11, 4.6], [16, 7.1], [21, 9.6]];   // [jumlah kursi, jari-jari]
 const SLOT_DPR = (() => {
   const [cx, cy] = PUSAT_DPR, s = [];
-  for (let i = 0; i < 6; i++) s.push({ x: 8.2 + i * 1.5, y: 1.7, j: 'rapatBem', kursi: 1, belakang: false });
-  for (const [n, r] of [[12, 3.4], [20, 5], [28, 6.6]]) for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + r * .1, x = cx + Math.cos(a) * r * 1.5, y = cy + Math.sin(a) * r * .86; s.push({ x, y, j: 'rapatBem', kursi: 1, belakang: y > cy }); }
+  for (const [n, r] of RING_DPR) for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + r * .13, ux = Math.cos(a), uy = Math.sin(a), x = cx + ux * r * 1.4, y = cy + uy * r * .9;
+    s.push({ x, y, j: 'rapatBem', kursi: 1, belakang: y > cy, meja: [x - ux * 1.5, y - uy * 1.0] });   // tiap orang punya meja di sisi tengah
+  }
   return s;
 })();
 function elips(cx, cy, a, b, z, warna) { const pts = []; for (let i = 0; i < 48; i++) { const t = i / 48 * Math.PI * 2; pts.push(P(cx + Math.cos(t) * a, cy + Math.sin(t) * b, z)); } poli(warna, ...pts); }
@@ -122,7 +119,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   pakai(ctx);
   ctx.setTransform(ruangRes * ruangZ, 0, 0, ruangRes * ruangZ, 0, 0); ctx.clearRect(0, 0, rW, rH);
   const rotAsli = V.rot; V.rot = 0;
-  const R = RUANG[id], Wd = R.W || 10, Hd = R.H || 8, tinggi = R.T || 74, FZ = R.W ? 1.7 : 1;
+  const R = RUANG[id], Wd = R.W || 10, Hd = R.H || 8, tinggi = R.T || 74, FZ = R.W ? 2.2 : 1;
   O.x = R.W ? Hd * 16 + 22 : 150; O.y = tinggi + 14;
   poli(gelapkan(R.dinding, .92), P(0, 0), P(Wd, 0), P(Wd, 0, tinggi), P(0, 0, tinggi));
   poli(gelapkan(R.dinding, .78), P(0, 0), P(0, Hd), P(0, Hd, tinggi), P(0, 0, tinggi));
@@ -134,7 +131,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   } else for (const x of [1.2, 7.8]) { kiri(x - .1, -1, 1.4, 1, 24, 60, '#fffaf0'); kiri(x, -1, 1.2, 1, 27, 57, langit); kiri(x + .57, -1, .06, 1, 27, 57, '#fffaf0'); }
   for (const y of [2, 5]) { kanan(-1, y - .1, 1, 1.4, 24, 60, '#fffaf0'); kanan(-1, y, 1, 1.2, 27, 57, langit); }
   for (let x = 0; x < Wd; x++) for (let y = 0; y < Hd; y++) lantai(x, y, 1.02, 1.02, R.ubin[(x + y) % 2]);
-  if (R.W) { const [cx, cy] = PUSAT_DPR; elips(cx, cy, 11, 6.4, 0, R.karpet); elips(cx, cy, 10.5, 6, 0, '#d9b44a'); elips(cx, cy, 10.2, 5.7, 0, R.karpet); elips(cx, cy, 3.6, 2.5, 0, '#d9b44a'); elips(cx, cy, 3.3, 2.25, 1, '#f1e6c8'); lantai(6, 1.2, 12, 1.2, '#5a3a22aa'); }
+  if (R.W) { const [cx, cy] = PUSAT_DPR; elips(cx, cy, 15.4, 11.4, 0, R.karpet); elips(cx, cy, 14.9, 10.9, 0, '#d9b44a'); elips(cx, cy, 14.6, 10.6, 0, R.karpet); elips(cx, cy, 3.4, 2.4, 0, '#d9b44a'); elips(cx, cy, 3.1, 2.15, 1, '#f1e6c8'); }
   else lantai(2.5, 3.5, 5, 3.5, R.karpet + 'aa');
   balok(-.15, -.15, Wd + .15, .15, 0, 4, '#5a3921');
 
@@ -142,6 +139,12 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   if (id.startsWith('pabrik') && typeof lencanaLogo === 'function') { const [lx, ly] = P(6.5, 0, 52); lencanaLogo(g, lx, ly, 14, id); }
   const slot = R.W ? SLOT_DPR : tempatDuduk(R), terpakai = new Set(), benda = [];
   const tambah = (x, y, w, h, fn) => benda.push({ wx: x, wy: y, ww: w, wh: h, gambar: fn });
+  if (R.W) { // meja tiap peserta, mimbar di tengah, tiang
+    const [cx, cy] = PUSAT_DPR;
+    for (const sl of SLOT_DPR) { const [mx, my] = sl.meja; tambah(mx - .7, my - .45, 1.4, .9, () => { balok(mx - .7, my - .45, 1.4, .9, 0, 7, '#8a6540'); balok(mx - .7, my - .45, 1.4, .9, 7, 8, '#b98d5a'); balok(mx - .25, my - .1, .5, .25, 8, 9.5, '#2b2f3a'); }); }
+    tambah(cx - .6, cy - .4, 1.2, .8, () => { balok(cx - .7, cy - .45, 1.4, .9, 0, 12, '#6b4a2f'); balok(cx - .7, cy - .45, 1.4, .12, 12, 13, '#a9825a'); const [mx, my] = P(cx, cy, 13); g.strokeStyle = '#222'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx - 2, my - 8); g.stroke(); g.fillStyle = '#222'; g.fillRect(mx - 4, my - 10, 3, 3); });
+    for (const [px, py] of [[1.2, 1.2], [Wd - 1.2, 1.2], [1.2, Hd - 1.2], [Wd - 1.2, Hd - 1.2], [Wd / 2 - 8, 1.2], [Wd / 2 + 8, 1.2]]) tambah(px - .3, py - .3, .6, .6, () => { balok(px - .35, py - .35, .7, .7, 0, 84, '#d9cfb8'); balok(px - .45, py - .45, .9, .9, 0, 6, '#bfb398'); });
+  }
   for (const s of R.isi) { const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis]; tambah(x, y, w, h, () => PERABOT[jenis](x, y)); }
   for (const s of slot) if (s.kursi) tambah(s.x - .3, s.y - .3 + (s.belakang ? .2 : 0), .6, .6, () => kursi(s.x, s.y, s.belakang));
   const barista = id === 'kantin' ? penghuni.find(a => a.id === 'juno') : null;
@@ -194,7 +197,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
     caption.push([a, s, kegiatan, turun => turun]);
   }
   urutkan(benda).forEach(b => b.gambar());
-  if (malam) { g.fillStyle = '#10163a33'; g.fillRect(0, 0, rW, rH); for (const x of R.W ? [4, 12, 20] : [3, 7]) cahaya(...P(x, R.W ? 8 : 4, R.W ? 80 : 40), R.W ? 120 : 70, '#ffd98030'); }
+  if (malam) { g.fillStyle = '#10163a33'; g.fillRect(0, 0, rW, rH); for (const x of R.W ? [6, 16, 26] : [3, 7]) cahaya(...P(x, R.W ? 12 : 4, R.W ? 80 : 40), R.W ? 120 : 70, '#ffd98030'); }
   // nama dan kegiatan di atas kepala
   for (const [a, s, kegiatan] of caption) {
     const [sx, sy] = P(s.x, s.y), y0 = sy - 38 + (!['berdiri', 'olahraga', 'periksa', 'operasi'].includes(s.j) ? 3 : 0);

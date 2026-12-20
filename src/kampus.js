@@ -251,7 +251,7 @@ function lencanaLogo(c, sx, sy, r, info) {
 // plang berdiri di depan pabrik (dipanggil dari pabrik() di dunia.js)
 function plangPabrik(b) {
   const id = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (!id) return;
-  const px = b.x + b.w - 5.2, py = b.y + b.h + 2.3;
+  const px = b.x + b.w - 5.2, py = b.y + b.h + .35;
   balok(px, py, .25, .25, 0, 26, '#6b4a2f'); balok(px + 3.4, py, .25, .25, 0, 26, '#6b4a2f'); balok(px - .1, py - .05, 3.9, .3, 12, 28, '#f5efe0'); balok(px - .1, py - .05, 3.9, .3, 27, 29, '#b9ad98');
   const [sx, sy] = P(px + 1.8, py + .1, 24); lencanaLogo(g, sx, sy, 14, id);
 }

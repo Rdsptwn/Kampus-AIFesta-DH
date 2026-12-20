@@ -147,3 +147,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Perumahan KPR, garasi, dan lahan parkir
 - Rumah dosen: dua deret (34 rumah), tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya. Mobil pemilik terlihat di garasi kalau sedang di rumah, dan hilang kalau sedang dipakai.
 - Mobil hanya jalan di petak beraspal (`ASPAL_CELL`, `jalurMobil` di `src/dunia.js`). Rapat dadakan: jalan ke garasi, nyetir ke lahan parkir Gedung Rapat Utama (32 petak, `SLOT_PARKIR`), jalan kaki ke gedung. Mobil tetap terparkir selama rapat, lalu pulangnya nyetir balik ke garasi.
+
+## Jalan tengah perumahan, parkiran, aula
+- Perumahan dosen punya jalan tengah (x47-48) dan area putar balik (lahan aspal di antara dua deret rumah), jadi mobil tidak perlu memutar jauh.
+- Parkiran: lahan utara (32 petak), lahan barat dekat plaza gedung (12 petak), dan parkir tamu diperluas dengan dua deret tambahan. `SLOT_PARKIR` di `src/dunia.js` memetakan agen ke petak (lahan barat dipakai dulu karena paling dekat).
+- Aula Gedung Rapat Utama 32x24: tiap peserta punya meja, kursi melingkar mengelilingi mimbar di tengah; pembicara berdiri di mimbar.
+- Taman burung: dua pohon besar, burung hinggap dan pindah dahan, atap jaring tertutup.
