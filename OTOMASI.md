@@ -161,3 +161,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Bak sampah dan petugas kebersihan
 - Sekitar 24 bak sampah hijau di samping bangku dan tiang lampu. Sampah kecil (kertas, kaleng, kulit pisang) muncul tiap 20 sampai 40 detik dari orang yang lewat di luar ruangan (maksimal 7 sekaligus).
 - Petugas Kebersihan (rompi oranye, jam 07.00-20.00) menyapu, memungut sampai 3 buah, lalu membuangnya ke bak terdekat, dan seterusnya.
+
+## Petugas di depan Gedung Rapat Utama
+- Satpam, protokol, pengurus, dan humas hanya muncul sekitar 25 menit sebelum rapat terjadwal sampai rapat selesai, atau saat ada rapat dadakan. Mereka keluar dari pintu gedung lalu jalan ke posnya. Di luar itu plaza kosong. Uji: `?rapat=1`.
+- Celetukan petugas dan anak-anak dijarangkan supaya tidak penuh balon bicara.
