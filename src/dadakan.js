@@ -28,7 +28,7 @@ function pesertaDadakan(topik) {
 }
 
 // ---- perjalanan: jalan ke garasi, nyetir lewat aspal ke lahan parkir, jalan kaki ke gedung. Pulangnya kebalikannya.
-const slotParkir = a => SLOT_PARKIR[a.no % SLOT_PARKIR.length];
+const slotParkir = a => SLOT_PARKIR[a.no % SLOT_PARKIR.length];   // [x, y, menyamping]
 function jalanKaki(a, cell, masuk = null) {
   for (const [i, u] of kursiPakai) if (u === a) kursiPakai.delete(i);
   a.duduk = null; a.ruang = null; a.ngobrol = null; a.dalam = null; a.tuju = { cell, masuk }; a.diam = 0;
@@ -36,10 +36,10 @@ function jalanKaki(a, cell, masuk = null) {
   return a.rute.length > 0;
 }
 function nyetir(a, dari, ke) {
-  a.px = dari[0]; a.py = dari[1]; a.pos = dari.slice(); a.mobil = true; a.mobilDi = 'jalan';
+  a.px = dari[0]; a.py = dari[1]; a.pos = dari.slice(0, 2); a.mobil = true; a.mobilDi = 'jalan';
   if (a.lajuAsli === undefined) a.lajuAsli = a.laju ?? null; a.laju = .0075;
   a.rute = jalurMobil(dari, ke); a.diam = 0;
-  if (!a.rute.length) { a.px = ke[0]; a.py = ke[1]; a.pos = ke.slice(); }
+  if (!a.rute.length) { a.px = ke[0]; a.py = ke[1]; a.pos = ke.slice(0, 2); }
   return a.rute.length > 0;
 }
 function turunMobil(a) { a.mobil = false; if (a.lajuAsli !== undefined) { a.laju = a.lajuAsli ?? undefined; a.lajuAsli = undefined; } }
@@ -156,7 +156,9 @@ function dadakanUpdate(dt, t, j) {
 }
 
 // garasi tiap rumah (mobil terparkir kalau pemiliknya di rumah) dan mobil yang diparkir di lahan Gedung Rapat Utama
+const MOBIL_EKSTRA = ['#7c3aed', '#0891b2', '#ea580c', '#65a30d', '#db2777', '#475569', '#b91c1c', '#1d4ed8'];
 function garasiGambar(T, t) {
+  PARKIR_EKSTRA.forEach(([x, y], i) => { if ((i * 7 + 3) % 5 < 3) T(x + .35, y + .3, 1.3, 2, () => mobil(x + .35, y + .3, MOBIL_EKSTRA[i % MOBIL_EKSTRA.length], false)); });
   for (const a of warga) {
     const r = a.rumah; if (!r) continue;
     T(r.gx - .1, r.gy - .1, 2.2, 3.2, () => {
@@ -166,6 +168,6 @@ function garasiGambar(T, t) {
       for (const [px, py] of baris ? [[gx, gy + 2.8], [gx + 1.8, gy + 2.8]] : [[gx, gy], [gx + 1.8, gy]]) balok(px, py, .2, .2, 0, 20, '#d9cfb8');
       for (const by of [gy, gy + 1.4, gy + 2.8]) balok(gx, by, 2, .12, 20, 22, '#7a5a3a');
     });
-    if (a.mobilDi === 'parkir') { const [sx, sy] = slotParkir(a); T(sx + .35, sy, 1.3, 2, () => mobil(sx + .35, sy, /^#/.test(a.baju) ? a.baju : '#2563c9', false)); }
+    if (a.mobilDi === 'parkir') { const [sx, sy, sam] = slotParkir(a), w = /^#/.test(a.baju) ? a.baju : '#2563c9'; sam ? T(sx, sy + .35, 2, 1.3, () => mobil(sx, sy + .35, w, true)) : T(sx + .35, sy, 1.3, 2, () => mobil(sx + .35, sy, w, false)); }
   }
 }

@@ -115,29 +115,54 @@ function komidiPutar(x, y, t) {
 }
 function kandangBurung(t, malam) {
   const { x, y, w, h } = BURUNG, z = 36;
-  for (const [tx, ty] of [[BURUNG.x + 2, BURUNG.y + 2], [BURUNG.x + 7, BURUNG.y + 3], [BURUNG.x + 4, BURUNG.y + 6]]) pohon(tx, ty);
+  for (const [tx, ty] of POHON_AV) pohonBesar(tx, ty);
   balok(x + 2.5, y + 4.5, 3, .3, 0, 3, '#7a5234'); balok(x + 6, y + 1.5, .3, 3, 0, 8, '#7a5234');
-  for (const b of BURUNG_KANDANG) {
-    const jauh = Math.hypot(b.tx - b.x, b.ty - b.y);
-    if (!malam && (jauh < .35 || Math.random() < .003)) { b.tx = x + 1 + Math.random() * (w - 2); b.ty = y + 1 + Math.random() * (h - 2); b.tz = Math.random() < .5 ? 3 + Math.random() * 3 : 8 + Math.random() * 22; }
-    const terbang = !malam && jauh > .5;
-    if (!malam) { b.x += (b.tx - b.x) * .01; b.y += (b.ty - b.y) * .01; b.z += (b.tz - b.z) * .02; }
-    const [sx, sy] = P(b.x, b.y, b.z), k = terbang ? Math.sin(t / 70 + b.f * 6) * 4 : Math.sin(t / 900 + b.f * 3) * .6;
+  for (const b of BURUNG_KANDANG) {   // burung hinggap dari dahan ke dahan, juga saat malam atau hujan (lebih jarang)
+    if (!b.hop && t > (b.tunggu || 0)) {
+      const tp = PERCH_AV[Math.floor(Math.random() * PERCH_AV.length)];
+      b.hop = { dari: [b.x, b.y, b.z], ke: tp, t0: t, dur: 600 + Math.random() * 600 }; b.dir = tp[0] - b.x > tp[1] - b.y ? 1 : -1;
+    }
+    if (b.hop) {
+      const f = (t - b.hop.t0) / b.hop.dur, d = b.hop;
+      if (f >= 1) { [b.x, b.y, b.z] = d.ke; b.hop = null; b.tunggu = t + (malam ? 4000 + Math.random() * 5000 : 900 + Math.random() * 3500); }
+      else { b.x = d.dari[0] + (d.ke[0] - d.dari[0]) * f; b.y = d.dari[1] + (d.ke[1] - d.dari[1]) * f; b.z = d.dari[2] + (d.ke[2] - d.dari[2]) * f + Math.sin(Math.PI * f) * 8; }
+    }
+    const terbang = !!b.hop, [sx, sy] = P(b.x, b.y, b.z), k = terbang ? Math.sin(t / 55 + b.f * 6) * 4.5 : Math.sin(t / 700 + b.f * 3) * .5, dr = b.dir || 1;
     lonjong(...P(b.x, b.y, 0), 4, 1.6, '#0003');
-    g.fillStyle = b.w; g.beginPath(); g.ellipse(sx, sy, 4.2, 3, 0, 0, 7); g.fill();                              // badan
-    g.beginPath(); g.arc(sx + 4, sy - 2.4, 2.3, 0, 7); g.fill();                                                  // kepala
-    g.fillStyle = '#ffb703'; g.beginPath(); g.moveTo(sx + 6, sy - 2.8); g.lineTo(sx + 8.4, sy - 2); g.lineTo(sx + 6, sy - 1.2); g.fill(); // paruh
-    g.fillStyle = '#10141c'; g.fillRect(sx + 4.6, sy - 3.2, 1, 1);
-    g.fillStyle = '#ffffff55'; g.beginPath(); g.ellipse(sx - 1, sy + 1, 2.4, 1.2, 0, 0, 7); g.fill();               // perut
-    g.fillStyle = b.w; g.beginPath(); g.moveTo(sx - 3.5, sy); g.lineTo(sx - 9, sy + 2 + k * .3); g.lineTo(sx - 3.5, sy + 1.8); g.fill();   // ekor
-    g.strokeStyle = '#00000055'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx - 1, sy - 1); g.lineTo(sx - 4, sy - 4 - k); g.lineTo(sx - 1, sy - .5); g.stroke();   // sayap
-    g.fillStyle = b.w; g.beginPath(); g.moveTo(sx - 1, sy - 1); g.lineTo(sx - 4.5, sy - 4.5 - k); g.lineTo(sx + 1, sy - .5); g.fill();
+    g.save(); g.translate(sx, sy); g.scale(dr, 1);
+    g.fillStyle = b.w; g.beginPath(); g.ellipse(0, 0, 4.2, 3, 0, 0, 7); g.fill();
+    g.beginPath(); g.arc(4, -2.4, 2.3, 0, 7); g.fill();
+    g.fillStyle = '#ffb703'; g.beginPath(); g.moveTo(6, -2.8); g.lineTo(8.4, -2); g.lineTo(6, -1.2); g.fill();
+    g.fillStyle = '#10141c'; g.fillRect(4.6, -3.2, 1, 1);
+    g.fillStyle = '#ffffff55'; g.beginPath(); g.ellipse(-1, 1, 2.4, 1.2, 0, 0, 7); g.fill();
+    g.fillStyle = b.w; g.beginPath(); g.moveTo(-3.5, 0); g.lineTo(-9, 2 + k * .3); g.lineTo(-3.5, 1.8); g.fill();
+    g.beginPath(); g.moveTo(-1, -1); g.lineTo(-4.5, -4.5 - k); g.lineTo(1, -.5); g.fill();
+    if (!terbang) { g.strokeStyle = '#7a5234'; g.lineWidth = .8; g.beginPath(); g.moveTo(-1, 3); g.lineTo(-1, 5); g.moveTo(1, 3); g.lineTo(1, 5); g.stroke(); }
+    g.restore();
   }
   const c = '#ffffff1f';
   for (const s of 'SENW') { const [nx, ny] = arah(s); muka(s, x - .1, y - .1, w + .2, h + .2, 0, z, c); }
   for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) balok(px - .15, py - .15, .3, .3, 0, z + 2, '#55606e');
   for (const s of [[x, y, w, .1], [x, y + h, w, .1], [x, y, .1, h], [x + w, y, .1, h]]) balok(s[0] - .05, s[1] - .05, s[2] + .1, s[3] + .1, z, z + 1.5, '#55606e');
-  lantai(x, y, w, h, '#ffffff14', z + 1.5);
+  // atap jaring tertutup
+  const zz = z + 1.5; poli('#cfe3f02e', P(x, y, zz), P(x + w, y, zz), P(x + w, y + h, zz), P(x, y + h, zz));
+  g.strokeStyle = '#55606e99'; g.lineWidth = .7; g.beginPath();
+  for (let i = 0; i <= w; i++) { const [a, b] = P(x + i, y, zz), [c2, d] = P(x + i, y + h, zz); g.moveTo(a, b); g.lineTo(c2, d); }
+  for (let i = 0; i <= h; i++) { const [a, b] = P(x, y + i, zz), [c2, d] = P(x + w, y + i, zz); g.moveTo(a, b); g.lineTo(c2, d); }
+  g.stroke();
+}
+const POHON_AV = [[BURUNG.x + 2.5, BURUNG.y + 2.8], [BURUNG.x + 7.2, BURUNG.y + 5.2]];
+const PERCH_AV = [BURUNG.x + 4, BURUNG.y + 4.6, 3.5].length ? [
+  ...POHON_AV.flatMap(([cx, cy]) => [0, 1, 2, 3, 4, 5].map(i => [cx + Math.cos(i * 1.05) * 1.2, cy + Math.sin(i * 1.05) * 1.0, 17 + (i % 3) * 6])),
+  [BURUNG.x + 4, BURUNG.y + 4.6, 4], [BURUNG.x + 6.15, BURUNG.y + 3, 9.5], [BURUNG.x + 1.5, BURUNG.y + 6.5, 1], [BURUNG.x + 8.5, BURUNG.y + 1.5, 1]
+] : [];
+function pohonBesar(x, y) {
+  const [a, b] = P(x + .5, y + .5);
+  lonjong(a + 8, b + 3, 26, 11, '#0003');
+  g.fillStyle = '#5b3a20'; g.fillRect(a - 4, b - 36, 8, 38); g.strokeStyle = '#5b3a20'; g.lineWidth = 2.4;
+  g.beginPath(); for (const [dx, dy] of [[-14, -40], [14, -42], [-9, -30], [10, -28]]) { g.moveTo(a, b - 22); g.lineTo(a + dx, b + dy); } g.stroke();
+  lonjong(a, b - 40, 27, 20, '#2c6433'); lonjong(a - 14, b - 34, 16, 13, '#35803e'); lonjong(a + 14, b - 36, 16, 13, '#2f7338');
+  lonjong(a - 4, b - 52, 16, 12, '#46974c'); lonjong(a - 9, b - 55, 6, 4, '#6fbd68');
 }
 function burungLangit(t, j) {
   if (j < 5.5 || j >= 18.2 || Cuaca.kini().hujan > .5) return;
