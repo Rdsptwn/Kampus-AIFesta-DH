@@ -157,3 +157,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Momen kasih makan dan kunjungan ke pabrik
 - Pak Taman (penjaga) tiap 2 sampai 3 menit (pukul 07.00-17.30, tidak saat hujan lebat) jalan ke tepi kolam atau ke sangkar burung, lalu menebar pakan. Ikan koi berkerumun di titik pakan, burung berkumpul dan mematuk di nampan, lalu semuanya bubar. Uji cepat: `?pakan=ikan` atau `?pakan=burung`.
 - Pemilik platform sering main ke pabriknya (peluang 45% tiap keputusan jam kerja), dosen lain kadang berkunjung (7%), jadi ruang pabrik tidak sepi.
+
+## Bak sampah dan petugas kebersihan
+- Sekitar 24 bak sampah hijau di samping bangku dan tiang lampu. Sampah kecil (kertas, kaleng, kulit pisang) muncul tiap 20 sampai 40 detik dari orang yang lewat di luar ruangan (maksimal 7 sekaligus).
+- Petugas Kebersihan (rompi oranye, jam 07.00-20.00) menyapu, memungut sampai 3 buah, lalu membuangnya ke bak terdekat, dan seterusnya.
