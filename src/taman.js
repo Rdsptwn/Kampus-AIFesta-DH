@@ -9,6 +9,17 @@ let TONG = [];
 const DROP_IKAN = () => [KOLAM.x + 4.2, KOLAM.y + 1.8], NAMPAN = () => [BURUNG.x + 4.4, BURUNG.y + .9];
 const NPC = [], BURUNG_TERBANG = [], IKAN = [], BURUNG_KANDANG = [];
 const ucapNpc = ['Wiii, tinggi lagi!', 'Gantian dong!', 'Kejar aku!', 'Ayo main perosotan!', 'Lihat, ada burung!', 'Aku menang!', 'Hihi, goyang terus!'];
+const L_UMUM = ['Gantian dong!', 'Kejar aku!', 'Lihat, ada burung!', 'Aku menang!', 'Kakak-kakak di sini baik-baik ya.', 'Aku mau jadi dosen AI kalau sudah besar!', 'Besok main lagi ya!', 'Awas, jangan injak bunganya.', 'Capek, tapi seru!', 'Ibu bilang pulang sebelum gelap.', 'Eh, kamu bawa bola nggak?', 'Siapa yang mau main petak umpet?', 'Rumahku yang atapnya biru, lho.', 'Kampus ini gede banget, ya.', 'Aku tadi lihat mobil parkir banyak banget.', 'Kata Kakak, robot itu bisa belajar sendiri.', 'Hitung sampai sepuluh, ya!'];
+const L_PERAN = { ayun: ['Wiii, tinggi lagi!', 'Dorong yang kencang!', 'Aku bisa sampai awan!'], jungkat: ['Turun, naik, turun, naik!', 'Kamu berat, nih!', 'Pelan-pelan, nanti jatuh.'], putar: ['Pusing, tapi seru!', 'Putar lagi, putar lagi!', 'Aku jadi pilot!'], lari: ['Tangkap aku kalau bisa!', 'Aku jelajah kampus dulu!', 'Larinya jangan lambat!', 'Di sana ada air mancur, yuk!'] };
+const L_WAKTU = { pagi: ['Pagi ini udaranya segar.', 'Sudah sarapan belum?', 'Sepi, taman masih milik kita.'], siang: ['Panas, mau es krim.', 'Haus, ada yang bawa minum?', 'Siang-siang enaknya main di bawah pohon.'], sore: ['Sebentar lagi pulang, ya.', 'Sorenya langit bagus.', 'Lampu taman sudah mau nyala.'] };
+const L_IKAN = ['Ikannya makan! Lucu banget.', 'Yang oranye paling rakus.', 'Aku mau kasih makan juga!', 'Lihat, mereka rebutan!', 'Ikan koi itu umurnya bisa panjang lho.'], L_BURUNG = ['Burungnya lagi makan.', 'Kicauannya ramai banget.', 'Yang biru paling lincah!', 'Kapan aku boleh masuk sangkar?'];
+const L_SAPA = a => ['Halo, Kak ' + a.nama.replace(/^(Prof\.?|Dr\.?)\s*/, '') + '!', 'Kak ' + a.nama.replace(/^(Prof\.?|Dr\.?)\s*/, '') + ', lagi kerja apa?', 'Kakak lagi jalan-jalan juga?', 'Semangat kerjanya, Kak!'];
+function ucapAnak(n, t) {
+  if (ucap.has(n) || Math.random() > .012) return;
+  const h = jamWIB(), dekat = warga.find(a => !a.dalam && !a.mobil && Math.hypot(a.px - n.px, a.py - n.py) < 3.5), mkn = PAKAN.fase === 'tebar' || PAKAN.fase === 'makan';
+  const l = mkn && n.nonton ? (PAKAN.jenis === 'ikan' ? L_IKAN : L_BURUNG) : dekat && Math.random() < .5 ? L_SAPA(dekat) : [...L_UMUM, ...(L_PERAN[n.peran] || []), ...(h < 10 ? L_WAKTU.pagi : h < 15 ? L_WAKTU.siang : L_WAKTU.sore)];
+  ucap.set(n, { teks: l[acak(l.length)], sampai: t + 3800 });
+}
 const ucapLari = ['Fiuh, tinggal dua putaran.', 'Pagi yang segar!', 'Semangat, jangan berhenti!', 'Napas dulu, napas.'];
 const ucapPetugas = ['Selamat datang di Gedung Rapat Utama.', 'Mohon tertib ya.', 'Peserta rapat silakan masuk.', 'Tolong tunjukkan undangannya.', 'Parkir kendaraan di sisi kanan.', 'Rapat dimulai sebentar lagi.'];
 const jam01 = () => jamWIB();
@@ -130,9 +141,13 @@ function tamanUpdate(dt, t, j) {
     else if (n.jenis === 'anak') {
       if (n.peran === 'lari') {
         if (n.rute.length) { const [tx, ty] = n.rute[0], dx = tx - n.px, dy = ty - n.py, d = Math.hypot(dx, dy), m = dt * .0034; n.belakang = dx + dy < 0; if (d <= m) { n.px = tx; n.py = ty; n.rute.shift(); } else { n.px += dx / d * m; n.py += dy / d * m; } }
-        else if ((n.diam -= dt) < 0) { const c = [MAIN.x + acak(MAIN.w), MAIN.y + acak(MAIN.h)]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], c); n.diam = 1500 + acak(4000); }
+        else if ((n.diam -= dt) < 0) {
+          const mkn = PAKAN.fase === 'tebar' || PAKAN.fase === 'makan';
+          if (mkn && !n.nonton && Math.random() < .7) { n.nonton = true; PAKAN.jenis === 'ikan' ? 0 : 0; n.rute = jalur([Math.round(n.px), Math.round(n.py)], sekitar(PAKAN.jenis === 'ikan' ? [22 + acak(6), 90] : [19 + acak(5), 100])); n.diam = 14000; }   // anak-anak ikut nonton kasih makan
+          else { if (!mkn) n.nonton = false; const c = Math.random() < .4 ? titikTaman() : [MAIN.x + acak(MAIN.w), MAIN.y + acak(MAIN.h)]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], c); n.diam = 2500 + acak(6000); }   // kadang menjelajah ke taman kampus
+        }
       }
-      ucapkan(n, ucapNpc, t);
+      ucapAnak(n, t);
     } else {
       if (n.post && !n.hadir) { n.hadir = true; const d = pintu(GEDUNG.dpr); n.px = d[0] + (n.no % 3) - 1; n.py = d[1]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], n.post); }   // petugas baru muncul menjelang rapat
       langkahNpc(n, dt, .0024); ucapkan(n, ucapPetugas, t);
