@@ -21,6 +21,8 @@ function ucapAnak(n, t) {
   ucap.set(n, { teks: l[acak(l.length)], sampai: t + 3800 });
 }
 const ucapLari = ['Fiuh, tinggal dua putaran.', 'Pagi yang segar!', 'Semangat, jangan berhenti!', 'Napas dulu, napas.'];
+const ucapTukang = ['Pohonnya haus, disiram dulu.', 'Rumputnya mulai tinggi.', 'Bunganya mekar cantik, ya.', 'Jangan injak tanamannya ya.'];
+const ucapRonda = ['Malam aman terkendali.', 'Ronda dulu, keliling kampus.', 'Lampu taman semua nyala.', 'Selamat malam, tetap waspada.', 'Parkiran aman.'];
 const ucapPetugas = ['Selamat datang di Gedung Rapat Utama.', 'Mohon tertib ya.', 'Peserta rapat silakan masuk.', 'Tolong tunjukkan undangannya.', 'Parkir kendaraan di sisi kanan.', 'Rapat dimulai sebentar lagi.'];
 const jam01 = () => jamWIB();
 
@@ -33,6 +35,8 @@ function mulaiTaman() {
   // petugas dan pengurus di halaman depan gedung rapat
   [[22, 79.2, '#1d3557', 'Satpam', 0], [46, 79.2, '#1d3557', 'Satpam', 1], [28, 80.4, '#7a1f2b', 'Protokol', 2], [40, 80.4, '#7a1f2b', 'Protokol', 3], [34, 81.4, '#3a3a52', 'Pengurus', 4], [31, 82.6, '#3a3a52', 'Pengurus', 5], [37, 82.6, '#5b3a29', 'Humas', 6], [34, 79.4, '#1d3557', 'Petugas', 7]]
     .forEach(([x, y, b, n, i]) => NPC.push({ jenis: 'petugas', id: 'petugas' + i, nama: n, no: i + 1, p: i === 2 || i === 5, baju: b, px: x, py: y, post: [x, Math.round(y)], rute: [], diam: 3000 + i * 1500, belakang: false, dalam: null, skala: 1 }));
+  NPC.push({ jenis: 'petugas', id: 'tukang', nama: 'Tukang Kebun', no: 14, p: false, baju: '#6b8e23', px: MAIN.x + 1, py: MAIN.y + 1, rute: [], diam: 1500, belakang: false, dalam: null, skala: 1 });
+  NPC.push({ jenis: 'petugas', id: 'ronda', nama: 'Satpam Ronda', no: 15, p: false, baju: '#1d3557', px: MAIN.x + 2, py: MAIN.y + 1, rute: [], diam: 1500, belakang: false, dalam: null, skala: 1 });
   TONG = [...BANGKU.map(([x, y]) => [x + 1.25, y + .3]), ...LAMPU.filter((_, i) => i % 3 === 1).map(([x, y]) => [x + .95, y + .6])].filter(([x, y]) => !ASPAL_CELL.has(Math.floor(x) + ',' + Math.floor(y))).slice(0, 26);   // bak sampah di samping bangku dan tiang lampu
   NPC.push({ jenis: 'petugas', id: 'bersih', nama: 'Petugas Kebersihan', no: 13, p: true, baju: '#f08a24', px: 32, py: 86, rute: [], diam: 0, belakang: false, dalam: null, skala: 1 });
   NPC.push({ jenis: 'petugas', id: 'penjaga', nama: 'Pak Taman', no: 12, p: false, baju: '#2f6f3e', px: 30, py: 90, rute: [], diam: 0, belakang: false, dalam: null, skala: 1 });
@@ -132,12 +136,38 @@ function pelet(ik, t) {
   }
 }
 function ucapkan(n, daftar, t) { if (!ucap.has(n) && Math.random() < (n.jenis === 'anak' ? .005 : .0004)) ucap.set(n, { teks: daftar[acak(daftar.length)], sampai: t + 3600 }); }
+function jagaUpdate(n, dt, t) {
+  if (langkahNpc(n, dt, n.id === 'ronda' ? .0026 : .0022)) { n.siramSampai = 0; return; }
+  if ((n.diam -= dt) > 0) return;
+  const dari = [Math.round(n.px), Math.round(n.py)];
+  if (n.id === 'tukang') {
+    if (n.menuju) { n.menuju = false; n.siramSampai = t + 5000; n.diam = 5200; return; }
+    const cand = Array.from({ length: 6 }, () => POHON[acak(POHON.length)]), p = cand.sort((u, v) => Math.hypot(u[0] - n.px, u[1] - n.py) - Math.hypot(v[0] - n.px, v[1] - n.py))[acak(2)], x = Array.isArray(p) ? p[0] : p.x, y = Array.isArray(p) ? p[1] : p.y;
+    n.rute = jalur(dari, sekitar([Math.round(x) + 1, Math.round(y) + 1])); n.menuju = true; n.diam = 0;
+  } else {
+    const r = Math.random(), c = r < .34 ? titikTaman() : r < .67 ? sekitar([PLAZA.x + acak(PLAZA.w), PLAZA.y + acak(PLAZA.h)]) : sekitar([LOT.x + acak(LOT.w), LOT.y + acak(LOT.h)]);
+    n.rute = jalur(dari, c); n.diam = 2500 + acak(4000);
+  }
+}
+function alatJaga(n, t, malam) {
+  if (n.sx === undefined) return;
+  if (n.id === 'tukang') {
+    g.fillStyle = '#4a7ab0'; g.fillRect(n.sx + 6, n.sy - 14, 6, 5); g.fillRect(n.sx + 11, n.sy - 15, 3, 2);
+    if (n.siramSampai > t) for (let i = 0; i < 6; i++) { const u = ((t / 260) + i * .17) % 1; g.fillStyle = '#9fd8ff'; g.fillRect(n.sx + 14 + u * 4, n.sy - 14 + u * u * 14, 1.5, 2); }
+  } else if (malam) {
+    const d = n.belakang ? -1 : 1, g2 = g.createLinearGradient(n.sx + d * 6, 0, n.sx + d * 48, 0);
+    g2.addColorStop(0, 'rgba(255,240,160,.75)'); g2.addColorStop(1, 'rgba(255,240,160,0)');
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = g2;
+    g.beginPath(); g.moveTo(n.sx + d * 6, n.sy - 13); g.lineTo(n.sx + d * 50, n.sy - 24); g.lineTo(n.sx + d * 50, n.sy + 4); g.closePath(); g.fill(); g.restore();
+  }
+}
 function tamanUpdate(dt, t, j) {
   const rapatDekat = !!dadakan || !!QS.get('rapat') || (j >= 6 && j < 21 && (jendelaRapat(j) || jendelaRapat(j + .4))), siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    n.aktif = n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) { n.hadir = false; continue; }
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
+    else if (n.id === 'tukang' || n.id === 'ronda') { jagaUpdate(n, dt, t); ucapkan(n, n.id === 'tukang' ? ucapTukang : ucapRonda, t); }
     else if (n.jenis === 'anak') {
       if (n.peran === 'lari') {
         if (n.rute.length) { const [tx, ty] = n.rute[0], dx = tx - n.px, dy = ty - n.py, d = Math.hypot(dx, dy), m = dt * .0034; n.belakang = dx + dy < 0; if (d <= m) { n.px = tx; n.py = ty; n.rute.shift(); } else { n.px += dx / d * m; n.py += dy / d * m; } }
@@ -312,8 +342,8 @@ function gambarNpc(n, t) {
   n.sx = xx; n.sy = yy;
   const k = n.skala; lonjong(xx, y, 8 * k, 3.5 * k, '#0004'); g.imageSmoothingEnabled = false;
   g.drawImage(sprite(n, n.belakang, pose), xx - 10 * k, yy - 31 * k, 20 * k, 32 * k); g.imageSmoothingEnabled = true;
-  if (n.jenis === 'petugas' && n.nama === 'Satpam') { g.fillStyle = '#ffd166'; g.fillRect(xx - 3, yy - 20 * k, 6, 2); }
-  if (n.jenis === 'petugas' && n.nama !== 'Satpam') { g.fillStyle = '#f4f1de'; g.fillRect(xx + 6, yy - 17 * k, 4, 6); }
+  if (n.jenis === 'petugas' && /^Satpam/.test(n.nama)) { g.fillStyle = '#ffd166'; g.fillRect(xx - 3, yy - 20 * k, 6, 2); }
+  if (n.jenis === 'petugas' && !/^Satpam/.test(n.nama) && n.id !== 'tukang') { g.fillStyle = '#f4f1de'; g.fillRect(xx + 6, yy - 17 * k, 4, 6); }
 }
 const AYUN = [38, 92], JUNGKAT = [39, 96], PUTAR = [44, 97], PEROSOT = [42, 94];
 
@@ -349,5 +379,6 @@ function tamanGambar(T, t, malam, j) {
   for (const [x, y] of TONG) T(x - .3, y - .3, .6, .6, () => tong(x, y));
   for (const s of SAMPAH) T(s.x - .2, s.y - .2, .4, .4, () => sampah(s));
   const pb = NPC.find(n => n.id === 'bersih'); if (pb?.aktif) T(pb.px + .33, pb.py + .33, .4, .4, () => alatBersih(pb, t));
+  for (const id of ['tukang', 'ronda']) { const q = NPC.find(n => n.id === id); if (q?.aktif) T(q.px + .33, q.py + .33, .4, .4, () => alatJaga(q, t, malam)); }
   for (const n of NPC) if (n.aktif) T((n.jenis === 'pelari' ? n.px - .5 : n.px) + .3, (n.jenis === 'pelari' ? n.py - .5 : n.py) + .3, .4, .4, () => gambarNpc(n, t));
 }
