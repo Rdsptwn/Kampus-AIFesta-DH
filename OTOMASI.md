@@ -173,3 +173,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 
 ## Tampilan HP
 - Di layar ≤640px: header ringkas, menu & tombol lebih kecil, joystick lebih kecil dan disembunyikan saat tur, kartu tur/profil/panel dibatasi tingginya dan tidak saling menimpa, input 16px (anti zoom iOS), mode landscape HP punya tata letak sendiri.
+
+## NPC tambahan dan papan pengumuman
+- Tukang Kebun (07.00-16.00, tidak saat hujan) berjalan ke pohon terdekat dan menyiram. Satpam Ronda (17.30-06.30) keliling taman, plaza, dan parkiran dengan senter.
+- Papan Pengumuman (papan 3D di trotoar dekat parkir tamu + tombol "Pengumuman") dirangkai otomatis dari data: putusan rapat terakhir, jadwal rapat, rapat dadakan, jumlah mahasiswa, cuaca. Fungsi `daftarPengumuman()` di `src/acara.js`; fitur baru cukup menambah item ke daftar itu.
