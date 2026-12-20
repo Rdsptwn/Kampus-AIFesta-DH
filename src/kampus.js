@@ -39,7 +39,7 @@ function tujuan(a, tempat) {
   if (tempat === 'rumah' && a.rumah) return { cell: pintu(a.rumah), masuk: 'rumah' };
   if (tempat === 'taman' || tempat === 'rumah') return { cell: titikTaman(), masuk: null };
   if (tempat === 'lapangan') return { cell: sekitar([LAP.x + 1 + acak(LAP.w - 2), LAP.y + 1 + acak(LAP.h - 2)]), masuk: null, main: true };
-  if (tempat === 'pabrik' && a.pabrik) return { cell: pintu(GEDUNG[a.pabrik]), masuk: a.pabrik };
+  if (tempat === 'pabrik') { const id = a.pabrik || Object.keys(GEDUNG).filter(k => GEDUNG[k].pabrik)[acak(3)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
   if (tempat === 'bem') return { cell: pintu(GEDUNG.bem), masuk: 'bem' };
   if (tempat === 'dpr') return { cell: pintu(GEDUNG.dpr), masuk: 'dpr' };
@@ -57,7 +57,7 @@ function rencana(a, j) {
   if (mingguan()) { if (j < 6.5 || j >= 21.5) return 'rumah'; return j < 8 ? (r < .5 ? 'rumah' : 'tamanHijau') : j >= 11.5 && j < 13.5 && r < .3 ? 'kantin' : r < .35 ? 'rumah' : r < .75 ? 'tamanHijau' : r < .85 ? 'taman' : r < .93 ? 'lapangan' : 'kantin'; }
   if (j < 5.5 || j >= 21.5) return 'rumah';
   if (a.rapat) return 'dpr';
-  if (a.pabrik && j < 17.5 && r < .16) return 'pabrik';
+  if (j >= 7 && j < 17.5 && r < (a.pabrik ? .45 : .07)) return 'pabrik';   // pemilik platform sering main ke kantornya, yang lain kadang berkunjung
   if (j >= 6.5 && j < 17.5 && a.id !== 'juno' && r < .17) return 'teras';
   if (kerjaOf(a) && j < 17.5) return 'gedung';
   if (a.gedung === 'gym' && j < 17.5 && r < .35) return 'lapangan';
