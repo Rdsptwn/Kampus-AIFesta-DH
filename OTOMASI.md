@@ -195,3 +195,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Kecepatan muat (terutama di HP)
 - Semua berkas skrip di-preload paralel dari `<head>`; font Google tidak lagi memblokir tampilan; ukuran lahan (jumlah kost/PT) diambil dari kunjungan sebelumnya (localStorage) sehingga reload tidak menunggu jaringan, lalu diperbarui di latar belakang.
 - Peta langsung digambar tanpa menunggu data (skill, state, kerja, buku tamu, dll.); data menyusul begitu tiba. Tiap pengambilan data punya batas waktu 8 detik.
+
+## Tes otomatis (CI)
+- `.github/workflows/tes.yml` menjalankan `tests/smoke.mjs` di setiap pull request dan setiap perubahan di main: sintaks semua JS, JSON data valid, lalu 12 skenario halaman (desktop, HP, malam, Minggu, rapat dadakan, 3 acara, 4 dekor) harus terbuka tanpa error dan dunianya termuat. Fitur baru yang merusak yang lama (nama bentrok, error saat menggambar) akan membuat PR bertanda gagal.
+- Jalankan lokal: `npm i --no-save playwright && npx playwright install chromium && node tests/smoke.mjs`.
