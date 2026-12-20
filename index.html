@@ -20,6 +20,7 @@
   <button id="bukaSkill">Mahasiswa</button>
   <button id="bukaTanya">Tanya Ayu</button>
   <button id="bukaUmum">Pengumuman</button>
+  <button id="bukaMisi">Misi</button>
   <button id="bukaTamu">Buku tamu</button>
   <button id="bukaKomando" hidden>Ruang Komando</button>
   <button id="bukaSuara" aria-pressed="false">Suara</button>
@@ -64,6 +65,7 @@
   <div class="cari"><input id="cariRiwayat" type="search" maxlength="60" placeholder="Cari perintah, tim, atau hasil" autocomplete="off"><select id="filterJenis" aria-label="Jenis hasil"><option value="">Semua</option><option value="slide">Slide</option><option value="mockup">Mockup</option><option value="draft">Draft</option></select></div>
   <ul id="riwayat"></ul><button id="lagiRiwayat" type="button" hidden>Tampilkan lebih banyak</button></section>
 <section id="umum" class="panel" aria-label="Pengumuman" hidden><button class="x" data-tutup="umum" aria-label="Tutup">×</button><h2>Papan Pengumuman</h2><p class="kecil"></p><ul></ul></section>
+<section id="misi" class="panel" aria-label="Misi" hidden><button class="x" data-tutup="misi" aria-label="Tutup">×</button><h2>Misi Pengunjung</h2><p class="kecil"></p><ul></ul></section>
 <section id="tamu" class="panel" aria-label="Buku tamu" hidden><button class="x" data-tutup="tamu" aria-label="Tutup">×</button><h2>Buku Tamu</h2><p></p><ul></ul></section>
 <section id="lihat" aria-label="Hasil kerja" hidden><div class="kartu"><button class="x" data-tutup="lihat" aria-label="Tutup">×</button><h2></h2><div id="isiLihat"></div></div></section>
 <section id="tanya" class="panel" aria-label="Tanya Ayu" hidden><button class="x" data-tutup="tanya" aria-label="Tutup">×</button><h2>Tanya Ayu</h2><ul id="chat"></ul>
@@ -91,7 +93,7 @@
 <script>
 // Data skill dibaca dulu supaya peta tahu berapa lahan yang perlu dibangun, lalu berkas dimuat berurutan.
 (async () => {
-  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/dadakan.js", "src/acara.js", "src/dalam.js", "src/kampus.js"];
+  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/kampus.js"];
   window.KAPASITAS = {};
   try {
     const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';

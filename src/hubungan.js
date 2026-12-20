@@ -1,0 +1,82 @@
+// Hubungan antar agen (kenal, teman, sahabat, rival sehat), suasana hati, dan misi pengunjung dengan lencana.
+// Semua dihitung otomatis di browser; data kecil disimpan di localStorage pengunjung (aman bila diblokir).
+const simpanLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+const muatLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+// ---------- hubungan ----------
+const HUB = muatLS('kampus.hub', {});
+const kunciHub = (a, b) => [a.id, b.id].sort().join('|');
+const hashHub = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const jumlahObrol = (a, b) => HUB[kunciHub(a, b)] || 0;
+const rival = (a, b) => !!a.gedung && a.gedung === b.gedung && a.id !== b.id && hashHub(kunciHub(a, b)) % 5 === 0;
+const tingkat = (a, b) => { const n = jumlahObrol(a, b); return n >= 8 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0; };   // 3 sahabat, 2 teman, 1 kenal
+const NAMA_TINGKAT = ['', 'kenal', 'teman', 'sahabat'];
+let hubSimpanTimer = 0;
+function catatNgobrol(a, b) {
+  if (a.tipe === 'tamu' || b.tipe === 'tamu') return;
+  HUB[kunciHub(a, b)] = jumlahObrol(a, b) + 1;
+  clearTimeout(hubSimpanTimer); hubSimpanTimer = setTimeout(() => simpanLS('kampus.hub', HUB), 4000);
+}
+function sapaHubungan(a, b) {   // kalimat pembuka sesuai hubungan, atau null
+  const lv = tingkat(a, b), A = namaPendek(a), B = namaPendek(b), pilih = l => l[acak(l.length)];
+  if (rival(a, b)) return [{ dari: a, ke: b, teks: pilih([`Awas ya ${B}, kali ini aku yang duluan di-ACC.`, `${B}, jangan kira aku kalah terus.`, `Halo saingan sehatku, ${B}!`]) }, { dari: b, ke: a, teks: pilih([`Hehe, kita lihat saja, ${A}.`, `Siap, ${A}. Yang menang traktir kopi.`, `Tenang ${A}, kita sama-sama dapat nilai bagus.`]) }];
+  if (lv === 3) return [{ dari: a, ke: b, teks: pilih([`${B}, sahabatku! Cerita dong.`, `Eh ${B}, kangen ngobrol sama kamu.`, `Nah ini dia ${B}, tempat curhat favoritku.`]) }];
+  if (lv === 2) return [{ dari: a, ke: b, teks: pilih([`Eh ${B}, ketemu lagi!`, `${B}, lagi sempat ngobrol nih?`, `Halo ${B}, gimana kerjaannya?`]) }];
+  return null;
+}
+function ringkasHubungan(a) {   // untuk kartu profil
+  const l = warga.filter(w => w !== a).map(w => ({ w, n: jumlahObrol(a, w), r: rival(a, w) }));
+  const sah = l.filter(x => x.n >= 3).sort((p, q) => q.n - p.n).slice(0, 3).map(x => `${namaPendek(x.w)} (${NAMA_TINGKAT[tingkat(a, x.w)]})`);
+  const sai = l.filter(x => x.r).map(x => namaPendek(x.w));
+  return [sah.length ? 'Dekat dengan ' + sah.join(', ') + '.' : 'Belum punya teman dekat, masih kenalan.', sai.length ? 'Saingan sehat: ' + sai.join(', ') + '.' : ''].filter(Boolean).join(' ');
+}
+function suasanaHati(a) {
+  const j = jamWIB(), baru = (a.ngobrolLagi || 0) > performance.now() + 20000;
+  let s = baru ? 1 : 0; const ikut = (state.peserta || []).includes(a.id);
+  if (ikut && state.putusan === 'acc') s += 1; else if (ikut && (state.putusan === 'tolak' || state.putusan === 'revisi')) s -= 1;
+  if (j >= 16 || j < 6) s -= 1; if (acaraNow) s += 1;
+  return s >= 1 ? '😄 semangat' : s === 0 ? '🙂 tenang' : '😮‍💨 agak lelah';
+}
+
+// ---------- misi pengunjung ----------
+const MISI = [
+  { id: 'kenal', ikon: '🤝', teks: 'Kenalan dengan 5 warga (klik orangnya)', target: 5 },
+  { id: 'gedung', ikon: '🚪', teks: 'Masuk ke 3 gedung berbeda', target: 3 },
+  { id: 'koi', ikon: '🐟', teks: 'Lihat ikan koi di kolam taman' },
+  { id: 'burung', ikon: '🦜', teks: 'Lihat burung di aviary' },
+  { id: 'pakan', ikon: '🍚', teks: 'Saksikan Pak Taman memberi makan hewan' },
+  { id: 'airmancur', ikon: '⛲', teks: 'Mampir ke air mancur taman' },
+  { id: 'dpr', ikon: '🏛', teks: 'Masuk Gedung Rapat Utama' },
+  { id: 'papan', ikon: '📋', teks: 'Baca Papan Pengumuman' },
+  { id: 'bukutamu', ikon: '📖', teks: 'Buka Buku Tamu' },
+  { id: 'acara', ikon: '🎉', teks: 'Hadiri acara kampus di lapangan' },
+];
+const LENCANA = [[3, '🥉', 'Tamu Penasaran'], [6, '🥈', 'Warga Kehormatan'], [10, '🥇', 'Alumni Kehormatan']];
+const misi = muatLS('kampus.misi', { selesai: [], kenal: [], gedung: [] });
+const lencana = () => LENCANA.filter(l => misi.selesai.length >= l[0]).pop();
+function misiTandai(id, nilai) {
+  const m = MISI.find(x => x.id === id); if (!m || misi.selesai.includes(id)) return;
+  if (m.target) { if (nilai === undefined || misi[id].includes(nilai)) return; misi[id].push(nilai); if (misi[id].length < m.target) { simpanLS('kampus.misi', misi); return; } }
+  misi.selesai.push(id); simpanLS('kampus.misi', misi);
+  const lb = LENCANA.find(l => l[0] === misi.selesai.length);
+  toast(`${m.ikon} Misi selesai: ${m.teks.replace(/ \(.*\)/, '')} (${misi.selesai.length}/${MISI.length})` + (lb ? ` · Lencana baru: ${lb[1]} ${lb[2]}!` : '')); try { Suara.ding(); } catch { }
+  if (!$('#misi').hidden) isiMisi();
+}
+const dekat = (x, y, r) => tamu && !tamu.dalam && tamu.px >= r.x - 2 && tamu.px <= r.x + r.w + 2 && tamu.py >= r.y - 2 && tamu.py <= r.y + r.h + 2;
+let misiCek = 0;
+function misiUpdate(t) {
+  if (!tamu || t < misiCek) return; misiCek = t + 700;
+  if (dekat(0, 0, KOLAM)) misiTandai('koi'); if (dekat(0, 0, BURUNG)) misiTandai('burung'); if (dekat(0, 0, AIR2)) misiTandai('airmancur');
+  if ((dekat(0, 0, KOLAM) || dekat(0, 0, BURUNG)) && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan')) misiTandai('pakan');
+  if (acaraNow && dekat(0, 0, LAP)) misiTandai('acara');
+}
+function isiMisi() {
+  const p = $('#misi'), ul = p.querySelector('ul'), lb = lencana(); ul.textContent = '';
+  p.querySelector('p').textContent = `${misi.selesai.length} dari ${MISI.length} misi selesai` + (lb ? ` · ${lb[1]} ${lb[2]}` : ' · selesaikan 3 misi untuk lencana pertama');
+  for (const m of MISI) {
+    const li = document.createElement('li'), ok = misi.selesai.includes(m.id);
+    li.className = ok ? 'ok' : ''; li.textContent = (ok ? '✅ ' : m.ikon + ' ') + m.teks + (m.target && !ok ? ` (${misi[m.id].length}/${m.target})` : '');
+    ul.append(li);
+  }
+}
+function bukaMisi() { const p = $('#misi'); if (!p.hidden) { p.hidden = true; return; } tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); isiMisi(); p.hidden = false; }

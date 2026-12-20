@@ -40,7 +40,7 @@ function bukaPengumuman() {
     b.textContent = a.ikon + ' ' + a.judul; d.textContent = a.teks; li.append(b, d); ul.append(li);
   }
   p.querySelector('p').textContent = NAMA_HARI[new Date(Date.now() + 7 * 36e5).getUTCDay()] + ' · diperbarui otomatis dari rapat dan data kampus';
-  tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); p.hidden = false;
+  tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); p.hidden = false; misiTandai('papan');
 }
 
 function papanKampus(x, y, t) {
