@@ -47,11 +47,13 @@ const MISI = [
   { id: 'pakan', ikon: '🍚', teks: 'Saksikan Pak Taman memberi makan hewan' },
   { id: 'airmancur', ikon: '⛲', teks: 'Mampir ke air mancur taman' },
   { id: 'dpr', ikon: '🏛', teks: 'Masuk Gedung Rapat Utama' },
+  { id: 'perpus', ikon: '📚', teks: 'Masuk ke Perpustakaan Kampus' },
+  { id: 'lab', ikon: '🧪', teks: 'Masuk ke Lab Data & AI' },
   { id: 'papan', ikon: '📋', teks: 'Baca Papan Pengumuman' },
   { id: 'bukutamu', ikon: '📖', teks: 'Buka Buku Tamu' },
   { id: 'acara', ikon: '🎉', teks: 'Hadiri acara kampus di lapangan' },
 ];
-const LENCANA = [[3, '🥉', 'Tamu Penasaran'], [6, '🥈', 'Warga Kehormatan'], [10, '🥇', 'Alumni Kehormatan']];
+const LENCANA = [[3, '🥉', 'Tamu Penasaran'], [7, '🥈', 'Warga Kehormatan'], [12, '🥇', 'Alumni Kehormatan']];
 const misi = muatLS('kampus.misi', { selesai: [], kenal: [], gedung: [] });
 const lencana = () => LENCANA.filter(l => misi.selesai.length >= l[0]).pop();
 function misiTandai(id, nilai) {

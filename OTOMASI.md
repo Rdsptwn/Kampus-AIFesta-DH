@@ -187,3 +187,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Hubungan antar agen dan misi pengunjung
 - Tiap kali dua warga ngobrol, hubungan mereka naik (kenal, teman, sahabat). Teman dan sahabat saling menyapa dengan kalimat khusus; pasangan satu divisi tertentu jadi "saingan sehat" (stabil, dihitung dari id). Kartu profil menampilkan suasana hati (dari putusan rapat, jam, acara) dan teman dekat. Disimpan di localStorage pengunjung, tanpa server.
 - Menu Misi: 10 misi otomatis terdeteksi (kenalan, masuk gedung, lihat koi/burung/pakan, air mancur, Gedung Rapat Utama, papan pengumuman, buku tamu, acara). Lencana: 3 misi, 6 misi, 10 misi. Menambah misi: tambah satu objek di `MISI` (`src/hubungan.js`) dan panggil `misiTandai('id')` di tempat yang sesuai.
+
+## Perpustakaan dan Lab Data & AI
+- Dua gedung baru di kawasan inovasi (antara Pabrik LearnHub dan Pabrik Portofolio), lengkap dengan interior (rak buku, meja baca; server dan meja lab). Warga mampir secara acak lewat tujuan "gedungLain", pengunjung bisa masuk dan menjalankan misi 📚 dan 🧪. Kafe Kampus sudah ada sejak awal (tempat ngopi dan ngobrol santai).
+- Menambah gedung baru: satu entri di `GEDUNG` (`src/dunia.js`), satu entri di `RUANG` (`src/dalam.js`), tambahkan id di daftar `gedungLain` (`src/kampus.js`).
