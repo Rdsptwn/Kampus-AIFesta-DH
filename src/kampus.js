@@ -535,7 +535,7 @@ $('#masuk form').onsubmit = async e => {
 // data terbaru langsung dari repo, karena commit bot tidak membangun ulang Pages. Parameter waktu menghindari cache CDN.
 const ROOT = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';
 const BASE = ROOT + 'data/';
-async function ambil(f, teksSaja) { const r = await fetch(`${ROOT}${f.includes('/') ? '' : 'data/'}${f}?t=${Date.now()}`, { cache: 'no-store' }); if (!r.ok) throw 0; return teksSaja ? r.text() : r.json(); }
+async function ambil(f, teksSaja) { const r = await fetch(`${ROOT}${f.includes('/') ? '' : 'data/'}${f}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return teksSaja ? r.text() : r.json(); }
 let arsipRapat = [], rapatDipilih = 0;
 function tampilRapat(r) {
   $('#rapat h2').textContent = r.tema;
@@ -804,11 +804,13 @@ $('#bukaTanya').onclick = () => $('#tanya').hidden ? bukaTanya() : tutupPanel('t
 $('#tanyaTur').onclick = bukaTanya;
 
 fetch('data/agents.json').then(r => r.json()).then(async data => {
-  try { config = { worker: '', ...(await ambil('config.json')) }; if (!/^https:\/\/[\w.-]+\.workers\.dev$/.test(config.worker)) config.worker = ''; } catch {}
+  const muatConfig = (async () => { try { config = { worker: '', ...(await ambil('config.json')) }; if (!/^https:\/\/[\w.-]+\.workers\.dev$/.test(config.worker)) config.worker = ''; } catch {} })();
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  mulaiTaman(); aturMode(false); await Promise.all([muatSkills(), muatState(), muatKerja(), muatTamu(), muatRepos(), muatBank(), muatLogoSkill()]); requestAnimationFrame(gambar);
+  mulaiTaman(); aturMode(false); requestAnimationFrame(gambar);
+  muatSkills(); muatState(); muatRepos(); muatBank(); muatLogoSkill();   // tidak ditunggu: peta tampil duluan, data menyusul
+  await muatConfig; muatKerja(); muatTamu();
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);
   setInterval(() => { if (tokenSimpan()) muatPerintah(); }, 45000);
 });

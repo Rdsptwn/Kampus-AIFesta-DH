@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kampus AIFesta</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="script" href="src/sprite.js">
+<link rel="preload" as="script" href="src/iso.js">
+<link rel="preload" as="script" href="src/tampil.js">
+<link rel="preload" as="script" href="src/suara.js">
+<link rel="preload" as="script" href="src/cuaca.js">
+<link rel="preload" as="script" href="src/bahasa.js">
+<link rel="preload" as="script" href="src/obrol.js">
+<link rel="preload" as="script" href="src/ayu.js">
+<link rel="preload" as="script" href="src/dunia.js">
+<link rel="preload" as="script" href="src/taman.js">
+<link rel="preload" as="script" href="src/dadakan.js">
+<link rel="preload" as="script" href="src/acara.js">
+<link rel="preload" as="script" href="src/hubungan.js">
+<link rel="preload" as="script" href="src/dalam.js">
+<link rel="preload" as="script" href="src/kampus.js">
+
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -94,13 +113,14 @@
 // Data skill dibaca dulu supaya peta tahu berapa lahan yang perlu dibangun, lalu berkas dimuat berurutan.
 (async () => {
   const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/kampus.js"];
-  window.KAPASITAS = {};
-  try {
-    const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';
-    const r = await Promise.race([fetch(root + 'data/skills.json?t=' + Date.now(), { cache: 'no-store' }), new Promise((_, no) => setTimeout(no, 4000))]);
-    const d = await r.json(), lulus = (Array.isArray(d) ? d : d.skills || []).filter(s => s.status === 'disetujui');
-    window.KAPASITAS = { kost: lulus.length, pt: lulus.filter(s => s.homepage).length };
-  } catch {}
+  // Pakai ukuran lahan dari kunjungan sebelumnya supaya tidak menunggu jaringan; data terbaru disimpan untuk kunjungan berikutnya.
+  let simpanan = null; try { simpanan = JSON.parse(localStorage.getItem('kampus.kap')); } catch {}
+  const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';
+  const segar = fetch(root + 'data/skills.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
+    const lulus = (Array.isArray(d) ? d : d.skills || []).filter(s => s.status === 'disetujui'), k = { kost: lulus.length, pt: lulus.filter(s => s.homepage).length };
+    try { localStorage.setItem('kampus.kap', JSON.stringify(k)); } catch {} return k;
+  }).catch(() => null);
+  window.KAPASITAS = simpanan || await Promise.race([segar, new Promise(ok => setTimeout(ok, 2500))]) || {};
   for (const src of urut) await new Promise(ok => { const e = document.createElement('script'); e.src = src; e.onload = e.onerror = ok; document.body.append(e); });
 })();
 </script>
