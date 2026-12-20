@@ -21,7 +21,7 @@ function mulaiTaman() {
   [['#e11d48', .0, false], ['#2563eb', .34, true], ['#16a34a', .68, false]].forEach(([b, f, p], i) => NPC.push({ jenis: 'pelari', id: 'pelari' + i, nama: 'Pelari', no: i + 2, p, baju: b, f, px: 16, py: 89, rute: [1], diam: 0, belakang: false, dalam: null, skala: .95, kec: .000030 + i * .000004 }));
   // petugas dan pengurus di halaman depan gedung rapat
   [[22, 79.2, '#1d3557', 'Satpam', 0], [46, 79.2, '#1d3557', 'Satpam', 1], [28, 80.4, '#7a1f2b', 'Protokol', 2], [40, 80.4, '#7a1f2b', 'Protokol', 3], [34, 81.4, '#3a3a52', 'Pengurus', 4], [31, 82.6, '#3a3a52', 'Pengurus', 5], [37, 82.6, '#5b3a29', 'Humas', 6], [34, 79.4, '#1d3557', 'Petugas', 7]]
-    .forEach(([x, y, b, n, i]) => NPC.push({ jenis: 'petugas', id: 'petugas' + i, nama: n, no: i + 1, p: i === 2 || i === 5, baju: b, px: x, py: y, rute: [], diam: 3000 + i * 1500, belakang: false, dalam: null, skala: 1 }));
+    .forEach(([x, y, b, n, i]) => NPC.push({ jenis: 'petugas', id: 'petugas' + i, nama: n, no: i + 1, p: i === 2 || i === 5, baju: b, px: x, py: y, post: [x, Math.round(y)], rute: [], diam: 3000 + i * 1500, belakang: false, dalam: null, skala: 1 }));
   TONG = [...BANGKU.map(([x, y]) => [x + 1.25, y + .3]), ...LAMPU.filter((_, i) => i % 3 === 1).map(([x, y]) => [x + .95, y + .6])].filter(([x, y]) => !ASPAL_CELL.has(Math.floor(x) + ',' + Math.floor(y))).slice(0, 26);   // bak sampah di samping bangku dan tiang lampu
   NPC.push({ jenis: 'petugas', id: 'bersih', nama: 'Petugas Kebersihan', no: 13, p: true, baju: '#f08a24', px: 32, py: 86, rute: [], diam: 0, belakang: false, dalam: null, skala: 1 });
   NPC.push({ jenis: 'petugas', id: 'penjaga', nama: 'Pak Taman', no: 12, p: false, baju: '#2f6f3e', px: 30, py: 90, rute: [], diam: 0, belakang: false, dalam: null, skala: 1 });
@@ -120,12 +120,12 @@ function pelet(ik, t) {
     g.globalAlpha = Math.max(0, hidup); g.fillStyle = ik ? '#d98e2e' : '#c9a24a'; g.beginPath(); g.arc(a, b, 1.2, 0, 7); g.fill(); g.globalAlpha = 1;
   }
 }
-function ucapkan(n, daftar, t) { if (!ucap.has(n) && Math.random() < .012) ucap.set(n, { teks: daftar[acak(daftar.length)], sampai: t + 3600 }); }
+function ucapkan(n, daftar, t) { if (!ucap.has(n) && Math.random() < (n.jenis === 'anak' ? .005 : .0004)) ucap.set(n, { teks: daftar[acak(daftar.length)], sampai: t + 3600 }); }
 function tamanUpdate(dt, t, j) {
-  const siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
+  const rapatDekat = !!dadakan || !!QS.get('rapat') || (j >= 6 && j < 21 && (jendelaRapat(j) || jendelaRapat(j + .4))), siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.jenis === 'petugas' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
-    if (!n.aktif) continue;
+    n.aktif = n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    if (!n.aktif) { n.hadir = false; continue; }
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.jenis === 'anak') {
       if (n.peran === 'lari') {
@@ -133,7 +133,10 @@ function tamanUpdate(dt, t, j) {
         else if ((n.diam -= dt) < 0) { const c = [MAIN.x + acak(MAIN.w), MAIN.y + acak(MAIN.h)]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], c); n.diam = 1500 + acak(4000); }
       }
       ucapkan(n, ucapNpc, t);
-    } else ucapkan(n, ucapPetugas, t);
+    } else {
+      if (n.post && !n.hadir) { n.hadir = true; const d = pintu(GEDUNG.dpr); n.px = d[0] + (n.no % 3) - 1; n.py = d[1]; n.rute = jalur([Math.round(n.px), Math.round(n.py)], n.post); }   // petugas baru muncul menjelang rapat
+      langkahNpc(n, dt, .0024); ucapkan(n, ucapPetugas, t);
+    }
   }
   pakanUpdate(dt, t, j); bersihUpdate(dt, t, j);
   for (const k of IKAN) k.ph = (k.ph ?? k.f) + dt * k.kec * (1 + PAKAN.ikan * 1.6);
