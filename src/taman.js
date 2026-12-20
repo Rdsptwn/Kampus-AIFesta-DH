@@ -2,6 +2,9 @@
 // burung terbang, anak-anak bermain, pelari, dan petugas di halaman gedung rapat. Semua tokoh di sini hanya penghias (bukan agen).
 const FASE = { ayun: 0, jung: 0, putar: 0 };   // wahana hanya bergerak kalau ada anak yang memakainya
 const aktifAnak = id => !!NPC.find(n => n.id === id)?.aktif;
+const PAKAN = { jenis: null, fase: 'diam', ikan: 0, sampai: 0, next: 0, giliran: 0, lahir: 0 };   // momen kasih makan ikan dan burung
+const PELET = [];
+const DROP_IKAN = () => [KOLAM.x + 4.2, KOLAM.y + 1.8], NAMPAN = () => [BURUNG.x + 4.4, BURUNG.y + .9];
 const NPC = [], BURUNG_TERBANG = [], IKAN = [], BURUNG_KANDANG = [];
 const ucapNpc = ['Wiii, tinggi lagi!', 'Gantian dong!', 'Kejar aku!', 'Ayo main perosotan!', 'Lihat, ada burung!', 'Aku menang!', 'Hihi, goyang terus!'];
 const ucapLari = ['Fiuh, tinggal dua putaran.', 'Pagi yang segar!', 'Semangat, jangan berhenti!', 'Napas dulu, napas.'];
@@ -17,6 +20,7 @@ function mulaiTaman() {
   // petugas dan pengurus di halaman depan gedung rapat
   [[22, 79.2, '#1d3557', 'Satpam', 0], [46, 79.2, '#1d3557', 'Satpam', 1], [28, 80.4, '#7a1f2b', 'Protokol', 2], [40, 80.4, '#7a1f2b', 'Protokol', 3], [34, 81.4, '#3a3a52', 'Pengurus', 4], [31, 82.6, '#3a3a52', 'Pengurus', 5], [37, 82.6, '#5b3a29', 'Humas', 6], [34, 79.4, '#1d3557', 'Petugas', 7]]
     .forEach(([x, y, b, n, i]) => NPC.push({ jenis: 'petugas', id: 'petugas' + i, nama: n, no: i + 1, p: i === 2 || i === 5, baju: b, px: x, py: y, rute: [], diam: 3000 + i * 1500, belakang: false, dalam: null, skala: 1 }));
+  NPC.push({ jenis: 'petugas', id: 'penjaga', nama: 'Pak Taman', no: 12, p: false, baju: '#2f6f3e', px: 30, py: 90, rute: [], diam: 0, belakang: false, dalam: null, skala: 1 });
   for (let i = 0; i < 16; i++) BURUNG_TERBANG.push({ cx: 14 + Math.random() * 40, cy: 70 + Math.random() * 38, rx: 6 + Math.random() * 14, ry: 4 + Math.random() * 9, z: 46 + Math.random() * 40, f: Math.random() * 6.3, kec: (.00045 + Math.random() * .0004) * (Math.random() < .5 ? 1 : -1), w: ['#3a3a4a', '#f4f1de', '#6c757d', '#e9c46a'][i % 4] });
   for (let i = 0; i < 7; i++) BURUNG_TERBANG.push({ cx: 10 + Math.random() * 70, cy: 8 + Math.random() * 40, rx: 14 + Math.random() * 18, ry: 8 + Math.random() * 10, z: 60 + Math.random() * 30, f: Math.random() * 6.3, kec: (.0003 + Math.random() * .0003) * (Math.random() < .5 ? 1 : -1), w: '#4a4a5a' });
   for (let i = 0; i < 9; i++) IKAN.push({ f: Math.random() * 6.3, kec: .0004 + Math.random() * .0004, ax: 3.5 + Math.random() * 1.8, ay: 2 + Math.random() * 1.2, w: ['#ff7b2c', '#f4f1de', '#ffb703', '#e63946', '#2b2d42'][i % 5], b: ['#f4f1de', '#ff7b2c', '#2b2d42', '#fff', '#ffb703'][i % 5], u: .8 + Math.random() * .6 });
@@ -24,11 +28,55 @@ function mulaiTaman() {
   for (let i = 0; i < 8; i++) BURUNG_KANDANG.push({ x: BURUNG.x + 1 + Math.random() * (BURUNG.w - 2), y: BURUNG.y + 1 + Math.random() * (BURUNG.h - 2), z: 6 + Math.random() * 20, tx: BURUNG.x + 1 + Math.random() * (BURUNG.w - 2), ty: BURUNG.y + 1 + Math.random() * (BURUNG.h - 2), tz: 10, w: wb[i], f: Math.random() * 6.3 });
 }
 
+function langkahNpc(n, dt, m) {
+  if (!n.rute.length) return false;
+  const [tx, ty] = n.rute[0], dx = tx - n.px, dy = ty - n.py, d = Math.hypot(dx, dy), s = dt * m;
+  n.belakang = dx + dy < 0;
+  if (d <= s) { n.px = tx; n.py = ty; n.rute.shift(); } else { n.px += dx / d * s; n.py += dy / d * s; }
+  return true;
+}
+function pakanUpdate(dt, t, j) {
+  const p = NPC.find(n => n.id === 'penjaga'), uji = QS.get('pakan');
+  PAKAN.ikan += ((PAKAN.jenis === 'ikan' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan') ? 1 : 0) - PAKAN.ikan) * Math.min(1, dt / 1800);
+  for (let i = PELET.length - 1; i >= 0; i--) if (t - PELET[i].t0 > PELET[i].dur + (PELET[i].ikan ? 9000 : 16000)) PELET.splice(i, 1);
+  if (!p || !p.aktif) return;
+  if (!PAKAN.mulai) { PAKAN.mulai = 1; PAKAN.next = t + (uji ? 2500 : 20000); }
+  const boleh = uji || (j >= 7 && j < 17.5 && Cuaca.kini().hujan < .5), jalan = langkahNpc(p, dt, .0028);
+  if (PAKAN.fase === 'diam') {
+    if (!jalan && t > PAKAN.next && boleh) {
+      PAKAN.jenis = uji === 'burung' ? 'burung' : uji === 'ikan' ? 'ikan' : (PAKAN.giliran++ % 2 ? 'burung' : 'ikan');
+      p.rute = jalur([Math.round(p.px), Math.round(p.py)], PAKAN.jenis === 'ikan' ? sekitar([21, 90]) : sekitar([21, 100])); PAKAN.fase = 'jalan';
+      ucap.set(p, { teks: PAKAN.jenis === 'ikan' ? 'Waktunya kasih makan ikan koi!' : 'Waktunya kasih makan burung!', sampai: t + 4500 });
+    }
+  } else if (PAKAN.fase === 'jalan') {
+    if (!p.rute.length) { PAKAN.fase = 'tebar'; PAKAN.sampai = t + 7000; p.belakang = false; ucap.set(p, { teks: 'Ayo makan yang banyak!', sampai: t + 4000 }); }
+  } else if (PAKAN.fase === 'tebar') {
+    if (t > PAKAN.lahir) {
+      PAKAN.lahir = t + 110; const ke = PAKAN.jenis === 'ikan' ? DROP_IKAN() : NAMPAN(), ik = PAKAN.jenis === 'ikan';
+      for (let i = 0; i < 2; i++) PELET.push({ x0: p.px + .5, y0: p.py + .5, x1: ke[0] + (Math.random() - .5) * (ik ? 2.4 : .9), y1: ke[1] + (Math.random() - .5) * (ik ? 1.6 : .4), t0: t, dur: 650, ikan: ik });
+    }
+    if (t > PAKAN.sampai) { PAKAN.fase = 'makan'; PAKAN.sampai = t + 15000; ucap.set(p, { teks: PAKAN.jenis === 'ikan' ? 'Lihat, lahap banget makannya.' : 'Burungnya pada kelaparan ya.', sampai: t + 4500 }); }
+  } else if (PAKAN.fase === 'makan') {
+    if (t > PAKAN.sampai) { PAKAN.fase = 'kembali'; p.rute = jalur([Math.round(p.px), Math.round(p.py)], sekitar([30, 90])); }
+  } else if (PAKAN.fase === 'kembali') {
+    if (!jalan) { PAKAN.fase = 'diam'; PAKAN.jenis = null; PAKAN.next = t + (uji ? 25000 : 110000 + Math.random() * 90000); }
+  }
+}
+function pelet(ik, t) {
+  for (const q of PELET) {
+    if (q.ikan !== ik) continue;
+    const u = t - q.t0, f = Math.min(1, u / q.dur), x = q.x0 + (q.x1 - q.x0) * f, y = q.y0 + (q.y1 - q.y0) * f;
+    if (f < 1) { const [a, b] = P(x, y, 14 * (1 - f) + Math.sin(Math.PI * f) * 10); g.fillStyle = '#e0a040'; g.beginPath(); g.arc(a, b, 1.3, 0, 7); g.fill(); continue; }
+    const hidup = 1 - (u - q.dur) / (ik ? 9000 : 16000), [a, b] = P(x, y, ik ? 0 : 3);
+    if (ik && u - q.dur < 800) { const r = (u - q.dur) / 800; g.strokeStyle = `rgba(230,246,255,${.6 * (1 - r)})`; g.lineWidth = .8; g.beginPath(); g.ellipse(a, b, 2 + r * 8, 1 + r * 4, 0, 0, 7); g.stroke(); }
+    g.globalAlpha = Math.max(0, hidup); g.fillStyle = ik ? '#d98e2e' : '#c9a24a'; g.beginPath(); g.arc(a, b, 1.2, 0, 7); g.fill(); g.globalAlpha = 1;
+  }
+}
 function ucapkan(n, daftar, t) { if (!ucap.has(n) && Math.random() < .012) ucap.set(n, { teks: daftar[acak(daftar.length)], sampai: t + 3600 }); }
 function tamanUpdate(dt, t, j) {
   const siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.jenis === 'petugas' ? j >= 7 && j < 20 : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    n.aktif = n.jenis === 'petugas' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) continue;
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.jenis === 'anak') {
@@ -39,6 +87,8 @@ function tamanUpdate(dt, t, j) {
       ucapkan(n, ucapNpc, t);
     } else ucapkan(n, ucapPetugas, t);
   }
+  pakanUpdate(dt, t, j);
+  for (const k of IKAN) k.ph = (k.ph ?? k.f) + dt * k.kec * (1 + PAKAN.ikan * 1.6);
   if (aktifAnak('anak0')) FASE.ayun += dt / 520; if (aktifAnak('anak2')) FASE.jung += dt / 700; if (aktifAnak('anak4')) FASE.putar += dt / 900;
 }
 
@@ -49,6 +99,8 @@ function ikanKolam(t) {
   for (const [dx, dy, r] of [[-3.5, -1.8, 9], [3, 2, 8], [-1, 2.2, 7], [4, -2, 6]]) { const [a, b] = P(cx + dx, cy + dy); lonjong(a, b, r + 1, (r + 1) / 2, '#2a8a4a'); lonjong(a, b, r, r / 2, '#3fae5f'); if (r > 7) { lonjong(a, b - 1, 2.5, 1.5, '#ffd6e5'); lonjong(a, b - 1, 1, .6, '#ffb703'); } }
   for (let i = 0; i < 3; i++) { const f = (t / 2400 + i / 3) % 1, [a, b] = P(cx + 1.5, cy - .8); g.strokeStyle = `rgba(230,246,255,${.5 - f * .5})`; g.lineWidth = 1; g.beginPath(); g.ellipse(a, b, 4 + f * 26, 2 + f * 13, 0, 0, 7); g.stroke(); }
   for (const k of IKAN) koi(k, t, cx, cy);
+  if (PAKAN.ikan > .15) { const [a, b] = P(...DROP_IKAN()); for (let i = 0; i < 3; i++) { const f = (t / 700 + i / 3) % 1; g.strokeStyle = `rgba(235,248,255,${(1 - f) * .55 * PAKAN.ikan})`; g.lineWidth = .9; g.beginPath(); g.ellipse(a, b, 3 + f * 17, 1.5 + f * 8.5, 0, 0, 7); g.stroke(); } }
+  pelet(true, t);
 }
 const TIPE_KOI = [
   { dasar: '#f7f2e8', bercak: '#e4572e' },                         // kohaku
@@ -61,7 +113,8 @@ function koi(k, t, cx, cy) {
   const N = 10, u = k.u * 1.25, tp = k.tipe || (k.tipe = TIPE_KOI[hashStr(String(k.f)) % TIPE_KOI.length]);
   if (!k.pat) k.pat = Array.from({ length: N }, (_, i) => i > 1 && i < 8 && Math.random() < .5 ? 1 : (tp.bintik && Math.random() < .2 ? 2 : 0));
   const pts = [];
-  for (let i = 0; i < N + 1; i++) { const a = t * k.kec + k.f - i * .03; pts.push(P(cx + Math.cos(a) * k.ax, cy + Math.sin(a * 1.3) * k.ay)); }
+  const m = PAKAN.ikan, dp = DROP_IKAN(), ccx = cx * (1 - m) + dp[0] * m, ccy = cy * (1 - m) + dp[1] * m, axx = k.ax * (1 - m) + (.7 + (k.f % 1) * 1.1) * m, ayy = k.ay * (1 - m) + (.5 + (k.f % 1) * .8) * m;
+  for (let i = 0; i < N + 1; i++) { const a = (k.ph ?? k.f) - i * .03; pts.push(P(ccx + Math.cos(a) * axx, ccy + Math.sin(a * 1.3) * ayy)); }
   const lengkung = pts.map((p, i) => { // badan meliuk seperti ikan berenang
     const q = pts[Math.max(0, i - 1)], r = pts[Math.min(N, i + 1)], dx = r[0] - q[0], dy = r[1] - q[1], m = Math.hypot(dx, dy) || 1, o = Math.sin(t / 240 - i * .75 + k.f * 5) * i * .16 * u;
     return [p[0] - dy / m * o, p[1] + dx / m * o];
@@ -117,19 +170,23 @@ function kandangBurung(t, malam) {
   const { x, y, w, h } = BURUNG, z = 36;
   for (const [tx, ty] of POHON_AV) pohonBesar(tx, ty);
   balok(x + 2.5, y + 4.5, 3, .3, 0, 3, '#7a5234'); balok(x + 6, y + 1.5, .3, 3, 0, 8, '#7a5234');
+  const [nx, ny] = NAMPAN(); balok(nx - .7, ny - .3, 1.4, .6, 0, 2.6, '#8a6540'); balok(nx - .6, ny - .2, 1.2, .4, 2.6, 3, '#c9a56b');
+  pelet(false, t);
+  const makan = PAKAN.jenis === 'burung' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan');
   for (const b of BURUNG_KANDANG) {   // burung hinggap dari dahan ke dahan, juga saat malam atau hujan (lebih jarang)
     if (!b.hop && t > (b.tunggu || 0)) {
-      const tp = PERCH_AV[Math.floor(Math.random() * PERCH_AV.length)];
+      const sl = ((b.f * 7) % 1 - .5) * 1.3, tp = makan && Math.random() < .85 ? [nx + sl, ny + (sl > 0 ? .15 : -.15), 3.4] : PERCH_AV[Math.floor(Math.random() * PERCH_AV.length)];
       b.hop = { dari: [b.x, b.y, b.z], ke: tp, t0: t, dur: 600 + Math.random() * 600 }; b.dir = tp[0] - b.x > tp[1] - b.y ? 1 : -1;
     }
     if (b.hop) {
       const f = (t - b.hop.t0) / b.hop.dur, d = b.hop;
-      if (f >= 1) { [b.x, b.y, b.z] = d.ke; b.hop = null; b.tunggu = t + (malam ? 4000 + Math.random() * 5000 : 900 + Math.random() * 3500); }
+      if (f >= 1) { [b.x, b.y, b.z] = d.ke; b.hop = null; b.tunggu = t + (makan ? 700 + Math.random() * 900 : malam ? 4000 + Math.random() * 5000 : 900 + Math.random() * 3500); }
       else { b.x = d.dari[0] + (d.ke[0] - d.dari[0]) * f; b.y = d.dari[1] + (d.ke[1] - d.dari[1]) * f; b.z = d.dari[2] + (d.ke[2] - d.dari[2]) * f + Math.sin(Math.PI * f) * 8; }
     }
     const terbang = !!b.hop, [sx, sy] = P(b.x, b.y, b.z), k = terbang ? Math.sin(t / 55 + b.f * 6) * 4.5 : Math.sin(t / 700 + b.f * 3) * .5, dr = b.dir || 1;
     lonjong(...P(b.x, b.y, 0), 4, 1.6, '#0003');
-    g.save(); g.translate(sx, sy); g.scale(dr, 1);
+    const mematuk = makan && !terbang && Math.hypot(b.x - nx, b.y - ny) < 1.2 ? Math.abs(Math.sin(t / 140 + b.f * 9)) * 2.4 : 0;
+    g.save(); g.translate(sx, sy + mematuk); g.scale(dr, 1);
     g.fillStyle = b.w; g.beginPath(); g.ellipse(0, 0, 4.2, 3, 0, 0, 7); g.fill();
     g.beginPath(); g.arc(4, -2.4, 2.3, 0, 7); g.fill();
     g.fillStyle = '#ffb703'; g.beginPath(); g.moveTo(6, -2.8); g.lineTo(8.4, -2); g.lineTo(6, -1.2); g.fill();
