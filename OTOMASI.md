@@ -165,3 +165,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Petugas di depan Gedung Rapat Utama
 - Satpam, protokol, pengurus, dan humas hanya muncul sekitar 25 menit sebelum rapat terjadwal sampai rapat selesai, atau saat ada rapat dadakan. Mereka keluar dari pintu gedung lalu jalan ke posnya. Di luar itu plaza kosong. Uji: `?rapat=1`.
 - Celetukan petugas dan anak-anak dijarangkan supaya tidak penuh balon bicara.
+
+## Anak-anak lebih aktif
+- Anak-anak di taman bicara lebih sering dan lebih luas: ucapan umum, sesuai peran (ayunan/jungkat-jungkit/komidi putar/lari), sesuai waktu (pagi/siang/sore), menyapa agen yang lewat, dan berkomentar saat momen kasih makan ikan/burung.
+- Anak 'lari' sering menjelajah ke titik taman kampus (`titikTaman()`), dan ikut menonton saat Pak Taman memberi makan.
+- Petugas tetap pendiam (muncul hanya dekat rapat). Semua otomatis, tidak perlu perawatan.
