@@ -191,3 +191,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Perpustakaan dan Lab Data & AI
 - Dua gedung baru di kawasan inovasi (antara Pabrik LearnHub dan Pabrik Portofolio), lengkap dengan interior (rak buku, meja baca; server dan meja lab). Warga mampir secara acak lewat tujuan "gedungLain", pengunjung bisa masuk dan menjalankan misi 📚 dan 🧪. Kafe Kampus sudah ada sejak awal (tempat ngopi dan ngobrol santai).
 - Menambah gedung baru: satu entri di `GEDUNG` (`src/dunia.js`), satu entri di `RUANG` (`src/dalam.js`), tambahkan id di daftar `gedungLain` (`src/kampus.js`).
+
+## Kecepatan muat (terutama di HP)
+- Semua berkas skrip di-preload paralel dari `<head>`; font Google tidak lagi memblokir tampilan; ukuran lahan (jumlah kost/PT) diambil dari kunjungan sebelumnya (localStorage) sehingga reload tidak menunggu jaringan, lalu diperbarui di latar belakang.
+- Peta langsung digambar tanpa menunggu data (skill, state, kerja, buku tamu, dll.); data menyusul begitu tiba. Tiap pengambilan data punya batas waktu 8 detik.
