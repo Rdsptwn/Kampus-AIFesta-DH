@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "dika",
@@ -689,7 +689,7 @@
   "sampai": "Saat proyek digitalisasi ruang selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-20",
+  "dicek": "2026-12-21",
   "ulasan": [
    {
     "id": "anindya",
@@ -720,5 +720,160 @@
   },
   "panduan": "data/panduan/shmuelzon__home-assistant-floor-plan.md",
   "panduanOleh": "anindya"
+ },
+ {
+  "repo": "comet-ml/opik",
+  "penemu": "nala",
+  "untuk": "nala",
+  "lisensi": "Apache-2.0",
+  "bintang": 23687,
+  "skor": 9,
+  "homepage": "https://www.comet.com/docs/opik/",
+  "kegunaan": "Monitoring dan evaluasi LLM, RAG, agentic workflows",
+  "manfaat": "Meningkatkan akurasi aplikasi AI web",
+  "sampai": "Berhenti bila tidak support LLM baru",
+  "status": "ditolak",
+  "ditemukan": "2026-12-21",
+  "dicek": "2026-12-21",
+  "ulasan": [
+   {
+    "id": "nala",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Relevan, banyak bintang. Perlu tes integrasi, tapi tidak ada indikasi bahaya."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo aman, skrip standar untuk dev. Gas ngoding, tetap hati-hati!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Lisensi Apache-2.0 aman. Tidak ada konten berbahaya atau privasi. Perhatikan hanya penggunaan konsep, tidak salin kode."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: opik.ps1, scripts/dev-runner.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Semua peninjau menilai aman dan bermanfaat, tidak ada indikasi bahaya. Dapat ACC.",
+   "tanggal": "2026-12-21"
+  }
+ },
+ {
+  "repo": "google/adk-python",
+  "penemu": "nala",
+  "untuk": "nala",
+  "lisensi": "Apache-2.0",
+  "bintang": 22762,
+  "skor": 8,
+  "homepage": "https://google.github.io/adk-docs/",
+  "kegunaan": "Toolkit pengembangan agen AI fleksibel",
+  "manfaat": "Mempercepat prototyping layanan edukasi AI",
+  "sampai": "Berhenti bila tidak update versi Python",
+  "status": "disetujui",
+  "ditemukan": "2026-12-21",
+  "dicek": "2026-12-21",
+  "ulasan": [
+   {
+    "id": "nala",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Toolkit populer, open-source, fleksibel. Cek skrip shell, verifikasi fungsionalitas, pastikan integritas sebelum dipakai."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Ada skrip shell, tapi tidak terindikasi berbahaya. Gas ngoding, tetap aman."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Cek lisensi Apache-2.0, periksa shell script, gunakan konsep, bukan kode salin."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksa menilai aman dan bermanfaat, script shell tidak terindikasi berbahaya, integritas terjaga.",
+   "tanggal": "2026-12-21"
+  },
+  "panduan": "data/panduan/google__adk-python.md",
+  "panduanOleh": "nala"
+ },
+ {
+  "repo": "sickn33/agentic-awesome-skills",
+  "penemu": "nadia",
+  "untuk": "nadia",
+  "lisensi": "MIT",
+  "bintang": 53037,
+  "skor": 9,
+  "homepage": "https://aaskills.tech/",
+  "kegunaan": "Sediakan skill AI agent untuk berbagai platform",
+  "manfaat": "Meningkatkan produktivitas tim AI dan web design",
+  "sampai": "Dapat dipakai terus, update rutin",
+  "status": "ditolak",
+  "ditemukan": "2026-12-21",
+  "dicek": "2026-12-21",
+  "ulasan": [
+   {
+    "id": "nadia",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ini potensial banget, skill AI siap pakai, produktivitas tim meningkat!"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo besar, banyak script shell dan bat. Gas ngoding, tapi cek konten file skrip dulu, jangan langsung jalankan."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Bisa dipakai, periksa lisensi MIT, tidak ada risiko privasi."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "repo sangat besar, daftar berkas terpotong",
+   "berkas eksekusi/biner: START_APP.bat, plugins/agentic-awesome-skills-claude/skills/apk-reverse/scripts/manifest-summary.ps1, plugins/agentic-awesome-skills-claude/skills/docs-generator/scripts/case-init.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Repo teruji aman, manfaat tinggi, dan tidak ada indikasi risiko. ACC disetujui.",
+   "tanggal": "2026-12-21"
+  }
+ },
+ {
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "penemu": "nadia",
+  "untuk": "nadia",
+  "lisensi": "Apache-2.0",
+  "bintang": 16936,
+  "skor": 8,
+  "homepage": "https://gamedev-skills.github.io/awesome-gamedev-agent-skills/",
+  "kegunaan": "Skill AI untuk pengembangan game di banyak engine",
+  "manfaat": "Dukung proyek edukasi dan riset AI di bidang game",
+  "sampai": "Dapat dipakai terus, update rutin",
+  "status": "diusulkan",
+  "ditemukan": "2026-12-21",
+  "dicek": "2026-12-21"
  }
 ]
