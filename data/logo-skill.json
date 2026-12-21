@@ -3,5 +3,6 @@
  "tortoise/aerich": "",
  "m3y54m/Embedded-Engineering-Roadmap": "https://m3y54m.github.io/Embedded-Engineering-Roadmap/assets/logo.svg",
  "platformio/platformio-core": "https://cdn.platformio.org/favicon.ico",
- "vercel-labs/skills": "https://skills.sh/favicon.ico?favicon.3fpu2ql9ns1a0.ico"
+ "vercel-labs/skills": "https://skills.sh/favicon.ico?favicon.3fpu2ql9ns1a0.ico",
+ "google/adk-python": "https://adk.dev/assets/adk-logo.svg"
 }
