@@ -1,7 +1,74 @@
 {
- "waktu": "2026-12-21T02:51:56.918Z",
- "siklus": 13,
+ "waktu": "2026-12-21T04:36:17.861Z",
+ "siklus": 14,
  "pasangan": [
+  {
+   "a": "kenzo",
+   "b": "nala",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Kenzo, lihat update repo, MiroFish ditolak karena kurang bukti keamanan, tapi vercel-labs/skills disetujui"
+    },
+    {
+     "w": "b",
+     "t": "Bener, Nala, Raka setuju aman dan bermanfaat, tapi rektor minta revisi audit dan bukti lisensi"
+    },
+    {
+     "w": "a",
+     "t": "Gimana tugas hari ini, optimasi UI? Udah siap section lulus/ditolak?"
+    },
+    {
+     "w": "b",
+     "t": "Udah, Nala. Tapi masih perlu cek SOP pelaporan masalah repo mahasiswa dulu"
+    },
+    {
+     "w": "a",
+     "t": "Sip, sambil ngopi dulu? Coba kopi hitam, biar fokus ngurus EAProInvesting update live data",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Kopi baik, Kenzo. Tapi jangan lupa check dashboard AIFesta-LearnHub, update lowongan otomatis lagi"
+    },
+    {
+     "w": "a",
+     "t": "Oke, Nala, nanti saya review ulang mockup UI dan dokumentasi teknis, biar semua mahasiswa terpisah lulus, pertimbangan, tolak"
+    }
+   ]
+  },
+  {
+   "a": "dito",
+   "b": "hendra",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gimana, Raka? Sudah cek 3 repo, MiroFish dan G0DM0D3 ditolak, skills disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Dito bilang lulus hanya yang aman. Jadi skills jadi satu section lulus, sisanya tolak."
+    },
+    {
+     "w": "a",
+     "t": "Mira dan tim siap update dashboard, mockup UI untuk pisahkan mahasiswa, cek timeline revisi."
+    },
+    {
+     "w": "b",
+     "t": "Buat juga SOP pelaporan masalah repo, supaya audit lebih smooth. Gak mau lagi rework."
+    },
+    {
+     "w": "a",
+     "t": "Kalau EAProInvesting, cek live data update, nanti kirim ringkasan ke Rektor, biar terima revisi."
+    },
+    {
+     "w": "b",
+     "t": "Sip, saya cek ulang anggaran, pastikan semua angka akurat, jangan lupa dicek ulang ya!"
+    }
+   ]
+  },
   {
    "a": "sinta",
    "b": "arya",
@@ -443,6 +510,64 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Raka udah review repo MiroFish dan G0DM0D3, semuanya ditolak."
+    },
+    {
+     "w": "b",
+     "t": "Ya, karena kurang bukti keamanan dan manfaat. Skills tetap lulus, aman dan bernilai."
+    },
+    {
+     "w": "a",
+     "t": "Tapi Rektor minta revisi audit, jadi kita harus update dokumentasi."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, Mira dan tim udah siap draft API dan SOP. Kita bagi section lulus, pertimbangan, tolak."
+    },
+    {
+     "w": "a",
+     "t": "Kita cek link GitHub, pastikan semua repo terupdate. Raka, siap?"
+    },
+    {
+     "w": "b",
+     "t": "Siap, abis revisi, kirim ke rektor. Gak mau lagi ketinggalan deadline."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola EAProInvesting",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gua baru lihat activity EAProInvesting, terus live data update."
+    },
+    {
+     "w": "b",
+     "t": "Iya, tapi masih ada bug di chart rendering."
+    },
+    {
+     "w": "a",
+     "t": "Mira, coba debug, dan update dokumentasi changelog."
+    },
+    {
+     "w": "b",
+     "t": "Oke, abis ganti config, deploy ke staging."
+    },
+    {
+     "w": "a",
+     "t": "Selesai, saya kasih tau Raka. Biar dia review sebelum release."
+    },
+    {
+     "w": "b",
+     "t": "Thanks, gua cek. Kita target launch minggu depan."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [

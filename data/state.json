@@ -1,128 +1,132 @@
 {
- "siklus": 13,
- "waktu": "2026-12-21T02:51:31.412Z",
+ "siklus": 14,
+ "waktu": "2026-12-21T04:35:38.289Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "lulus",
- "ringkasan": "Evaluasi proposal menuntut audit keamanan lengkap, uji staging, transparansi keuangan, dan KPI risiko. Semua persyaratan terpenuhi sehingga ACC dapat diberikan.",
+ "putusan": "revisi",
+ "ringkasan": "Dr. Nala menilai tidak aman dan tidak bermanfaat; Prof. Raka setuju aman dan bermanfaat. Rektor menolak lulus, memerlukan revisi audit dan bukti lisensi. Semua pihak akan menindaklanjuti tugas yang ditetapkan.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi semua, kita lanjutkan evaluasi proposal mahasiswa, fokus ke vercel-labs/skills yang disetujui."
+   "teks": "Selamat pagi, semua. Kita lanjut evaluasi repo mahasiswa, ya? Kita punya tiga repo, dan sudah ada keputusan. Kita diskusi detailnya."
   },
   {
-   "id": "dito",
-   "teks": "Tentu, Raka. Kita butuh data keamanan lebih detail sebelum ACC. Sediakan audit lengkap."
+   "id": "raka",
+   "teks": "Sip, Prof. Fesa. Repo MiroFish dan G0DM0D3 ditolak, sedangkan vercel-labs/skills disetujui. Saya akan jelaskan alasan dan rencana selanjutnya."
+  },
+  {
+   "id": "bima",
+   "teks": "Gak masalah, Risti. Untuk MiroFish, keamanan belum terjamin. Kita perlu audit lebih mendalam, kalau tidak, tetap ditolak."
   },
   {
    "id": "nala",
-   "teks": "Aku udah cek kode, masih ada celah. Buktinya harus teruji di lingkungan staging dulu."
+   "teks": "Buktinya mana? Saya butuh log keamanan, audit, dan bukti manfaat. Tanpa itu, keputusan tetap menolak."
   },
   {
-   "id": "sinta",
-   "teks": "Kita bisa tawarkan paket konsultasi keamanan, biar mahasiswa punya nilai jual tambah."
+   "id": "raka",
+   "teks": "Setuju, Dr. Nala. Kita akan kirimkan dokumen audit ke mahasiswa. Untuk vercel-labs/skills, sudah aman dan bermanfaat."
   },
   {
-   "id": "reza",
-   "teks": "Intinya, kalau belum ada audit, jangan ACC. Kita butuh KPI risiko."
+   "id": "festi",
+   "teks": "Oke, jadi kita punya dua kategori: lulus dan tolak. Saya bantu update UI di portal AIFesta LearnHub."
   },
   {
-   "id": "hendra",
-   "teks": "Cek ulang semua transaksi keuangan di repo, pastikan tidak ada kebocoran data."
+   "id": "mira",
+   "teks": "Saya sudah desain mockup UI memisahkan mahasiswa ke tiga status: lulus, pertimbangan, tolak. Siap di review."
   },
   {
-   "id": "wulan",
-   "teks": "Saya sudah siapkan template SOP review, kita pakai workflow GitHub Actions."
+   "id": "kenzo",
+   "teks": "Frontend sudah siap, saya optimasi loading supaya ringan. Kalau ada animasi, kasih tau."
   },
   {
-   "id": "dewi",
-   "teks": "Kalau sudah aman, kita bisa adakan turnamen coding internal, biar mahasiswa semangat."
+   "id": "dika",
+   "teks": "Backend sudah menyiapkan endpoint untuk status mahasiswa. Data aman, backup rutin, siap API."
+  },
+  {
+   "id": "arya",
+   "teks": "Lisensi harus jelas. Untuk repo yang ditolak, pastikan lisensi terbuka. Kalau tidak, tolak."
   },
   {
    "id": "bella",
-   "teks": "Ayo, buat agenda rapat minggu depan, target: finalisasi persetujuan vercel-labs/skills."
-  },
-  {
-   "id": "fajar",
-   "teks": "Pastikan laporan keuangan transparan, saya akan audit anggaran proyek ini."
-  },
-  {
-   "id": "lestari",
-   "teks": "Saya akan archive semua dokumen review ke perpustakaan digital, supaya mudah akses."
-  },
-  {
-   "id": "mhs:skills",
-   "teks": "Terima kasih, saya siap bantu update dokumentasi keamanan di repo."
-  },
-  {
-   "id": "mhs:aerich",
-   "teks": "Saya akan cek migrasi database, pastikan tidak ada data hilang."
+   "teks": "Sebagai ketua BEM, saya akan menyampaikan hasil ke mahasiswa. Apabila tolak, beri saran perbaikan."
   },
   {
    "id": "fesa",
-   "teks": "Baik, semua siap. Kita atur timeline 2 minggu untuk audit dan revisi. Ngopi bareng nanti?"
-  },
-  {
-   "id": "nala",
-   "teks": "Bukti audit keamanan wajib, uji staging, tidak ada celah. Plan aman dan bermanfaat."
+   "teks": "Baik, semua. Sekarang kita atur proyek pengelolaan: EAProInvesting, AIFesta-LearnHub, dan porto_AIFesta_Digitalhub. Kita update tugas."
   },
   {
    "id": "dito",
-   "teks": "Data keuangan transparan, KPI risiko terukur, ekonomi terencana. Rencana aman dan bernilai tambah."
+   "teks": "Untuk EAProInvesting, saya cek data live. Semua terupdate. Pastikan laporan keuangan transparan."
   },
   {
    "id": "fesa",
-   "teks": "Plan sudah memenuhi syarat keamanan dan nilai, ACC diberikan."
+   "teks": "Selesai. Rapat selesai, kita tutup di Rektor. Kita akan ngopi di kantin, lalu ke lapangan untuk refleksi."
+  },
+  {
+   "id": "nala",
+   "teks": "Tidak aman, tidak bermanfaat. Perlu audit, bukti log, dan lisensi terbuka."
+  },
+  {
+   "id": "raka",
+   "teks": "Aman dan bermanfaat. Repo vercel-labs/skills sudah lolos, audit terlampir."
+  },
+  {
+   "id": "fesa",
+   "teks": "Maaf, perlu revisi lebih lanjut. Tidak lulus tanpa bukti lengkap."
   }
  ],
  "tugas": {
-  "fesa": "Koordinasi rapat evaluasi akhir",
-  "dito": "Minta audit keamanan lengkap",
-  "nala": "Uji coba kode di staging",
-  "sinta": "Tawarkan paket keamanan",
-  "reza": "Tentukan KPI risiko",
-  "hendra": "Audit transaksi keuangan",
-  "wulan": "Siapkan template SOP review",
-  "dewi": "Rencanakan turnamen coding",
-  "bella": "Atur agenda rapat minggu depan",
-  "fajar": "Audit anggaran proyek",
-  "lestari": "Archive dokumen review"
+  "raka": "Kirim audit keamanan ke mahasiswa MiroFish dan G0DM0D3",
+  "mira": "Review mockup UI status mahasiswa",
+  "kenzo": "Optimasi frontend UI",
+  "dika": "Sediakan API status mahasiswa",
+  "arya": "Verifikasi lisensi repo",
+  "bella": "Sampaikan keputusan ke mahasiswa",
+  "dito": "Cek update data live EAProInvesting"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "rektorat",
-   "kegiatan": "diskusi rapat"
-  },
-  "dito": {
-   "tempat": "gedung",
-   "kegiatan": "audit data"
-  },
-  "sinta": {
    "tempat": "kantin",
-   "kegiatan": "diskusi peluang"
+   "kegiatan": "ngopi bersama"
   },
-  "reza": {
+  "raka": {
    "tempat": "lapangan",
-   "kegiatan": "rencana KPI"
+   "kegiatan": "refleksi rapat"
   },
-  "dewi": {
-   "tempat": "lapangan",
-   "kegiatan": "turnamen coding"
+  "mira": {
+   "tempat": "bem",
+   "kegiatan": "diskusi UI"
+  },
+  "kenzo": {
+   "tempat": "bem",
+   "kegiatan": "optimasi frontend"
+  },
+  "dika": {
+   "tempat": "bem",
+   "kegiatan": "sediakan API"
+  },
+  "arya": {
+   "tempat": "bem",
+   "kegiatan": "verifikasi lisensi"
   },
   "bella": {
    "tempat": "bem",
-   "kegiatan": "rencanakan agenda"
+   "kegiatan": "sampaikan keputusan"
+  },
+  "dito": {
+   "tempat": "bem",
+   "kegiatan": "cek data live"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Bukti audit keamanan wajib, uji staging, tidak ada celah. Plan aman dan bermanfaat.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Tidak aman, tidak bermanfaat. Perlu audit, bukti log, dan lisensi terbuka.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "dito",
-   "teks": "Data keuangan transparan, KPI risiko terukur, ekonomi terencana. Rencana aman dan bernilai tambah.",
+   "id": "raka",
+   "teks": "Aman dan bermanfaat. Repo vercel-labs/skills sudah lolos, audit terlampir.",
    "aman": true,
    "bermanfaat": true
   }
@@ -131,15 +135,17 @@
   "fesa",
   "nala",
   "bella",
-  "sinta",
-  "reza",
-  "hendra",
-  "wulan",
+  "arya",
+  "risti",
+  "bima",
+  "rara",
   "dito",
-  "dewi",
-  "fajar",
-  "lestari",
-  "mhs:aerich",
-  "mhs:skills"
+  "festi",
+  "mira",
+  "kenzo",
+  "dika",
+  "raka",
+  "mhs:home-assistant",
+  "mhs:obsidian-space"
  ]
 }

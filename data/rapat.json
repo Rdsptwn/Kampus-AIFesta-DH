@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 14,
+  "waktu": "2026-12-21T04:35:38.289Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Dr. Nala menilai tidak aman dan tidak bermanfaat; Prof. Raka setuju aman dan bermanfaat. Rektor menolak lulus, memerlukan revisi audit dan bukti lisensi. Semua pihak akan menindaklanjuti tugas yang ditetapkan.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua. Kita lanjut evaluasi repo mahasiswa, ya? Kita punya tiga repo, dan sudah ada keputusan. Kita diskusi detailnya."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, Prof. Fesa. Repo MiroFish dan G0DM0D3 ditolak, sedangkan vercel-labs/skills disetujui. Saya akan jelaskan alasan dan rencana selanjutnya."
+   },
+   {
+    "id": "bima",
+    "teks": "Gak masalah, Risti. Untuk MiroFish, keamanan belum terjamin. Kita perlu audit lebih mendalam, kalau tidak, tetap ditolak."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Saya butuh log keamanan, audit, dan bukti manfaat. Tanpa itu, keputusan tetap menolak."
+   },
+   {
+    "id": "raka",
+    "teks": "Setuju, Dr. Nala. Kita akan kirimkan dokumen audit ke mahasiswa. Untuk vercel-labs/skills, sudah aman dan bermanfaat."
+   },
+   {
+    "id": "festi",
+    "teks": "Oke, jadi kita punya dua kategori: lulus dan tolak. Saya bantu update UI di portal AIFesta LearnHub."
+   },
+   {
+    "id": "mira",
+    "teks": "Saya sudah desain mockup UI memisahkan mahasiswa ke tiga status: lulus, pertimbangan, tolak. Siap di review."
+   },
+   {
+    "id": "kenzo",
+    "teks": "Frontend sudah siap, saya optimasi loading supaya ringan. Kalau ada animasi, kasih tau."
+   },
+   {
+    "id": "dika",
+    "teks": "Backend sudah menyiapkan endpoint untuk status mahasiswa. Data aman, backup rutin, siap API."
+   },
+   {
+    "id": "arya",
+    "teks": "Lisensi harus jelas. Untuk repo yang ditolak, pastikan lisensi terbuka. Kalau tidak, tolak."
+   },
+   {
+    "id": "bella",
+    "teks": "Sebagai ketua BEM, saya akan menyampaikan hasil ke mahasiswa. Apabila tolak, beri saran perbaikan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Baik, semua. Sekarang kita atur proyek pengelolaan: EAProInvesting, AIFesta-LearnHub, dan porto_AIFesta_Digitalhub. Kita update tugas."
+   },
+   {
+    "id": "dito",
+    "teks": "Untuk EAProInvesting, saya cek data live. Semua terupdate. Pastikan laporan keuangan transparan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Selesai. Rapat selesai, kita tutup di Rektor. Kita akan ngopi di kantin, lalu ke lapangan untuk refleksi."
+   },
+   {
+    "id": "nala",
+    "teks": "Tidak aman, tidak bermanfaat. Perlu audit, bukti log, dan lisensi terbuka."
+   },
+   {
+    "id": "raka",
+    "teks": "Aman dan bermanfaat. Repo vercel-labs/skills sudah lolos, audit terlampir."
+   },
+   {
+    "id": "fesa",
+    "teks": "Maaf, perlu revisi lebih lanjut. Tidak lulus tanpa bukti lengkap."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Tidak aman, tidak bermanfaat. Perlu audit, bukti log, dan lisensi terbuka.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "raka",
+    "teks": "Aman dan bermanfaat. Repo vercel-labs/skills sudah lolos, audit terlampir.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 13,
   "waktu": "2026-12-21T02:51:31.412Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
