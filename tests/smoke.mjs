@@ -54,6 +54,22 @@ for (const [nama, dev, q] of skenario) {
     cek(info.warga >= 30 && info.perpus && info.bukaMisi && info.umum > 0, `${nama}: dunia termuat (${JSON.stringify(info)})`);
     if (nama === 'desktop biasa') { // klik menu utama tidak boleh error
       for (const id of ['#bukaUmum', '#bukaMisi', '#bukaMisi']) { await p.click(id); await p.waitForTimeout(300); }
+      // jaringan jalan: semua gedung dan rumah harus terjangkau
+      const tak = await p.evaluate(() => { const hasil = [], awal = pintu(GEDUNG.kantin); for (const id of Object.keys(GEDUNG)) if (id !== 'kantin' && !jalur(awal, pintu(GEDUNG[id])).length) hasil.push(id); for (const h of RUMAH) if (!jalurMobil([h.sel[0], h.sel[1]], SLOT_PARKIR[0]).length) hasil.push('rumah' + h.idx); return hasil; });
+      cek(tak.length === 0, `jalan: semua gedung dan rumah terjangkau${tak.length ? ' (gagal: ' + tak.join(', ') + ')' : ''}`);
+      // setelah tur dilewati, karakter tidak boleh dilepas ke AI (tidak berjalan sendiri)
+      await p.click('text=Lewati tur').catch(() => { }); const a0 = await p.evaluate(() => [tamu.px, tamu.py]); await p.waitForTimeout(4500);
+      const a1 = await p.evaluate(() => [tamu.px, tamu.py, tamu.kendali]);
+      cek(a1[2] === true && a0[0] === a1[0] && a0[1] === a1[1], 'tur: karakter tetap diam dan bisa dikendalikan setelah tur dilewati');
+      // jalan di setiap ruangan dan periksa benda terdekat
+      const ruang = await p.evaluate(() => Object.keys(RUANG));
+      for (const id of ruang) {
+        await p.evaluate(i => bukaRuang(i), id); await p.waitForTimeout(250);
+        await p.keyboard.down('s'); await p.waitForTimeout(200); await p.keyboard.up('s');
+        await p.evaluate(() => { const b = petaRuang(JEL.id).benda[0]; if (b) periksaBenda(b); });
+      }
+      cek(await p.evaluate(() => JEL.id === ruangAktif), `ruangan: ${ruang.length} ruangan bisa dijelajahi`);
+      await p.keyboard.press('Escape');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);

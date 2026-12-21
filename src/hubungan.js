@@ -52,13 +52,15 @@ const MISI = [
   { id: 'papan', ikon: '📋', teks: 'Baca Papan Pengumuman' },
   { id: 'bukutamu', ikon: '📖', teks: 'Buka Buku Tamu' },
   { id: 'acara', ikon: '🎉', teks: 'Hadiri acara kampus di lapangan' },
+  { id: 'periksa', ikon: '🔎', teks: 'Periksa 8 benda di dalam gedung (jalan di dalam ruangan, ketuk bendanya)', target: 8 },
+  { id: 'museum', ikon: '🏺', teks: 'Masuk ke Museum AIFesta' },
 ];
-const LENCANA = [[3, '🥉', 'Tamu Penasaran'], [7, '🥈', 'Warga Kehormatan'], [12, '🥇', 'Alumni Kehormatan']];
+const LENCANA = [[3, '🥉', 'Tamu Penasaran'], [7, '🥈', 'Warga Kehormatan'], [12, '🥇', 'Alumni Kehormatan'], [14, '🏆', 'Penjelajah Sejati']];
 const misi = muatLS('kampus.misi', { selesai: [], kenal: [], gedung: [] });
 const lencana = () => LENCANA.filter(l => misi.selesai.length >= l[0]).pop();
 function misiTandai(id, nilai) {
   const m = MISI.find(x => x.id === id); if (!m || misi.selesai.includes(id)) return;
-  if (m.target) { if (nilai === undefined || misi[id].includes(nilai)) return; misi[id].push(nilai); if (misi[id].length < m.target) { simpanLS('kampus.misi', misi); return; } }
+  if (m.target) { misi[id] ||= []; if (nilai === undefined || misi[id].includes(nilai)) return; misi[id].push(nilai); if (misi[id].length < m.target) { simpanLS('kampus.misi', misi); return; } }
   misi.selesai.push(id); simpanLS('kampus.misi', misi);
   const lb = LENCANA.find(l => l[0] === misi.selesai.length);
   toast(`${m.ikon} Misi selesai: ${m.teks.replace(/ \(.*\)/, '')} (${misi.selesai.length}/${MISI.length})` + (lb ? ` · Lencana baru: ${lb[1]} ${lb[2]}!` : '')); try { Suara.ding(); } catch { }
@@ -79,7 +81,7 @@ function isiMisi() {
   if (mh) { const li = document.createElement('li'); li.className = sudah ? 'ok' : ''; li.textContent = (sudah ? '✅ ' : '📅 ') + 'Misi harian: ' + mh.teks + (aktif && harian.streak ? ` · rentetan ${harian.streak} hari` : ''); ul.append(li); }
   for (const m of MISI) {
     const li = document.createElement('li'), ok = misi.selesai.includes(m.id);
-    li.className = ok ? 'ok' : ''; li.textContent = (ok ? '✅ ' : m.ikon + ' ') + m.teks + (m.target && !ok ? ` (${misi[m.id].length}/${m.target})` : '');
+    li.className = ok ? 'ok' : ''; li.textContent = (ok ? '✅ ' : m.ikon + ' ') + m.teks + (m.target && !ok ? ` (${(misi[m.id] || []).length}/${m.target})` : '');
     ul.append(li);
   }
 }
@@ -100,7 +102,7 @@ function tahapMahasiswa(s) {
 }
 
 // ---------- misi harian + rentetan hari ----------
-const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'siber', 'wirausaha', 'hotel', 'kantin'];
+const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'asrama', 'karir', 'museum', 'kantin'];
 const strHariIni = () => FMT_TGL.format(new Date());
 function misiHarian() {
   const tgl = strHariIni(), i = hashHub(tgl);
