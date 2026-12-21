@@ -1,7 +1,75 @@
 {
- "waktu": "2026-12-19T13:20:14.954Z",
- "siklus": 11,
+ "waktu": "2026-12-21T02:51:56.918Z",
+ "siklus": 13,
  "pasangan": [
+  {
+   "a": "sinta",
+   "b": "arya",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gua udah cek repo MiroFish, G0DM0D3, dan vercel-labs/skills, semua tertolak kecuali skills."
+    },
+    {
+     "w": "b",
+     "t": "Kalo skills diterima, ada lisensi apa? Gua mau pastiin semuanya legal sebelum present ke Raka."
+    },
+    {
+     "w": "a",
+     "t": "Lisensi MIT, jadi bebas. Gua juga siapin dokumen risk assessment supaya Raka nyaman."
+    },
+    {
+     "w": "b",
+     "t": "Baik, makasih. Gua juga mau update progress proyek AIFesta-LearnHub, ada lowongan baru yang udah terupdate."
+    },
+    {
+     "w": "a",
+     "t": "Sambil update, mau kopi? Gua bawa es latte, ngopi sambil review dashboard.",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Sip, kopi enak! Gua juga mau nanya, kenapa proyek super-app-rw masih kosong ownernya?"
+    }
+   ]
+  },
+  {
+   "a": "bella",
+   "b": "nala",
+   "topik": "Evaluasi Proposal Mahasiswa & Rencana Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Yo, Raka, kita udah setujui vercel-labs/skills, tapi MiroFish dan G0DM0D3 ditolak karena kurang bukti keamanan."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Bella, jadi di rapat minggu depan harus jelasin alasan tolaknya, biar mahasiswa ngerti kriteria keamanan."
+    },
+    {
+     "w": "a",
+     "t": "Kalau udah, kita siapin mockup UI buat lulus, pertimbangan, tolak, dan kirim ke Mira buat review."
+    },
+    {
+     "w": "b",
+     "t": "Sementara itu, di proyek AIFesta-LearnHub, kita update lowongan otomatis, tapi belum ada feedback dari testing staging."
+    },
+    {
+     "w": "a",
+     "t": "Mungkin Dr. Nala bisa cek di staging dulu, biar data live terverifikasi, supaya proposal keuangan transparan."
+    },
+    {
+     "w": "b",
+     "t": "Oke, saya cek, semua API berjalan lancar, tapi ada satu endpoint yang masih hit timeout. Buktinya ada lognya."
+    },
+    {
+     "w": "a",
+     "t": "Sip, jadi kita kirim update ke Raka, dan siapin presentasi KPI risiko di rapat minggu depan, plus kopi deh!",
+     "tawar": true
+    }
+   ]
+  },
   {
    "a": "anindya",
    "b": "tari",
@@ -375,6 +443,56 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Wah, Raka udah ACC proposal, semua audit keuangan udah lengkap, KPI risiko juga oke."
+    },
+    {
+     "w": "b",
+     "t": "Iya, tapi MiroFish dan G0DM0D3 ditolak karena kurang bukti keamanan, jadi tetap di tolak."
+    },
+    {
+     "w": "a",
+     "t": "Benar, vercel-labs/skills disetujui karena aman dan bernilai, jadi langsung masuk daftar mahasiswa."
+    },
+    {
+     "w": "b",
+     "t": "Gimana nih, Kenapa repo mahasiswa belum langsung masuk daftar? Kayak ada proses tambahan."
+    },
+    {
+     "w": "a",
+     "t": "Mira, Kenzo, Dika, Bima, dan Sinta sudah bikin mockup, dashboard, API draft, dokumentasi, dan SOP, jadi sudah memenuhi syarat."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola & Kegiatan Terkini",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Di EAProInvesting, kegiatan terbaru cuma update data live, tapi belum ada update UI."
+    },
+    {
+     "w": "b",
+     "t": "Sementara AIFesta-LearnHub terus push update lowongan otomatis, jadi user selalu dapet info terkini."
+    },
+    {
+     "w": "a",
+     "t": "Di porto_AIFesta_Digitalhub, mereka hapus tabel pembanding, ganti maskot jadi berbayar, dan seragamkan tombol kontak."
+    },
+    {
+     "w": "b",
+     "t": "Keren, tapi Super-app-rw masih cuma punya kerangka login dan panic button, belum ada CI APK."
+    },
+    {
+     "w": "a",
+     "t": "Kalau mau nambah fitur, bisa pakai Firebase Firestore untuk aturan dan CI/CD di GitHub Actions."
+    }
+   ]
+  },
   {
    "topik": "Proyek Pengelola EAProInvesting",
    "baris": [
