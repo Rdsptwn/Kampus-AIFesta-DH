@@ -1,7 +1,71 @@
 {
- "waktu": "2026-12-21T04:36:17.861Z",
- "siklus": 14,
+ "waktu": "2026-12-21T07:21:44.388Z",
+ "siklus": 15,
  "pasangan": [
+  {
+   "a": "ghani",
+   "b": "raka",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Ghani: Rapat tadi, Nala curhat ngeremeh keamanan, tapi Festi setuju, jadi Rektor minta revisi, apa kabar Raka?"
+    },
+    {
+     "w": "b",
+     "t": "Raka: Sip, terima kasih Ghani. Sudah cek repo, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills lulus, tinggal update SOP."
+    },
+    {
+     "w": "a",
+     "t": "Ghani: Oke, jadi tugas hari ini prototipe IoT untuk EAProInvesting, butuh data live, bisa pakai chore(data) yang sudah update?"
+    },
+    {
+     "w": "b",
+     "t": "Raka: Gas, terintegrasi dengan chore(data) live, tinggal merge. Kalau ada masalah, langsung laporke, jangan galau."
+    },
+    {
+     "w": "a",
+     "t": "Ghani: Biar smooth, saya sediakan kopi, ada yang mau?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Raka: Thanks, Ghani. Kopi itu bantu, tapi fokus dulu ke merge dan review mahasiswa baru. Sip."
+    }
+   ]
+  },
+  {
+   "a": "tari",
+   "b": "hendra",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gimana, Nala, kamu rasa rencana aman belum?"
+    },
+    {
+     "w": "b",
+     "t": "Ternyata aman belum, jadi rektor minta revisi. Udah siap revisi?"
+    },
+    {
+     "w": "a",
+     "t": "Buat revisi, aku akan memisahin lulus, pertimbangan, tolak. Ada repo yang langsung lulus?"
+    },
+    {
+     "w": "b",
+     "t": "Verbal-labs/skills lulus, MiroFish dan G0DM0D3 tolak. Kita fokus update dashboard?"
+    },
+    {
+     "w": "a",
+     "t": "Oke, kira-kira deadline revisi kapan? Saya mau cek data keamanan dulu."
+    },
+    {
+     "w": "b",
+     "t": "Minggu depan, jadi saya cek angka anggaran. Cek ulang ya, nanti coffee?",
+     "tawar": true
+    }
+   ]
+  },
   {
    "a": "kenzo",
    "b": "nala",
@@ -510,6 +574,64 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gak, aku lihat MiroFish dan G0DM0D3 ditolak, hanya vercel-labs disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Kok, Raka, kenapa yang ditolak belum masuk daftar?"
+    },
+    {
+     "w": "a",
+     "t": "Rektor minta revisi, jadi belum final."
+    },
+    {
+     "w": "b",
+     "t": "Oke, tapi bisa beri contoh apa kurangnya?"
+    },
+    {
+     "w": "a",
+     "t": "Kekurangan bukti keamanan, manfaat tidak jelas. Sementara vercel-labs aman, bernilai."
+    },
+    {
+     "w": "b",
+     "t": "Baik, kita siapkan laporan revisi."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola EAProInvesting",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Hari ini update live data, tiga chore selesai."
+    },
+    {
+     "w": "b",
+     "t": "Gimana status deploy ke staging?"
+    },
+    {
+     "w": "a",
+     "t": "Sudah, butuh review keamanan dulu."
+    },
+    {
+     "w": "b",
+     "t": "Kalau aman, push ke prod."
+    },
+    {
+     "w": "a",
+     "t": "Selesai, siap deploy."
+    },
+    {
+     "w": "b",
+     "t": "Terima kasih, semangat terus."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal Mahasiswa",
    "baris": [
