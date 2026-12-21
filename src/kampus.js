@@ -376,10 +376,12 @@ function gambarIsi(t) {
     PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m && lihat(p.x, p.y)) plakat('PT ' + m.nama, ...P(p.x + 2, p.y + 4.2, 0), 6.5, '#ffe0a8'); });
   }
   if (cam.zoom >= 1.25) warga.forEach(a => { if (lihat(a.rumah.x, a.rumah.y)) plakat(a.nama, ...P(a.rumah.x + 2, a.rumah.y + 3.3, 0), 5.5, '#ffd6e5'); });
+  const balonTerpakai = [];   // balon yang sudah digambar frame ini, supaya yang berdekatan tidak saling menimpa
   for (const [a, u] of ucap) { if (a === tamu && !u) continue; const [sx, sy] = a.dalam ? P(a.px + .5, a.py + .5, 30) : [a.sx ?? layarAktor(a)[0], a.sy ?? layarAktor(a)[1]];
     const jauh = u.ke && Math.hypot(a.px - u.ke.px, a.py - u.ke.py) > 4 || (u.ke && (a.dalam !== u.ke.dalam));
     if (u.ke && !jauh && !a.dalam && !u.ke.dalam && lihat(a.px, a.py) && u.ke.sx != null) { g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#f7d774cc'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(sx, sy - 14); g.lineTo(u.ke.sx, u.ke.sy - 14); g.stroke(); g.setLineDash([]); g.strokeStyle = '#f7d774'; g.beginPath(); g.ellipse(u.ke.sx, u.ke.sy, 12, 6, 0, 0, 7); g.stroke(); g.restore(); }
-    if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, a.dalam ? 6 : 44, u.ke ? `${jauh ? '☎ ' : ''}${a.nama} → ${u.ke.nama}${jauh ? ' (lewat telepon)' : ''}` : null); }
+    let naik = a.dalam ? 6 : 44; if (lihat(a.px, a.py)) { for (let k = 0; k < 4 && balonTerpakai.some(([bx, by]) => Math.abs(bx - sx) < 130 * cam.zoom && Math.abs(by - (sy - naik)) < 44 * cam.zoom); k++) naik += 46; balonTerpakai.push([sx, sy - naik]); }
+    if (lihat(a.px, a.py)) balonTeks(sx, sy, u.teks, naik, u.ke ? `${jauh ? '☎ ' : ''}${a.nama} → ${u.ke.nama}${jauh ? ' (lewat telepon)' : ''}` : null); }
 
   // ruangan terbuka
   if (!$('#ruang').hidden) {
@@ -423,6 +425,7 @@ function buka(a) {
     if (akt?.kegiatan) $('#profil small').textContent += ` Rencana: ${akt.kegiatan}.`;
     $('#profil small').textContent += ` Suasana hati: ${suasanaHati(a)}. ${ringkasHubungan(a)}`;
     $('#ngobrolForm').hidden = false; $('#ngobrolIsi').placeholder = 'Ngobrol dengan ' + a.nama.replace(/^(Prof\.|Dr\.|dr\.|Coach)\s+/, ''); $('#ngobrolIsi').value = '';
+    if (Ingatan.ambil(a.id).n) { const j = $('#jawabAgen'); j.hidden = false; j.textContent = `${a.nama}: ${Pakar.sapaBalik(a)}`; }
   }
   jangkar(); cam.tx = a.px + .5; cam.ty = a.py + .5; setTimeout(() => { if (!tur) cam.tx = null; }, 1500);
 }
@@ -785,7 +788,7 @@ let aiSisa = null, aiMati = false;
 async function tanyaAI(pertanyaan, agen) {
   if (aiMati || aiSisa === 0 || !config.worker) return null;
   try {
-    const tk = tokenSimpan(), r = await fetch(config.worker + '/tanya', { method: 'POST', headers: { 'content-type': 'application/json', ...(tk && { authorization: 'Bearer ' + tk }) }, body: JSON.stringify({ pertanyaan, agen }), signal: AbortSignal.timeout(15000) });
+    const tk = tokenSimpan(), r = await fetch(config.worker + '/tanya', { method: 'POST', headers: { 'content-type': 'application/json', ...(tk && { authorization: 'Bearer ' + tk }) }, body: JSON.stringify({ pertanyaan, agen, ...(agen && { riwayat: Ingatan.ambil(agen).riw.slice(-4), ingat: Ingatan.faktaUntuk(agen) }) }), signal: AbortSignal.timeout(15000) });
     const d = await r.json();
     if (r.status === 503) { aiMati = true; return null; }
     if (r.status === 429) { aiSisa = 0; return { habis: true }; }
@@ -810,7 +813,8 @@ $('#ngobrolForm').onsubmit = async e => {
   e.preventDefault(); const a = pilih, q = bersih($('#ngobrolIsi').value, 200); if (!a || ['mhs', 'tamu'].includes(a.tipe) || !q) return; $('#ngobrolIsi').value = '';
   const j = $('#jawabAgen'); j.hidden = false; j.textContent = '...';
   const ai = await tanyaAI(q, a.id);
-  const teksJawab = ai?.jawab || `${a.celetuk?.length ? a.celetuk[Math.floor(Math.random() * a.celetuk.length)] : 'Hehe, iya juga ya.'}${ai?.habis ? ' (jatah AI hari ini habis, ini jawaban bawaan)' : ' (mode ringkas, AI sedang tidak tersedia)'}`;
+  const teksJawab = ai?.jawab || `${Pakar.jawab(a, q, warga)}${ai?.habis ? ' (jatah AI hari ini habis, ini jawaban bawaan)' : ''}`;
+  Ingatan.catat(a.id, q, teksJawab);
   j.textContent = `${a.nama}: ${teksJawab}${ai?.jawab ? ` (sisa ${ai.sisa}x)` : ''}`; ucap.set(a, { teks: teksJawab.slice(0, 110), sampai: performance.now() + 7000 });
 };
 $('#tanyaForm').onsubmit = e => { e.preventDefault(); const q = $('#pertanyaan').value; $('#pertanyaan').value = ''; tanyaAyu(q); };

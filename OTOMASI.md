@@ -225,3 +225,10 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Kode hujan dari Open-Meteo tanpa curah hujan (di bawah 0,1 mm) dianggap mendung, bukan hujan.
 - Tombol "Cuaca" di menu: menampilkan lokasi, sumbernya, dan data mentah; pengunjung bisa melaporkan cuaca yang benar (berlaku 3 jam) atau mengganti kota. Data Open-Meteo adalah model, jadi hujan lokal kecil bisa meleset. Koreksi manual untuk itu.
 - Perbaikan lanjutan: perkiraan lokasi dari jaringan bisa salah total (pengunjung dengan VPN atau relay terbaca di Ashburn, Amerika). Sekarang isian "Dari mana?" yang tersimpan didahulukan (dicoba seluruh teks, lalu tiap katanya, jadi "Tambun Bekasi" tetap ketemu), perkiraan jaringan hanya fallback, dan diabaikan kalau zona waktunya beda dengan perangkat. Pilihan kota manual dari tombol Cuaca tetap paling utama.
+
+## Ngobrol dengan agen: bidang dan ingatan
+- Klik agen lalu ngobrol: Worker `/tanya` menerima `riwayat` (maks 4 giliran) dan `ingat` (maks 6 fakta pendek), semuanya dibersihkan dan dianggap data, bukan perintah. Prompt agen memuat bidang dan topik keahliannya (`tugas`, `cari`).
+- Ingatan disimpan di browser pengunjung (`localStorage` kunci `kampus.ingat`), per agen: beberapa giliran terakhir dan fakta sederhana (nama, asal, kesukaan). Tidak ada yang disimpan di server.
+- Jatah AI: 12 pertanyaan per pengunjung per hari (staf 60), 400 per hari untuk semua. Perlu dicek kalau kuota Groq berubah.
+- Saat AI tidak tersedia, `src/pakar.js` menjawab sesuai bidang agen dan merujuk ke warga yang lebih ahli, bukan celetukan acak. Bank tips per bidang ada di `BIDANG` dan boleh ditambah.
+- Balon obrolan yang berdekatan otomatis disusun ke atas supaya tidak saling menimpa.

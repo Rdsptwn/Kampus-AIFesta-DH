@@ -72,6 +72,18 @@ for (const [nama, dev, q] of skenario) {
       }
       cek(await p.evaluate(() => JEL.id === ruangAktif), `ruangan: ${ruang.length} ruangan bisa dijelajahi`);
       await p.keyboard.press('Escape');
+      // ngobrol dengan agen: jawaban offline sesuai bidang, ingatan tersimpan, tidak mengulang celetukan acak
+      const ng = await p.evaluate(() => {
+        const dito = warga.find(a => a.id === 'dito'), nia = warga.find(a => a.id === 'naufal');
+        const sebelum = Ingatan.ambil('naufal').n;
+        const j1 = Pakar.jawab(nia, 'tips amankan akun dong', warga);
+        Ingatan.catat('naufal', 'namaku Budi, aku suka mancing', j1);
+        const j2 = Pakar.jawab(nia, 'kamu ingat aku?', warga), j3 = Pakar.sapaBalik(nia), j4 = Pakar.jawab(nia, 'cara belajar saham pasar modal', warga);
+        return { sebelum, j1, j2, j3, j4, f: Ingatan.faktaUntuk('naufal'), ada: !!dito };
+      });
+      cek(/sandi|phishing|OTP|perangkat/i.test(ng.j1), `ngobrol: jawaban sesuai bidang (${ng.j1.slice(0, 50)})`);
+      cek(ng.f.some(x => /Budi/.test(x)) && ng.f.some(x => /mancing/.test(x)) && /Budi/.test(ng.j2) && /mancing/.test(ng.j3), 'ngobrol: ingatan nama dan kesukaan terpakai');
+      cek(/Tirta|Dito|pasar modal/i.test(ng.j4), `ngobrol: pertanyaan di luar bidang dirujuk ke ahlinya (${ng.j4.slice(0, 60)})`);
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);
