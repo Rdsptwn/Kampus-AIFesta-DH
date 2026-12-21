@@ -53,7 +53,9 @@ for (const [nama, dev, q] of skenario) {
     const info = await p.evaluate(() => ({ warga: warga.length, gedung: Object.keys(GEDUNG).length, perpus: !!GEDUNG.perpus, npc: NPC.length, bukaMisi: !!document.querySelector('#bukaMisi'), umum: typeof daftarPengumuman === 'function' ? daftarPengumuman().length : 0 }));
     cek(info.warga >= 30 && info.perpus && info.bukaMisi && info.umum > 0, `${nama}: dunia termuat (${JSON.stringify(info)})`);
     if (nama === 'desktop biasa') { // klik menu utama tidak boleh error
-      for (const id of ['#bukaUmum', '#bukaMisi', '#bukaMisi']) { await p.click(id); await p.waitForTimeout(300); }
+      for (const id of ['#bukaUmum', '#bukaCuaca', '#bukaCuaca', '#bukaMisi', '#bukaMisi']) { await p.click(id); await p.waitForTimeout(300); }
+      const lap = await p.evaluate(() => { Cuaca.setLapor('hujan'); const a = Cuaca.kini().jenis; Cuaca.setLapor(null); return [a, Cuaca.info().lapor]; });
+      cek(lap[0] === 'hujan' && lap[1] === null, 'cuaca: laporan manual berlaku dan bisa dikembalikan ke otomatis');
       // jaringan jalan: semua gedung dan rumah harus terjangkau
       const tak = await p.evaluate(() => { const hasil = [], awal = pintu(GEDUNG.kantin); for (const id of Object.keys(GEDUNG)) if (id !== 'kantin' && !jalur(awal, pintu(GEDUNG[id])).length) hasil.push(id); for (const h of RUMAH) if (!jalurMobil([h.sel[0], h.sel[1]], SLOT_PARKIR[0]).length) hasil.push('rumah' + h.idx); return hasil; });
       cek(tak.length === 0, `jalan: semua gedung dan rumah terjangkau${tak.length ? ' (gagal: ' + tak.join(', ') + ')' : ''}`);

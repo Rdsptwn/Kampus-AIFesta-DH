@@ -483,6 +483,15 @@ $('#masukRuang').onclick = () => bukaRuang(ruangAktif);
 $('#kanvasRuang').addEventListener('click', jelajahKetuk); $('#periksa').onclick = () => JEL.dekat && periksaBenda(JEL.dekat);
 if ($('#pilihRapat')) $('#pilihRapat').onchange = e => { rapatDipilih = +e.target.value; tampilRapat(arsipRapat[rapatDipilih]); };
 $('#bukaMisi').onclick = bukaMisi;
+function isiCuaca() {
+  const p = $('#cuacaPanel'), i = Cuaca.info(), m = i.mentah, SUM = { ip: 'otomatis dari jaringanmu', manual: 'kota pilihanmu', asal: 'dari isian "Dari mana?"', perangkat: 'lokasi perangkat', tersimpan: 'tersimpan dari kunjungan lalu', bawaan: 'bawaan, Tambun' };
+  p.querySelector('p').textContent = `${Cuaca.label()}. Lokasi: ${i.lokasi.nama} (${SUM[i.sumber]}).` + (i.lapor ? ` Kamu melaporkan "${Cuaca.nama_[i.lapor.jenis]}" sampai ${new Date(i.lapor.sampai).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })}.` : '');
+  const pil = $('#cuacaPilih'); pil.replaceChildren();
+  for (const [kode, nama] of [[null, 'Ikuti otomatis'], ...['cerah', 'berawan', 'mendung', 'gerimis', 'hujan', 'lebat', 'petir'].map(j => [j, Cuaca.nama_[j]])]) { const b = el('button', nama); b.setAttribute('aria-pressed', String((i.lapor?.jenis || null) === kode)); b.onclick = () => { Cuaca.setLapor(kode); setTimeout(isiCuaca, 50); }; pil.append(b); }
+  $('#cuacaInfo').textContent = m ? `Data Open-Meteo: kode ${m.kode}, awan ${m.awan}%, curah ${m.curah} mm, pembacaan ${m.waktu}. Kalau tidak cocok dengan keadaan di tempatmu, pilih cuaca yang benar di atas (berlaku 3 jam).` : 'Belum ada data cuaca terbaca. Kamu bisa memilih cuaca sendiri di atas.';
+}
+$('#bukaCuaca').onclick = () => { const p = $('#cuacaPanel'); if (!p.hidden) { p.hidden = true; return; } tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); isiCuaca(); p.hidden = false; };
+$('#cuacaKota').onsubmit = async e => { e.preventDefault(); const v = $('#cuacaKota input').value; const ok = await Cuaca.setKota(v); $('#cuacaInfo').textContent = ok ? 'Lokasi diganti, cuaca dimuat ulang.' : 'Kota tidak ditemukan.'; if (ok) setTimeout(isiCuaca, 1500); };
 $('#bukaUmum').onclick = () => { if ($('#umum').hidden) bukaPengumuman(); else $('#umum').hidden = true; };
 $('#bukaRapat').onclick = () => { $('#rapat').hidden = !$('#rapat').hidden; tutupPanel('skill', 'komando', 'tamu'); };
 $('#bukaSkill').onclick = async () => {
@@ -815,7 +824,7 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
   mulaiTaman(); aturMode(false); requestAnimationFrame(gambar);
   muatSkills(); muatState(); muatRepos(); muatBank(); muatLogoSkill();   // tidak ditunggu: peta tampil duluan, data menyusul
-  await muatConfig; muatKerja(); muatTamu();
+  await muatConfig; Cuaca.otomatis(config.worker); muatKerja(); muatTamu();
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);
   setInterval(() => { if (tokenSimpan()) muatPerintah(); }, 45000);
 });

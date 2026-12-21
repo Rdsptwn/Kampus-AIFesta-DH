@@ -49,6 +49,8 @@ export default {
     const body = req.method === 'POST' ? await req.json().catch(() => null) : null;
 
     if (pathname === '/' && req.method === 'GET') return new Response('Worker Kampus AIFesta aktif. Sandi staf terpasang: ' + (env.ADMIN_KEY ? 'ya' : 'belum') + '. Token GitHub terpasang: ' + (env.GH_TOKEN ? 'ya' : 'belum') + '.', { headers: { ...cors(req), 'content-type': 'text/plain; charset=utf-8' } });
+    // perkiraan lokasi pengunjung dari jaringan (tingkat kota), hanya dikembalikan ke pengunjung itu sendiri dan tidak disimpan
+    if (pathname === '/lokasi' && req.method === 'GET') { const c = req.cf || {}; return json(req, { lat: c.latitude != null ? +c.latitude : null, lon: c.longitude != null ? +c.longitude : null, kota: c.city || c.region || null }); }
     if (pathname === '/tamu' && req.method === 'GET') return json(req, JSON.parse(await env.TAMU.get('daftar') || '[]'));
 
     if (pathname === '/tamu' && req.method === 'POST') {
