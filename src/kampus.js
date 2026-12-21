@@ -49,7 +49,7 @@ function tujuan(a, tempat) {
   if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
-  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel'][acak(14)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
+  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'koperasi', 'asrama', 'karir', 'museum'][acak(21)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (a.pt) return { cell: pintu(a.pt), masuk: 'pt' };
   const id = a.gedung in GEDUNG ? a.gedung : 'kantin';
   return { cell: pintu(GEDUNG[id]), masuk: id };
@@ -110,8 +110,8 @@ function gerak(a, dt, laju) {
   if (jarak <= maju) { a.px = tx; a.py = ty; a.pos = a.rute.shift(); } else { a.px += dx / jarak * maju; a.py += dy / jarak * maju; }
 }
 function langkah(a, dt, j) {
-  if (a.rute.length) { gerak(a, dt, a.laju || .0022); if (!a.rute.length) { a.pos = [Math.round(a.px), Math.round(a.py)]; if (!a.kendali) tiba(a); } return; }
-  if (a.kendali) return;
+  if (a.rute.length) { gerak(a, dt, a.laju || .0022); if (!a.rute.length) { a.pos = [Math.round(a.px), Math.round(a.py)]; if (!a.kendali && a.tipe !== 'tamu') tiba(a); } return; }
+  if (a.kendali || a.tipe === 'tamu') return;
   if ((a.diam -= dt) < 0) mulai(a, j);
 }
 
@@ -173,7 +173,7 @@ function mulaiTur() {
 }
 function akhiriTur() {
   if (!tur) return;
-  tur.ayu.kendali = false; tur.ayu.diam = 3000; if (tamu) { tamu.kendali = false; tamu.diam = 3000; if (tamu.lajuAsli) tamu.laju = tamu.lajuAsli; }
+  tur.ayu.kendali = false; tur.ayu.diam = 3000; if (tamu) { tamu.kendali = true; tamu.diam = 1e9; tamu.rute = []; if (tamu.lajuAsli) tamu.laju = tamu.lajuAsli; }   // tamu selalu dikendalikan pengunjung, jangan dilepas ke AI
   tur = null; $('#tur').hidden = true; document.body.classList.remove('tur-jalan'); cam.tx = null;
 }
 function ubahTur(t, now) {
@@ -383,13 +383,14 @@ function gambarIsi(t) {
 
   // ruangan terbuka
   if (!$('#ruang').hidden) {
-    const penghuni = semua().filter(a => a.dalam === ruangAktif), bicara = new Map();
+    const penghuni = semua().filter(a => a.dalam === ruangAktif && a.tipe !== 'tamu'), bicara = new Map();
+    jelajahUpdate(t);
     for (const [a, u] of ucap) bicara.set(a.id, u.teks);
     gambarRuang($('#kanvasRuang').getContext('2d'), ruangAktif, penghuni, t, malam, bicara); jangkar();
     pakai(cv.getContext('2d'));
     const daftar = penghuni.map(a => a.nama).join(', ');
     if ($('#isiRuang').textContent !== daftar) $('#isiRuang').textContent = daftar ? 'Di dalam: ' + daftar : 'Ruangan kosong.';
-  }
+  } else if (JEL.id) jelajahTutup();
   { const c2 = cv.getContext('2d'); c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); Cuaca.lapis(c2, t, dt, cv.width, cv.height, !gelap(j)); c2.restore(); }
   const teks = `${tglJamIni()} · ${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}${mingguan() ? ' · Libur Minggu' : ''}`;
   if ($('#jam').textContent !== teks) $('#jam').textContent = teks;
@@ -479,6 +480,7 @@ for (const b of document.querySelectorAll('[data-tutup]')) b.onclick = () => tut
 $('#tutup').onclick = () => buka(null);
 $('#lewatiTur').onclick = akhiriTur;
 $('#masukRuang').onclick = () => bukaRuang(ruangAktif);
+$('#kanvasRuang').addEventListener('click', jelajahKetuk); $('#periksa').onclick = () => JEL.dekat && periksaBenda(JEL.dekat);
 if ($('#pilihRapat')) $('#pilihRapat').onchange = e => { rapatDipilih = +e.target.value; tampilRapat(arsipRapat[rapatDipilih]); };
 $('#bukaMisi').onclick = bukaMisi;
 $('#bukaUmum').onclick = () => { if ($('#umum').hidden) bukaPengumuman(); else $('#umum').hidden = true; };
@@ -738,7 +740,7 @@ const stik = { x: 0, y: 0 };
 }
 let pintuDekat = null;
 function kendaliTamu() {
-  if (!tamu || tamu.dalam) { $('#aksi').hidden = true; pintuDekat = null; return; }
+  if (!tamu || tamu.dalam || !$('#ruang').hidden) { $('#aksi').hidden = true; pintuDekat = null; return; }
   // vektor gerak di layar: gabungan joystick dan papan ketik
   let vx = stik.x + (tombol.r ? 1 : 0) - (tombol.l ? 1 : 0), vy = stik.y + (tombol.d ? 1 : 0) - (tombol.u ? 1 : 0);
   const mag = Math.min(1, Math.hypot(vx, vy)), aktif = mag > .3 ? [1] : [];
@@ -763,7 +765,7 @@ function kendaliTamu() {
 function masukGedung() {
   const id = pintuDekat; if (!id || !tamu) return;
   const d = pintu(GEDUNG[id]); tamu.rute = []; tamu.px = d[0]; tamu.py = d[1];
-  Suara.pintu(); misiTandai('gedung', id); harianCek('gedung', id); if (id === 'dpr') misiTandai('dpr'); if (id === 'perpus') misiTandai('perpus'); if (id === 'labdata') misiTandai('lab'); bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
+  Suara.pintu(); misiTandai('gedung', id); harianCek('gedung', id); if (id === 'dpr') misiTandai('dpr'); if (id === 'perpus') misiTandai('perpus'); if (id === 'labdata') misiTandai('lab'); if (id === 'museum') misiTandai('museum'); bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
 }
 $('#aksi').onclick = masukGedung;
 

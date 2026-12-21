@@ -5,7 +5,7 @@ const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
 // lahan kosong langsung tampil: minimal 4 baris kost dan 3 baris PT tambahan sudah disiapkan, lalu bertambah sesuai kebutuhan
 const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(10, Math.max(3, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0));
 const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
-const H_DASAR = 114, W = 96, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96;
+const H_DASAR = 124, W = 120, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING = H - 4;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -32,6 +32,13 @@ const GEDUNG = {
   siber: { x: 67, y: 72, w: 7, h: 6, nama: 'KEAMANAN SIBER', t: 36, atap: '#334155', tembok: '#d5dae3' },
   wirausaha: { x: 76, y: 72, w: 7, h: 6, nama: 'INKUBATOR BISNIS', t: 36, atap: '#c7791f', tembok: '#f1e3cc' },
   hotel: { x: 85, y: 72, w: 7, h: 6, nama: 'HOSPITALITY', t: 36, atap: '#b0475e', tembok: '#f2dde0' },
+  // distrik timur dan tenggara
+  auditorium: { x: 100, y: 4, w: 14, h: 9, nama: 'AUDITORIUM', t: 46, atap: '#7a3b69', tembok: '#eadbe6' },
+  media: { x: 102, y: 16, w: 9, h: 6, nama: 'STUDIO MEDIA', t: 36, atap: '#1d7a8a', tembok: '#d9ecef' },
+  koperasi: { x: 100, y: 25, w: 9, h: 5, nama: 'KOPERASI', t: 30, atap: '#4d8f3a', tembok: '#e3f0d8' },
+  asrama: { x: 68, y: 85, w: 12, h: 8, nama: 'ASRAMA', t: 40, atap: '#6b4f9a', tembok: '#e4dcf0' },
+  karir: { x: 84, y: 85, w: 10, h: 7, nama: 'KARIR & ALUMNI', t: 38, atap: '#2e6f95', tembok: '#dbe9f2' },
+  museum: { x: 102, y: 85, w: 12, h: 8, nama: 'MUSEUM AIFESTA', t: 40, atap: '#9a6b2f', tembok: '#efe2cd' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
 };
 // teras kafe: meja payung dan kursi
@@ -77,13 +84,27 @@ const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6,
 ASPAL.push([0, 63, W, 2]);
 BATU.push([PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
-  const tinggi = H - Y_EKSTRA - 1;
+  const tinggi = RING + 2 - Y_EKSTRA;
   if (barisKost) ASPAL.push([10, Y_EKSTRA, 2, tinggi]), BATU.push([4, Y_EKSTRA, 2, tinggi]);
   if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi], [64, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
 }
 // aspal yang digambar di atas trotoar: jalan masuk rumah, garasi, lorong barat, dan lahan parkir
 const ASPAL_ATAS = [[0, 36, 2, 15], [47, 36, 2, 15], [44, 40, 8, 4], [LOT.x, LOT.y, LOT.w, LOT.h], [LOT2.x, LOT2.y, LOT2.w, LOT2.h], [22, 23, 20, 8]];
 for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, r.gy - 1, 2, 1]);
+// ---- perluasan: jalan lingkar utara dan selatan, jalan raya timur, jalan prodi, dan penghubung. Semua saling tersambung, tidak ada jalan buntu.
+const JALAN_BARU = [[0, 0, W, 2], [0, RING, W, 2], [96, 2, 2, RING], [64, 79, W - 64, 2], [64, 100, W - 64, 2], [80, 81, 2, 19], [80, 102, 2, RING - 102],
+  [2, 52, 2, 11], [72, 52, 2, 11], [90, 52, 2, 11]];
+ASPAL_ATAS.push(...JALAN_BARU);
+// trotoar: potongan lurus yang berhenti di tiap persimpangan
+const potongH = (y, x0, x1, tutup) => { let a = x0; for (const [c, l] of [...tutup, [x1, 0]]) { if (c > a) BATU.push([a, y, c - a, 1]); a = Math.max(a, c + l); } };
+const potongV = (x, y0, y1, tutup) => { let a = y0; for (const [c, l] of [...tutup, [y1, 0]]) { if (c > a) BATU.push([x, a, 1, c - a]); a = Math.max(a, c + l); } };
+const JALAN_H = [[32, 4], [50, 2], [63, 2], [79, 2], [100, 2]];
+potongH(78, 66, W, [[96, 2]]); potongH(81, 66, W, [[80, 2], [96, 2]]); potongH(99, 66, W, [[80, 2], [96, 2]]); potongH(102, 66, W, [[80, 2], [96, 2]]);
+potongH(RING - 1, 0, W, [[10, 2], [52, 2], [64, 2], [80, 2], [96, 2]]); BATU.push([0, RING + 2, W, 1]);
+for (const x of [95, 98]) potongV(x, 2, RING - 1, JALAN_H);
+for (const x of [79, 82]) potongV(x, 82, RING - 1, [[99, 4]]);
+// trotoar depan gedung baru dan jalur ke jalan
+BATU.push([98, 13, 16, 1], [98, 22, 13, 1], [98, 30, 11, 1], [68, 93, 12, 1], [73, 94, 2, 5], [84, 92, 10, 1], [88, 93, 2, 6], [102, 93, 12, 1], [107, 94, 2, 5]);
 const dalamJalan = (x, y) => [...ASPAL, ...ASPAL_ATAS, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
@@ -104,6 +125,7 @@ for (const k of KOST) BUNGA.push([k.x, k.y + 3]);
 // pohon, lampu, dan bangku di taman hijau serta halaman gedung rapat
 for (const [x, y] of [[18, 89], [20, 89], [24, 89], [26, 89], [33, 90], [35, 90], [32, 100], [34, 100], [37, 101], [40, 101], [43, 101], [46, 101], [37, 104], [40, 106], [44, 105], [46, 107], [30, 103], [32, 106], [28, 107], [34, 108], [45, 90], [38, 90], [18, 100], [27, 100]]) POHON.push([x, y]);
 for (const [x, y] of [[16, 80], [52, 80], [24, 82], [44, 82], [29, 79], [33, 79]]) POHON.push([x, y]);
+for (const [x, y] of [[70, 78], [88, 78], [104, 78], [70, 99], [88, 99], [104, 99], [95, 10], [98, 24], [95, 45], [98, 58], [79, 90], [82, 110], [95, 70], [98, 90]]) LAMPU.push([x, y]);
 for (const [x, y] of [[16, 87], [48, 87], [16, 110], [48, 110], [29, 99], [31, 99], [36, 99]]) LAMPU.push([x, y]);
 for (const [x, y] of [[28, 92], [28, 95], [36, 92], [36, 96], [31, 100], [34, 100]]) BANGKU.push([x, y]);
 for (const [x, y] of [[20, 99], [24, 99], [38, 99], [44, 99], [18, 108], [25, 108]]) BUNGA.push([x, y]);
@@ -178,8 +200,15 @@ function tanahStatik(ctx) {
   for (let x = 0; x < W; x += 2) lantai(x + .3, 33.95, 1, .1, '#f4d06f');
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
   for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f');
-  if (EKSTRA) { for (let y = Y_EKSTRA; y < H - 2; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
+  if (EKSTRA) { for (let y = Y_EKSTRA; y < RING; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
   for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
+  for (const [x, y, w, h] of JALAN_BARU) {
+    const mendatar = w > h;
+    for (let k = mendatar ? x : y; k < (mendatar ? x + w : y + h); k += 2) {
+      const i = mendatar ? k : x, j = mendatar ? y : k, n = [...ASPAL, ...ASPAL_ATAS].filter(r => dlm(i, j, { x: r[0], y: r[1], w: r[2], h: r[3] })).length;
+      if (n < 2) mendatar ? lantai(k + .3, y + .95, 1, .1, '#f4d06f') : lantai(x + .95, k + .3, .1, 1, '#f4d06f');
+    }
+  }
   lapangan();
   lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, PARKIR_STAF.h, '#3a3f4d'); lantai(PARKIR_STAF.x, PARKIR_STAF.y, PARKIR_STAF.w, .15, '#e9c46a');
   for (const y of SLOT_STAF) lantai(PARKIR_STAF.x + 2.6, y - .15, 6.8, .08, '#e8e8f0');

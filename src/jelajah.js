@@ -1,0 +1,185 @@
+// Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
+// Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
+const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar' };
+const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
+const PETA_RUANG = {};
+
+// peta petak ruangan: petak yang tertutup perabot tidak bisa dilewati
+function petaRuang(id) {
+  if (PETA_RUANG[id]) return PETA_RUANG[id];
+  const R = RUANG[id], lebar = R.W || 10, tinggi = R.H || 8, blok = new Set(), benda = [];
+  if (!R.W) for (const s of R.isi) {
+    const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1];
+    const tebal = jenis === 'papan' ? 1 : h;
+    if (jenis !== 'papan' || y > 0) for (let i = x; i < x + w; i++) for (let j = y; j < y + tebal; j++) blok.add(i + ',' + j);
+    benda.push({ jenis, x, y, w, h: tebal, key: id + ':' + s });
+  } else for (const [px, py] of [[1.2, 1.2], [lebar - 1.2, 1.2], [1.2, tinggi - 1.2], [lebar - 1.2, tinggi - 1.2]]) blok.add(Math.floor(px) + ',' + Math.floor(py));
+  return PETA_RUANG[id] = { lebar, tinggi, blok, benda };
+}
+const petakBebas = (p, cx, cy) => cx >= 0 && cy >= 0 && cx < p.lebar && cy < p.tinggi && !p.blok.has(cx + ',' + cy);
+const titikBebas = (p, x, y) => [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]].every(([dx, dy]) => petakBebas(p, Math.floor(x + dx), Math.floor(y + dy)));
+// jalur antar petak (BFS, boleh diagonal kalau kedua sisinya kosong). Petak awal boleh tertutup supaya orang yang duduk bisa berdiri.
+function jalurRuang(p, dari, tujuanFn, akhir) {
+  const k = (x, y) => x + ',' + y, sx = Math.floor(dari[0]), sy = Math.floor(dari[1]), asal = new Map([[k(sx, sy), null]]), antre = [[sx, sy]];
+  for (let n = 0; n < antre.length; n++) {
+    const [cx, cy] = antre[n];
+    if (n && tujuanFn(cx, cy)) { const hasil = []; for (let q = [cx, cy]; q; q = asal.get(k(q[0], q[1]))) hasil.unshift([q[0] + .5, q[1] + .5]); hasil.shift(); if (akhir) hasil.push(akhir); return hasil; }
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const nx = cx + dx, ny = cy + dy;
+      if (!petakBebas(p, nx, ny) || asal.has(k(nx, ny))) continue;
+      if (dx && dy && !(petakBebas(p, cx + dx, cy) && petakBebas(p, cx, cy + dy))) continue;
+      asal.set(k(nx, ny), [cx, cy]); antre.push([nx, ny]);
+    }
+  }
+  return akhir ? [akhir] : [];
+}
+const jarakKotak = (b, x, y) => Math.hypot(Math.max(b.x - x, 0, x - (b.x + b.w)), Math.max(b.y - y, 0, y - (b.y + b.h)));
+
+// ---- penghuni: berjalan antar tempat di dalam ruangan
+// Dipanggil dari gambarRuang: mengembalikan posisi sekarang dan apakah sedang berjalan.
+function jelajahPos(a, s, id, t) {
+  const R = RUANG[id]; if (R.W || a.slot == null || a.slot < 0) return null;
+  const st = a.rj || (a.rj = { id: null, slot: null, x: 0, y: 0, rute: [], t, pindah: t + 15000 + acak(25000) }), p = petaRuang(id), dt = Math.min(80, Math.max(0, t - st.t)); st.t = t;
+  if (st.id !== id) { st.id = id; st.slot = a.slot; st.x = s.x; st.y = s.y; st.rute = []; st.pindah = t + 8000 + acak(25000); }
+  else if (st.slot !== a.slot) { st.slot = a.slot; st.rute = jalurRuang(p, [st.x, st.y], (cx, cy) => Math.hypot(cx + .5 - s.x, cy + .5 - s.y) < 1.1, [s.x, s.y]); }
+  let belakang = !!s.belakang;
+  if (st.rute.length) {
+    const [tx, ty] = st.rute[0], dx = tx - st.x, dy = ty - st.y, d = Math.hypot(dx, dy), langkah = .0017 * dt;
+    belakang = dx + dy < 0;
+    if (d <= langkah) { st.x = tx; st.y = ty; st.rute.shift(); } else { st.x += dx / d * langkah; st.y += dy / d * langkah; }
+    if (!st.rute.length) { st.x = s.x; st.y = s.y; }
+  }
+  return { x: st.x, y: st.y, jalan: st.rute.length > 0, belakang, mulaiPindah: t > st.pindah && !st.rute.length };
+}
+// kadang penghuni pindah ke tempat lain; tandanya a.slot dikosongkan supaya gambarRuang memilihkan tempat baru
+function jelajahPindah(a, id, t) {
+  const st = a.rj; if (!st || st.id !== id || st.rute.length || t < st.pindah) return false;
+  st.pindah = t + 15000 + acak(30000); return true;
+}
+
+// ---- pemain
+function jelajahMasuk(id) {
+  const p = petaRuang(id);
+  JEL.id = id; JEL.rute = []; JEL.tujuan = null; JEL.duduk = 0; JEL.dekat = null; JEL.tanda = null; JEL.t = performance.now(); JEL.belakang = true;
+  const ujung = [p.lebar - 1, p.tinggi - 1]; let pos = [p.lebar - 1.5, p.tinggi - 1.2];
+  if (!titikBebas(p, ...pos)) { const r = jalurRuang(p, ujung, (cx, cy) => petakBebas(p, cx, cy)); pos = r.length ? r[0] : [2, 2]; }
+  [JEL.x, JEL.y] = pos; document.body.classList.add('di-ruang');
+  $('#dpad').hidden = false; $('#petunjukRuang').hidden = false; $('#infoRuang').hidden = true; $('#periksa').hidden = true;
+}
+function jelajahTutup() {
+  JEL.id = null; document.body.classList.remove('di-ruang'); $('#periksa').hidden = true; $('#infoRuang').hidden = true;
+  if (!tamu || !tamu.dalam) $('#dpad').hidden = !tamu;
+}
+function jelajahUpdate(t) {
+  if (!tamu) return;
+  if (JEL.id !== ruangAktif) jelajahMasuk(ruangAktif);
+  const dt = Math.min(60, t - JEL.t); JEL.t = t;
+  const p = petaRuang(JEL.id), vx = stik.x + (tombol.r ? 1 : 0) - (tombol.l ? 1 : 0), vy = stik.y + (tombol.d ? 1 : 0) - (tombol.u ? 1 : 0), mag = Math.min(1, Math.hypot(vx, vy));
+  JEL.jalan = false;
+  if (JEL.duduk > t) { JEL.dekat = null; $('#periksa').hidden = true; return; }
+  if (JEL.duduk) { JEL.duduk = 0; }
+  let gerak = null, laju = .0032 * dt;
+  if (mag > .2) {
+    JEL.rute = []; JEL.tujuan = null;
+    // vektor layar ke vektor ruangan (proyeksi isometrik: sumbu x ke kanan-bawah, sumbu y ke kiri-bawah)
+    const gx = vx + 2 * vy, gy = 2 * vy - vx, m = Math.hypot(gx, gy) || 1; gerak = [gx / m, gy / m, mag]; laju *= mag; JEL.belakang = vy < -.2 || (Math.abs(vy) <= .2 && vx < 0 && false);
+  } else if (JEL.rute.length) {
+    const [tx, ty] = JEL.rute[0], dx = tx - JEL.x, dy = ty - JEL.y, d = Math.hypot(dx, dy);
+    if (d <= laju) { JEL.x = tx; JEL.y = ty; JEL.rute.shift(); JEL.jalan = true; }
+    else { JEL.x += dx / d * laju; JEL.y += dy / d * laju; JEL.jalan = true; JEL.belakang = dx + dy < 0; }
+    if (!JEL.rute.length && JEL.tujuan) { const b = JEL.tujuan; JEL.tujuan = null; if (b.agen) sapaDiRuang(b.agen); else periksaBenda(b); }
+  }
+  if (gerak) {
+    const nx = JEL.x + gerak[0] * laju, ny = JEL.y + gerak[1] * laju;
+    if (titikBebas(p, nx, ny)) { JEL.x = nx; JEL.y = ny; JEL.jalan = true; } else if (titikBebas(p, nx, JEL.y)) { JEL.x = nx; JEL.jalan = true; } else if (titikBebas(p, JEL.x, ny)) { JEL.y = ny; JEL.jalan = true; }
+    JEL.x = Math.min(p.lebar - .3, Math.max(.3, JEL.x)); JEL.y = Math.min(p.tinggi - .3, Math.max(.3, JEL.y));
+  }
+  // benda terdekat
+  let dekat = null, jauh = 1.05;
+  for (const b of p.benda) { const j = jarakKotak(b, JEL.x, JEL.y); if (j < jauh) { jauh = j; dekat = b; } }
+  if (dekat !== JEL.dekat) { JEL.dekat = dekat; const tb = $('#periksa'); tb.hidden = !dekat; if (dekat) tb.textContent = 'Periksa ' + NAMA_BENDA[dekat.jenis]; }
+}
+
+// ---- gambar: sorotan lantai dan karakter pemain (dipanggil dari gambarRuang)
+function jelajahSorot(id) {
+  if (JEL.id !== id) return;
+  if (JEL.dekat) lantai(JEL.dekat.x - .1, JEL.dekat.y - .1, JEL.dekat.w + .2, JEL.dekat.h + .2, '#5ef0a044');
+  if (JEL.tanda) lantai(JEL.tanda[0] - .35, JEL.tanda[1] - .35, .7, .7, '#e9c46a88');
+}
+function jelajahGambar(tambah, id, t) {
+  if (JEL.id !== id || !tamu) return;
+  const duduk = JEL.duduk > t, x = JEL.x, y = JEL.y;
+  tambah(x - .25, y - .25, .5, .5, () => {
+    const [sx, sy] = P(x, y), pose = duduk ? 3 : JEL.jalan ? 1 + (Math.floor(t / 170) % 2) : 0;
+    lonjong(sx, sy + 2, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
+    g.drawImage(sprite(tamu, JEL.belakang, pose), sx - 10, sy - 30 + (duduk ? 3 : 0));
+    plakat(tamu.nama, sx, sy - 38 + (duduk ? 3 : 0), 5.5 * FZ_RUANG(id), '#5ef0a0', '#06281c');
+  });
+}
+const FZ_RUANG = id => RUANG[id].W ? 2.2 : 1;
+
+// ---- ketuk di kanvas ruangan
+function jelajahKetuk(e) {
+  if (JEL.id !== ruangAktif || !window.ruangO) return;
+  const cvr = $('#kanvasRuang'), r = cvr.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * rW, py = (e.clientY - r.top) / r.height * rH, [ox, oy] = window.ruangO, p = petaRuang(JEL.id);
+  // orang dulu
+  const R = RUANG[JEL.id], orang = semua().filter(a => a.dalam === JEL.id && a.tipe !== 'tamu' && a.rj?.id === JEL.id);
+  for (const a of orang) { const [sx, sy] = P(a.rj.x, a.rj.y); if (Math.abs(px - sx) < 9 && py > sy - 34 && py < sy + 4) return pergiKe({ agen: a }, a.rj.x, a.rj.y, p); }
+  // benda: periksa tinggi 0 sampai 56 px supaya ketukan di bagian atas benda juga kena
+  let kena = null;
+  for (let z = 0; z <= 56; z += 8) {
+    const u = (px - ox) / 16, v = (py + z - oy) / 8, x = (u + v) / 2, y = (v - u) / 2;
+    for (const b of p.benda) if (x >= b.x - .05 && x <= b.x + b.w + .05 && y >= b.y - .05 && y <= b.y + b.h + .05 && (!kena || b.x + b.y > kena.x + kena.y)) kena = b;
+  }
+  if (kena) return pergiKe(kena, kena.x + kena.w / 2, kena.y + kena.h / 2, p);
+  const u = (px - ox) / 16, v = (py - oy) / 8, x = (u + v) / 2, y = (v - u) / 2, cx = Math.floor(x), cy = Math.floor(y);
+  if (x < 0 || y < 0 || x > p.lebar || y > p.tinggi) return;
+  JEL.tujuan = null; JEL.duduk = 0; JEL.tanda = [x, y];
+  JEL.rute = petakBebas(p, cx, cy) ? jalurRuang(p, [JEL.x, JEL.y], (a, b) => a === cx && b === cy, [x, y]) : jalurRuang(p, [JEL.x, JEL.y], (a, b) => Math.hypot(a + .5 - x, b + .5 - y) < 1.3);
+}
+function pergiKe(sasaran, cxx, cyy, p) {
+  JEL.duduk = 0; JEL.tujuan = sasaran; JEL.tanda = [cxx, cyy];
+  const dekatSudah = sasaran.agen ? Math.hypot(JEL.x - cxx, JEL.y - cyy) < 1.4 : jarakKotak(sasaran, JEL.x, JEL.y) < 1.05;
+  if (dekatSudah) { JEL.rute = []; JEL.tujuan = null; return sasaran.agen ? sapaDiRuang(sasaran.agen) : periksaBenda(sasaran); }
+  JEL.rute = jalurRuang(p, [JEL.x, JEL.y], (a, b) => sasaran.agen ? Math.hypot(a + .5 - cxx, b + .5 - cyy) < 1.3 : jarakKotak(sasaran, a + .5, b + .5) < .9);
+  if (!JEL.rute.length) JEL.tujuan = null;
+}
+
+// ---- isi pemeriksaan
+function infoRuang(judul, teks) { const e = $('#infoRuang'); e.replaceChildren(el('b', judul), el('span', teks)); e.hidden = false; clearTimeout(infoRuang.t); infoRuang.t = setTimeout(() => e.hidden = true, 9000); }
+const pilihAcakJ = arr => arr[acak(arr.length)];
+function periksaBenda(b) {
+  const id = JEL.id, R = RUANG[id], nama = NAMA_BENDA[b.jenis], rapat = state.tema ? `“${state.tema}”` : 'belum ada, rapat pertama belum berlangsung';
+  let teks;
+  switch (b.jenis) {
+    case 'papan': teks = state.siklus ? `Catatan rapat terakhir: tema ${rapat}. Putusan: ${state.putusan || '-'}. ${state.ringkasan ? state.ringkasan.slice(0, 160) : ''}` : 'Papan masih kosong, rapat pertama belum berlangsung.'; break;
+    case 'meja': teks = pilihAcakJ([`Laptop menyala. Layarnya menampilkan notulen rapat terakhir: ${rapat}.`, 'Setumpuk berkas dan secangkir kopi yang sudah dingin.', 'Ada catatan tempel: "jangan lupa backup datanya".', 'Layar laptop sedang membuka dokumen proposal, kursornya masih berkedip.']); break;
+    case 'rak': {
+      const m = mhs.length ? pilihAcakJ(mhs) : null;
+      teks = id === 'perpus' && m ? `Kamu mengambil satu buku dari rak: ${m.skill.repo.split('/')[1]}. Isinya: ${m.skill.kegunaan}.` : pilihAcakJ(['Rak penuh map arsip dan notulen yang tertata rapi.', 'Buku-bukunya diurutkan menurut warna. Ada yang tidak pada tempatnya.', 'Di sela buku ada selembar catatan lama berisi daftar ide.']);
+      break;
+    }
+    case 'rapat': case 'rapatBesar': teks = `Meja rapat. Kursinya masih hangat. Tema rapat terakhir: ${rapat}.`; break;
+    case 'tanaman': teks = 'Tanaman ini disiram Pak Taman tiap pagi. Daunnya segar dan tanahnya lembap.'; break;
+    case 'sofa': teks = 'Kamu duduk sebentar di sofa. Empuk.'; JEL.duduk = performance.now() + 5000; [JEL.x, JEL.y] = [b.x + .55 + (JEL.x > b.x + 1 ? .9 : 0), b.y + .6]; JEL.rute = []; JEL.belakang = false; break;
+    case 'kanvas': teks = pilihAcakJ(['Kanvas berisi sketsa ide setengah jadi, ada coretan "versi 2?".', 'Cat di palet masih basah. Jangan disentuh.', 'Sketsa denah kampus dengan banyak tanda panah.']); break;
+    case 'server': teks = `Lampunya berkedip hijau. ${skills.filter(s => s.status === 'disetujui').length} skill yang sudah disetujui tercatat di sini, suhunya normal.`; break;
+    case 'lab': teks = pilihAcakJ(['Tabung warna-warni berbuih pelan. Ada tanda: "jangan disentuh sembarangan".', 'Sampel data sedang dianalisis. Progresnya 73 persen.', 'Hologram kecil berputar di atas meja, entah apa isinya.']); break;
+    case 'mesinKopi': teks = 'Kamu menyeduh kopi. Aromanya enak, kamu jadi lebih semangat.'; try { Suara.ding(); } catch { } break;
+    case 'bar': teks = 'Menu hari ini: es kopi susu, teh tarik, dan roti bakar keju.'; break;
+    case 'konveyor': { const pm = warga.find(a => a.pabrik === id); teks = pm?.platform ? `Sabuk produksi berjalan. Yang dibuat di sini: ${pm.platform.nama}, ${pm.platform.ket}.` : 'Sabuk produksi berjalan pelan, kotak-kotak lewat satu per satu.'; break; }
+    case 'kasur': teks = 'Kasur periksa dengan seprai bersih. Di sampingnya ada tensimeter.'; break;
+    case 'beban': teks = 'Kamu coba angkat satu beban. Berat juga, napas langsung ngos-ngosan.'; break;
+    case 'treadmill': teks = 'Kamu coba berlari pelan di treadmill, lumayan buat pemanasan.'; break;
+    case 'mejaBundar': teks = 'Meja bundar dengan taplak kotak-kotak. Ada menu kecil dan lilin.'; break;
+    default: teks = 'Tidak ada yang aneh di sini.';
+  }
+  infoRuang(nama, teks); misiTandai('periksa', b.key);
+}
+function sapaDiRuang(a) {
+  misiTandai('kenal', a.id); harianCek('temui', a.id);
+  const kg = a.kegiatanRuang || 'ngobrol', cel = a.celetuk?.length ? pilihAcakJ(a.celetuk) : '';
+  infoRuang(`${a.nama}, ${a.jabatan}`, `Lagi ${kg}.${cel ? ` “${cel}”` : ''} Suasana hati: ${suasanaHati(a)}.`);
+}
+
+addEventListener('keydown', e => { if (JEL.id && JEL.dekat && !e.target.matches('input,textarea') && ['Enter', 'f', 'e'].includes(e.key)) periksaBenda(JEL.dekat); });

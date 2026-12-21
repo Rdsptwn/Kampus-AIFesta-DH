@@ -15,6 +15,12 @@ const RUANG = {
   siber: { judul: 'Lab Keamanan Siber', dinding: '#d5dae6', ubin: ['#3a4250', '#444c5b'], karpet: '#334155', isi: ['server:0,0', 'server:2,0', 'server:4,0', 'papan:6,0', 'meja:1,3', 'meja:4,3', 'meja:7,3', 'sofa:0,6', 'tanaman:9,6', 'mesinKopi:9,3'] },
   wirausaha: { judul: 'Inkubator Bisnis', dinding: '#f3e6d0', ubin: ['#b08a5f', '#b89367'], karpet: '#c7791f', isi: ['rak:0,0', 'papan:3,0', 'kanvas:0,2', 'meja:1,4', 'meja:4,4', 'rapat:6,5', 'sofa:0,6', 'tanaman:9,0', 'mesinKopi:9,3'] },
   hotel: { judul: 'Lobi Hospitality', dinding: '#f2dfe2', ubin: ['#c9b49a', '#d2bda3'], karpet: '#b0475e', isi: ['rak:0,0', 'sofa:0,2', 'bar:4,1', 'mejaBundar:3,4', 'mejaBundar:6,5', 'sofa:0,6', 'tanaman:9,0', 'tanaman:9,6'] },
+  auditorium: { judul: 'Auditorium', dinding: '#eadbe6', ubin: ['#5a3a55', '#644361'], karpet: '#7a3b69', isi: ['papan:3,0', 'rapatBesar:2,3', 'sofa:0,6', 'sofa:7,6', 'rak:0,0', 'tanaman:9,0', 'tanaman:9,6'] },
+  media: { judul: 'Studio Media', dinding: '#d9ecef', ubin: ['#3b4a50', '#455459'], karpet: '#1d7a8a', isi: ['kanvas:0,2', 'kanvas:2,2', 'meja:1,4', 'meja:5,4', 'server:0,0', 'server:2,0', 'papan:5,0', 'sofa:7,6', 'tanaman:9,3', 'mesinKopi:9,0'] },
+  koperasi: { judul: 'Koperasi dan Minimarket', dinding: '#e3f0d8', ubin: ['#c8b894', '#d1c19d'], karpet: '#4d8f3a', isi: ['rak:0,0', 'rak:2,0', 'rak:4,0', 'rak:6,0', 'rak:1,3', 'rak:5,3', 'bar:4,6', 'mesinKopi:9,0', 'tanaman:9,6'] },
+  asrama: { judul: 'Asrama Mahasiswa', dinding: '#e4dcf0', ubin: ['#a38a6c', '#ad9475'], karpet: '#6b4f9a', isi: ['kasur:0,1', 'kasur:3,1', 'kasur:6,1', 'meja:0,4', 'sofa:4,5', 'rak:8,0', 'tanaman:9,6', 'mesinKopi:9,3'] },
+  karir: { judul: 'Pusat Karir dan Alumni', dinding: '#dbe9f2', ubin: ['#8a96a3', '#939fac'], karpet: '#2e6f95', isi: ['meja:1,2', 'meja:4,2', 'meja:7,2', 'papan:3,0', 'rapat:6,5', 'sofa:0,6', 'rak:0,0', 'tanaman:9,0', 'mesinKopi:9,4'] },
+  museum: { judul: 'Museum AIFesta', dinding: '#efe2cd', ubin: ['#b79a72', '#c1a47b'], karpet: '#9a6b2f', isi: ['kanvas:1,1', 'kanvas:4,1', 'kanvas:7,1', 'kanvas:1,5', 'kanvas:8,5', 'papan:3,6', 'sofa:5,3', 'tanaman:0,6', 'tanaman:9,0'] },
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
@@ -125,7 +131,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   ctx.setTransform(ruangRes * ruangZ, 0, 0, ruangRes * ruangZ, 0, 0); ctx.clearRect(0, 0, rW, rH);
   const rotAsli = V.rot; V.rot = 0;
   const R = RUANG[id], Wd = R.W || 10, Hd = R.H || 8, tinggi = R.T || 74, FZ = R.W ? 2.2 : 1;
-  O.x = R.W ? Hd * 16 + 22 : 150; O.y = tinggi + 14;
+  O.x = R.W ? Hd * 16 + 22 : 150; O.y = tinggi + 14; window.ruangO = [O.x, O.y];
   poli(gelapkan(R.dinding, .92), P(0, 0), P(Wd, 0), P(Wd, 0, tinggi), P(0, 0, tinggi));
   poli(gelapkan(R.dinding, .78), P(0, 0), P(0, Hd), P(0, Hd, tinggi), P(0, 0, tinggi));
   const langit = malam ? '#1b2250' : '#9fd8ff';
@@ -138,6 +144,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   for (let x = 0; x < Wd; x++) for (let y = 0; y < Hd; y++) lantai(x, y, 1.02, 1.02, R.ubin[(x + y) % 2]);
   if (R.W) { const [cx, cy] = PUSAT_DPR; elips(cx, cy, 15.4, 11.4, 0, R.karpet); elips(cx, cy, 14.9, 10.9, 0, '#d9b44a'); elips(cx, cy, 14.6, 10.6, 0, R.karpet); elips(cx, cy, 3.4, 2.4, 0, '#d9b44a'); elips(cx, cy, 3.1, 2.15, 1, '#f1e6c8'); }
   else lantai(2.5, 3.5, 5, 3.5, R.karpet + 'aa');
+  if (typeof jelajahSorot === 'function') jelajahSorot(id);
   balok(-.15, -.15, Wd + .15, .15, 0, 4, '#5a3921');
 
   if (!id.startsWith('pabrik') && typeof lambangKampus === 'function') { const [lx, ly] = P(R.W ? Wd / 2 : 6.5, 0, R.W ? 74 : 52); lambangKampus(g, lx, ly, R.W ? 22 : 13); }
@@ -159,6 +166,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   });
   // tentukan tempat tiap penghuni (tetap selama masih di ruangan yang sama)
   penghuni = penghuni.filter(a => a !== barista);
+  if (!R.W && typeof jelajahPindah === 'function') for (const a of penghuni) if (a.ruang === id && a.slot != null && a.slot >= 0 && !a.ngobrolRuangan && jelajahPindah(a, id, t)) a.slot = null;   // sesekali pindah tempat
   for (const a of penghuni) if (a.ruang === id && a.slot != null && slot[a.slot] && !terpakai.has(a.slot)) terpakai.add(a.slot); else a.slot = null;
   for (const a of penghuni) if (a.slot == null) {
     const bebasSlot = slot.map((_, i) => i).filter(i => !terpakai.has(i));
@@ -189,18 +197,21 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   const caption = [];
   if (barista) { penghuni.push(barista); barista.slot = -999; barista.kegiatanRuang = 'meracik kopi'; }
   for (const a of penghuni) {
-    const s = a === barista ? { x: 6.9, y: .5, j: 'berdiri' } : R.W && bicara?.get(a.id) ? { x: PUSAT_DPR[0], y: PUSAT_DPR[1] + 1.1, j: 'berdiri' } : slot[a.slot] || { x: 1 + (-a.slot % 8), y: R.W ? Hd - 1 : 7.2, j: 'berdiri' };
-    const duduk = !['berdiri', 'olahraga', 'periksa', 'operasi'].includes(s.j), akt = a.aktivitas;
-    const kegiatan = akt?.kegiatan || a.kegiatanRuang || 'ngobrol';
+    let s = a === barista ? { x: 6.9, y: .5, j: 'berdiri' } : R.W && bicara?.get(a.id) ? { x: PUSAT_DPR[0], y: PUSAT_DPR[1] + 1.1, j: 'berdiri' } : slot[a.slot] || { x: 1 + (-a.slot % 8), y: R.W ? Hd - 1 : 7.2, j: 'berdiri' };
+    const q = a !== barista && !R.W && typeof jelajahPos === 'function' ? jelajahPos(a, s, id, t) : null, jalanR = !!q?.jalan;
+    if (q) { s = { ...s, x: q.x, y: q.y, belakang: jalanR ? q.belakang : s.belakang, j: jalanR ? 'berdiri' : s.j }; }
+    const duduk = !jalanR && !['berdiri', 'olahraga', 'periksa', 'operasi'].includes(s.j), akt = a.aktivitas;
+    const kegiatan = jalanR ? 'pindah tempat' : akt?.kegiatan || a.kegiatanRuang || 'ngobrol';
     tambah(s.x - .25, s.y - .25, .5, .5, () => {
       const [sx, sy] = P(s.x, s.y), turun = duduk ? 3 : 0, naik = !duduk && /ngobrol|presentasi|angkat|lari|push|stretch|periksa/.test(kegiatan) ? Math.max(0, Math.sin(t / 260 + a.no)) * 1.2 : 0;
       lonjong(sx, sy + 2, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
-      g.drawImage(sprite(a, !!s.belakang, duduk ? 3 : 0), sx - 10, sy - 30 + turun - naik);
+      g.drawImage(sprite(a, !!s.belakang, duduk ? 3 : jalanR ? 1 + (Math.floor(t / 170 + a.no) % 2) : 0), sx - 10, sy - 30 + turun - naik);
       if (/ngopi|kopi/.test(kegiatan)) { g.fillStyle = '#f4f1de'; g.fillRect(sx + 7, sy - 16 + turun, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(sx + 7.5, sy - 16 + turun, 3, 1); for (let i = 0; i < 3; i++) { const f = (t / 900 + i / 3) % 1; g.fillStyle = `rgba(255,255,255,${.7 - f * .7})`; g.fillRect(sx + 8 + Math.sin(f * 6 + i) * 1.5, sy - 18 - f * 9 + turun, 1.4, 1.4); } }
       else if (/HP|scroll/.test(kegiatan)) { g.fillStyle = '#222'; g.fillRect(sx + 6, sy - 17 + turun, 3, 5); g.fillStyle = Math.floor(t / 500) % 2 ? '#7fe3ff' : '#c9f'; g.fillRect(sx + 6.5, sy - 16.5 + turun, 2, 4); }
     });
     caption.push([a, s, kegiatan, turun => turun]);
   }
+  if (typeof jelajahGambar === 'function') jelajahGambar(tambah, id, t);
   urutkan(benda).forEach(b => b.gambar());
   if (malam) { g.fillStyle = '#10163a33'; g.fillRect(0, 0, rW, rH); for (const x of R.W ? [6, 16, 26] : [3, 7]) cahaya(...P(x, R.W ? 12 : 4, R.W ? 80 : 40), R.W ? 120 : 70, '#ffd98030'); }
   // nama dan kegiatan di atas kepala

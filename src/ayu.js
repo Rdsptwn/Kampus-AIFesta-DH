@@ -5,7 +5,7 @@ const DESKRIPSI = {
   talent: ['talent', 'rekrut', 'cari skill'], rnd: ['rnd', 'riset', 'penelitian', 'lab '], kantin: ['kafe', 'kantin', 'kopi', 'ngopi', 'makan', 'teras'],
   teknik: ['teknik', 'arsitek', 'insinyur', 'sipil'], klinik: ['klinik', 'dokter', 'sehat', 'kesehatan', 'psikolog'],
   bem: ['bem', 'aspirasi'], gym: ['gym', 'olahraga', 'lapangan', 'bola', 'basket', 'futsal'],
-  perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
+  perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], auditorium: ['auditorium', 'aula'], media: ['studio', 'media', 'podcast'], koperasi: ['koperasi', 'minimarket', 'belanja', 'toko'], asrama: ['asrama', 'dorm'], karir: ['karir', 'alumni', 'kerja', 'lowongan'], museum: ['museum', 'sejarah'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
   pabrikea: ['ea pro', 'eapro', 'saham', 'investing'], pabriklearn: ['learnhub', 'learn hub', 'latihan soal'], pabrikporto: ['portofolio', 'porto']
 };
 const INFO = {

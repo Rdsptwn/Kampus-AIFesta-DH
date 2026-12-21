@@ -40,7 +40,7 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #tur b{color:#5ef0a0}
 #tur p{font-size:14px;line-height:1.5;margin:6px 0 8px}
 #tur button{border:1px solid #ffffff33;background:none;color:inherit;font:inherit;font-size:12px;border-radius:99px;padding:5px 12px;cursor:pointer}
-#ruang,#masuk{position:fixed;inset:0;background:#0b0a18cc;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;z-index:5;overflow:auto}
+#ruang,#masuk{position:fixed;inset:0;background:#0b0a18cc;backdrop-filter:blur(5px);display:flex;align-items:flex-start;justify-content:center;padding:12px;z-index:5;overflow:auto}
 .kartu{background:#1a1732;border:1px solid #e9c46a88;border-radius:18px;padding:18px;box-shadow:0 24px 70px #000b;margin:auto}
 .kartu h2{margin:4px 0 10px}
 #ruang .kartu{width:min(760px,100%)}
@@ -181,3 +181,12 @@ canvas#peta{display:block;touch-action:none;cursor:grab}
 #umum ul{list-style:none;padding:0;margin-top:10px}#umum li{border-top:1px solid #ffffff1a;padding:10px 0;line-height:1.5}#umum li b{display:block;color:var(--emas);font-size:14px}
 #acaraInfo{background:#1f4d3a!important;top:112px!important}#dadakan:not([hidden])~#acaraInfo{top:150px!important}
 #misi ul{list-style:none;padding:0;margin-top:10px}#misi li{border-top:1px solid #ffffff1a;padding:10px 0;line-height:1.5}#misi li.ok{opacity:.6;text-decoration:line-through}
+
+/* jelajah ruangan */
+body.di-ruang #dpad{z-index:6}
+#petunjukRuang{display:block;text-align:center;color:#c9c5e6;margin:6px 0}
+#periksa{display:block;margin:6px auto;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:99px;background:#5ef0a0;color:#06281c;padding:9px 20px;cursor:pointer}
+#periksa[hidden],#infoRuang[hidden],#petunjukRuang[hidden]{display:none}
+#infoRuang{margin:8px auto;max-width:560px;background:#1b1934;border:1px solid #e9c46a77;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
+#infoRuang b{display:block;color:var(--emas);margin-bottom:2px}
+@media (max-width:640px){#petunjukRuang{font-size:11px}#infoRuang{font-size:13px}}
