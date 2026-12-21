@@ -1,10 +1,18 @@
 // Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
 // Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
-const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan' };
+const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca' };
 const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
 const PETA_RUANG = {};
 
 // peta petak ruangan: petak yang tertutup perabot tidak bisa dilewati
+function pintuY(id) {   // baris pintu keluar di dinding kiri: pilih yang depannya kosong
+  if (PINTU_Y[id] !== undefined) return PINTU_Y[id];
+  const R = RUANG[id], blok = new Set();
+  for (const sx of R.isi || []) { const [jenis, pos] = sx.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1]; for (let i = x; i < x + w; i++) for (let j = y; j < y + (jenis === 'papan' ? 1 : h); j++) blok.add(i + ',' + j); }
+  for (const y of [5, 4, 6, 3, 2, 1]) if (![0, 1, 2].some(x => blok.has(x + ',' + y)) && ![0, 1, 2].some(x => blok.has(x + ',' + (y + 1)))) return PINTU_Y[id] = y;
+  return PINTU_Y[id] = 5;
+}
+const PINTU_Y = {};
 function petaRuang(id) {
   if (PETA_RUANG[id]) return PETA_RUANG[id];
   const R = RUANG[id], lebar = R.W || 10, tinggi = R.H || 8, blok = new Set(), benda = [];
@@ -14,6 +22,7 @@ function petaRuang(id) {
     if (jenis !== 'papan' || y > 0) for (let i = x; i < x + w; i++) for (let j = y; j < y + tebal; j++) blok.add(i + ',' + j);
     benda.push({ jenis, x, y, w, h: tebal, key: id + ':' + s });
   } else for (const [px, py] of [[1.2, 1.2], [lebar - 1.2, 1.2], [1.2, tinggi - 1.2], [lebar - 1.2, tinggi - 1.2]]) blok.add(Math.floor(px) + ',' + Math.floor(py));
+  if (!R.W) benda.push({ jenis: 'pintuKeluar', x: 0, y: pintuY(id), w: 1, h: 2, key: id + ':pintu' });
   return PETA_RUANG[id] = { lebar, tinggi, blok, benda };
 }
 const petakBebas = (p, cx, cy) => cx >= 0 && cy >= 0 && cx < p.lebar && cy < p.tinggi && !p.blok.has(cx + ',' + cy);
@@ -60,7 +69,7 @@ function jelajahPindah(a, id, t) {
 // ---- pemain
 function jelajahMasuk(id) {
   const p = petaRuang(id);
-  JEL.id = id; JEL.rute = []; JEL.tujuan = null; JEL.duduk = 0; JEL.dekat = null; JEL.tanda = null; JEL.t = performance.now(); JEL.belakang = true;
+  JEL.id = id; JEL.rute = []; JEL.tujuan = null; JEL.duduk = 0; JEL.dekat = null; JEL.tanda = null; JEL.t = performance.now(); JEL.belakang = true; JEL.jauh = false;
   const ujung = [p.lebar - 1, p.tinggi - 1]; let pos = [p.lebar - 1.5, p.tinggi - 1.2];
   if (!titikBebas(p, ...pos)) { const r = jalurRuang(p, ujung, (cx, cy) => petakBebas(p, cx, cy)); pos = r.length ? r[0] : [2, 2]; }
   [JEL.x, JEL.y] = pos; document.body.classList.add('di-ruang');
@@ -93,6 +102,7 @@ function jelajahUpdate(t) {
     const nx = JEL.x + gerak[0] * laju, ny = JEL.y + gerak[1] * laju;
     if (titikBebas(p, nx, ny)) { JEL.x = nx; JEL.y = ny; JEL.jalan = true; } else if (titikBebas(p, nx, JEL.y)) { JEL.x = nx; JEL.jalan = true; } else if (titikBebas(p, JEL.x, ny)) { JEL.y = ny; JEL.jalan = true; }
     JEL.x = Math.min(p.lebar - .3, Math.max(.3, JEL.x)); JEL.y = Math.min(p.tinggi - .3, Math.max(.3, JEL.y));
+    if (!RUANG[JEL.id].W) { const py = pintuY(JEL.id) + .5, jarak = Math.hypot(JEL.x, JEL.y - py); if (jarak > 2.5) JEL.jauh = true; else if (JEL.jauh && JEL.x < .75 && Math.abs(JEL.y - py) < .9) { JEL.jauh = false; periksaBenda({ jenis: 'pintuKeluar' }); return; } }
   }
   // benda terdekat
   let dekat = null, jauh = 1.05;
@@ -172,6 +182,10 @@ function periksaBenda(b) {
     case 'beban': teks = 'Kamu coba angkat satu beban. Berat juga, napas langsung ngos-ngosan.'; break;
     case 'treadmill': teks = 'Kamu coba berlari pelan di treadmill, lumayan buat pemanasan.'; break;
     case 'pantry': teks = pilihAcakJ(['Wastafel pantry. Di rak ada piring dan cangkir bersih yang ditata rapi, plus sendok di lacinya.', `Cangkir bekas kopi dicuci di sini. ${typeof GELAS !== 'undefined' && GELAS.dicuci ? GELAS.dicuci + ' gelas sudah dicuci hari ini.' : 'Belum ada gelas kotor hari ini.'}`, 'Spons, sabun cuci, dan lap bersih tersedia. Tertulis: cuci gelasmu sendiri ya.']); break;
+    case 'pintuKeluar': try { Suara.pintu(); } catch { } tutupPanel('ruang'); return;
+    case 'tangga': try { Suara.pintu(); } catch { } bukaRuang(id === 'kantin' ? 'kantin2' : 'kantin'); return;
+    case 'panggung': { const l = typeof Suara !== 'undefined' ? Suara.lagu() : ''; teks = `Panggung kecil dengan drum, gitar, keyboard, dan mikrofon. ${l ? 'Sedang dimainkan: ' + l + '.' : 'Nyalakan Suara untuk mendengar lagunya.'}`; break; }
+    case 'rakBaca': teks = pilihAcakJ(['Rak buku untuk bersantai: novel ringan, komik, dan majalah teknologi.', 'Kamu mengambil satu buku, membaca beberapa halaman, lalu mengembalikannya.', 'Ada catatan: "Boleh dibaca di tempat, jangan lupa kembalikan."']); break;
     case 'mejaMakan': teks = 'Meja makan dengan piring, cangkir, dan sendok di tiap kursi. Siap untuk makan bersama.'; break;
     case 'mejaBundar': teks = 'Meja bundar dengan taplak kotak-kotak. Ada menu kecil dan lilin.'; break;
     default: teks = 'Tidak ada yang aneh di sini.';

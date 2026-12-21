@@ -24,9 +24,11 @@ const RUANG = {
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
-  kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'pantry:2,0', 'mejaBundar:1,3', 'mejaBundar:5,5', 'mejaMakan:7,6', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0'] }
+  kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'pantry:2,0', 'mejaBundar:1,3', 'mejaBundar:5,5', 'mejaMakan:7,6', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0', 'tangga:9,3'] },
+  kantin2: { judul: 'Kafe Lantai 2: Panggung dan Pojok Baca', dinding: '#f6e3c8', ubin: ['#a9784a', '#b3824f'], karpet: '#4f8f7a', isi: ['panggung:1,0', 'rakBaca:6,0', 'rakBaca:8,0', 'sofa:7,2', 'meja:7,4', 'mejaBundar:1,3', 'mejaBundar:3,5', 'sofa:0,7', 'tanaman:9,6', 'tangga:9,4'] },
+  kafetaman: { judul: 'Kafe Taman', dinding: '#ffe3ec', ubin: ['#f3d9a8', '#f7e1b4'], karpet: '#7ccf9b', isi: ['bar:5,1', 'pantry:1,0', 'mejaBundar:1,3', 'mejaBundar:5,4', 'mejaMakan:6,6', 'sofa:0,7', 'tanaman:9,0', 'tanaman:9,3', 'tanaman:0,5'] }
 };
-const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2], pantry: [3, 1], mejaMakan: [3, 2] };
+const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2], pantry: [3, 1], mejaMakan: [3, 2], panggung: [5, 2], tangga: [1, 2], rakBaca: [2, 1] };
 const KEGIATAN = {
   duduk: ['ngetik laporan', 'ngopi sambil mikir', 'baca berkas', 'scroll HP', 'rapihin jadwal'],
   sofa: ['scroll HP', 'ngopi santai', 'rebahan dikit', 'baca berita'],
@@ -82,6 +84,24 @@ const PERABOT = {
     balok(x + .1, y + .2, 2.8, 1.5, 0, 12, '#9a6b3f'); balok(x, y + .1, 3, 1.7, 12, 14, '#c99a6b');
     for (const dx of [.5, 1.5, 2.4]) for (const [dy, a] of [[.45, 0], [1.3, 1]]) { const [qx, qy] = P(x + dx, y + dy, 14.5); lonjong(qx, qy, 3.2, 1.6, '#fafafa'); lonjong(qx, qy - .4, 2, 1, '#e6e6e6'); if (a) { g.fillStyle = '#b8c0c8'; g.fillRect(qx + 4, qy - 1, 3, .8); } }
     mug(x + 1.2, y + .9, 14); mug(x + 1.9, y + .8, 14);
+  },
+  panggung(x, y) {   // panggung band: lantai kayu, drum, gitar, keyboard, mikrofon, dan tiga pemusik yang menghentak mengikuti irama
+    const t = performance.now(), b = Math.sin(t / 230), orang = (px, py, z, baju, rambut, tangan) => {
+      const [a, c] = P(px, py, z + 6 + b * (tangan ? 1.2 : .6)); g.fillStyle = '#e8c39a'; g.fillRect(a - 3, c - 6, 6, 6); g.fillStyle = rambut; g.fillRect(a - 3, c - 7, 6, 2.5);
+      g.fillStyle = baju; g.fillRect(a - 3.5, c, 7, 9); g.fillRect(a - 5.5, c + 1 + (tangan ? Math.sin(t / 115) * 2 : 0), 2, 6); g.fillRect(a + 3.5, c + 1 - (tangan ? Math.sin(t / 115) * 2 : 0), 2, 6);
+    };
+    balok(x, y, 5, 2, 0, 5, '#7a5230'); balok(x + .1, y + .1, 4.8, 1.8, 5, 6, '#c08a56');
+    orang(x + 1, y + .9, 6, '#d1495b', '#3a2a20', true);   // penabuh drum
+    for (const [dx, dy, h, c] of [[.6, .5, 10, '#c9ccd8'], [1.5, .6, 8, '#e9c46a'], [1.1, 1.3, 7, '#e76f51']]) { balok(x + dx, y + dy, .5, .5, 6, 6 + h, c); }
+    orang(x + 2.7, y + 1.1, 6, '#2a9d8f', '#8a5a2b', true); balok(x + 2.45, y + 1.5, .7, .25, 17, 19, '#a8744a');   // gitaris
+    balok(x + 3.9, y + .5, .9, .5, 6, 15, '#2b2d42'); kiri(x + 3.9, y + .5, .9, .5, 15, 16.5, '#f4f1de'); orang(x + 4.2, y + 1.4, 6, '#9b5de5', '#1b1b2f', true);   // pemain keyboard
+    balok(x + 2.5, y + .4, .12, .12, 6, 26, '#9aa0a6');   // standar mikrofon
+    for (let i = 0; i < 3; i++) { const f = ((t / 1500) + i / 3) % 1, [a, c] = P(x + 1.5 + i * 1.1, y + .3, 28 + f * 22); g.fillStyle = `rgba(255,224,130,${1 - f})`; g.font = '10px sans-serif'; g.fillText(['♪', '♫', '♪'][i], a, c); }
+  },
+  tangga(x, y) { for (let i = 0; i < 5; i++) balok(x + .05, y + .05 + i * .38, .9, .38, 0, 3 + i * 3, i % 2 ? '#b98a5c' : '#c99a6b'); balok(x, y, .08, 2, 0, 20, '#6b4226'); },
+  rakBaca(x, y) {
+    balok(x, y, 2, .7, 0, 30, '#8c5a3c'); balok(x + .05, y + .05, 1.9, .6, 4, 28, '#5b3a22');
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) kiri(x + .1 + i * .3, y + .02, .22, .6, 6 + r * 8, 12 + r * 8, ['#e76f51', '#2a9d8f', '#e9c46a', '#4ea8de', '#9b5de5', '#f4a261'][(i + r) % 6]);
   },
   konveyor(x, y) { balok(x, y + .1, 4, .8, 0, 8, '#2b2d42'); balok(x + .05, y + .15, 3.9, .7, 8, 10, '#4a4f5c'); const n = performance.now() / 1800; for (let i = 0; i < 3; i++) { const f = (n + i / 3) % 1; balok(x + .2 + f * 3, y + .3, .5, .5, 10, 17, ['#e76f51', '#2a9d8f', '#e9c46a'][i]); } },
   rapatBesar(x, y) { balok(x + .2, y + .2, 5.6, 1.6, 0, 13, '#8c5a3c'); for (const dx of [.8, 2.4, 4]) { balok(x + dx, y + .6, .5, .35, 13, 15, '#f4f1de'); mug(x + dx + .9, y + 1.2); } balok(x + 2.7, y + .8, .5, .4, 13, 19, '#e76f51'); },
@@ -155,7 +175,13 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
     for (let y = 2; y < Hd - 1; y += 4) { kanan(-1, y - .1, 1, 1.7, 30, 86, '#fffaf0'); kanan(-1, y, 1, 1.5, 33, 83, langit); kanan(-1, y + .72, 1, .06, 33, 83, '#fffaf0'); }
     for (const [fx, w] of [[Wd / 2 - 5.5, 2.4], [Wd / 2 + 3.1, 2.4]]) { poli('#d62839', P(fx, .05, 80), P(fx + w, .05, 80), P(fx + w, .05, 62), P(fx, .05, 62)); poli('#ffffff', P(fx, .05, 62), P(fx + w, .05, 62), P(fx + w, .05, 44), P(fx, .05, 44)); }
   } else for (const x of [1.2, 7.8]) { kiri(x - .1, -1, 1.4, 1, 24, 60, '#fffaf0'); kiri(x, -1, 1.2, 1, 27, 57, langit); kiri(x + .57, -1, .06, 1, 27, 57, '#fffaf0'); }
-  for (const y of [2, 5]) { kanan(-1, y - .1, 1, 1.4, 24, 60, '#fffaf0'); kanan(-1, y, 1, 1.2, 27, 57, langit); }
+  const dy = R.W ? -9 : pintuY(id);
+  for (const y of [2, 5]) if (Math.abs(y - dy) > 1.5) { kanan(-1, y - .1, 1, 1.4, 24, 60, '#fffaf0'); kanan(-1, y, 1, 1.2, 27, 57, langit); }
+  if (!R.W) {   // pintu keluar di dinding kiri
+    kanan(-1, dy - .1, 1, 1.5, 0, 58, '#5a3a22'); kanan(-1, dy, 1, 1.3, 0, 54, '#9a6b3f'); kanan(-1, dy + .08, 1, .5, 30, 52, '#c8e6f5'); kanan(-1, dy + .72, 1, .5, 30, 52, '#c8e6f5');
+    const [kx, ky] = P(0, dy + 1.1, 26); g.fillStyle = '#ffd166'; g.fillRect(kx - 1, ky - 1, 2.4, 2.4);
+    const [lx, ly] = P(0, dy + .65, 66); g.fillStyle = '#e9f7ef'; g.fillRect(lx - 9, ly - 4, 18, 8); g.fillStyle = '#2a9d8f'; g.font = 'bold 6px sans-serif'; g.fillText('KELUAR', lx - 8, ly + 2);
+  }
   for (let x = 0; x < Wd; x++) for (let y = 0; y < Hd; y++) lantai(x, y, 1.02, 1.02, R.ubin[(x + y) % 2]);
   if (R.W) { const [cx, cy] = PUSAT_DPR; elips(cx, cy, 15.4, 11.4, 0, R.karpet); elips(cx, cy, 14.9, 10.9, 0, '#d9b44a'); elips(cx, cy, 14.6, 10.6, 0, R.karpet); elips(cx, cy, 3.4, 2.4, 0, '#d9b44a'); elips(cx, cy, 3.1, 2.15, 1, '#f1e6c8'); }
   else lantai(2.5, 3.5, 5, 3.5, R.karpet + 'aa');

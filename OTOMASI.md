@@ -237,3 +237,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - `src/ob.js`: tiga OB (gelas, sapu, sampah) bekerja jam 06.30 sampai 19.30. Orang yang selesai duduk meninggalkan gelas di meja atau membawanya sendiri ke pantry kafe dan mencucinya. OB gelas mengumpulkan sisanya (maks 3 sekali jalan) dan mencucinya di pantry. OB sapu berkeliling jalan setapak, OB sampah memungut sampah dan mengosongkan bak.
 - Pantry (wastafel, rak piring, cangkir, sendok) dan meja makan ada di Kafe dan Asrama. Bendanya `pantry` dan `mejaMakan` di `dalam.js`.
 - Hewan: 4 kucing dan 3 anjing berkeliaran sendiri, kucing tidur malam hari, anjing kadang mengikuti orang. Tambah hewan lewat `HEWAN_DAFTAR`.
+
+## Musik latar, Kafe Taman, dan lantai 2 kafe
+- `src/suara.js`: 12 lagu dibuat langsung di browser dari data nada (tanpa berkas audio). Isinya melodi domain publik (Oh! Susanna, Ode to Joy, Greensleeves, Canon in D, Amazing Grace, Für Elise, Wiegenlied Brahms, Auld Lang Syne) dan 4 gubahan asli kampus. Alat: seruling, gitar petik, marimba, piano, kotak musik. Lagu dipilih menurut jam dan cuaca, dekat atau di dalam kafe memutar set akustik. Judul lagu tampil di tooltip tombol Suara. Menambah lagu: tambahkan satu objek di `LAGU`, dan hanya pakai melodi domain publik atau karya sendiri (tes mensyaratkan judul memuat "domain publik" atau "gubahan asli").
+- Setiap ruangan punya pintu keluar di dinding kiri (berjalan ke pintu atau tombol Periksa). Kafe punya tangga ke lantai 2 (`kantin2`): panggung band, rak dan sofa baca.
+- `src/musik.js`: Kafe Taman (gedung `kafetaman`, halaman payung warna-warni, balon, bendera, panggung) dengan dua pemusik live pukul 10.00 sampai 21.00 saat tidak hujan.

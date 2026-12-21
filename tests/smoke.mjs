@@ -93,6 +93,19 @@ for (const [nama, dev, q] of skenario) {
       cek(ob.ob === 3 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
       cek(ob.pantry, 'kafe punya pantry dan meja makan');
       cek(ob.cuci >= 1 && ob.sisa < 3, `OB mengumpulkan dan mencuci gelas (dicuci ${ob.cuci}, sisa ${ob.sisa})`);
+      // musik bebas hak cipta, pintu keluar ruangan, tangga kafe, dan pemusik live
+      const mu = await p.evaluate(async () => {
+        const lagu = Suara.uji(), dpb = lagu.every(l => /domain publik|gubahan asli/.test(l.judul) && l.n > 20 && l.detik > 8);
+        bukaRuang('kantin'); await new Promise(r => setTimeout(r, 600));
+        const adaPintu = petaRuang('kantin').benda.some(b => b.jenis === 'pintuKeluar'), adaTangga = RUANG.kantin.isi.some(x => x.startsWith('tangga'));
+        periksaBenda({ jenis: 'tangga' }); await new Promise(r => setTimeout(r, 400));
+        const lantai2 = ruangAktif;
+        periksaBenda({ jenis: 'pintuKeluar' }); await new Promise(r => setTimeout(r, 300));
+        return { n: lagu.length, dpb, adaPintu, adaTangga, lantai2, tutup: $('#ruang').hidden, musisi: NPC.filter(n => n.jenis === 'musisi').length, semuaPintu: Object.keys(RUANG).filter(id => !RUANG[id].W).every(id => petaRuang(id).benda.some(b => b.jenis === 'pintuKeluar')) };
+      });
+      cek(mu.n >= 10 && mu.dpb, `musik: ${mu.n} lagu, semua domain publik atau gubahan asli`);
+      cek(mu.adaPintu && mu.adaTangga && mu.lantai2 === 'kantin2' && mu.tutup && mu.semuaPintu, 'ruangan punya pintu keluar, tangga ke lantai 2 kafe berfungsi');
+      cek(mu.musisi === 2, 'pemusik live Kafe Taman hadir');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);
