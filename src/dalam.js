@@ -18,15 +18,15 @@ const RUANG = {
   auditorium: { judul: 'Auditorium', dinding: '#eadbe6', ubin: ['#5a3a55', '#644361'], karpet: '#7a3b69', isi: ['papan:3,0', 'rapatBesar:2,3', 'sofa:0,6', 'sofa:7,6', 'rak:0,0', 'tanaman:9,0', 'tanaman:9,6'] },
   media: { judul: 'Studio Media', dinding: '#d9ecef', ubin: ['#3b4a50', '#455459'], karpet: '#1d7a8a', isi: ['kanvas:0,2', 'kanvas:2,2', 'meja:1,4', 'meja:5,4', 'server:0,0', 'server:2,0', 'papan:5,0', 'sofa:7,6', 'tanaman:9,3', 'mesinKopi:9,0'] },
   koperasi: { judul: 'Koperasi dan Minimarket', dinding: '#e3f0d8', ubin: ['#c8b894', '#d1c19d'], karpet: '#4d8f3a', isi: ['rak:0,0', 'rak:2,0', 'rak:4,0', 'rak:6,0', 'rak:1,3', 'rak:5,3', 'bar:4,6', 'mesinKopi:9,0', 'tanaman:9,6'] },
-  asrama: { judul: 'Asrama Mahasiswa', dinding: '#e4dcf0', ubin: ['#a38a6c', '#ad9475'], karpet: '#6b4f9a', isi: ['kasur:0,1', 'kasur:3,1', 'kasur:6,1', 'meja:0,4', 'sofa:4,5', 'rak:8,0', 'tanaman:9,6', 'mesinKopi:9,3'] },
+  asrama: { judul: 'Asrama Mahasiswa', dinding: '#e4dcf0', ubin: ['#a38a6c', '#ad9475'], karpet: '#6b4f9a', isi: ['kasur:0,1', 'kasur:3,1', 'kasur:6,1', 'meja:0,4', 'sofa:4,5', 'rak:8,0', 'tanaman:9,6', 'mesinKopi:9,3', 'pantry:5,3', 'mejaMakan:7,5'] },
   karir: { judul: 'Pusat Karir dan Alumni', dinding: '#dbe9f2', ubin: ['#8a96a3', '#939fac'], karpet: '#2e6f95', isi: ['meja:1,2', 'meja:4,2', 'meja:7,2', 'papan:3,0', 'rapat:6,5', 'sofa:0,6', 'rak:0,0', 'tanaman:9,0', 'mesinKopi:9,4'] },
   museum: { judul: 'Museum AIFesta', dinding: '#efe2cd', ubin: ['#b79a72', '#c1a47b'], karpet: '#9a6b2f', isi: ['kanvas:1,1', 'kanvas:4,1', 'kanvas:7,1', 'kanvas:1,5', 'kanvas:8,5', 'papan:3,6', 'sofa:5,3', 'tanaman:0,6', 'tanaman:9,0'] },
   pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
   pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
-  kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'mejaBundar:1,3', 'mejaBundar:5,5', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0'] }
+  kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'pantry:2,0', 'mejaBundar:1,3', 'mejaBundar:5,5', 'mejaMakan:7,6', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0'] }
 };
-const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2] };
+const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2], pantry: [3, 1], mejaMakan: [3, 2] };
 const KEGIATAN = {
   duduk: ['ngetik laporan', 'ngopi sambil mikir', 'baca berkas', 'scroll HP', 'rapihin jadwal'],
   sofa: ['scroll HP', 'ngopi santai', 'rebahan dikit', 'baca berita'],
@@ -70,6 +70,19 @@ const PERABOT = {
     PERABOT.mesinKopi(x + .2, y - .05); for (const dx of [1.6, 2.5, 3.2]) mug(x + dx, y + .4, 18);
     kiri(x, y - 1, 4, 1, 22, 42, '#6b4226'); for (let i = 0; i < 6; i++) kiri(x + .2 + i * .6, y - 1, .4, 1, 28, 40, ['#e76f51', '#2a9d8f', '#e9c46a'][i % 3]);
   },
+  pantry(x, y) {   // meja pantry: wastafel, rak piring, tumpukan piring dan cangkir bersih, sendok
+    balok(x, y, 3, .8, 0, 15, '#8f9aa5'); balok(x - .05, y - .05, 3.1, .9, 15, 17, '#d8dee4');
+    balok(x + .2, y + .12, .9, .55, 15, 17.5, '#5d7283'); kiri(x + .25, y + .12, .8, .45, 15.5, 17, '#9fc6e0');   // bak cuci
+    balok(x + .85, y + .05, .12, .12, 17, 25, '#cfd6dc'); balok(x + .85, y + .05, .4, .1, 24, 26, '#cfd6dc');       // keran
+    for (let i = 0; i < 4; i++) balok(x + 1.4 + i * .2, y + .15, .12, .5, 17, 24, '#f4f1de');                       // rak piring
+    for (const dx of [2.35, 2.65]) mug(x + dx, y + .4, 17); balok(x + 2.1, y + .1, .05, .5, 17, 18.5, '#b8c0c8');   // cangkir dan sendok
+    kiri(x, y - 1, 3, 1, 26, 44, '#a8744a'); for (let i = 0; i < 3; i++) { kiri(x + .15 + i * .95, y - 1, .8, 1, 30, 42, '#c99a6b'); const [a, b] = P(x + .55 + i * .95, y - 1, 36); g.fillStyle = '#f4f1de'; g.fillRect(a - 2, b - 2, 4, 3); }
+  },
+  mejaMakan(x, y) {   // meja makan: piring, cangkir, dan sendok di tiap tempat duduk
+    balok(x + .1, y + .2, 2.8, 1.5, 0, 12, '#9a6b3f'); balok(x, y + .1, 3, 1.7, 12, 14, '#c99a6b');
+    for (const dx of [.5, 1.5, 2.4]) for (const [dy, a] of [[.45, 0], [1.3, 1]]) { const [qx, qy] = P(x + dx, y + dy, 14.5); lonjong(qx, qy, 3.2, 1.6, '#fafafa'); lonjong(qx, qy - .4, 2, 1, '#e6e6e6'); if (a) { g.fillStyle = '#b8c0c8'; g.fillRect(qx + 4, qy - 1, 3, .8); } }
+    mug(x + 1.2, y + .9, 14); mug(x + 1.9, y + .8, 14);
+  },
   konveyor(x, y) { balok(x, y + .1, 4, .8, 0, 8, '#2b2d42'); balok(x + .05, y + .15, 3.9, .7, 8, 10, '#4a4f5c'); const n = performance.now() / 1800; for (let i = 0; i < 3; i++) { const f = (n + i / 3) % 1; balok(x + .2 + f * 3, y + .3, .5, .5, 10, 17, ['#e76f51', '#2a9d8f', '#e9c46a'][i]); } },
   rapatBesar(x, y) { balok(x + .2, y + .2, 5.6, 1.6, 0, 13, '#8c5a3c'); for (const dx of [.8, 2.4, 4]) { balok(x + dx, y + .6, .5, .35, 13, 15, '#f4f1de'); mug(x + dx + .9, y + 1.2); } balok(x + 2.7, y + .8, .5, .4, 13, 19, '#e76f51'); },
   kasur(x, y) { balok(x, y + .05, 2, .9, 0, 9, '#dfe9ea'); balok(x + .05, y + .1, 1.9, .8, 9, 12, '#7ec8c0'); balok(x + .1, y + .15, .55, .7, 12, 15, '#fff'); balok(x, y, 2, .08, 0, 24, '#9fb4b8'); },
@@ -91,6 +104,8 @@ function tempatDuduk(R) {
     if (jenis === 'sofa') for (const dx of [.55, 1.45]) slot.push({ x: x + dx, y: y + .6, j: 'sofa' });
     if (jenis === 'lab') for (const dx of [.7, 1.5, 2.3]) slot.push({ x: x + dx, y: y - .4, j: 'berdiri' });
     if (jenis === 'papan') slot.push({ x: x + 1.5, y: y + 1.2, j: 'berdiri' });
+    if (jenis === 'mejaMakan') for (const dx of [.6, 1.6, 2.5]) slot.push({ x: x + dx, y: y - .45, j: 'duduk', kursi: 1 });
+    if (jenis === 'pantry') slot.push({ x: x + 1.5, y: y + 1.3, j: 'berdiri' });
     if (jenis === 'mesinKopi') slot.push({ x: x + .5, y: y + 1.4, j: 'berdiri' });
     if (jenis === 'bar') for (let i = 0; i < 4; i++) slot.push({ x: x + .6 + i, y: y + 1.6, j: 'bar', kursi: 1, belakang: true });
     if (jenis === 'konveyor') for (const dx of [.8, 2.6]) slot.push({ x: x + dx, y: y - .45, j: 'operasi' });

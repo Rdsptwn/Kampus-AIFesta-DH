@@ -1,6 +1,6 @@
 // Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
 // Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
-const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar' };
+const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan' };
 const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
 const PETA_RUANG = {};
 
@@ -171,6 +171,8 @@ function periksaBenda(b) {
     case 'kasur': teks = 'Kasur periksa dengan seprai bersih. Di sampingnya ada tensimeter.'; break;
     case 'beban': teks = 'Kamu coba angkat satu beban. Berat juga, napas langsung ngos-ngosan.'; break;
     case 'treadmill': teks = 'Kamu coba berlari pelan di treadmill, lumayan buat pemanasan.'; break;
+    case 'pantry': teks = pilihAcakJ(['Wastafel pantry. Di rak ada piring dan cangkir bersih yang ditata rapi, plus sendok di lacinya.', `Cangkir bekas kopi dicuci di sini. ${typeof GELAS !== 'undefined' && GELAS.dicuci ? GELAS.dicuci + ' gelas sudah dicuci hari ini.' : 'Belum ada gelas kotor hari ini.'}`, 'Spons, sabun cuci, dan lap bersih tersedia. Tertulis: cuci gelasmu sendiri ya.']); break;
+    case 'mejaMakan': teks = 'Meja makan dengan piring, cangkir, dan sendok di tiap kursi. Siap untuk makan bersama.'; break;
     case 'mejaBundar': teks = 'Meja bundar dengan taplak kotak-kotak. Ada menu kecil dan lilin.'; break;
     default: teks = 'Tidak ada yang aneh di sini.';
   }
