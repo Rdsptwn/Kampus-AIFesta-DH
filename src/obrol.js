@@ -108,7 +108,8 @@ function bangunMesin(a, b, konteks) {
   const cerita = [`Jadi gini, aku ${ia.t}.`, `Sebenernya aku ${ia.t}.`, `Hari ini aku ${ia.t}, lumayan menyita waktu.`];
   tambah(a, segar('cerita', cerita));
   // 4. B menanggapi sesuai bidangnya
-  const tangga = [`Oh gitu. ${komentarAhli(b)}`, `Menarik juga. ${komentarAhli(b)} Udah kebayang langkah pertamanya?`, `Hmm, ${huruf(komentarAhli(b))} Kalau butuh bantuan sebut aja ya.`];
+  const sisiB = potong(huruf(b.tugas || b.jabatan || 'bidangku'), 40);
+  const tangga = [`Kalau dari sisi ${sisiB}, ${huruf(komentarAhli(b))}`, `Oh gitu. ${komentarAhli(b)}`, `Menarik juga. ${komentarAhli(b)} Udah kebayang langkah pertamanya?`, `Hmm, ${huruf(komentarAhli(b))} Kalau butuh bantuan sebut aja ya.`];
   tambah(b, segar('tangga', tangga));
   // 5. A merespons lalu B bercerita isunya (timbal balik)
   const trims = [`Siap, makasih masukannya ${B}. Kamu sendiri gimana?`, `Nah itu dia yang aku butuhin. Eh, kamu sendiri lagi pegang apa?`, `Masuk akal sih. Terus kamu lagi pegang apa, ${B}?`];
