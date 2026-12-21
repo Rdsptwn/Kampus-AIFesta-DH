@@ -145,7 +145,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Worker perlu dideploy ulang agar rute `/dadakan` aktif: workflow Deploy Worker jalan otomatis saat merge ke main.
 
 ## Perumahan KPR, garasi, dan lahan parkir
-- Rumah dosen: dua deret (34 rumah), tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya. Mobil pemilik terlihat di garasi kalau sedang di rumah, dan hilang kalau sedang dipakai.
+- Rumah dosen: dua deret (36 rumah), tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya. Mobil pemilik terlihat di garasi kalau sedang di rumah, dan hilang kalau sedang dipakai.
 - Mobil hanya jalan di petak beraspal (`ASPAL_CELL`, `jalurMobil` di `src/dunia.js`). Rapat dadakan: jalan ke garasi, nyetir ke lahan parkir Gedung Rapat Utama (32 petak, `SLOT_PARKIR`), jalan kaki ke gedung. Mobil tetap terparkir selama rapat, lalu pulangnya nyetir balik ke garasi.
 
 ## Jalan tengah perumahan, parkiran, aula
@@ -199,3 +199,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Tes otomatis (CI)
 - `.github/workflows/tes.yml` menjalankan `tests/smoke.mjs` di setiap pull request dan setiap perubahan di main: sintaks semua JS, JSON data valid, lalu 12 skenario halaman (desktop, HP, malam, Minggu, rapat dadakan, 3 acara, 4 dekor) harus terbuka tanpa error dan dunianya termuat. Fitur baru yang merusak yang lama (nama bentrok, error saat menggambar) akan membuat PR bertanda gagal.
 - Jalankan lokal: `npm i --no-save playwright && npx playwright install chromium && node tests/smoke.mjs`.
+
+## Isi gedung baru, prodi baru, perjalanan mahasiswa, misi harian
+- Agen baru: Dr. Satya (Kaprodi Sains Data dan AI, Lab Data & AI), Lestari (Pustakawan dan Kaprodi Ilmu Perpustakaan, Perpustakaan), Tirta (Kaprodi Pasar Modal dan Investasi, edukasi risiko, bukan ajakan investasi). Tari kini juga Kaprodi Psikologi. Total 35 agen; rumah dosen jadi 36 (18 per deret). Prodi berikutnya (Keamanan Siber, Kewirausahaan, Hospitality) ditambah pelan-pelan agar kuota Groq gratis aman: cukup tambah satu entri di `data/agents.json`.
+- Perjalanan mahasiswa dihitung dari tanggal disetujui: orientasi (0-1 hari), kuliah (2-4), tugas akhir (5-7), siap wisuda, wisuda di Sabtu pertama setelahnya (hanya yang wisuda hari itu yang bertoga), lalu alumni. Tahap tampil di kartu profil mahasiswa.
+- Misi harian otomatis (berdasarkan tanggal WIB): temui satu warga tertentu atau masuk satu gedung tertentu, dengan hitungan hari berturut-turut. Tersimpan di browser.

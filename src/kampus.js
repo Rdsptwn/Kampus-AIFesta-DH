@@ -403,11 +403,12 @@ function kartu({ judul, sub, teks, kecil, tautan = [] }) {
   $('#profil .platform').replaceChildren(...tautan.filter(t => t.url).map(t => { const e = document.createElement('a'); e.href = t.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = t.nama + ' ↗'; return e; }));
 }
 function buka(a) {
-  if (a && a.tipe !== 'tamu') misiTandai('kenal', a.id);
+  if (a && a.tipe !== 'tamu') { misiTandai('kenal', a.id); harianCek('temui', a.id); }
   pilih = a; $('#jawabAgen').hidden = true; $('#ngobrolForm').hidden = true; if (!a) { $('#profil').hidden = true; return; }
   if (a.tipe === 'mhs') {
     const s = a.skill, dosen = warga.find(w => w.id === s.untuk);
-    kartu({ judul: a.nama, sub: `Mahasiswa, bimbingan ${dosen?.nama || '-'}`, teks: `Kegunaan: ${s.kegunaan}. Manfaat: ${s.manfaat}. Dipakai sampai: ${s.sampai || '-'}.`,
+    const th = tahapMahasiswa(a.skill);
+    kartu({ judul: a.nama, sub: `Mahasiswa, bimbingan ${dosen?.nama || '-'} · ${th.label}`, teks: `Kegunaan: ${s.kegunaan}. Manfaat: ${s.manfaat}. Dipakai sampai: ${s.sampai || '-'}.`,
       kecil: `${s.repo}, lisensi ${s.lisensi}. ${(s.ulasan || []).length ? 'Lolos pemeriksaan ' + s.ulasan.map(u => warga.find(w => w.id === u.id)?.nama).join(', ') + '.' : ''}`,
       tautan: [{ nama: 'Repo GitHub', url: 'https://github.com/' + s.repo }, { nama: a.pt ? 'Halaman web PT' : '', url: a.pt ? s.homepage : '' }] });
     const lg = a.pt && logoSkill[s.repo]; if (lg) { const im = document.createElement('img'); im.src = lg; im.alt = 'Logo ' + s.repo.split('/')[1]; im.className = 'logo-pt'; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); $('#profil .platform').prepend(im); }
@@ -760,7 +761,7 @@ function kendaliTamu() {
 function masukGedung() {
   const id = pintuDekat; if (!id || !tamu) return;
   const d = pintu(GEDUNG[id]); tamu.rute = []; tamu.px = d[0]; tamu.py = d[1];
-  Suara.pintu(); misiTandai('gedung', id); if (id === 'dpr') misiTandai('dpr'); if (id === 'perpus') misiTandai('perpus'); if (id === 'labdata') misiTandai('lab'); bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
+  Suara.pintu(); misiTandai('gedung', id); harianCek('gedung', id); if (id === 'dpr') misiTandai('dpr'); if (id === 'perpus') misiTandai('perpus'); if (id === 'labdata') misiTandai('lab'); bukaRuang(id); tamu.dalam = id; tamu.ruang = null; tombol.u = tombol.d = tombol.l = tombol.r = false; stik.x = stik.y = 0;
 }
 $('#aksi').onclick = masukGedung;
 

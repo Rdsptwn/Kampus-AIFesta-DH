@@ -189,5 +189,5 @@ function panggungAcara(T, ev, t, j) {
     for (const dx of [-62, 62]) for (let k = 0; k < 3; k++) { g.fillStyle = ['#ff5d8f', '#ffd93d', '#6ee7ff'][k]; g.beginPath(); g.arc(sx + dx + (k - 1) * 6, sy - 48 - k % 2 * 8 + Math.sin(t / 600 + k) * 2, 5, 0, 7); g.fill(); }
     g.fillStyle = '#c9a24a'; g.fillRect(sx - 12, sy - 6, 24, 6);
   });
-  if (ev.id === 'wisuda') for (const m of mhs) if (m.sx !== undefined && !m.dalam) T(m.px + .3, m.py + .3, .3, .3, () => { g.fillStyle = '#111'; g.fillRect(m.sx - 6, m.sy - 36, 12, 3); g.fillRect(m.sx - 4, m.sy - 33, 8, 3); g.fillStyle = '#f7d774'; g.fillRect(m.sx + 5, m.sy - 35, 1.5, 6); });
+  if (ev.id === 'wisuda') for (const m of mhs) if (m.sx !== undefined && !m.dalam && (QS.get('acara') || tahapMahasiswa(m.skill).toga)) T(m.px + .3, m.py + .3, .3, .3, () => { g.fillStyle = '#111'; g.fillRect(m.sx - 6, m.sy - 36, 12, 3); g.fillRect(m.sx - 4, m.sy - 33, 8, 3); g.fillStyle = '#f7d774'; g.fillRect(m.sx + 5, m.sy - 35, 1.5, 6); });
 }
