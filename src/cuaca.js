@@ -68,13 +68,30 @@ const Cuaca = (() => {
   const celetuk = () => { const k = kini.jenis === 'lebat' || kini.jenis === 'gerimis' ? 'hujan' : kini.jenis, d = CELETUK[k] || []; return d.length ? d[Math.floor(Math.random() * d.length)] : null; };
   const label = () => kini.basi ? 'Cuaca belum terbaca' + (lokasi.nama ? ` · ${lokasi.nama}` : '') : (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '') + (lokasi.nama ? ` · ${lokasi.nama}` : '');
   function pakaiLokasi(l, s = 'asal') { lokasi = l; sumber = s; try { localStorage.setItem('lokasiCuaca', JSON.stringify({ ...l, sumber: s })); } catch {} kini.basi = false; muat(); }
-  // otomatis: lokasi perkiraan dari jaringan pengunjung (lewat Worker), tanpa izin dan tanpa mengetik. Pilihan kota manual tidak ditimpa.
-  function otomatis(worker) {
-    if (!worker || sumber === 'manual') return Promise.resolve(false);
-    return janjiIP = (async () => {
+  // cari kota dari teks (misalnya "Tambun Bekasi"): coba seluruh teks, lalu tiap katanya satu per satu
+  async function cariAsal(asal) {
+    const q = String(asal || '').trim().slice(0, 60); if (!q || /^(pengelola|staf|raka)$/i.test(q)) return null;
+    for (const n of [...new Set([q, ...q.split(/[,\s]+/).filter(k => k.length > 2)])].slice(0, 4)) {
       try {
-        const r = await fetch(worker + '/lokasi', { cache: 'no-store', signal: AbortSignal.timeout(5000) }), d = await r.json();
-        if (typeof d.lat === 'number' && typeof d.lon === 'number' && Math.abs(d.lat) <= 90 && Math.abs(d.lon) <= 180) { pakaiLokasi({ lat: +d.lat.toFixed(2), lon: +d.lon.toFixed(2), nama: String(d.kota || 'lokasimu').slice(0, 40) }, 'ip'); return true; }
+        const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(n)}&count=1&language=id&format=json`), h = (await r.json()).results?.[0];
+        if (h && isFinite(h.latitude) && isFinite(h.longitude)) return { lat: h.latitude, lon: h.longitude, nama: String(h.name || n).slice(0, 40) };
+      } catch {}
+    }
+    return null;
+  }
+  // otomatis, saat halaman dibuka: kota dari isian "Dari mana?" kunjungan lalu didahulukan (itu yang diketik pengunjung sendiri),
+  // kalau tidak ada dipakai perkiraan dari jaringan lewat Worker. Perkiraan jaringan diabaikan kalau zona waktunya beda dengan perangkat (biasanya VPN atau relay).
+  function otomatis(worker, asal) {
+    if (sumber === 'manual') return Promise.resolve(false);
+    return janjiIP = (async () => {
+      const l = await cariAsal(asal); if (l) { if (sumber !== 'manual') pakaiLokasi(l, 'asal'); return true; }
+      if (!worker) return false;
+      try {
+        const r = await fetch(worker + '/lokasi', { cache: 'no-store', signal: AbortSignal.timeout(5000) }), d = await r.json(), tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (typeof d.lat !== 'number' || typeof d.lon !== 'number' || Math.abs(d.lat) > 90 || Math.abs(d.lon) > 180) return false;
+        if (d.tz && tz && d.tz !== tz) return false;
+        if (sumber === 'asal' || sumber === 'manual') return false;
+        pakaiLokasi({ lat: +d.lat.toFixed(2), lon: +d.lon.toFixed(2), nama: String(d.kota || 'lokasimu').slice(0, 40) }, 'ip'); return true;
       } catch {}
       return false;
     })();
@@ -92,14 +109,9 @@ const Cuaca = (() => {
   addEventListener('visibilitychange', () => { if (!document.hidden) muat(); }); addEventListener('online', muat);
   // dari kolom "Dari mana?": cari kotanya, kalau tidak ketemu coba lokasi perangkat
   async function dariAsal(asal) {
-    if (janjiIP) await janjiIP; if (sumber === 'ip' || sumber === 'manual') return true;   // lokasi otomatis atau pilihan kota manual didahulukan
-    const q = String(asal || '').trim().slice(0, 60);
-    if (q && !/^(pengelola|staf|raka)$/i.test(q)) {
-      try {
-        const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=id&format=json`), h = (await r.json()).results?.[0];
-        if (h && isFinite(h.latitude) && isFinite(h.longitude)) { pakaiLokasi({ lat: h.latitude, lon: h.longitude, nama: String(h.name || q).slice(0, 40) }); return true; }
-      } catch {}
-    }
+    if (janjiIP) await janjiIP; if (sumber === 'manual') return true;
+    const l = await cariAsal(asal); if (l) { pakaiLokasi(l, 'asal'); return true; }
+    if (sumber === 'ip') return true;
     return new Promise(ok => {
       if (!navigator.geolocation) return ok(false);
       navigator.geolocation.getCurrentPosition(p => { pakaiLokasi({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), nama: 'lokasimu' }); ok(true); }, () => ok(false), { timeout: 6000, maximumAge: 3600e3 });
