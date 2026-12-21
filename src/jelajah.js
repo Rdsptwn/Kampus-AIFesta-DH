@@ -1,6 +1,6 @@
 // Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
 // Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
-const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca' };
+const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', pemandu: 'Ahli pabrik', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca' };
 const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
 const PETA_RUANG = {};
 
@@ -74,6 +74,7 @@ function jelajahMasuk(id) {
   if (!titikBebas(p, ...pos)) { const r = jalurRuang(p, ujung, (cx, cy) => petakBebas(p, cx, cy)); pos = r.length ? r[0] : [2, 2]; }
   [JEL.x, JEL.y] = pos; document.body.classList.add('di-ruang');
   $('#dpad').hidden = false; $('#petunjukRuang').hidden = false; $('#infoRuang').hidden = true; $('#periksa').hidden = true;
+  JEL.pjl = -1; if (PEMANDU[id]) setTimeout(() => { if (JEL.id === id) infoRuang(`${PEMANDU[id].nama}, ${PEMANDU[id].jab}`, PEMANDU[id].sapa + ' Ketuk aku untuk penjelasan.'); }, 900);
 }
 function jelajahTutup() {
   JEL.id = null; document.body.classList.remove('di-ruang'); $('#periksa').hidden = true; $('#infoRuang').hidden = true;
@@ -157,6 +158,12 @@ function pergiKe(sasaran, cxx, cyy, p) {
 
 // ---- isi pemeriksaan
 function infoRuang(judul, teks) { const e = $('#infoRuang'); e.replaceChildren(el('b', judul), el('span', teks)); e.hidden = false; clearTimeout(infoRuang.t); infoRuang.t = setTimeout(() => e.hidden = true, 9000); }
+// ahli di tiap pabrik: menyambut pengunjung, menjelaskan platform, dan menawarkan untuk membukanya
+const PEMANDU = {
+  pabrikea: { nama: 'Pak Rendra', baju: '#2d6a4f', jab: 'Ahli Pabrik EA Pro Investing', sapa: 'Selamat datang di Pabrik EA Pro Investing! Mau saya jelaskan apa yang dibuat di sini?', jelas: ['Di sini dibuat EA Pro Investing, situs edukasi dan riset saham. Isinya materi belajar dan bahan riset supaya orang paham sebelum mengambil keputusan.', 'Penting: semua isinya untuk edukasi, bukan ajakan investasi. Keputusan dan risikonya tetap di tangan masing-masing.', 'Pemilik platformnya Prof. Dito. Tombol tautan di bawah gambar ruangan ini membuka situsnya kalau kamu mau lihat langsung.'] },
+  pabriklearn: { nama: 'Bu Laila', baju: '#2563eb', jab: 'Ahli Pabrik LearnHub', sapa: 'Halo! Ini Pabrik LearnHub. Mau tahu belajar apa saja yang bisa dilakukan di platform kami?', jelas: ['AIFesta LearnHub adalah tempat latihan soal dari TK sampai kuliah. Ada juga persiapan BUMN, CPNS, dan TOEFL.', 'Soalnya dikelompokkan jadi paket, dan ada jalur belajar yang bertahap, mirip belajar bahasa di aplikasi populer. Ada pula pembuat CV.', 'Pemiliknya Prof. Festi. Pakai tautan di bawah ruangan ini kalau mau langsung mencoba soalnya.'] },
+  pabrikporto: { nama: 'Mas Dimas', baju: '#7c3aed', jab: 'Ahli Pabrik Portofolio', sapa: 'Selamat datang di Pabrik Portofolio! Mau lihat karya apa saja yang dirapikan di sini?', jelas: ['Di sini disusun Portofolio AIFesta DigitalHub: kumpulan karya dan proyek CV AIFesta DigitalHub.', 'Setiap proyek dirapikan jadi halaman yang enak dilihat, supaya orang mudah memahami apa yang sudah dikerjakan.', 'Pemiliknya Prof. Fesa, rektor kampus ini. Tautan di bawah ruangan ini membuka portofolionya.'] }
+};
 const pilihAcakJ = arr => arr[acak(arr.length)];
 function periksaBenda(b) {
   const id = JEL.id, R = RUANG[id], nama = NAMA_BENDA[b.jenis], rapat = state.tema ? `“${state.tema}”` : 'belum ada, rapat pertama belum berlangsung';
@@ -182,6 +189,7 @@ function periksaBenda(b) {
     case 'beban': teks = 'Kamu coba angkat satu beban. Berat juga, napas langsung ngos-ngosan.'; break;
     case 'treadmill': teks = 'Kamu coba berlari pelan di treadmill, lumayan buat pemanasan.'; break;
     case 'pantry': teks = pilihAcakJ(['Wastafel pantry. Di rak ada piring dan cangkir bersih yang ditata rapi, plus sendok di lacinya.', `Cangkir bekas kopi dicuci di sini. ${typeof GELAS !== 'undefined' && GELAS.dicuci ? GELAS.dicuci + ' gelas sudah dicuci hari ini.' : 'Belum ada gelas kotor hari ini.'}`, 'Spons, sabun cuci, dan lap bersih tersedia. Tertulis: cuci gelasmu sendiri ya.']); break;
+    case 'pemandu': { const pm = PEMANDU[id]; if (!pm) { teks = 'Halo!'; break; } JEL.pjl = ((JEL.pjl ?? -1) + 1) % pm.jelas.length; infoRuang(`${pm.nama}, ${pm.jab}`, pm.jelas[JEL.pjl] + (JEL.pjl < pm.jelas.length - 1 ? ' Ketuk aku lagi untuk lanjut.' : ' Ada lagi yang mau ditanyakan?')); return; }
     case 'pintuKeluar': try { Suara.pintu(); } catch { } tutupPanel('ruang'); return;
     case 'tangga': try { Suara.pintu(); } catch { } bukaRuang(id === 'kantin' ? 'kantin2' : 'kantin'); return;
     case 'panggung': { const l = typeof Suara !== 'undefined' ? Suara.lagu() : ''; teks = `Panggung kecil dengan drum, gitar, keyboard, dan mikrofon. ${l ? 'Sedang dimainkan: ' + l + '.' : 'Nyalakan Suara untuk mendengar lagunya.'}`; break; }

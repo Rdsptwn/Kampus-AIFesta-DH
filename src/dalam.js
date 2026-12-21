@@ -21,14 +21,14 @@ const RUANG = {
   asrama: { judul: 'Asrama Mahasiswa', dinding: '#e4dcf0', ubin: ['#a38a6c', '#ad9475'], karpet: '#6b4f9a', isi: ['kasur:0,1', 'kasur:3,1', 'kasur:6,1', 'meja:0,4', 'sofa:4,5', 'rak:8,0', 'tanaman:9,6', 'mesinKopi:9,3', 'pantry:5,3', 'mejaMakan:7,5'] },
   karir: { judul: 'Pusat Karir dan Alumni', dinding: '#dbe9f2', ubin: ['#8a96a3', '#939fac'], karpet: '#2e6f95', isi: ['meja:1,2', 'meja:4,2', 'meja:7,2', 'papan:3,0', 'rapat:6,5', 'sofa:0,6', 'rak:0,0', 'tanaman:9,0', 'mesinKopi:9,4'] },
   museum: { judul: 'Museum AIFesta', dinding: '#efe2cd', ubin: ['#b79a72', '#c1a47b'], karpet: '#9a6b2f', isi: ['kanvas:1,1', 'kanvas:4,1', 'kanvas:7,1', 'kanvas:1,5', 'kanvas:8,5', 'papan:3,6', 'sofa:5,3', 'tanaman:0,6', 'tanaman:9,0'] },
-  pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
-  pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
-  pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0'] },
+  pabrikea: { judul: 'Pabrik EA Pro Investing', dinding: '#d5e3db', ubin: ['#5b6370', '#666e7c'], karpet: '#2d6a4f', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0', 'pemandu:6,5'] },
+  pabriklearn: { judul: 'Pabrik LearnHub', dinding: '#d5dfee', ubin: ['#5b6370', '#666e7c'], karpet: '#2563eb', isi: ['konveyor:1,3', 'konveyor:1,6', 'papan:3,0', 'rak:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0', 'pemandu:6,5'] },
+  pabrikporto: { judul: 'Pabrik Portofolio', dinding: '#e0d8ee', ubin: ['#5b6370', '#666e7c'], karpet: '#7c3aed', isi: ['konveyor:1,3', 'konveyor:1,6', 'kanvas:3,0', 'server:0,0', 'meja:7,3', 'tanaman:9,6', 'mesinKopi:9,0', 'pemandu:6,5'] },
   kantin: { judul: 'Kafe Kampus', dinding: '#f0dcb8', ubin: ['#b08a5f', '#b89367'], karpet: '#c98a3a', isi: ['bar:5,1', 'pantry:2,0', 'mejaBundar:1,3', 'mejaBundar:5,5', 'mejaMakan:7,6', 'sofa:0,7', 'tanaman:9,0', 'rak:0,0', 'tangga:9,3'] },
   kantin2: { judul: 'Kafe Lantai 2: Panggung dan Pojok Baca', dinding: '#f6e3c8', ubin: ['#a9784a', '#b3824f'], karpet: '#4f8f7a', isi: ['panggung:1,0', 'rakBaca:6,0', 'rakBaca:8,0', 'sofa:7,2', 'meja:7,4', 'mejaBundar:1,3', 'mejaBundar:3,5', 'sofa:0,7', 'tanaman:9,6', 'tangga:9,4'] },
   kafetaman: { judul: 'Kafe Taman', dinding: '#ffe3ec', ubin: ['#f3d9a8', '#f7e1b4'], karpet: '#7ccf9b', isi: ['bar:5,1', 'pantry:1,0', 'mejaBundar:1,3', 'mejaBundar:5,4', 'mejaMakan:6,6', 'sofa:0,7', 'tanaman:9,0', 'tanaman:9,3', 'tanaman:0,5'] }
 };
-const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2], pantry: [3, 1], mejaMakan: [3, 2], panggung: [5, 2], tangga: [1, 2], rakBaca: [2, 1] };
+const UKURAN = { meja: [2, 1], rak: [2, 1], rapat: [3, 2], tanaman: [1, 1], sofa: [2, 1], papan: [3, 1], kanvas: [1, 1], server: [1, 1], lab: [3, 1], mesinKopi: [1, 1], bar: [4, 1], mejaBundar: [2, 2], rapatBesar: [6, 2], kasur: [2, 1], konveyor: [4, 1], beban: [3, 1], treadmill: [1, 2], pantry: [3, 1], mejaMakan: [3, 2], panggung: [5, 2], tangga: [1, 2], rakBaca: [2, 1], pemandu: [1, 1] };
 const KEGIATAN = {
   duduk: ['ngetik laporan', 'ngopi sambil mikir', 'baca berkas', 'scroll HP', 'rapihin jadwal'],
   sofa: ['scroll HP', 'ngopi santai', 'rebahan dikit', 'baca berita'],
@@ -97,6 +97,14 @@ const PERABOT = {
     balok(x + 3.9, y + .5, .9, .5, 6, 15, '#2b2d42'); kiri(x + 3.9, y + .5, .9, .5, 15, 16.5, '#f4f1de'); orang(x + 4.2, y + 1.4, 6, '#9b5de5', '#1b1b2f', true);   // pemain keyboard
     balok(x + 2.5, y + .4, .12, .12, 6, 26, '#9aa0a6');   // standar mikrofon
     for (let i = 0; i < 3; i++) { const f = ((t / 1500) + i / 3) % 1, [a, c] = P(x + 1.5 + i * 1.1, y + .3, 28 + f * 22); g.fillStyle = `rgba(255,224,130,${1 - f})`; g.font = '10px sans-serif'; g.fillText(['♪', '♫', '♪'][i], a, c); }
+  },
+  pemandu(x, y) {   // ahli pabrik: berdiri dekat sabuk produksi dengan helm dan papan nama
+    const t = performance.now(), w = (typeof PEMANDU !== 'undefined' && PEMANDU[ruangAktif]) || { baju: '#e76f51' }, [a, b] = P(x + .5, y + .5, 0);
+    lonjong(a, b + 1, 6, 2.6, '#0004'); g.fillStyle = '#2b2d42'; g.fillRect(a - 3, b - 8, 2.6, 8); g.fillRect(a + .5, b - 8, 2.6, 8);
+    g.fillStyle = w.baju; g.fillRect(a - 4.5, b - 19, 9, 11); g.fillRect(a - 7, b - 18 + Math.sin(t / 380) * .8, 2.4, 8); g.fillRect(a + 4.6, b - 18, 2.4, 8);
+    g.fillStyle = '#e8c39a'; g.fillRect(a - 3.5, b - 26, 7, 7); g.fillStyle = '#ffd166'; g.fillRect(a - 4.5, b - 29, 9, 4); g.fillRect(a - 5.5, b - 26, 11, 1.4);
+    g.fillStyle = '#14121f'; g.fillRect(a - 2, b - 23, 1.2, 1.2); g.fillRect(a + 1, b - 23, 1.2, 1.2); g.fillStyle = '#f4f1de'; g.fillRect(a - 3, b - 16, 6, 3);
+    const f = (t / 1700) % 1; g.fillStyle = `rgba(255,255,255,${1 - f})`; g.font = 'bold 9px sans-serif'; g.fillText('?', a + 7, b - 31 - f * 8);
   },
   tangga(x, y) { for (let i = 0; i < 5; i++) balok(x + .05, y + .05 + i * .38, .9, .38, 0, 3 + i * 3, i % 2 ? '#b98a5c' : '#c99a6b'); balok(x, y, .08, 2, 0, 20, '#6b4226'); },
   rakBaca(x, y) {
