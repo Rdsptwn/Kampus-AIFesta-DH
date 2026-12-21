@@ -2,10 +2,10 @@
 const DESKRIPSI = {
   rektorat: ['rektorat', 'rektor', 'pimpinan'], febh: ['ekonomi', 'bisnis', 'hukum', 'febh', 'akuntansi', 'manajemen', 'perkantoran'],
   ftkh: ['teknologi', 'kreatif', 'humaniora', 'ftkh', 'dkv', 'bahasa', 'pendidikan', 'komunikasi', 'desain', 'frontend', 'backend'],
-  talent: ['talent', 'rekrut', 'cari skill'], rnd: ['rnd', 'riset', 'penelitian', 'lab '], kantin: ['kafe', 'kantin', 'kopi', 'ngopi', 'makan', 'teras'],
+  talent: ['talent', 'rekrut', 'cari skill'], rnd: ['rnd', 'riset', 'penelitian', 'lab '], kantin: ['kafe', 'kantin', 'kopi', 'ngopi', 'makan', 'teras', 'lantai 2', 'panggung', 'band', 'pantry'],
   teknik: ['teknik', 'arsitek', 'insinyur', 'sipil'], klinik: ['klinik', 'dokter', 'sehat', 'kesehatan', 'psikolog'],
   bem: ['bem', 'aspirasi'], gym: ['gym', 'olahraga', 'lapangan', 'bola', 'basket', 'futsal'],
-  perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], auditorium: ['auditorium', 'aula'], media: ['studio', 'media', 'podcast'], koperasi: ['koperasi', 'minimarket', 'belanja', 'toko'], asrama: ['asrama', 'dorm'], karir: ['karir', 'alumni', 'kerja', 'lowongan'], museum: ['museum', 'sejarah'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
+  kafetaman: ['kafe taman', 'kafe outdoor', 'live music', 'musik'], perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], auditorium: ['auditorium', 'aula'], media: ['studio', 'media', 'podcast'], koperasi: ['koperasi', 'minimarket', 'belanja', 'toko'], asrama: ['asrama', 'dorm'], karir: ['karir', 'alumni', 'kerja', 'lowongan'], museum: ['museum', 'sejarah'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
   pabrikea: ['ea pro', 'eapro', 'saham', 'investing'], pabriklearn: ['learnhub', 'learn hub', 'latihan soal'], pabrikporto: ['portofolio', 'porto']
 };
 const INFO = {
@@ -14,7 +14,8 @@ const INFO = {
   ftkh: 'Fakultas Teknologi, Kreatif dan Humaniora, dekannya Prof. Festi. Prodinya Pendidikan, IT, DKV, Bahasa, dan Komunikasi.',
   talent: 'Kantor Talent, pusat pencarian skill dari GitHub oleh para dosen.',
   rnd: 'Lab RnD, tempat Dr. Nala menguji dan mengkritik rencana sebelum disetujui.',
-  kantin: 'Kafe Kampus dengan teras luar. Juno jadi barista, dan banyak ide lahir sambil ngopi.',
+  kafetaman: 'Kafe Taman yang ceria, banyak payung warna-warni dan balon. Tiap hari ada pemusik yang tampil langsung di panggung kecilnya.',
+  kantin: 'Kafe Kampus dengan teras luar, pantry untuk mencuci gelas, dan lantai 2 yang punya panggung band serta pojok baca. Juno jadi barista, dan banyak ide lahir sambil ngopi.',
   teknik: 'Studio Teknik dan Arsitektur di kampus cabang timur, untuk proyek industri, struktur, prototipe, dan denah.',
   klinik: 'Klinik Kampus yang menjaga kesehatan fisik, gizi, dan mental seluruh warga.',
   bem: 'Balai Rapat BEM. Saat jam rapat, para peserta berkumpul dan membahas rencana di sini.',
