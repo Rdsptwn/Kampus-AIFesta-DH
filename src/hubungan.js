@@ -75,6 +75,8 @@ function misiUpdate(t) {
 function isiMisi() {
   const p = $('#misi'), ul = p.querySelector('ul'), lb = lencana(); ul.textContent = '';
   p.querySelector('p').textContent = `${misi.selesai.length} dari ${MISI.length} misi selesai` + (lb ? ` · ${lb[1]} ${lb[2]}` : ' · selesaikan 3 misi untuk lencana pertama');
+  const mh = misiHarian(), hari = strHariIni(), sudah = harian.tgl === hari && harian.selesai, aktif = harian.terakhir === hari || harian.terakhir === strTgl(new Date(Date.now() - 864e5));
+  if (mh) { const li = document.createElement('li'); li.className = sudah ? 'ok' : ''; li.textContent = (sudah ? '✅ ' : '📅 ') + 'Misi harian: ' + mh.teks + (aktif && harian.streak ? ` · rentetan ${harian.streak} hari` : ''); ul.append(li); }
   for (const m of MISI) {
     const li = document.createElement('li'), ok = misi.selesai.includes(m.id);
     li.className = ok ? 'ok' : ''; li.textContent = (ok ? '✅ ' : m.ikon + ' ') + m.teks + (m.target && !ok ? ` (${misi[m.id].length}/${m.target})` : '');
@@ -82,3 +84,36 @@ function isiMisi() {
   }
 }
 function bukaMisi() { const p = $('#misi'); if (!p.hidden) { p.hidden = true; return; } tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); isiMisi(); p.hidden = false; }
+
+// ---------- perjalanan mahasiswa: orientasi, kuliah, tugas akhir, wisuda, alumni (dihitung dari tanggal disetujui) ----------
+const strTgl = d => FMT_TGL.format(d);
+function tahapMahasiswa(s) {
+  const lahir = new Date((s.dicek || s.ditemukan || strTgl(new Date())) + 'T00:00:00+07:00'), hari = Math.floor((Date.now() - lahir.getTime()) / 864e5);
+  let sabtu = new Date(lahir.getTime() + 8 * 864e5); while (new Date(sabtu.getTime() + 7 * 36e5).getUTCDay() !== 6) sabtu = new Date(sabtu.getTime() + 864e5);   // wisuda = Sabtu pertama setelah tugas akhir
+  const hariWisuda = strTgl(sabtu), sekarang = strTgl(new Date());
+  if (hari < 2) return { kode: 'baru', label: 'mahasiswa baru (orientasi)' };
+  if (hari < 5) return { kode: 'kuliah', label: 'kuliah berjalan' };
+  if (hari < 8) return { kode: 'ta', label: 'menyusun tugas akhir' };
+  if (sekarang < hariWisuda) return { kode: 'siap', label: 'siap wisuda hari Sabtu ' + hariWisuda };
+  if (sekarang === hariWisuda) return { kode: 'wisuda', label: 'wisuda hari ini', toga: true };
+  return { kode: 'alumni', label: 'alumni (lulus ' + hariWisuda + ')' };
+}
+
+// ---------- misi harian + rentetan hari ----------
+const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'kantin'];
+const strHariIni = () => FMT_TGL.format(new Date());
+function misiHarian() {
+  const tgl = strHariIni(), i = hashHub(tgl);
+  if (i % 2) { const a = warga[i % warga.length]; return a ? { jenis: 'temui', target: a.id, teks: `Temui dan kenalan dengan ${a.nama} (${a.jabatan})`, ikon: '📅' } : null; }
+  const g = GEDUNG_HARIAN[i % GEDUNG_HARIAN.length]; return { jenis: 'gedung', target: g, teks: `Masuk ke ${GEDUNG[g]?.nama || g}`, ikon: '📅' };
+}
+const harian = muatLS('kampus.harian', { tgl: '', selesai: false, streak: 0, terakhir: '' });
+function harianCek(jenis, nilai) {
+  const m = misiHarian(), tgl = strHariIni(); if (!m || m.jenis !== jenis || m.target !== nilai) return;
+  if (harian.tgl !== tgl) { harian.tgl = tgl; harian.selesai = false; }
+  if (harian.selesai) return;
+  const kemarin = strTgl(new Date(Date.now() - 864e5));
+  harian.selesai = true; harian.streak = harian.terakhir === kemarin ? harian.streak + 1 : 1; harian.terakhir = tgl; simpanLS('kampus.harian', harian);
+  toast(`📅 Misi harian selesai! Rentetan ${harian.streak} hari berturut-turut.`); try { Suara.ding(); } catch { }
+  if (!$('#misi').hidden) isiMisi();
+}

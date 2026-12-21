@@ -47,8 +47,8 @@ for (let k = 0; k < barisKost; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.
 for (let r = 0; r < barisPT; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: Y_EKSTRA + 6 * r, w: 4, h: 4, t: 30, idx: PT_DASAR + r * 2 + c });
 // perumahan dosen ala KPR: dua deret rumah, tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya
 // deret utara menghadap jalan raya utara (y32-35), deret selatan menghadap jalan raya selatan (y50-51)
-for (let i = 0; i < 34; i++) {
-  const baris = i < 17 ? 0 : 1, k = baris ? i - 17 : i, x = 2 + 5 * k + (k >= 9 ? 2 : 0), y = baris ? 44 : 37, gx = x + 3;
+for (let i = 0; i < 36; i++) {
+  const baris = i < 18 ? 0 : 1, k = baris ? i - 18 : i, x = 2 + 5 * k + (k >= 9 ? 2 : 0), y = baris ? 44 : 37, gx = x + 3;
   RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris, sel: [gx, baris ? 45 : 38] });
 }
 // lahan parkir besar untuk Gedung Rapat Utama: 4 deret x 8 petak (32 mobil), lorong keluar di timur
