@@ -5,3 +5,7 @@ compatibility_date = "2025-01-01"
 [[kv_namespaces]]
 binding = "TAMU"
 id = "534516d94ced4a99b42814920e5558f8"
+
+# cadangan rapat: 08.35, 11.35, 14.35, 17.35 WIB
+[triggers]
+crons = ["35 1,4,7,10 * * *"]

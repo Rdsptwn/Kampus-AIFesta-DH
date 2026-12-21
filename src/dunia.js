@@ -28,6 +28,10 @@ const GEDUNG = {
   // kawasan inovasi di antara pabrik: perpustakaan dan lab data
   perpus: { x: 56, y: 55, w: 7, h: 6, nama: 'PERPUSTAKAAN', t: 36, atap: '#8e5a3c', tembok: '#efe3cf' },
   labdata: { x: 65, y: 55, w: 7, h: 6, nama: 'LAB DATA & AI', t: 36, atap: '#2f6fb0', tembok: '#dbe7f2' },
+  // kawasan prodi baru di tenggara
+  siber: { x: 67, y: 72, w: 7, h: 6, nama: 'KEAMANAN SIBER', t: 36, atap: '#334155', tembok: '#d5dae3' },
+  wirausaha: { x: 76, y: 72, w: 7, h: 6, nama: 'INKUBATOR BISNIS', t: 36, atap: '#c7791f', tembok: '#f1e3cc' },
+  hotel: { x: 85, y: 72, w: 7, h: 6, nama: 'HOSPITALITY', t: 36, atap: '#b0475e', tembok: '#f2dde0' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
 };
 // teras kafe: meja payung dan kursi
@@ -51,6 +55,8 @@ for (let i = 0; i < 36; i++) {
   const baris = i < 18 ? 0 : 1, k = baris ? i - 18 : i, x = 2 + 5 * k + (k >= 9 ? 2 : 0), y = baris ? 44 : 37, gx = x + 3;
   RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris, sel: [gx, baris ? 45 : 38] });
 }
+// deret rumah tambahan di tenggara (menghadap jalan raya y63-64)
+for (let i = 36; i < 40; i++) { const x = 67 + 5 * (i - 36), y = 66, gx = x + 3; RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris: 0, sel: [gx, y + 1] }); }
 // lahan parkir besar untuk Gedung Rapat Utama: 4 deret x 8 petak (32 mobil), lorong keluar di timur
 const LOT = { x: 22, y: 52, w: 18, h: 11 };
 // lahan parkir barat (dekat plaza gedung): 2 kolom x 6 petak, mobil menghadap samping
@@ -77,7 +83,7 @@ if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
 }
 // aspal yang digambar di atas trotoar: jalan masuk rumah, garasi, lorong barat, dan lahan parkir
 const ASPAL_ATAS = [[0, 36, 2, 15], [47, 36, 2, 15], [44, 40, 8, 4], [LOT.x, LOT.y, LOT.w, LOT.h], [LOT2.x, LOT2.y, LOT2.w, LOT2.h], [22, 23, 20, 8]];
-for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, 36, 2, 1]);
+for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, r.gy - 1, 2, 1]);
 const dalamJalan = (x, y) => [...ASPAL, ...ASPAL_ATAS, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 

@@ -26,7 +26,23 @@ async function cekToken(req, env) {
 }
 export const dikenali = (nama, asal) => /raka|ewoks/i.test(nama) && /bekasi|tambun/i.test(asal);
 
+// Cadangan jadwal rapat: cron GitHub sering telat berjam-jam atau terlewat, jadi Worker mengecek dan memanggil workflow kalau rapat terakhir sudah lama.
+async function cadanganRapat(env) {
+  if (!env.GH_TOKEN) return;
+  if (new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short' }).format(new Date()) === 'Sun') return;
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/state.json?t=${Date.now()}`);
+    const s = await r.json();
+    if (s.waktu && Date.now() - new Date(s.waktu).getTime() < 100 * 60 * 1000) return;
+  } catch {}
+  await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/kampus.yml/dispatches`, {
+    method: 'POST', headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'kampus-aifesta-worker', 'content-type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { tugas: 'rapat' } })
+  }).catch(() => {});
+}
+
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(cadanganRapat(env)); },
   async fetch(req, env) {
     const { pathname } = new URL(req.url), ip = req.headers.get('cf-connecting-ip') || 'x';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
