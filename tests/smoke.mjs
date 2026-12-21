@@ -106,6 +106,18 @@ for (const [nama, dev, q] of skenario) {
       cek(mu.n >= 10 && mu.dpb, `musik: ${mu.n} lagu, semua domain publik atau gubahan asli`);
       cek(mu.adaPintu && mu.adaTangga && mu.lantai2 === 'kantin2' && mu.tutup && mu.semuaPintu, 'ruangan punya pintu keluar, tangga ke lantai 2 kafe berfungsi');
       cek(mu.musisi === 2, 'pemusik live Kafe Taman hadir');
+      // beringin, aneka pohon, dan ahli pabrik
+      const bg = await p.evaluate(async () => {
+        const jenis = new Set(POHON.map(([x, y]) => hash(x * 31 + y * 17) % 9)).size;
+        const ahli = ['pabrikea', 'pabriklearn', 'pabrikporto'].every(id => PEMANDU[id] && RUANG[id].isi.some(x => x.startsWith('pemandu')));
+        bukaRuang('pabriklearn'); await new Promise(r => setTimeout(r, 1500));
+        const sapa = !$('#infoRuang').hidden && /Bu Laila/.test($('#infoRuang').textContent);
+        periksaBenda({ jenis: 'pemandu' }); const jelas = /LearnHub/.test($('#infoRuang').textContent);
+        tutupPanel('ruang');
+        return { jenis, ahli, sapa, jelas, tikar: TIKAR.length, batang: padat.has(BERINGIN.x + ',' + BERINGIN.y), bersih: !POHON.some(([x, y]) => x >= 32 && x <= 45 && y >= 99 && y <= 109) };
+      });
+      cek(bg.jenis >= 6 && bg.batang && bg.bersih && bg.tikar >= 3, `taman: beringin, tikar piknik, ${bg.jenis} jenis pohon`);
+      cek(bg.ahli && bg.sapa && bg.jelas, 'ahli pabrik menyambut dan menjelaskan platform');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);

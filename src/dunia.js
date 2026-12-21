@@ -131,9 +131,13 @@ for (const [x, y] of [[16, 87], [48, 87], [16, 110], [48, 110], [29, 99], [31, 9
 for (const [x, y] of [[28, 92], [28, 95], [36, 92], [36, 96], [31, 100], [34, 100]]) BANGKU.push([x, y]);
 for (const [x, y] of [[20, 99], [24, 99], [38, 99], [44, 99], [18, 108], [25, 108]]) BUNGA.push([x, y]);
 
+// beringin besar di tengah kuadran taman tenggara, dengan tikar piknik di bawah rindangnya
+const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
+for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 32 && x <= 45 && y >= 99 && y <= 109) POHON.splice(i, 1); }
 const padat = new Set();
 const isi = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) padat.add(i + ',' + j); };
 semuaBangunan().forEach(b => isi(b.x, b.y, b.w, b.h));
+isi(BERINGIN.x, BERINGIN.y, 2, 2);   // batang beringin
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
 isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
@@ -175,7 +179,7 @@ function sekitar(c) { // petak bebas terdekat dari c
   return [32, 20];
 }
 const pintu = b => sekitar([b.x + (b.w >> 1), b.y + b.h]);
-const titikTaman = () => sekitar([TAMAN.x + acak(TAMAN.w), TAMAN.y + acak(TAMAN.h)]);
+const titikTaman = () => Math.random() < .3 ? sekitar(TIKAR[acak(TIKAR.length)].slice(0, 2).map(Math.round)) : sekitar([TAMAN.x + acak(TAMAN.w), TAMAN.y + acak(TAMAN.h)]);   // sebagian orang piknik di bawah beringin
 
 // ---------- gambar statis (di-cache per arah putar)
 function tanahStatik(ctx) {
@@ -296,12 +300,26 @@ function bangunan(b, o = {}) {
   }
   if (b.nama && !b.pabrik && typeof benderaKampus === 'function') benderaKampus(b);
 }
-function pohon(x, y) {
-  const [a, b] = P(x + .5, y + .5);
-  lonjong(a + 5, b + 2, 13, 6, '#0003');
+function pohon(x, y) {   // aneka pohon: bulat, cemara, palem, berbunga merah muda, dan musim gugur, dengan ukuran berbeda
+  const [a, b] = P(x + .5, y + .5), v = hash(x * 31 + y * 17) % 9, k = [.85, 1, 1.12][hash(x * 7 + y * 13) % 3];
+  lonjong(a + 5, b + 2, 13 * k, 6 * k, '#0003');
+  if (v === 4 || v === 8) {   // cemara
+    g.fillStyle = '#5b3a20'; g.fillRect(a - 1.5, b - 8, 3, 9);
+    for (const [dy, r, c] of [[-10, 11, '#1f5a35'], [-19, 9, '#276b3e'], [-27, 6.5, '#308049'], [-33, 3.8, '#3f9a59']]) { g.fillStyle = c; g.beginPath(); g.moveTo(a - r * k, b + dy + 8); g.lineTo(a, b + dy - 9 * k); g.lineTo(a + r * k, b + dy + 8); g.fill(); }
+    return;
+  }
+  if (v === 5) {   // palem
+    g.fillStyle = '#8a6a45'; g.beginPath(); g.moveTo(a - 2, b + 1); g.quadraticCurveTo(a + 3, b - 18, a + 1, b - 36 * k); g.lineTo(a + 4, b - 36 * k); g.quadraticCurveTo(a + 6, b - 18, a + 2, b + 1); g.fill();
+    const tx = a + 2.5, ty = b - 36 * k; g.strokeStyle = '#3f9a59'; g.lineWidth = 3;
+    for (const [dx, dy] of [[-16, 6], [-11, -4], [0, -9], [11, -4], [16, 6], [-6, 9], [7, 9]]) { g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + dx * .6, ty - 8 + dy * .2, tx + dx, ty + dy); g.stroke(); }
+    g.fillStyle = '#7a5230'; g.beginPath(); g.arc(tx - 1, ty + 3, 2, 0, 7); g.arc(tx + 2, ty + 3, 2, 0, 7); g.fill();
+    return;
+  }
   g.fillStyle = '#6b4226'; g.fillRect(a - 2, b - 14, 5, 15);
-  lonjong(a, b - 22, 13, 12, '#2c6433'); lonjong(a - 6, b - 18, 8, 8, '#35803e'); lonjong(a + 6, b - 20, 8, 8, '#2f7338');
-  lonjong(a - 2, b - 29, 8, 7, '#46974c'); lonjong(a - 5, b - 31, 3, 2.5, '#6fbd68');
+  const warna = v === 6 ? ['#e0679a', '#ef8fb7', '#d4528a', '#f7b6d0', '#ffd6e5'] : v === 7 ? ['#c27a1c', '#d99a2b', '#b8661a', '#e9b44c', '#f6d37a'] : v === 3 ? ['#2f6f5e', '#3a8671', '#2b6455', '#4fa08a', '#7fc9b2'] : ['#2c6433', '#35803e', '#2f7338', '#46974c', '#6fbd68'];
+  lonjong(a, b - 22 * k, 13 * k, 12 * k, warna[0]); lonjong(a - 6 * k, b - 18 * k, 8 * k, 8 * k, warna[1]); lonjong(a + 6 * k, b - 20 * k, 8 * k, 8 * k, warna[2]);
+  lonjong(a - 2, b - 29 * k, 8 * k, 7 * k, warna[3]); lonjong(a - 5, b - 31 * k, 3, 2.5, warna[4]);
+  if (v === 6) for (let i = 0; i < 4; i++) lonjong(a + (i - 1.5) * 4, b - 20 * k - (i % 2) * 5, 1.4, 1.4, '#fff');
 }
 function lampu(x, y, malam) {
   const [a, b] = P(x + .5, y + .5);
