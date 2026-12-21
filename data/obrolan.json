@@ -1,7 +1,74 @@
 {
- "waktu": "2026-12-21T07:21:44.388Z",
- "siklus": 15,
+ "waktu": "2026-12-21T19:51:33.012Z",
+ "siklus": 16,
  "pasangan": [
+  {
+   "a": "bella",
+   "b": "fesa",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Kopi dulu, baru keputusan besar, Prof. Fesa. Gak ada update audit keamanan?"
+    },
+    {
+     "w": "b",
+     "t": "Cek repo MiroFish & G0DM0D3, keduanya ditolak. Hanya vercel-labs/skills lulus, aman & bernilai."
+    },
+    {
+     "w": "a",
+     "t": "Yah, jadi audit keamanan masih pending, Rektor menolak. Kita harus verifikasi token dulu."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, tapi juga perlu mockup UI buat kategori mahasiswa. Mira udah siapin mockup UI lulus/pertimbangan/tolak."
+    },
+    {
+     "w": "a",
+     "t": "Oke, aku koordinasi acara ngopi di gedung, biar tim bisa diskusi. Ada yang mau minum?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Terima kasih, Bella. Aku siapin kopi. Besok publikasi keputusan akhir di portal kampus."
+    },
+    {
+     "w": "a",
+     "t": "Sip, nanti di akhir rapat kita update status proyek super-app-rw juga. Gak lupa update CI APK."
+    }
+   ]
+  },
+  {
+   "a": "salsa",
+   "b": "anjani",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, tadi Raka bilang MiroFish dan G0DM0D3 ditolak karena keamanan, tapi skills diizinkan, loh?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, Fesa sudah pisahin lulus, pertimbangan, dan tolak. Sekarang tinggal ngurus audit token, jangan lupa deadline."
+    },
+    {
+     "w": "a",
+     "t": "Gak mau nunggu, aku cek repo vercel-labs, aman dan punya manfaat. Biar audit selesai, kita bisa push update."
+    },
+    {
+     "w": "b",
+     "t": "Kalau audit selesai, kita update EAProInvesting dan AIFesta-LearnHub. Kegiatan terakhir masih 'chore(data): live', perlu refresh."
+    },
+    {
+     "w": "a",
+     "t": "Buat mockup UI yang memisahkan mahasiswa, sesuai instruksi Mira. Punya timeline? Kita harus finish sebelum Rektor review."
+    },
+    {
+     "w": "b",
+     "t": "Oke, saya set timeline 48 jam. Jangan lupa sertakan SOP pelaporan masalah repository mahasiswa, supaya audit lancar."
+    }
+   ]
+  },
   {
    "a": "ghani",
    "b": "raka",
@@ -574,6 +641,57 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Tadi Rektor nolak audit keamanan, jadi harus verifikasi token dulu sebelum lanjut."
+    },
+    {
+     "w": "b",
+     "t": "Iya, aku udah cek 3 repo, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills diterima."
+    },
+    {
+     "w": "a",
+     "t": "Mira, Kenzo, Dika, Bima, dan Sinta udah siap mockup, dashboard, dan SOP pelaporan."
+    },
+    {
+     "w": "b",
+     "t": "Gak ada masalah, tapi kenapa repo mahasiswa belum masuk daftar?"
+    },
+    {
+     "w": "a",
+     "t": "Karena masih di tahap pertimbangan, harus pisahin lulus, pertimbangan, dan tolak."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola dan Tugas Hari Ini",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Hari ini tugasnya update lowongan otomatis di AIFesta-LearnHub, aku udah push."
+    },
+    {
+     "w": "b",
+     "t": "Aku lagi ngecek chore(data): live di EAProInvesting, masih ada data lama."
+    },
+    {
+     "w": "a",
+     "t": "Kalau mau nambah fitur panic button di super-app-rw, aku bisa bantu struktur login."
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi jangan lupa update CI APK biar otomatis deploy."
+    },
+    {
+     "w": "a",
+     "t": "Setuju, dan kalau mau kopi, aku bawa, ya?",
+     "tawar": true
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal Mahasiswa",
    "baris": [
