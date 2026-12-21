@@ -84,6 +84,15 @@ for (const [nama, dev, q] of skenario) {
       cek(/sandi|phishing|OTP|perangkat/i.test(ng.j1), `ngobrol: jawaban sesuai bidang (${ng.j1.slice(0, 50)})`);
       cek(ng.f.some(x => /Budi/.test(x)) && ng.f.some(x => /mancing/.test(x)) && /Budi/.test(ng.j2) && /mancing/.test(ng.j3), 'ngobrol: ingatan nama dan kesukaan terpakai');
       cek(/Tirta|Dito|pasar modal/i.test(ng.j4), `ngobrol: pertanyaan di luar bidang dirujuk ke ahlinya (${ng.j4.slice(0, 60)})`);
+      // OB, gelas kopi, pantry, dan hewan
+      const ob = await p.evaluate(async () => {
+        const d = pintu(GEDUNG.kantin); for (let i = 0; i < 3; i++) GELAS.push({ x: d[0] + 3 + i, y: d[1] + 3, t0: 0, ambil: false });
+        await new Promise(r => setTimeout(r, 22000));
+        return { ob: NPC.filter(n => n.jenis === 'ob').length, hewan: NPC.filter(n => n.jenis === 'hewan').length, sisa: GELAS.length, cuci: GELAS.dicuci, pantry: RUANG.kantin.isi.some(x => x.startsWith('pantry')) && RUANG.kantin.isi.some(x => x.startsWith('mejaMakan')) };
+      });
+      cek(ob.ob === 3 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
+      cek(ob.pantry, 'kafe punya pantry dan meja makan');
+      cek(ob.cuci >= 1 && ob.sisa < 3, `OB mengumpulkan dan mencuci gelas (dicuci ${ob.cuci}, sisa ${ob.sisa})`);
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);

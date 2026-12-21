@@ -164,8 +164,9 @@ function alatJaga(n, t, malam) {
 function tamanUpdate(dt, t, j) {
   const rapatDekat = !!dadakan || !!QS.get('rapat') || (j >= 6 && j < 21 && (jendelaRapat(j) || jendelaRapat(j + .4))), siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    n.aktif = n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) { n.hadir = false; continue; }
+    if (n.jenis === 'ob' || n.jenis === 'hewan') continue;   // diurus ob.js
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.id === 'tukang' || n.id === 'ronda') { jagaUpdate(n, dt, t); ucapkan(n, n.id === 'tukang' ? ucapTukang : ucapRonda, t); }
     else if (n.jenis === 'anak') {
@@ -380,5 +381,5 @@ function tamanGambar(T, t, malam, j) {
   for (const s of SAMPAH) T(s.x - .2, s.y - .2, .4, .4, () => sampah(s));
   const pb = NPC.find(n => n.id === 'bersih'); if (pb?.aktif) T(pb.px + .33, pb.py + .33, .4, .4, () => alatBersih(pb, t));
   for (const id of ['tukang', 'ronda']) { const q = NPC.find(n => n.id === id); if (q?.aktif) T(q.px + .33, q.py + .33, .4, .4, () => alatJaga(q, t, malam)); }
-  for (const n of NPC) if (n.aktif) T((n.jenis === 'pelari' ? n.px - .5 : n.px) + .3, (n.jenis === 'pelari' ? n.py - .5 : n.py) + .3, .4, .4, () => gambarNpc(n, t));
+  for (const n of NPC) if (n.aktif && n.jenis !== 'hewan' && n.jenis !== 'ob') T((n.jenis === 'pelari' ? n.px - .5 : n.px) + .3, (n.jenis === 'pelari' ? n.py - .5 : n.py) + .3, .4, .4, () => gambarNpc(n, t));
 }

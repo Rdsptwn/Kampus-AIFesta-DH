@@ -75,6 +75,7 @@ function rencana(a, j) {
   return x < .5 ? 'gedung' : x < .62 ? 'kantin' : x < .76 ? 'taman' : x < .9 ? 'gedungLain' : 'rektorat';
 }
 function mulai(a, j) {
+  if (a.duduk && a.tipe !== 'tamu' && obTinggalGelas(a)) return;   // selesai duduk: tinggalkan gelas atau pergi mencucinya
   const tempat = rencana(a, j), kj = kerjaOf(a);
   a.aktivitas = state.aktivitas?.[a.id] && state.aktivitas[a.id].tempat === tempat ? state.aktivitas[a.id] : null;
   if (tempat === 'gedung' && kj) a.aktivitas = { tempat, kegiatan: 'ngerjain: ' + kj.slice(0, 40) };
@@ -90,6 +91,7 @@ function mulai(a, j) {
   if (!a.rute.length) tiba(a);
 }
 function tiba(a) {
+  if (a.tuju?.cuci && obCuci(a)) return;
   if (a.dadakan && lanjutDadakan(a)) return;
   const tj = a.tuju;
   if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
@@ -313,7 +315,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -352,7 +354,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); acaraGambar(T, t, malam, j);
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
@@ -826,7 +828,7 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  mulaiTaman(); aturMode(false); requestAnimationFrame(gambar);
+  mulaiTaman(); mulaiOB(); aturMode(false); requestAnimationFrame(gambar);
   muatSkills(); muatState(); muatRepos(); muatBank(); muatLogoSkill();   // tidak ditunggu: peta tampil duluan, data menyusul
   await muatConfig; { let asal = ''; try { asal = JSON.parse(localStorage.getItem('tamu') || '{}').asal || ''; } catch {} Cuaca.otomatis(config.worker, asal); } muatKerja(); muatTamu();
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);

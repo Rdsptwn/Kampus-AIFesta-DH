@@ -232,3 +232,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Jatah AI: 12 pertanyaan per pengunjung per hari (staf 60), 400 per hari untuk semua. Perlu dicek kalau kuota Groq berubah.
 - Saat AI tidak tersedia, `src/pakar.js` menjawab sesuai bidang agen dan merujuk ke warga yang lebih ahli, bukan celetukan acak. Bank tips per bidang ada di `BIDANG` dan boleh ditambah.
 - Balon obrolan yang berdekatan otomatis disusun ke atas supaya tidak saling menimpa.
+
+## OB, pantry, dan hewan kampus
+- `src/ob.js`: tiga OB (gelas, sapu, sampah) bekerja jam 06.30 sampai 19.30. Orang yang selesai duduk meninggalkan gelas di meja atau membawanya sendiri ke pantry kafe dan mencucinya. OB gelas mengumpulkan sisanya (maks 3 sekali jalan) dan mencucinya di pantry. OB sapu berkeliling jalan setapak, OB sampah memungut sampah dan mengosongkan bak.
+- Pantry (wastafel, rak piring, cangkir, sendok) dan meja makan ada di Kafe dan Asrama. Bendanya `pantry` dan `mejaMakan` di `dalam.js`.
+- Hewan: 4 kucing dan 3 anjing berkeliaran sendiri, kucing tidur malam hari, anjing kadang mengikuti orang. Tambah hewan lewat `HEWAN_DAFTAR`.
