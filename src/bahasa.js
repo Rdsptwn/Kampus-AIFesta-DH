@@ -2,7 +2,7 @@
 // Isi percakapan, notulen, dan hasil kerja agen tetap Bahasa Indonesia karena ditulis AI untuk kampus ini.
 const Bahasa = (() => {
   const EN = {
-    'Tur': 'Tour', 'Dalam ruangan': 'Indoors', 'Notulen': 'Minutes', 'Mahasiswa': 'Students', 'Tanya Ayu': 'Ask Ayu', 'Buku tamu': 'Guestbook', 'Pengumuman': 'Announcements', 'Misi': 'Quests', 'Ruang Komando': 'Command Room', 'Suara': 'Sound', 'Pilih rapat': 'Choose meeting', 'Volume suara': 'Sound volume',
+    'Tur': 'Tour', 'Dalam ruangan': 'Indoors', 'Notulen': 'Minutes', 'Mahasiswa': 'Students', 'Tanya Ayu': 'Ask Ayu', 'Buku tamu': 'Guestbook', 'Pengumuman': 'Announcements', 'Cuaca': 'Weather', 'Misi': 'Quests', 'Ruang Komando': 'Command Room', 'Suara': 'Sound', 'Pilih rapat': 'Choose meeting', 'Volume suara': 'Sound volume',
     'Buku Tamu': 'Guestbook', 'Daftar Mahasiswa': 'Student List', 'Pos Satpam': 'Security Post', 'Pengunjung': 'Visitor', 'Staf': 'Staff', 'Nama kamu': 'Your name', 'Dari mana?': 'Where are you from?',
     'Karakter': 'Character', 'Pria': 'Male', 'Wanita': 'Female', 'Warna baju': 'Shirt colour', 'Kata sandi staf': 'Staff password', 'Parkir dan masuk': 'Park and enter',
     'Selamat datang di Kampus AIFesta': 'Welcome to Kampus AIFesta', 'Nama dan asal tampil di buku tamu publik.': 'Your name and origin appear in the public guestbook.',

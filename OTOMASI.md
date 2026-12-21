@@ -217,3 +217,10 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Enam gedung baru (Auditorium, Studio Media, Koperasi di timur; Asrama, Karir dan Alumni, Museum AIFesta di tenggara), semuanya dengan ruang dalam. Lahan kosong yang tersisa (timur y37 sampai 62 dan y65 sampai 78, selatan y103 sampai 118) bisa dipakai gedung berikutnya.
 - `src/jelajah.js`: di dalam ruangan, karakter pengunjung bisa berjalan (WASD, panah, joystick, atau ketuk lantai) dan memeriksa benda (tombol Periksa, Enter, F atau E, atau ketuk bendanya). Ketuk penghuni untuk menyapa. Penghuni juga berpindah tempat sendiri setiap 15 sampai 40 detik lewat jalur BFS yang menghindari perabot. Ruang Gedung Rapat Utama tetap statik. Misi baru: periksa 8 benda, masuk Museum.
 - Perbaikan bug tur: setelah tur dilewati atau selesai, karakter pengunjung dulu dilepas ke AI kampus sehingga berjalan sendiri kembali ke awal dan joystick diabaikan. Sekarang karakter pengunjung selalu dikendalikan pengunjung (`tipe === 'tamu'` tidak pernah dijalankan AI).
+
+## Cuaca: lokasi otomatis, anti hujan palsu, koreksi manual
+- Keluhan: web menampilkan hujan padahal di lokasi pengunjung tidak hujan. Penyebab yang ditutup: (1) lokasi bukan tempat pengunjung (dulu bawaan Tambun atau hasil ketikan kolom asal), (2) cuaca lama tertahan kalau pembacaan gagal, (3) kode hujan model tanpa curah hujan nyata.
+- Lokasi sekarang otomatis: Worker punya endpoint `/lokasi` (perkiraan tingkat kota dari jaringan pengunjung lewat `request.cf`, tidak disimpan). Urutan: kota pilihan manual, lalu lokasi otomatis dari Worker, lalu isian "Dari mana?", lalu lokasi perangkat, lalu Tambun.
+- Pembacaan gagal lebih dari 40 menit: tampilan kembali cerah dan diberi label "Cuaca belum terbaca". Cuaca dimuat ulang tiap kali tab kembali aktif atau jaringan kembali.
+- Kode hujan dari Open-Meteo tanpa curah hujan (di bawah 0,1 mm) dianggap mendung, bukan hujan.
+- Tombol "Cuaca" di menu: menampilkan lokasi, sumbernya, dan data mentah; pengunjung bisa melaporkan cuaca yang benar (berlaku 3 jam) atau mengganti kota. Data Open-Meteo adalah model, jadi hujan lokal kecil bisa meleset. Koreksi manual untuk itu.

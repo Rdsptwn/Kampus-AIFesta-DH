@@ -3,8 +3,11 @@
 // Untuk mencoba tampilan: tambahkan ?cuaca=hujan (cerah, berawan, mendung, kabut, gerimis, hujan, lebat, petir, panas) di alamat.
 const Cuaca = (() => {
   const TAMBUN = { lat: -6.2625, lon: 107.0535, nama: 'Tambun' };
-  let lokasi = TAMBUN;
-  try { const t = JSON.parse(localStorage.getItem('lokasiCuaca') || 'null'); if (t && Math.abs(t.lat) <= 90 && Math.abs(t.lon) <= 180 && typeof t.nama === 'string') lokasi = { lat: +t.lat, lon: +t.lon, nama: t.nama.slice(0, 40) }; } catch {}
+  let lokasi = TAMBUN, sumber = 'bawaan', janjiIP = null;   // sumber: bawaan, tersimpan, ip (otomatis dari jaringan), asal, perangkat, manual
+  try { const t = JSON.parse(localStorage.getItem('lokasiCuaca') || 'null'); if (t && Math.abs(t.lat) <= 90 && Math.abs(t.lon) <= 180 && typeof t.nama === 'string') { lokasi = { lat: +t.lat, lon: +t.lon, nama: t.nama.slice(0, 40) }; sumber = t.sumber === 'manual' ? 'manual' : 'tersimpan'; } } catch {}
+  let lapor = null, terakhir = 0, mentah = null;   // lapor: cuaca yang dipilih pengunjung sendiri (berlaku 3 jam)
+  try { const t = JSON.parse(localStorage.getItem('kampus.cuacaLapor') || 'null'); if (t && Date.now() < t.sampai) lapor = t; } catch {}
+  const laporAktif = () => { if (lapor && Date.now() >= lapor.sampai) lapor = null; return lapor; };
   const urlApi = () => `https://api.open-meteo.com/v1/forecast?latitude=${lokasi.lat}&longitude=${lokasi.lon}&current=temperature_2m,weather_code,cloud_cover,precipitation&timezone=auto`;
   const NAMA = { cerah: 'Cerah', panas: 'Panas terik', berawan: 'Berawan', mendung: 'Mendung', kabut: 'Berkabut', gerimis: 'Gerimis', hujan: 'Hujan', lebat: 'Hujan lebat', petir: 'Hujan petir' };
   const PAKSA = new URLSearchParams(location.search).get('cuaca');
@@ -14,6 +17,7 @@ const Cuaca = (() => {
     if (kode >= 95) jenis = 'petir'; else if (kode === 65 || kode === 82 || kode === 67 || curah >= 4) jenis = 'lebat';
     else if (kode === 63 || kode === 81 || kode === 61 || kode === 80 || kode === 66 || curah >= .7) jenis = 'hujan'; else if (kode >= 51 && kode <= 57) jenis = 'gerimis';
     else if (kode === 45 || kode === 48) jenis = 'kabut';
+    if ((jenis === 'gerimis' || jenis === 'hujan' || jenis === 'lebat') && curah < .1) jenis = 'mendung';   // kode hujan tanpa curah hujan: anggap mendung saja, supaya tidak hujan palsu
     return jenis;
   };
   function isi(jenis, suhu, nyata) {
@@ -22,10 +26,16 @@ const Cuaca = (() => {
   }
   async function muat() {
     if (PAKSA && NAMA[PAKSA]) { isi(PAKSA, PAKSA === 'panas' ? 34 : 28, false); return; }
+    const lp = laporAktif();
     try {
       const r = await fetch(urlApi(), { cache: 'no-store' }); if (!r.ok) throw 0; const c = (await r.json()).current;
-      isi(dariKode(c.weather_code, c.cloud_cover, c.temperature_2m, c.precipitation || 0), Math.round(c.temperature_2m), true);
-    } catch {}
+      terakhir = Date.now(); mentah = { kode: c.weather_code, awan: c.cloud_cover, curah: c.precipitation || 0, waktu: c.time };
+      isi(lp ? lp.jenis : dariKode(c.weather_code, c.cloud_cover, c.temperature_2m, c.precipitation || 0), Math.round(c.temperature_2m), !lp);
+    } catch {
+      // gagal membaca: jangan menahan cuaca lama (misalnya hujan semalam). Lewat 40 menit tanpa data, tampilan kembali cerah dan ditandai tidak terbaca.
+      if (lp) isi(lp.jenis, kini.suhu, false);
+      else if (Date.now() - terakhir > 40 * 60e3 && (kini.nyata || kini.hujan)) { isi('cerah', null, false); kini.basi = true; }
+    }
   }
   function lapis(c, t, dt, w, h, siang) {
     const x = kini;
@@ -56,10 +66,33 @@ const Cuaca = (() => {
     kabut: ['Berkabut, jarak pandang pendek.'], cerah: [], berawan: []
   };
   const celetuk = () => { const k = kini.jenis === 'lebat' || kini.jenis === 'gerimis' ? 'hujan' : kini.jenis, d = CELETUK[k] || []; return d.length ? d[Math.floor(Math.random() * d.length)] : null; };
-  const label = () => (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '') + (lokasi.nama ? ` · ${lokasi.nama}` : '');
-  function pakaiLokasi(l) { lokasi = l; try { localStorage.setItem('lokasiCuaca', JSON.stringify(l)); } catch {} muat(); }
+  const label = () => kini.basi ? 'Cuaca belum terbaca' + (lokasi.nama ? ` · ${lokasi.nama}` : '') : (NAMA[kini.jenis] || '') + (kini.suhu != null ? ` ${kini.suhu}°C` : '') + (lokasi.nama ? ` · ${lokasi.nama}` : '');
+  function pakaiLokasi(l, s = 'asal') { lokasi = l; sumber = s; try { localStorage.setItem('lokasiCuaca', JSON.stringify({ ...l, sumber: s })); } catch {} kini.basi = false; muat(); }
+  // otomatis: lokasi perkiraan dari jaringan pengunjung (lewat Worker), tanpa izin dan tanpa mengetik. Pilihan kota manual tidak ditimpa.
+  function otomatis(worker) {
+    if (!worker || sumber === 'manual') return Promise.resolve(false);
+    return janjiIP = (async () => {
+      try {
+        const r = await fetch(worker + '/lokasi', { cache: 'no-store', signal: AbortSignal.timeout(5000) }), d = await r.json();
+        if (typeof d.lat === 'number' && typeof d.lon === 'number' && Math.abs(d.lat) <= 90 && Math.abs(d.lon) <= 180) { pakaiLokasi({ lat: +d.lat.toFixed(2), lon: +d.lon.toFixed(2), nama: String(d.kota || 'lokasimu').slice(0, 40) }, 'ip'); return true; }
+      } catch {}
+      return false;
+    })();
+  }
+  async function setKota(nama) {
+    const q = String(nama || '').trim().slice(0, 60); if (!q) return false;
+    try { const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=id&format=json`), h = (await r.json()).results?.[0]; if (h && isFinite(h.latitude) && isFinite(h.longitude)) { pakaiLokasi({ lat: h.latitude, lon: h.longitude, nama: String(h.name || q).slice(0, 40) }, 'manual'); return true; } } catch {}
+    return false;
+  }
+  function setLapor(jenis) {
+    lapor = jenis && NAMA[jenis] ? { jenis, sampai: Date.now() + 3 * 3600e3 } : null;
+    try { if (lapor) localStorage.setItem('kampus.cuacaLapor', JSON.stringify(lapor)); else localStorage.removeItem('kampus.cuacaLapor'); } catch {}
+    if (lapor) isi(lapor.jenis, kini.suhu, false); kini.basi = false; muat();
+  }
+  addEventListener('visibilitychange', () => { if (!document.hidden) muat(); }); addEventListener('online', muat);
   // dari kolom "Dari mana?": cari kotanya, kalau tidak ketemu coba lokasi perangkat
   async function dariAsal(asal) {
+    if (janjiIP) await janjiIP; if (sumber === 'ip' || sumber === 'manual') return true;   // lokasi otomatis atau pilihan kota manual didahulukan
     const q = String(asal || '').trim().slice(0, 60);
     if (q && !/^(pengelola|staf|raka)$/i.test(q)) {
       try {
@@ -72,5 +105,5 @@ const Cuaca = (() => {
       navigator.geolocation.getCurrentPosition(p => { pakaiLokasi({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2), nama: 'lokasimu' }); ok(true); }, () => ok(false), { timeout: 6000, maximumAge: 3600e3 });
     });
   }
-  return { muat, lapis, label, celetuk, dariAsal, lokasi: () => lokasi, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
+  return { muat, lapis, label, celetuk, dariAsal, otomatis, setKota, setLapor, info: () => ({ lokasi, sumber, mentah, terakhir, lapor: laporAktif() }), nama_: NAMA, lokasi: () => lokasi, kini: () => kini, nama: j => NAMA[j], aturKabar: f => { kabar = f; } };
 })();
