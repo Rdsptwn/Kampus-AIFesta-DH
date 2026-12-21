@@ -8,6 +8,8 @@ const jangkar = () => { O.x = (V.rot % 2 ? V.W : V.H) * 16 + 16; O.y = ATAS; };
 // ---- waktu Jakarta. ?jam=20 di alamat untuk mencoba
 const paksa = new URLSearchParams(location.search).get('jam');
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const FMT_TGLJAM = { id: new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), en: new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) };
+const tglJamIni = () => FMT_TGLJAM[(typeof Bahasa !== 'undefined' && Bahasa.ambil()) || 'id'].format(new Date());
 function jamWIB() {
   if (paksa !== null && !isNaN(paksa)) return +paksa % 24;
   const [h, m] = fmt.format(new Date()).split(':').map(Number);
@@ -47,7 +49,7 @@ function tujuan(a, tempat) {
   if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
-  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata'][acak(11)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
+  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel'][acak(14)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (a.pt) return { cell: pintu(a.pt), masuk: 'pt' };
   const id = a.gedung in GEDUNG ? a.gedung : 'kantin';
   return { cell: pintu(GEDUNG[id]), masuk: id };
@@ -389,7 +391,7 @@ function gambarIsi(t) {
     if ($('#isiRuang').textContent !== daftar) $('#isiRuang').textContent = daftar ? 'Di dalam: ' + daftar : 'Ruangan kosong.';
   }
   { const c2 = cv.getContext('2d'); c2.save(); c2.setTransform(1, 0, 0, 1, 0, 0); Cuaca.lapis(c2, t, dt, cv.width, cv.height, !gelap(j)); c2.restore(); }
-  const teks = `${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}${mingguan() ? ' · Libur Minggu' : ''}`;
+  const teks = `${tglJamIni()} · ${waktu(j)} · ${String(j | 0).padStart(2, '0')}.${String((j % 1 * 60) | 0).padStart(2, '0')} WIB · ${Cuaca.label()}${mingguan() ? ' · Libur Minggu' : ''}`;
   if ($('#jam').textContent !== teks) $('#jam').textContent = teks;
   requestAnimationFrame(gambar);
 }

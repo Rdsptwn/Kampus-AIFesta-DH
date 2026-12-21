@@ -100,7 +100,7 @@ function tahapMahasiswa(s) {
 }
 
 // ---------- misi harian + rentetan hari ----------
-const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'kantin'];
+const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'siber', 'wirausaha', 'hotel', 'kantin'];
 const strHariIni = () => FMT_TGL.format(new Date());
 function misiHarian() {
   const tgl = strHariIni(), i = hashHub(tgl);

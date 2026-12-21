@@ -6,12 +6,14 @@ process.env.KUOTA_KATEGORI = 'rapat';
 
 // Hari Minggu kampus libur: rapat terjadwal dilewati (rapat dadakan dipanggil staf lewat Worker, bukan lewat sini).
 const hariWIB = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', weekday: 'short' }).format(new Date());
-if (hariWIB === 'Sun' && process.env.GITHUB_EVENT_NAME === 'schedule') { console.log('Hari Minggu, kampus libur. Rapat terjadwal dilewati.'); process.exit(0); }
+if (hariWIB === 'Sun' && (process.env.GITHUB_EVENT_NAME === 'schedule' || process.env.TUGAS === 'rapat')) { console.log('Hari Minggu, kampus libur. Rapat terjadwal dilewati.'); process.exit(0); }
 if (!adaKunci()) { console.log('GROQ_API_KEY belum dipasang, siklus dilewati.'); process.exit(0); }
 const { GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
 
 const agen = await baca('data/agents.json');
 const lama = await baca('data/state.json', { siklus: 0, tema: '', ringkasan: '', obrolan: [] });
+// Jadwal GitHub sering telat atau terlewat, jadi Worker ikut memanggil sebagai cadangan. Kalau rapat baru saja jalan, yang datang belakangan dilewati.
+if ((process.env.GITHUB_EVENT_NAME === 'schedule' || process.env.TUGAS === 'rapat') && lama.waktu && Date.now() - new Date(lama.waktu).getTime() < 50 * 60 * 1000) { console.log('Rapat baru saja berlangsung, siklus ini dilewati.'); process.exit(0); }
 const ingatan = await baca('data/memory.json', {});
 const skills = await baca('data/skills.json', []);
 const aktif = skills.filter(s => s.status === 'disetujui');

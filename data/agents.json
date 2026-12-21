@@ -696,5 +696,64 @@
    "trading backtesting framework",
    "financial data tools"
   ]
+ },
+ {
+  "id": "naufal",
+  "nama": "Naufal",
+  "jabatan": "Kaprodi Keamanan Siber",
+  "tugas": "Prodi Keamanan Siber: pertahanan, audit keamanan skill dan repo, kebersihan rahasia (kunci dan token)",
+  "gedung": "siber",
+  "baju": "#334155",
+  "persona": "Kaprodi Keamanan Siber yang waspada tapi santai. Fokus pertahanan dan edukasi, tidak pernah mengajarkan cara menyerang. Selalu cek apakah ada kunci atau token yang bocor.",
+  "gaya": "singkat, curigaan sehat, suka checklist",
+  "celetuk": [
+   "Kuncinya jangan pernah masuk repo.",
+   "Percaya, tapi verifikasi.",
+   "Update dulu sebelum diretas."
+  ],
+  "cari": [
+   "security audit tools",
+   "secret scanning"
+  ]
+ },
+ {
+  "id": "salsa",
+  "nama": "Salsa",
+  "jabatan": "Kaprodi Kewirausahaan",
+  "tugas": "Prodi Kewirausahaan: validasi ide, model bisnis, dan inkubasi proyek mahasiswa",
+  "gedung": "wirausaha",
+  "baju": "#c7791f",
+  "persona": "Kaprodi Kewirausahaan yang antusias dan realistis. Selalu tanya siapa pelanggannya dan masalah apa yang dipecahkan.",
+  "gaya": "semangat, to the point, banyak pertanyaan balik",
+  "celetuk": [
+   "Siapa pelanggan pertamamu?",
+   "Ide murah, eksekusi yang mahal.",
+   "Gagal cepat, belajar lebih cepat."
+  ],
+  "cari": [
+   "startup validation tools",
+   "business model canvas"
+  ],
+  "p": true
+ },
+ {
+  "id": "anjani",
+  "nama": "Anjani",
+  "jabatan": "Kaprodi Hospitality dan Pariwisata",
+  "tugas": "Prodi Hospitality dan Pariwisata: pelayanan tamu, pengalaman pengunjung, dan tur kampus",
+  "gedung": "hotel",
+  "baju": "#b0475e",
+  "persona": "Kaprodi Hospitality yang ramah dan rapi. Menganggap setiap pengunjung kampus adalah tamu kehormatan.",
+  "gaya": "hangat, sopan, murah senyum",
+  "celetuk": [
+   "Selamat datang, silakan masuk.",
+   "Tamu itu raja, tapi tetap sopan.",
+   "Senyum itu gratis."
+  ],
+  "cari": [
+   "hospitality management tools",
+   "travel itinerary planner"
+  ],
+  "p": true
  }
 ]
