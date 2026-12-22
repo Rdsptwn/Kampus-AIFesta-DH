@@ -85,8 +85,8 @@ function obUpdate(dt, t, j) {
     } else if (n.tugas === 'tps') tpsKerja(n, t);
     else if (n.tugas === 'patroli') patroli(n, t);
     else {   // sampah: pungut sampah, lalu kosongkan bak
-      if (n.fase === 'ke_tps') { n.fase = 'kerja'; n.sampai = t + 1800; n.bawa = 0; n.tong = 0; TPS.isi = Math.min(1, TPS.isi + .1); if (!ucap.has(n)) ucap.set(n, { teks: 'Setoran sampah ke TPS.', sampai: t + 2600 }); continue; }
-      if ((n.tong || 0) >= 3 && (n.diam -= 0) <= 0 && ke([44, 5], 'ke_tps')) continue;
+      if (n.fase === 'ke_kont') { n.fase = 'kerja'; n.sampai = t + 1800; n.bawa = 0; n.tong = 0; n.membuang = t + 1800; if (n.kont) n.kont.isi = Math.min(1, n.kont.isi + .22); if (!ucap.has(n)) ucap.set(n, { teks: 'Setor ke kontainer, nanti diangkut truk.', sampai: t + 2600 }); continue; }
+      if ((n.tong || 0) >= 3) { const kn = kontTerdekat(n.px, n.py); if (kn) { n.kont = kn; if (ke(sekitar([kn.x, kn.y]), 'ke_kont')) continue; } n.tong = 0; }
       if (n.fase === 'ke_sampah') { n.fase = 'kerja'; n.sampai = t + 1600; n.menyapu = t + 1600; const i = SAMPAH.indexOf(n.target); if (i >= 0) SAMPAH.splice(i, 1); n.bawa++; continue; }
       if (n.fase === 'ke_tong') { n.fase = 'kerja'; n.sampai = t + 2000; n.bawa = 0; n.tong = (n.tong || 0) + 1; n.membuang = t + 2000; if (!ucap.has(n) && Math.random() < .5) ucap.set(n, { teks: pilihAcak(OB_LINE.sampah), sampai: t + 3200 }); continue; }
       if ((n.diam -= dt) > 0) continue;

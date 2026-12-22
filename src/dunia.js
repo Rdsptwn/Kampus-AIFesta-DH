@@ -110,16 +110,17 @@ potongH(RING - 1, 0, W, [[10, 2], [52, 2], [64, 2], [80, 2], [96, 2]]); BATU.pus
 for (const x of [95, 98]) potongV(x, 2, RING - 1, JALAN_H);
 for (const x of [79, 82]) potongV(x, 82, RING - 1, [[99, 4]]);
 // trotoar depan gedung baru dan jalur ke jalan
-BATU.push([39, 7, 12, 1], [44, 2, 1, 5], [45, 2, 6, 1], [65, 102, 1, 10], [65, 111, 15, 1], [98, 13, 16, 1], [98, 22, 13, 1], [98, 30, 11, 1], [68, 93, 12, 1], [73, 94, 2, 5], [84, 92, 10, 1], [88, 93, 2, 6], [102, 93, 12, 1], [107, 94, 2, 5]);
+BATU.push([39, 7, 12, 1], [44, 2, 1, 5], [45, 2, 6, 1], [107, 103, 3, 3], [65, 102, 1, 10], [65, 111, 15, 1], [98, 13, 16, 1], [98, 22, 13, 1], [98, 30, 11, 1], [68, 93, 12, 1], [73, 94, 2, 5], [84, 92, 10, 1], [88, 93, 2, 6], [102, 93, 12, 1], [107, 94, 2, 5]);
 const dalamJalan = (x, y) => [...ASPAL, ...ASPAL_ATAS, ...BATU].some(r => dlm(x, y, { x: r[0], y: r[1], w: r[2], h: r[3] }));
 const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH];
 
 const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; };
-const TPS = { x: 45, y: 3, w: 6, h: 4, isi: .35, diangkut: 0 };   // tempat pembuangan sampah sementara
+const TPS = { x: 104, y: 106, w: 12, h: 8, isi: .3, diangkut: 0, bakar: 0 };   // TPS di tenggara, jauh dari keramaian
+const PARKIR_BELAKANG = { x: 45, y: 3, w: 6, h: 3 }, JALAN_TPS = { x: 106, y: 102, w: 5, h: 4 };   // tempat pembuangan sampah sementara
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, TH, 1) || dlm(x, y, PLAZA, 1) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || dlm(x, y, TPS, 1) || dlm(x, y, { x: 65, y: 101, w: 16, h: 11 }, 0) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, TH, 1) || dlm(x, y, PLAZA, 1) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || dlm(x, y, TPS, 3) || dlm(x, y, JALAN_TPS, 1) || dlm(x, y, PARKIR_BELAKANG, 1) || dlm(x, y, { x: 65, y: 101, w: 16, h: 11 }, 0) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
@@ -149,7 +150,9 @@ const padat = new Set();
 const isi = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) padat.add(i + ',' + j); };
 semuaBangunan().forEach(b => isi(b.x, b.y, b.w, b.h));
 isi(BERINGIN.x, BERINGIN.y, 2, 2);
-for (const [x, y, w, h] of [[45, 3, 2, 1], [47, 3, 2, 1], [49, 3, 1, 1], [46, 5, 2, 1]]) isi(x, y, w, h);   // kontainer TPS dan tumpukan sampah   // batang beringin
+for (const [x, y, w, h] of [[112, 107, 2, 2], [104, 107, 3, 2], [105, 110, 2, 3], [107, 110, 2, 2], [45, 3, 6, 2]]) isi(x, y, w, h);
+for (let i = 0; i < 12; i++) { if (i < 3 || i > 6) isi(TPS.x + i, TPS.y, 1, 1); isi(TPS.x + i, TPS.y + 7, 1, 1); }
+for (let j = 1; j < 7; j++) { isi(TPS.x, TPS.y + j, 1, 1); isi(TPS.x + 11, TPS.y + j, 1, 1); }   // pagar TPS, gerbang di x107-110   // kontainer TPS dan tumpukan sampah   // batang beringin
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
 isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
