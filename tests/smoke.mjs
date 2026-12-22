@@ -90,7 +90,7 @@ for (const [nama, dev, q] of skenario) {
         await new Promise(r => setTimeout(r, 22000));
         return { ob: NPC.filter(n => n.jenis === 'ob').length, hewan: NPC.filter(n => n.jenis === 'hewan').length, sisa: GELAS.length, cuci: GELAS.dicuci, pantry: RUANG.kantin.isi.some(x => x.startsWith('pantry')) && RUANG.kantin.isi.some(x => x.startsWith('mejaMakan')) };
       });
-      cek(ob.ob === 3 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
+      cek(ob.ob === 8 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
       cek(ob.pantry, 'kafe punya pantry dan meja makan');
       cek(ob.cuci >= 1 && ob.sisa < 3, `OB mengumpulkan dan mencuci gelas (dicuci ${ob.cuci}, sisa ${ob.sisa})`);
       // musik bebas hak cipta, pintu keluar ruangan, tangga kafe, dan pemusik live
@@ -126,6 +126,28 @@ for (const [nama, dev, q] of skenario) {
       const bs = await p.evaluate(async () => { const y0 = BUS.y; let y1 = y0; for (let i = 0; i < 40 && y1 === y0; i++) { await new Promise(r => setTimeout(r, 500)); y1 = BUS.y; } return { y0, y1, h: typeof halteGambar === 'function', jk: jamKuliah(9) && !jamKuliah(12), kul: warga.filter(a => a.kuliah).length >= 0 }; });
       cek(bs.h && bs.y0 !== bs.y1, 'bus bergerak dan halte tergambar');
       cek(bs.jk, 'jadwal kuliah: pagi dan siang, istirahat tengah hari');
+      // gedung outsourcing, TPS, truk sampah
+      const kb = await p.evaluate(() => {
+        const o = GEDUNG.outsource, d = pintu(o), res = { ada: !!o && !!TPS, jalan: jalur(pintu(GEDUNG.kantin), d).length > 0 };
+        const zona = Object.values(GEDUNG).some(b => { const dx = b.x + (b.w >> 1); return POHON.some(([x, y]) => x >= dx - 2 && x <= dx + 2 && y >= b.y + b.h - 1 && y <= b.y + b.h + 3); });
+        res.pohonDiPintu = zona;
+        TPS.isi = .5; TPS.diangkut = 0; trukMulai(); let n = 0; while (TRUK.fase !== 'tunggu' && n++ < 200000) trukUpdate(50, 8);
+        res.truk = TRUK.fase === 'tunggu' && TPS.diangkut >= 1 && TPS.isi < .05;
+        res.ob = NPC.filter(x => x.jenis === 'ob' && ['gelas', 'sapu', 'sampah'].includes(x.tugas)).length >= 6 && NPC.some(x => x.tugas === 'tps') && NPC.some(x => x.tugas === 'patroli');
+        return res;
+      });
+      cek(kb.ada && kb.jalan, 'outsourcing: gedung dan TPS ada, terjangkau lewat jalan');
+      cek(!kb.pohonDiPintu, 'taman: tidak ada pohon, lampu, atau bangku yang menghalangi pintu gedung');
+      cek(kb.truk, 'truk sampah: datang, memuat, TPS kosong, lalu pergi'); cek(kb.ob, 'petugas: 6 OB, petugas TPS, dan satpam siang');
+      // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
+      const it = await p.evaluate(() => {
+        const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;
+        const pt = petaRuang('dpr'), d = pintuY('dpr'), rt = jalurRuang(pt, [pt.lebar - 1.5, pt.tinggi - 1.2], (x, y) => x <= 1 && Math.abs(y - d - .5) < 1.2, [.6, d + .5]);
+        const mobil = MOBIL_RAYA[0], [mx, my] = posMobilRaya(mobil, 1000);
+        return { r, dpr: rt.length > 0 && pt.benda.some(b => b.jenis === 'pintuKeluar'), tabrak: penghalangTamu(Math.round(mx + 1), Math.round(my + .5), 1000) === 'mobil' };
+      });
+      cek(Object.values(it.r).every(n => n >= 3), 'interior: tiap ruangan tematik berisi beberapa orang');
+      cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);

@@ -1,28 +1,35 @@
 // Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
 // Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
-const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', pemandu: 'Ahli pabrik', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca' };
+const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', pemandu: 'Ahli pabrik', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca', mimbar: 'Mimbar', papanTubuh: 'Poster anatomi', papanGrafik: 'Papan grafik kesehatan', papanSaham: 'Papan harga saham', papanSkor: 'Papan skor', rangka: 'Model kerangka', lemariObat: 'Lemari obat', trading: 'Meja trading', maket: 'Maket gedung', kasir: 'Meja kasir', ringBasket: 'Ring basket', lokerStaf: 'Loker petugas', trolley: 'Troli kebersihan', figuran: 'Orang' };
 const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
 const PETA_RUANG = {};
 
 // peta petak ruangan: petak yang tertutup perabot tidak bisa dilewati
 function pintuY(id) {   // baris pintu keluar di dinding kiri: pilih yang depannya kosong
   if (PINTU_Y[id] !== undefined) return PINTU_Y[id];
+  if (RUANG[id].W) return PINTU_Y[id] = 19;   // aula besar: pintu di sisi depan dinding kiri
   const R = RUANG[id], blok = new Set();
-  for (const sx of R.isi || []) { const [jenis, pos] = sx.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1]; for (let i = x; i < x + w; i++) for (let j = y; j < y + (jenis === 'papan' ? 1 : h); j++) blok.add(i + ',' + j); }
+  for (const sx of R.isi || []) { const [jenis, pos] = sx.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1]; for (let i = x; i < x + w; i++) for (let j = y; j < y + (/^papan/.test(jenis) ? 1 : h); j++) blok.add(i + ',' + j); }
   for (const y of [5, 4, 6, 3, 2, 1]) if (![0, 1, 2].some(x => blok.has(x + ',' + y)) && ![0, 1, 2].some(x => blok.has(x + ',' + (y + 1)))) return PINTU_Y[id] = y;
   return PINTU_Y[id] = 5;
 }
 const PINTU_Y = {};
 function petaRuang(id) {
   if (PETA_RUANG[id]) return PETA_RUANG[id];
-  const R = RUANG[id], lebar = R.W || 10, tinggi = R.H || 8, blok = new Set(), benda = [];
+  const R = RUANG[id], lebar = R.W || R.L || 10, tinggi = R.H || R.D || 8, blok = new Set(), benda = [];
   if (!R.W) for (const s of R.isi) {
     const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1];
-    const tebal = jenis === 'papan' ? 1 : h;
-    if (jenis !== 'papan' || y > 0) for (let i = x; i < x + w; i++) for (let j = y; j < y + tebal; j++) blok.add(i + ',' + j);
+    const tebal = /^papan/.test(jenis) ? 1 : h;
+    if (!/^papan/.test(jenis) || y > 0) for (let i = x; i < x + w; i++) for (let j = y; j < y + tebal; j++) blok.add(i + ',' + j);
     benda.push({ jenis, x, y, w, h: tebal, key: id + ':' + s });
-  } else for (const [px, py] of [[1.2, 1.2], [lebar - 1.2, 1.2], [1.2, tinggi - 1.2], [lebar - 1.2, tinggi - 1.2]]) blok.add(Math.floor(px) + ',' + Math.floor(py));
-  if (!R.W) benda.push({ jenis: 'pintuKeluar', x: 0, y: pintuY(id), w: 1, h: 2, key: id + ':pintu' });
+  } else {   // aula besar: tiang, mimbar tengah, serta meja dan kursi peserta tidak bisa dilewati; lorong di antara lingkaran tetap terbuka
+    for (const [px, py] of [[1.2, 1.2], [lebar - 1.2, 1.2], [1.2, tinggi - 1.2], [lebar - 1.2, tinggi - 1.2], [lebar / 2 - 8, 1.2], [lebar / 2 + 8, 1.2]]) blok.add(Math.floor(px) + ',' + Math.floor(py));
+    const [cx, cy] = PUSAT_DPR; for (let i = Math.floor(cx - .7); i <= Math.floor(cx + .7); i++) for (let j = Math.floor(cy - .45); j <= Math.floor(cy + .45); j++) blok.add(i + ',' + j);
+    benda.push({ jenis: 'mimbar', x: cx - .7, y: cy - .45, w: 1.4, h: .9, key: id + ':mimbar' });
+    for (const sl of SLOT_DPR) { const [mx, my] = sl.meja; blok.add(Math.floor(mx) + ',' + Math.floor(my)); blok.add(Math.floor(sl.x) + ',' + Math.floor(sl.y)); }
+  }
+  for (const f of R.figuran || []) { blok.add(Math.floor(f.x) + ',' + Math.floor(f.y)); benda.push({ jenis: 'figuran', x: f.x - .4, y: f.y - .4, w: .8, h: .8, key: id + ':fig:' + f.nama + f.x, f }); }
+  benda.push({ jenis: 'pintuKeluar', x: 0, y: pintuY(id), w: 1, h: 2, key: id + ':pintu' });
   return PETA_RUANG[id] = { lebar, tinggi, blok, benda };
 }
 const petakBebas = (p, cx, cy) => cx >= 0 && cy >= 0 && cx < p.lebar && cy < p.tinggi && !p.blok.has(cx + ',' + cy);
@@ -103,7 +110,7 @@ function jelajahUpdate(t) {
     const nx = JEL.x + gerak[0] * laju, ny = JEL.y + gerak[1] * laju;
     if (titikBebas(p, nx, ny)) { JEL.x = nx; JEL.y = ny; JEL.jalan = true; } else if (titikBebas(p, nx, JEL.y)) { JEL.x = nx; JEL.jalan = true; } else if (titikBebas(p, JEL.x, ny)) { JEL.y = ny; JEL.jalan = true; }
     JEL.x = Math.min(p.lebar - .3, Math.max(.3, JEL.x)); JEL.y = Math.min(p.tinggi - .3, Math.max(.3, JEL.y));
-    if (!RUANG[JEL.id].W) { const py = pintuY(JEL.id) + .5, jarak = Math.hypot(JEL.x, JEL.y - py); if (jarak > 2.5) JEL.jauh = true; else if (JEL.jauh && JEL.x < .75 && Math.abs(JEL.y - py) < .9) { JEL.jauh = false; periksaBenda({ jenis: 'pintuKeluar' }); return; } }
+    { const py = pintuY(JEL.id) + .5, jarak = Math.hypot(JEL.x, JEL.y - py); if (jarak > 2.5) JEL.jauh = true; else if (JEL.jauh && JEL.x < .75 && Math.abs(JEL.y - py) < .9) { JEL.jauh = false; periksaBenda({ jenis: 'pintuKeluar' }); return; } }
   }
   // benda terdekat
   let dekat = null, jauh = 1.05;
@@ -196,6 +203,20 @@ function periksaBenda(b) {
     case 'rakBaca': teks = pilihAcakJ(['Rak buku untuk bersantai: novel ringan, komik, dan majalah teknologi.', 'Kamu mengambil satu buku, membaca beberapa halaman, lalu mengembalikannya.', 'Ada catatan: "Boleh dibaca di tempat, jangan lupa kembalikan."']); break;
     case 'mejaMakan': teks = 'Meja makan dengan piring, cangkir, dan sendok di tiap kursi. Siap untuk makan bersama.'; break;
     case 'mejaBundar': teks = 'Meja bundar dengan taplak kotak-kotak. Ada menu kecil dan lilin.'; break;
+    case 'papanTubuh': teks = 'Poster anatomi tubuh manusia dengan label otot dan organ. Berguna buat pelajaran pertolongan pertama.'; break;
+    case 'papanGrafik': teks = 'Grafik cakupan imunisasi, kebiasaan cuci tangan, dan kasus penyakit musiman di kampus. Angkanya contoh untuk edukasi.'; break;
+    case 'papanSaham': teks = 'Papan harga bergerak: hijau naik, merah turun. Ini simulasi untuk belajar, bukan saran beli atau jual.'; break;
+    case 'trading': teks = pilihAcakJ(['Tiga layar menampilkan grafik candlestick emas, mata uang, dan indeks. Akun demo, bukan uang sungguhan.', 'Catatan di samping keyboard: "stop loss dulu, baru entry".', 'Jurnal trading terbuka, isinya evaluasi kesalahan minggu lalu.']); break;
+    case 'rangka': teks = pilihAcakJ(['Model kerangka manusia. Ada 206 tulang pada orang dewasa.', 'Tulang paha adalah tulang terpanjang dan terkuat di tubuh.', 'Kerangka ini dipakai untuk latihan menunjuk nama tulang.']); break;
+    case 'lemariObat': teks = 'Lemari obat berlabel rapi dan terkunci. Isinya obat ringan, perban, dan antiseptik. Kuncinya dipegang perawat.'; break;
+    case 'maket': teks = 'Maket gedung kampus skala kecil lengkap dengan taman. Atapnya ditempel satu per satu.'; break;
+    case 'kasir': teks = 'Meja kasir dengan mesin hitung dan toples permen kecil. Struk selalu keluar rapi.'; break;
+    case 'ringBasket': teks = 'Ring basket dengan jaring putih. Kamu mencoba satu lemparan, hampir masuk.'; break;
+    case 'papanSkor': teks = 'Papan skor digital untuk turnamen antarfakultas.'; break;
+    case 'lokerStaf': teks = 'Loker petugas lapangan. Ada seragam, topi, dan sepatu kerja yang tersusun rapi.'; break;
+    case 'trolley': teks = 'Troli kebersihan: sapu, pel, kain lap, dan kantong sampah cadangan.'; break;
+    case 'mimbar': teks = state.tema ? `Mimbar tempat Rektor memimpin. Tema rapat terakhir: “${state.tema}”.` : 'Mimbar tempat Rektor memimpin rapat. Belum ada rapat hari ini.'; break;
+    case 'figuran': infoRuang(`${b.f.nama}, ${b.f.peran}`, `“${b.f.teks}”`); misiTandai('periksa', b.key); return;
     default: teks = 'Tidak ada yang aneh di sini.';
   }
   infoRuang(nama, teks); misiTandai('periksa', b.key);
