@@ -31,7 +31,7 @@ function musikGambarKT(T, t, malam) {
   for (const x of [KT.x + .4, KT.x + KT.w - 1.8]) T(x, KT.y + KT.h + .3, 1.4, .7, () => { balok(x, KT.y + KT.h + .3, 1.4, .6, 0, 5, '#a8744a'); for (let i = 0; i < 5; i++) { const [a, b] = P(x + .2 + i * .25, KT.y + KT.h + .6, 8); g.fillStyle = PAYUNG[(i + 1) % PAYUNG.length]; g.beginPath(); g.arc(a, b, 2.3, 0, 7); g.fill(); } });
 }
 function musikGambar(T, t, malam) {
-  musikGambarKT(T, t, malam);
+  musikGambarKT(T, t, malam); halteGambar(T, t, malam);
   for (const n of NPC) if (n.jenis === 'musisi' && n.aktif) T(n.px + .3, n.py + .3, .4, .4, () => {
     if (n.sx === undefined) return;
     if (n.id === 'musisi0') { g.fillStyle = '#a8744a'; g.beginPath(); g.ellipse(n.sx + 2, n.sy - 10, 5, 3.4, -.5, 0, 7); g.fill(); g.fillStyle = '#6b4226'; g.fillRect(n.sx + 5, n.sy - 17, 7, 1.6); g.fillStyle = '#14121f'; g.beginPath(); g.arc(n.sx + 2, n.sy - 10, 1.2, 0, 7); g.fill(); }
@@ -51,3 +51,29 @@ setInterval(() => {
     const l = Suara.lagu(), b = $('#bukaSuara'); if (b) b.title = l ? '♪ ' + l : '';
   } catch { }
 }, 1000);
+
+// ---------- halte dan bus kampus: bus bolak-balik di jalan timur dan berhenti di halte
+const HALTE = [98.2, 56.5], BUS = { y: 4, arah: 1, henti: 0, sudahBerhenti: false };
+function busUpdate(dt) {
+  if (BUS.henti > 0) { BUS.henti -= dt; return; }
+  BUS.y += BUS.arah * dt * .0026;
+  if (BUS.y > RING - 3) { BUS.y = RING - 3; BUS.arah = -1; BUS.henti = 4000; BUS.sudahBerhenti = false; }
+  if (BUS.y < 5) { BUS.y = 5; BUS.arah = 1; BUS.henti = 4000; BUS.sudahBerhenti = false; }
+  if (!BUS.sudahBerhenti && Math.abs(BUS.y - (HALTE[1] + 1)) < .15) { BUS.henti = 6500; BUS.sudahBerhenti = true; }
+  if (Math.abs(BUS.y - (HALTE[1] + 1)) > 3) BUS.sudahBerhenti = false;
+}
+function halteGambar(T, t, malam) {
+  const [hx, hy] = HALTE;
+  T(hx, hy, 1.4, 3, () => {
+    balok(hx, hy, .12, .12, 0, 30, '#6b7280'); balok(hx, hy + 2.6, .12, .12, 0, 30, '#6b7280'); balok(hx - .1, hy - .1, 1.4, 2.9, 30, 33, '#2a9d8f');
+    balok(hx + .1, hy + .5, .5, 1.6, 0, 8, '#8c5a3c'); balok(hx + .05, hy + .45, .6, 1.7, 8, 9.5, '#c99a6b');
+    const [a, b] = P(hx + .4, hy + 1.4, 48); g.fillStyle = '#fff'; g.fillRect(a - 7, b - 5, 14, 9); g.fillStyle = '#e63946'; g.font = 'bold 6px sans-serif'; g.fillText('HALTE', a - 6, b + 1);
+  });
+  const y = BUS.y, x = 96.45;
+  T(x, y - 1.7, 1.3, 3.4, () => {
+    balok(x, y - 1.6, 1.3, 3.2, 0, 16, '#f4b400'); balok(x + .05, y - 1.55, 1.2, 3.1, 16, 22, '#ffd966');
+    for (let i = 0; i < 4; i++) kiri(x, y - 1.35 + i * .75, .5, .55, 10, 19, '#9fd8f0');
+    balok(x + .1, y + 1.45, 1.1, .1, 3, 8, '#e63946');
+    for (const dy of [-1.1, 1.0]) { const [a, b] = P(x + 1.3, y + dy, 1); g.fillStyle = '#1b1b2f'; g.fillRect(a - 2, b - 3, 4, 4); }
+  });
+}

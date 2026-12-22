@@ -48,6 +48,7 @@ function obCuci(a) {   // sampai di kafe: masuk, mencuci gelas di pantry, lalu l
 
 // ---------- OB
 function obUpdate(dt, t, j) {
+  busUpdate(dt);
   for (const n of NPC) {
     if (n.jenis === 'hewan') { hewanUpdate(n, dt, t, j); continue; }
     if (n.jenis !== 'ob' || !n.aktif) continue;

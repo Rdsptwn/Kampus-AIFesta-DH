@@ -27,6 +27,7 @@ function daftarPengumuman() {
     const p = { acc: 'disetujui Rektor', revisi: 'diminta revisi', tolak: 'ditolak' }[state.putusan] || state.putusan || 'dibahas';
     out.push({ ikon: '📜', judul: 'Putusan rapat terakhir', teks: ringkas(state.tema, 80) + ': ' + p + '. ' + ringkas(state.ringkasan, 200) });
   }
+  out.push({ ikon: '📚', judul: 'Jadwal kuliah', teks: 'Senin sampai Jumat, pukul 08.00 sampai 10.30 dan 13.00 sampai 15.30. Para dosen mengajar di gedung prodinya masing-masing.' });
   { // acara bulanan BEM, bergilir menurut minggu dalam bulan
     const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 420) * 60000), minggu = Math.min(3, Math.floor((d.getDate() - 1) / 7)), bln = d.toLocaleDateString('id-ID', { month: 'long' });
     const E = [['🛍', 'Bazar Koperasi', 'Bazar mahasiswa di depan Koperasi, ada jajanan dan kerajinan.'], ['🎤', 'Seminar BEM', 'Seminar terbuka di Auditorium, topiknya dipilih dari putusan rapat terakhir.'], ['🏀', 'Turnamen antarfakultas', 'Pertandingan persahabatan di GOR Kampus, penonton boleh datang.'], ['🧹', 'Kampus Bersih', 'Kerja bakti bersama OB di taman dan sekitar kafe, lalu piknik di bawah beringin.']][minggu];

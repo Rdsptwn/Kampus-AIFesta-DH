@@ -251,7 +251,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Agen baru Nisa (Kaprodi Pendidikan dan Pelatihan) dan Adit (Kaprodi Kesehatan Masyarakat), 40 agen dan 40 rumah. Gedung baru: Pendidikan dan Pelatihan, Kesehatan Masyarakat, Ruang Hening (tempat tenang lintas keyakinan), dan GOR Kampus di lahan timur.
 - Tur Ayu kini singgah di semua gedung baru (16 pemberhentian tambahan).
 - Papan Pengumuman memuat acara bulanan BEM yang bergilir menurut minggu dalam bulan (bazar, seminar, turnamen, kampus bersih).
-- Belum dikerjakan: halte dan bus, tabrakan pemain dengan warga dan mobil, interior Gedung Rapat Utama, jadwal kuliah per prodi.
+- Halte di jalan timur dan bus kampus yang bolak-balik, berhenti 6 detik di halte.
+- Jadwal kuliah Senin sampai Jumat (08.00 sampai 10.30, 13.00 sampai 15.30): dosen pengajar menuju gedungnya dan berkegiatan "mengajar kelas"; ada di Papan Pengumuman.
+- Belum dikerjakan: tabrakan pemain dengan warga dan mobil, interior Gedung Rapat Utama.
 
 ## Ayu paham kampus
 - Tiap pertanyaan ke Ayu membawa ringkasan fakta terbaru (`faktaAyu` di `ayu.js`): jam dan cuaca, notulen rapat terakhir lengkap dengan peserta, tugas dan pemeriksaan, dosen yang cocok dengan pertanyaan beserta lokasinya sekarang, gedung yang disebut, dan pengumuman hari ini. Worker `/tanya` dengan `agen: 'ayu'` memakai fakta itu sebagai data, menjawab sendiri dengan gaya santai, dan tidak memanggil agen lain. Ayu juga ingat obrolan dengan pengunjung. Tanpa AI, jawaban aturan tetap menjelaskan notulen dan merujuk ke dosen yang tepat.
