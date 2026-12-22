@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-22T04:35:41.173Z",
- "siklus": 18,
+ "waktu": "2026-12-22T07:37:22.060Z",
+ "siklus": 19,
  "pasangan": [
   {
    "a": "nala",
@@ -737,6 +737,60 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "{A} Gini, Raka kasih review tiga repo, MiroFish dan G0DM0D3 ditolak, vercel-labs disetujui."
+    },
+    {
+     "w": "b",
+     "t": "{B} Oh ya, jadi kita bagi jadi lulus, pertimbangan, tolak."
+    },
+    {
+     "w": "a",
+     "t": "{A} Betul, tapi kenapa belum masuk daftar mahasiswa? Raka jelaskan prosesnya."
+    },
+    {
+     "w": "b",
+     "t": "{B} Raka bilang masih verifikasi keamanan, jadi belum final."
+    },
+    {
+     "w": "a",
+     "t": "{A} Oke, jadi nanti kirimkan mockup UI dengan section tersebut."
+    },
+    {
+     "w": "b",
+     "t": "{B} Sip, nanti update di repo, kasih tahu kalau ada perubahan."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola AIFesta",
+   "baris": [
+    {
+     "w": "a",
+     "t": "{A} Gimana progres AIFesta-LearnHub? Lowongan otomatis udah diupdate tiga kali."
+    },
+    {
+     "w": "b",
+     "t": "{B} Iya, sekarang tombol lowongan bisa auto sync ke LinkedIn."
+    },
+    {
+     "w": "a",
+     "t": "{A} Keren! Boleh coba test di staging? Ada error di form?"
+    },
+    {
+     "w": "b",
+     "t": "{B} Ga ada, semua valid. Coba beri feedback, mungkin perlu tweak UI."
+    },
+    {
+     "w": "a",
+     "t": "{A} Oke, nanti kirimkan screenshot. Btw, kopi? tawar:true"
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal Mahasiswa",
    "baris": [
