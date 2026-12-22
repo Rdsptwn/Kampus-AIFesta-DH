@@ -139,6 +139,19 @@ for (const [nama, dev, q] of skenario) {
       cek(kb.ada && kb.jalan, 'outsourcing: gedung dan TPS ada, terjangkau lewat jalan');
       cek(!kb.pohonDiPintu, 'taman: tidak ada pohon, lampu, atau bangku yang menghalangi pintu gedung');
       cek(kb.truk, 'truk sampah: datang, memuat, TPS kosong, lalu pergi'); cek(kb.ob, 'petugas: 6 OB, petugas TPS, dan satpam siang');
+      // rapat dadakan: semua dosen dipanggil, ada daftar hadir, notulen dadakan masuk arsip
+      const dd = await p.evaluate(() => {
+        const n = pesertaDadakan('Dito dan Festi bahas error LearnHub').length;
+        tambahArsipDadakan([{ id: 'abc', topik: 'Uji topik', mulai: Date.now(), selesai: Date.now(), pemrakarsa: 'Staf', peserta: warga.map(a => a.id), putusan: 'Lanjut', ringkasan: 'Ringkas.', pembahasan: [{ id: warga[0].id, teks: 'Halo semua.' }, { id: warga[1].id, teks: 'Siap.' }] }]);
+        const ada = arsipRapat.some(r => r.siklus === 'dadakan-abc' && /dadakan/i.test(r.tema));
+        mulaiDadakan({ id: 'u1', topik: 'Uji', mulai: Date.now(), sampai: Date.now() + 6e5 }); document.getElementById('dadakan').click(); isiHadir();
+        const li = document.querySelectorAll('#hadirDaftar li').length, buka = !document.getElementById('hadir').hidden;
+        akhiriDadakan(true); document.getElementById('hadir').hidden = true;
+        return { n, total: warga.length, ada, li, buka };
+      });
+      cek(dd.n >= dd.total - 1, 'rapat dadakan: seluruh dosen dipanggil, bukan cuma yang nyambung topik');
+      cek(dd.ada, 'rapat dadakan: notulen dadakan masuk ke daftar Notulen');
+      cek(dd.buka && dd.li >= dd.total - 1, 'rapat dadakan: daftar hadir bisa dibuka lewat spanduk');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;
