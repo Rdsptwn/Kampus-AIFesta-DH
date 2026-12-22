@@ -28,6 +28,7 @@
 <link rel="preload" as="script" href="src/hubungan.js">
 <link rel="preload" as="script" href="src/dalam.js">
 <link rel="preload" as="script" href="src/jelajah.js">
+<link rel="preload" as="script" href="src/kota.js">
 <link rel="preload" as="script" href="src/sims.js">
 <link rel="preload" as="script" href="src/kampus.js">
 
@@ -133,7 +134,7 @@
 <script>
 // Data skill dibaca dulu supaya peta tahu berapa lahan yang perlu dibangun, lalu berkas dimuat berurutan.
 (async () => {
-  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/sims.js", "src/kampus.js"];
+  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/kota.js", "src/sims.js", "src/kampus.js"];
   // Pakai ukuran lahan dari kunjungan sebelumnya supaya tidak menunggu jaringan; data terbaru disimpan untuk kunjungan berikutnya.
   let simpanan = null; try { simpanan = JSON.parse(localStorage.getItem('kampus.kap')); } catch {}
   const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';

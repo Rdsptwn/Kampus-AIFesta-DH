@@ -179,7 +179,7 @@ function kebersihanGambar(T, t, malam) {
   T(x, y, .2, h, () => { for (let j = 0; j < h; j++) balok(x, y + j, .14, 1, 0, 9, '#6b7280'); });
   T(x, y + h - .2, w, .2, () => { for (let i = 0; i < w; i++) balok(x + i, y + h - .14, 1, .14, 0, 9, '#6b7280'); });
   T(x + w - .2, y, .2, h, () => { for (let j = 0; j < h; j++) balok(x + w - .14, y + j, .14, 1, 0, 9, '#6b7280'); });
-  T(106.9, y - .1, 4.2, .3, () => { const [sx, sy] = P(109, y, 27); g.fillStyle = '#fbf3df'; g.fillRect(sx - 27, sy - 6, 54, 9); g.fillStyle = '#2d6a4f'; g.font = 'bold 6px sans-serif'; g.fillText('TPS KAMPUS', sx - 21, sy + 1); });
+  T(106.9, y - .1, 4.2, .3, () => { const [sx, sy] = P(109, y, 27); g.fillStyle = '#fbf3df'; g.font = 'bold 7px sans-serif'; g.fillRect(sx - 15, sy - 7, 30, 11); g.fillStyle = '#2d6a4f'; g.textAlign = 'center'; g.fillText('TPS', sx, sy + 1.5); g.textAlign = 'left'; });
   // tempat daur ulang: bak pilah
   T(104, 107, 3, 2, () => {
     balok(104.1, 107.1, 2.8, 1.8, 0, 14, '#d9dee3'); balok(104, 107, 3, 2, 14, 17, '#2a9d8f');
