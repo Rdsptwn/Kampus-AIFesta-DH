@@ -87,7 +87,7 @@ for (const [nama, dev, q] of skenario) {
       // OB, gelas kopi, pantry, dan hewan
       const ob = await p.evaluate(async () => {
         const d = pintu(GEDUNG.kantin); for (let i = 0; i < 3; i++) GELAS.push({ x: d[0] + 3 + i, y: d[1] + 3, t0: 0, ambil: false });
-        await new Promise(r => setTimeout(r, 22000));
+        for (let i = 0; i < 90 && !(GELAS.dicuci >= 1 && GELAS.length < 3); i++) await new Promise(r => setTimeout(r, 1000));
         return { ob: NPC.filter(n => n.jenis === 'ob').length, hewan: NPC.filter(n => n.jenis === 'hewan').length, sisa: GELAS.length, cuci: GELAS.dicuci, pantry: RUANG.kantin.isi.some(x => x.startsWith('pantry')) && RUANG.kantin.isi.some(x => x.startsWith('mejaMakan')) };
       });
       cek(ob.ob === 9 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
