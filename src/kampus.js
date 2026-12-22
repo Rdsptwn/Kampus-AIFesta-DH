@@ -374,7 +374,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); kotaGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });

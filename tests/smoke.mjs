@@ -175,6 +175,9 @@ for (const [nama, dev, q] of skenario) {
       cek(!sm.galatMobil && sm.model, 'mobil: kelima model (city, suv, sport, matic, pickup) tergambar');
       cek(sm.aksiIkan && sm.duduk && sm.berdiri, 'aksi: kasih makan ikan, duduk, dan berdiri tersedia');
       cek(sm.undang, 'HP: warga bisa diundang datang lewat telepon');
+      // kawasan timur yang lapang: parkiran, danau, dan semuanya terjangkau dari jalan
+      const tm = await p.evaluate(() => ({ lebar: W >= 140, parkir: MOBIL_PARKIR.length >= 15, halte: SM.halte.some(h => h.nama === 'Parkir Timur 1') && SM.halte.some(h => h.nama === 'Taman Timur'), jalan: jalur(pintu(GEDUNG.gor), sekitar([128, 30])).length > 0 && jalur(pintu(GEDUNG.gor), sekitar([128, 90])).length > 0 && jalur(pintu(GEDUNG.gor), sekitar([128, 42])).length > 0 }));
+      cek(tm.lebar && tm.parkir && tm.halte && tm.jalan, 'kawasan timur: parkiran luas, danau taman, halte, dan terjangkau dari jalan');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;

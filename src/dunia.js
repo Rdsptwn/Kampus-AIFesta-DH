@@ -5,7 +5,7 @@ const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
 // lahan kosong langsung tampil: minimal 4 baris kost dan 3 baris PT tambahan sudah disiapkan, lalu bertambah sesuai kebutuhan
 const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(10, Math.max(3, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0));
 const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
-const H_DASAR = 124, W = 120, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING = H - 4;
+const H_DASAR = 124, W = 144, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING = H - 4;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -99,7 +99,7 @@ const ASPAL_ATAS = [[0, 36, 2, 15], [47, 36, 2, 15], [44, 40, 8, 4], [LOT.x, LOT
 for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, r.gy - 1, 2, 1]);
 // ---- perluasan: jalan lingkar utara dan selatan, jalan raya timur, jalan prodi, dan penghubung. Semua saling tersambung, tidak ada jalan buntu.
 const JALAN_BARU = [[0, 0, W, 2], [0, RING, W, 2], [96, 2, 2, RING], [64, 79, W - 64, 2], [64, 100, W - 64, 2], [80, 81, 2, 19], [80, 102, 2, RING - 102],
-  [2, 52, 2, 11], [72, 52, 2, 11], [90, 52, 2, 11]];
+  [2, 52, 2, 11], [72, 52, 2, 11], [90, 52, 2, 11], [W - 4, 2, 2, RING]];   // W-4: jalan lingkar timur yang baru
 ASPAL_ATAS.push(...JALAN_BARU);
 // trotoar: potongan lurus yang berhenti di tiap persimpangan
 const potongH = (y, x0, x1, tutup) => { let a = x0; for (const [c, l] of [...tutup, [x1, 0]]) { if (c > a) BATU.push([a, y, c - a, 1]); a = Math.max(a, c + l); } };
@@ -117,10 +117,20 @@ const semuaBangunan = () => [...Object.values(GEDUNG), ...KOST, ...PT, ...RUMAH]
 const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; };
 const TPS = { x: 104, y: 106, w: 12, h: 8, isi: .3, diangkut: 0, bakar: 0 };   // TPS di tenggara, jauh dari keramaian
 const PARKIR_BELAKANG = { x: 45, y: 3, w: 6, h: 3 }, JALAN_TPS = { x: 106, y: 102, w: 5, h: 4 };   // tempat pembuangan sampah sementara
+// kawasan timur yang baru: dua parkiran luas, danau taman, padang piknik, hutan kota, dan plaza. Sengaja lapang supaya kota tidak terasa sesak.
+const PARKIR_T = [{ x: 119, y: 22, w: 19, h: 8, nama: 'PARKIR TIMUR 1' }, { x: 119, y: 67, w: 19, h: 8, nama: 'PARKIR TIMUR 2' }];
+const DANAU_T = { x: 124, y: 39, w: 9, h: 6 }, GAZEBO_T = { x: 127, y: 46, w: 3, h: 2 }, PLAZA_T = { x: 122, y: 106, w: 12, h: 8 }, TIKAR_T = [[123, 56, '#ef476f'], [130, 58, '#118ab2'], [136, 55, '#ffd166']];
+const ZONA_TIMUR = [...PARKIR_T, DANAU_T, GAZEBO_T, PLAZA_T, { x: 120, y: 38, w: 17, h: 11 }];
+const MOBIL_PARKIR = [];   // mobil hias di parkiran timur: 2 baris tempat parkir per lahan, lebar tempat 2 petak
+for (const [li, L] of PARKIR_T.entries()) for (const [bi, by] of [[0, L.y], [1, L.y + 5]]) for (let i = 0; i < 9; i++) {
+  const hh = hash(li * 977 + bi * 131 + i * 17 + 3); if (hh % 10 < 4) continue;
+  MOBIL_PARKIR.push({ x: L.x + i * 2 + .35, y: by + .1, warna: ['#e11d48', '#2563c9', '#f4b400', '#10b981', '#8b5cf6', '#f97316', '#e5e7eb', '#1f2937', '#06b6d4'][hh % 9], model: ['city', 'suv', 'sport', 'matic', 'pickup'][(hh >> 4) % 5] });
+}
+const bebasTimur = (x, y) => ZONA_TIMUR.some(r => dlm(x, y, r, 1));
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
-  if (dalamJalan(x, y) || dlm(x, y, TH, 1) || dlm(x, y, PLAZA, 1) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || dlm(x, y, TPS, 3) || dlm(x, y, JALAN_TPS, 1) || dlm(x, y, PARKIR_BELAKANG, 1) || dlm(x, y, { x: 65, y: 101, w: 16, h: 11 }, 0) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
+  if (dalamJalan(x, y) || dlm(x, y, TH, 1) || dlm(x, y, PLAZA, 1) || dlm(x, y, PARKIR, 1) || dlm(x, y, LAP, 1) || dlm(x, y, PARKIR_STAF, 1) || dlm(x, y, { x: 12, y: 2, w: 16, h: 8 }, 0) || dlm(x, y, AIR, 2) || bebasTimur(x, y) || dlm(x, y, TPS, 3) || dlm(x, y, JALAN_TPS, 1) || dlm(x, y, PARKIR_BELAKANG, 1) || dlm(x, y, { x: 65, y: 101, w: 16, h: 11 }, 0) || semuaBangunan().some(b => dlm(x, y, b, 1))) continue;
   POHON.push([x, y]);
 }
 for (const [x, y] of [[17, 8], [22, 8], [15, 11], [24, 11], [15, 16], [24, 16], [11, 18], [28, 18], [16, 20], [23, 20]].map(([x, y]) => [x + OX, y + OY])) LAMPU.push([x, y]);
@@ -138,6 +148,11 @@ for (const [x, y] of [[16, 87], [48, 87], [16, 110], [48, 110], [29, 99], [31, 9
 for (const [x, y] of [[28, 92], [28, 95], [36, 92], [36, 96], [31, 100], [34, 100]]) BANGKU.push([x, y]);
 for (const [x, y] of [[20, 99], [24, 99], [38, 99], [44, 99], [18, 108], [25, 108]]) BUNGA.push([x, y]);
 
+for (const [x, y] of [[122, 41], [122, 43], [135, 41], [135, 43], [127, 37], [130, 37], [125, 47], [133, 47], [124, 56], [131, 60], [137, 57], [125, 88], [131, 88], [137, 88], [128, 95], [134, 95], [125, 110], [131, 110]]) BANGKU.push([x, y]);
+for (const [x, y] of [[121, 38], [136, 38], [121, 48], [136, 48], [128, 45], [121, 31], [136, 31], [121, 77], [136, 77], [128, 54], [128, 84], [121, 99], [136, 99], [122, 104], [134, 104], [122, 115], [134, 115], [139, 10], [139, 60], [139, 90]]) LAMPU.push([x, y]);
+for (const [x, y] of [[123, 38], [124, 38], [133, 38], [134, 38], [123, 45], [133, 45], [125, 49], [132, 49], [127, 105], [129, 105]]) BUNGA.push([x, y]);
+for (let x = 118; x <= 138; x++) for (let y = 83; y <= 98; y++) if (hash(x * 53 + y * 97 + 11) % 5 === 0 && !dalamJalan(x, y)) POHON.push([x, y]);   // hutan kota
+for (let x = 118; x <= 138; x++) for (let y = 3; y <= 19; y++) if (hash(x * 59 + y * 89 + 13) % 7 === 0 && !dalamJalan(x, y)) POHON.push([x, y]);
 // beringin besar di tengah kuadran taman tenggara, dengan tikar piknik di bawah rindangnya
 const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
 for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 32 && x <= 45 && y >= 99 && y <= 109) POHON.splice(i, 1); }
@@ -155,6 +170,7 @@ for (let i = 0; i < 12; i++) { if (i < 3 || i > 6) isi(TPS.x + i, TPS.y, 1, 1); 
 for (let j = 1; j < 7; j++) { isi(TPS.x, TPS.y + j, 1, 1); isi(TPS.x + 11, TPS.y + j, 1, 1); }   // pagar TPS, gerbang di x107-110   // kontainer TPS dan tumpukan sampah   // batang beringin
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
+isi(DANAU_T.x, DANAU_T.y, DANAU_T.w, DANAU_T.h); isi(GAZEBO_T.x, GAZEBO_T.y, GAZEBO_T.w, GAZEBO_T.h); for (const m of MOBIL_PARKIR) isi(Math.floor(m.x), Math.floor(m.y), 1, 2);
 isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
 for (const [px, py] of [[38, 92], [42, 94], [39, 96], [44, 97]]) isi(px, py, 2, 2);
 MEJA_TERAS.forEach(([x, y]) => isi(x, y, 1, 1));

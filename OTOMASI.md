@@ -279,3 +279,6 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Mobil: pilih model (city car, SUV, sport, matic, pickup) dan warna saat masuk; bisa diganti lewat tombol Mobilku. Pilihan tersimpan di peramban. Dekati mobil, tekan "Naik mobilku", pilih tujuan; mobil tertinggal di tujuan.
 - Dekat kolam atau kandang burung: kasih makan. Dekat bangku: duduk (gerak untuk berdiri).
 - HP: undang warga datang (telepon) atau buka chat WA. Warga yang sedang rapat menolak; undangan berakhir 90 detik setelah tiba.
+
+## Kawasan timur (perluasan peta)
+- Peta diperlebar ke timur (W=144): jalan lingkar timur baru, dua parkiran luas (Parkir Timur 1 dan 2), danau taman dengan gazebo, padang piknik, hutan kota, dan plaza tenggara dengan air mancur. Halte baru di tiap area.
