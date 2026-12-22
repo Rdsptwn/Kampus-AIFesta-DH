@@ -102,7 +102,7 @@ function tahapMahasiswa(s) {
 }
 
 // ---------- misi harian + rentetan hari ----------
-const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'asrama', 'karir', 'museum', 'kantin', 'kafetaman'];
+const GEDUNG_HARIAN = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'asrama', 'karir', 'museum', 'kantin', 'kafetaman', 'pelatihan', 'kesmas', 'hening', 'gor'];
 const strHariIni = () => FMT_TGL.format(new Date());
 function misiHarian() {
   const tgl = strHariIni(), i = hashHub(tgl);

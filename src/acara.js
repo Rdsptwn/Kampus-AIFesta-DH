@@ -27,6 +27,11 @@ function daftarPengumuman() {
     const p = { acc: 'disetujui Rektor', revisi: 'diminta revisi', tolak: 'ditolak' }[state.putusan] || state.putusan || 'dibahas';
     out.push({ ikon: '📜', judul: 'Putusan rapat terakhir', teks: ringkas(state.tema, 80) + ': ' + p + '. ' + ringkas(state.ringkasan, 200) });
   }
+  { // acara bulanan BEM, bergilir menurut minggu dalam bulan
+    const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 420) * 60000), minggu = Math.min(3, Math.floor((d.getDate() - 1) / 7)), bln = d.toLocaleDateString('id-ID', { month: 'long' });
+    const E = [['🛍', 'Bazar Koperasi', 'Bazar mahasiswa di depan Koperasi, ada jajanan dan kerajinan.'], ['🎤', 'Seminar BEM', 'Seminar terbuka di Auditorium, topiknya dipilih dari putusan rapat terakhir.'], ['🏀', 'Turnamen antarfakultas', 'Pertandingan persahabatan di GOR Kampus, penonton boleh datang.'], ['🧹', 'Kampus Bersih', 'Kerja bakti bersama OB di taman dan sekitar kafe, lalu piknik di bawah beringin.']][minggu];
+    out.push({ ikon: E[0], judul: `${E[1]} (minggu ke-${minggu + 1} ${bln})`, teks: `${E[2]} Diselenggarakan BEM bersama Bella dan Fajar.` });
+  }
   const lulus = skills.filter(s => s.status === 'disetujui').length, proses = skills.filter(s => s.status === 'diusulkan').length;
   if (skills.length) out.push({ ikon: '🎓', judul: 'Mahasiswa', teks: `${mhs.length || skills.length} mahasiswa terdaftar${lulus ? `, ${lulus} sudah lulus dan jadi PT` : ''}${proses ? `, ${proses} sedang diperiksa` : ''}.` });
   const c = Cuaca.kini(); out.push({ ikon: '🌤', judul: 'Cuaca kampus', teks: (c.suhu != null ? Math.round(c.suhu) + '°C, ' : '') + (c.hujan > .3 ? 'hujan, anak-anak dan pelari masuk dulu.' : 'aman buat jalan-jalan di taman.') });

@@ -38,6 +38,10 @@ const GEDUNG = {
   koperasi: { x: 100, y: 25, w: 9, h: 5, nama: 'KOPERASI', t: 30, atap: '#4d8f3a', tembok: '#e3f0d8' },
   asrama: { x: 68, y: 85, w: 12, h: 8, nama: 'ASRAMA', t: 40, atap: '#6b4f9a', tembok: '#e4dcf0' },
   karir: { x: 84, y: 85, w: 10, h: 7, nama: 'KARIR & ALUMNI', t: 38, atap: '#2e6f95', tembok: '#dbe9f2' },
+  pelatihan: { x: 99, y: 38, w: 11, h: 7, nama: 'PENDIDIKAN & PELATIHAN', t: 34, atap: '#d4a017', tembok: '#f6ecc8' },
+  kesmas: { x: 99, y: 48, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
+  hening: { x: 112, y: 41, w: 7, h: 6, nama: 'RUANG HENING', t: 30, atap: '#8b7fc7', tembok: '#efe9f7' },
+  gor: { x: 99, y: 66, w: 16, h: 9, nama: 'GOR KAMPUS', t: 38, atap: '#e4572e', tembok: '#f3e1d6' },
   kafetaman: { x: 67, y: 103, w: 9, h: 4, nama: 'KAFE TAMAN', t: 30, atap: '#ff8fb1', tembok: '#fff1d6' },
   museum: { x: 102, y: 85, w: 12, h: 8, nama: 'MUSEUM AIFESTA', t: 40, atap: '#9a6b2f', tembok: '#efe2cd' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
