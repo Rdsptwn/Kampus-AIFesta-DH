@@ -282,3 +282,8 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 
 ## Kawasan timur (perluasan peta)
 - Peta diperlebar ke timur (W=144): jalan lingkar timur baru, dua parkiran luas (Parkir Timur 1 dan 2), danau taman dengan gazebo, padang piknik, hutan kota, dan plaza tenggara dengan air mancur. Halte baru di tiap area.
+
+## Daftar penduduk
+- Tombol "Daftar penduduk" (di atas deretan nama) dan menu Penduduk: nama, jabatan, dan kegiatan terkini seluruh dosen, petugas, dan mahasiswa. Tombol 📍 menyorot orangnya di peta.
+- Dosen dan staf yang pernah dibuka profil atau chatnya jadi "kenalan" (tersimpan di peramban) dan bisa diundang lewat telepon atau dichat lewat WA. Yang belum dikenal terkunci.
+- Figuran di ruangan memakai nama orang, bukan sebutan generik.

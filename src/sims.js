@@ -142,12 +142,25 @@ function smTombol(t) {
 }
 
 // ---- HP: telepon dan WA
-function smStatus(a) {
-  if (a.undang) return a.undang.tiba ? 'sedang bersamamu' : 'sedang menuju ke sini';
+// kenalan: warga yang pernah dibuka profil atau chatnya. Hanya mereka yang bisa dihubungi langsung.
+SM.kenal = new Set(); try { for (const id of JSON.parse(localStorage.getItem('kampus.kenal') || '[]')) SM.kenal.add(id); } catch {}
+function simsKenal(a) { if (!a || a.tipe === 'tamu' || a.tipe === 'mhs' || SM.kenal.has(a.id)) return; SM.kenal.add(a.id); try { localStorage.setItem('kampus.kenal', JSON.stringify([...SM.kenal])); } catch {} sapa('Kamu kenalan dengan ' + a.nama + '. Sekarang bisa dihubungi lewat daftar penduduk.'); }
+const SM_JABATAN_NPC = { ronda: 'Satpam', penjaga: 'Petugas taman', obtps: 'Petugas pemilah sampah', obbakar: 'Petugas pembakaran sampah', satpampagi: 'Satpam siang' };
+function smJabatan(a) { return a.jabatan || SM_JABATAN_NPC[a.id] || (a.jenis === 'ob' ? 'Office boy outsourcing' : a.jenis === 'petugas' ? 'Petugas kampus' : a.tipe === 'mhs' ? 'Mahasiswa' : 'Warga kampus'); }
+function smStatus(a) {   // kegiatan terkini
+  if (a.undang) return a.undang.tiba ? 'sedang bersama pengunjung' : 'menuju ke pengunjung';
   if (a.dadakan) return 'menuju rapat dadakan';
   if (a.rapat) return 'sedang rapat';
   if (a.dalam) return 'di dalam ' + (RUANG[a.dalam]?.judul || 'gedung');
-  return 'di luar ruangan';
+  if (a.duduk) return 'duduk santai';
+  if (a.tuju?.main) return 'berolahraga';
+  if (a.tuju?.cuci) return 'mencuci gelas';
+  if (a.tugas === 'tps') return a.zona === 'bakar' ? 'menjaga tungku pembakaran' : 'memilah sampah daur ulang';
+  if (a.tugas === 'patroli') return 'patroli keliling';
+  if (a.menyapu && a.menyapu > performance.now()) return 'membersihkan area';
+  if (a.fase === 'ke_kont') return 'membawa sampah ke kontainer';
+  if (a.rute?.length) return 'berjalan di kampus';
+  return 'beristirahat sebentar';
 }
 function smUndang(a) {
   if (!tamu) { sapa('Masuk dulu ya.'); return; }
@@ -162,20 +175,34 @@ function smUndang(a) {
   ucap.set(a, { teks: 'Oke ' + tamu.nama + ', aku meluncur!', sampai: performance.now() + 3500 });
   sapa('📞 ' + a.nama + ' datang menemuimu.'); tutupPanel('hp');
 }
-function isiHP() {
-  const q = ($('#cariHP').value || '').toLowerCase(), ul = $('#daftarHP'); ul.textContent = '';
-  for (const a of warga) {
-    if (a.id === 'ayu' && false) continue;
-    if (q && !(a.nama + ' ' + (a.jabatan || '') + ' ' + (a.bidang || '')).toLowerCase().includes(q)) continue;
-    const li = document.createElement('li'), n = document.createElement('div'), tb = document.createElement('div'), tel = document.createElement('button'), wa = document.createElement('button');
-    n.innerHTML = '<b></b><br><small></small>'; n.querySelector('b').textContent = a.nama; n.querySelector('small').textContent = (a.jabatan || '') + ' · ' + smStatus(a);
-    tel.textContent = '📞 Undang'; tel.onclick = () => smUndang(a); wa.textContent = '💬 WA'; wa.onclick = () => { tutupPanel('hp'); buka(a); sapa('Chat WA dengan ' + a.nama + ' dibuka.'); };
-    tb.append(tel, wa); li.append(n, tb); ul.append(li);
+function smBaris(a, kenal) {
+  const li = document.createElement('li'), n = document.createElement('div'), tb = document.createElement('div');
+  n.innerHTML = '<b></b><span class="job"></span><small></small>'; n.querySelector('b').textContent = a.nama; n.querySelector('.job').textContent = ' · ' + smJabatan(a); n.querySelector('small').textContent = smStatus(a);
+  const lihat = document.createElement('button'); lihat.textContent = '📍'; lihat.title = 'Lihat di peta'; lihat.onclick = () => { tutupPanel('hp'); cam.tx = a.px + .5; cam.ty = a.py + .5; setTimeout(() => { if (!tur) cam.tx = null; }, 2500); };
+  tb.append(lihat);
+  if (a.tipe !== 'mhs' && warga.includes(a)) {
+    if (kenal) { const tel = document.createElement('button'), wa = document.createElement('button'); tel.textContent = '📞 Undang'; tel.onclick = () => smUndang(a); wa.textContent = '💬 WA'; wa.onclick = () => { tutupPanel('hp'); buka(a); }; tb.append(tel, wa); }
+    else { const k = document.createElement('button'); k.textContent = '🔒 Belum kenal'; k.disabled = true; k.title = 'Temui dan ngobrol dulu dengannya (klik orangnya di peta)'; tb.append(k); }
   }
-  if (!ul.children.length) ul.textContent = 'Tidak ada yang cocok.';
+  li.append(n, tb); return li;
 }
-document.querySelector('#bukaHP').onclick = () => { if (!tamu) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#hp').hidden = false; isiHP(); };
+function isiHP() {
+  const q = ($('#cariHP').value || '').toLowerCase(), ul = $('#daftarHP'), atas = ul.scrollTop; ul.textContent = '';
+  const kel = [['Dosen dan staf', warga], ['Petugas dan outsourcing', NPC.filter(n => n.id !== 'ayu')], ['Mahasiswa', mhs]];
+  let total = 0;
+  for (const [judul, daftar] of kel) {
+    const isi = daftar.filter(a => !q || (a.nama + ' ' + smJabatan(a)).toLowerCase().includes(q)).slice(0, 60); if (!isi.length) continue;
+    const h = document.createElement('li'); h.className = 'judulDaftar'; h.textContent = judul + ' (' + daftar.length + ')'; ul.append(h);
+    for (const a of isi) { ul.append(smBaris(a, SM.kenal.has(a.id))); total++; }
+  }
+  if (!total) ul.textContent = 'Tidak ada yang cocok.';
+  ul.scrollTop = atas; $('#infoHP').textContent = `${warga.length + NPC.length + mhs.length} penduduk. Kenalan: ${SM.kenal.size} dari ${warga.length} dosen dan staf.`;
+}
+const smBukaHP = () => { if (!tamu) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#hp').hidden = false; isiHP(); };
+document.querySelector('#bukaHP').onclick = smBukaHP;
 document.querySelector('#cariHP').oninput = isiHP;
+setInterval(() => { try { if (!document.querySelector('#hp').hidden && document.activeElement !== document.querySelector('#cariHP')) isiHP(); } catch {} }, 2000);
+{ const b = document.createElement('button'); b.textContent = '📋 Daftar penduduk'; b.className = 'daftarPenduduk'; b.onclick = smBukaHP; document.querySelector('#daftar').prepend(b); }
 
 // ---- garasi: ganti model dan warna mobil
 document.querySelector('#bukaGarasi').onclick = () => { if (!parkir) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#modelMobil2').value = parkir.model || 'city'; $('#warnaMobil2').value = parkir.warnaMobil || '#e11d48'; $('#garasi').hidden = false; };

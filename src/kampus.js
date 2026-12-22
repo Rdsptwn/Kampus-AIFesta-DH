@@ -431,6 +431,7 @@ function kartu({ judul, sub, teks, kecil, tautan = [] }) {
 }
 function buka(a) {
   if (a && a.tipe !== 'tamu') { misiTandai('kenal', a.id); harianCek('temui', a.id); }
+  if (a) simsKenal(a);
   pilih = a; $('#jawabAgen').hidden = true; $('#ngobrolForm').hidden = true; if (!a) { $('#profil').hidden = true; return; }
   if (a.tipe === 'mhs') {
     const s = a.skill, dosen = warga.find(w => w.id === s.untuk);

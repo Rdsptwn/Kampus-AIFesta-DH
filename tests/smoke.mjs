@@ -178,6 +178,16 @@ for (const [nama, dev, q] of skenario) {
       // kawasan timur yang lapang: parkiran, danau, dan semuanya terjangkau dari jalan
       const tm = await p.evaluate(() => ({ lebar: W >= 140, parkir: MOBIL_PARKIR.length >= 15, halte: SM.halte.some(h => h.nama === 'Parkir Timur 1') && SM.halte.some(h => h.nama === 'Taman Timur'), jalan: jalur(pintu(GEDUNG.gor), sekitar([128, 30])).length > 0 && jalur(pintu(GEDUNG.gor), sekitar([128, 90])).length > 0 && jalur(pintu(GEDUNG.gor), sekitar([128, 42])).length > 0 }));
       cek(tm.lebar && tm.parkir && tm.halte && tm.jalan, 'kawasan timur: parkiran luas, danau taman, halte, dan terjangkau dari jalan');
+      // daftar penduduk: nama, jabatan, kegiatan; kontak hanya untuk yang sudah dikenal
+      const pd = await p.evaluate(() => {
+        SM.kenal.delete(warga[5].id); isiHP();
+        const kunci1 = [...document.querySelectorAll('#daftarHP button:disabled')].length;
+        simsKenal(warga[5]); isiHP();
+        const kunci2 = [...document.querySelectorAll('#daftarHP button:disabled')].length;
+        return { baris: document.querySelectorAll('#daftarHP li').length, kunci1, kunci2, job: smJabatan(warga[0]).length > 0, giat: smStatus(warga[0]).length > 0, member: !JSON.stringify(Object.values(RUANG).map(r => r.figuran || [])).includes('"Member"') };
+      });
+      cek(pd.baris > 40 && pd.job && pd.giat, 'daftar penduduk: nama, jabatan, dan kegiatan tampil');
+      cek(pd.kunci2 === pd.kunci1 - 1 && pd.member, 'kontak: hanya yang sudah dikenal bisa dihubungi, tanpa nama generik');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;

@@ -210,3 +210,9 @@ body.di-ruang #dpad{z-index:6}
 #daftarHP li div:last-child{display:flex;gap:6px;flex-shrink:0}
 #cariHP{width:100%;box-sizing:border-box}
 @media (max-width:640px){#aksiSims{bottom:150px}}
+
+#daftarHP .judulDaftar{font-weight:700;opacity:.8;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+#daftarHP .job{opacity:.75;font-size:12px}
+#daftarHP small{display:block;opacity:.7}
+#daftarHP button:disabled{opacity:.5;cursor:not-allowed}
+#daftar .daftarPenduduk{--warna:#ffd166;font-weight:700}
