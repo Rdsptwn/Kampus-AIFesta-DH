@@ -353,12 +353,17 @@ function airMancur(t, kolam = AIR) {
     g.fillRect(a + Math.cos(s) * jauh * f, b - 38 + Math.sin(s) * jauh * .4 * f - Math.sin(f * Math.PI) * 24 + f * f * 34, 2, 2);
   }
 }
-function mobil(x, y, warna, arahX = true) {
-  const w = arahX ? 2 : 1.3, h = arahX ? 1.3 : 2;
+const MODEL_MOBIL = { city: [13, 22, 1], suv: [17, 29, 1], sport: [9, 15, .85], matic: [16, 27, 1.35], pickup: [13, 21, .55] };   // tinggi badan, tinggi atap, panjang kabin
+function mobil(x, y, warna, arahX = true, model = 'city') {
+  const w = arahX ? 2 : 1.3, h = arahX ? 1.3 : 2, [bt, rt, k] = MODEL_MOBIL[model] || MODEL_MOBIL.city;
   lantai(x + .15, y + .15, w, h, '#0004');
-  balok(x, y, w, h, 4, 13, warna);
-  const ax = x + (arahX ? .45 : .1), ay = y + (arahX ? .1 : .45), aw = arahX ? 1.05 : 1.1, ah = arahX ? 1.1 : 1.05;
-  balok(ax, ay, aw, ah, 13, 22, '#bfe6fa'); lantai(ax, ay, aw, ah, warna, 22);
+  balok(x, y, w, h, 4, bt, warna);
+  const pj = (arahX ? 1.05 : 1.1) * k, geser = model === 'pickup' ? -.4 : 0;
+  const ax = arahX ? x + (w - pj) / 2 + geser : x + .1, ay = arahX ? y + .1 : y + (h - pj) / 2 + geser, aw = arahX ? pj : 1.1, ah = arahX ? 1.1 : pj;
+  balok(ax, ay, aw, ah, bt, rt, '#bfe6fa'); lantai(ax, ay, aw, ah, warna, rt);
+  if (model === 'sport') { if (arahX) balok(x + w - .15, y + .1, .12, h - .2, bt, bt + 3, '#222'); else balok(x + .1, y + h - .15, w - .2, .12, bt, bt + 3, '#222'); }
+  if (model === 'pickup') { if (arahX) lantai(x + 1.1, y + .15, .8, h - .3, '#2b2f36', bt + .2); else lantai(x + .15, y + 1.1, w - .3, .8, '#2b2f36', bt + .2); }
+  if (model === 'suv') { if (arahX) lantai(ax + .1, ay + .05, aw - .2, .06, '#222', rt + .3); else lantai(ax + .05, ay + .1, .06, ah - .2, '#222', rt + .3); }
   for (const [dx, dy] of arahX ? [[.35, h], [1.6, h]] : [[w, .35], [w, 1.6]]) { const [a, b] = P(x + dx, y + dy, 4); lonjong(a, b, 4, 4.5, '#14121f'); lonjong(a, b, 1.6, 2, '#c9ccd8'); }
 }
 // mobil hias di jalan raya

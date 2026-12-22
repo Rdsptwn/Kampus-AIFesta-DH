@@ -335,7 +335,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -374,12 +374,12 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
-  if (parkir) { const arahX = parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'; T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.staf ? '#111827' : '#e11d48', arahX)); }
-  for (const a of semua()) if (!a.dalam) T(a.px + .3, a.py + .3, .4, .4, () => orang(a, t));
+  if (parkir && !parkir.naik) { const arahX = parkir.arah ?? (parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'); T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.warnaMobil || (parkir.staf ? '#111827' : '#e11d48'), arahX, parkir.model)); }
+  for (const a of semua()) if (!a.dalam && !a.naik) T(a.px + .3, a.py + .3, .4, .4, () => orang(a, t));
   urutkan(benda).forEach(b => b.gambar());
   burungLangit(t, j);
   for (let i = tawarLuar.length - 1; i >= 0; i--) { const q = tawarLuar[i], f = (t - q.mulai) / 3000; if (f > 1) { tawarLuar.splice(i, 1); continue; } const [x1, y1] = layarAktor(q.dari), [x2, y2] = layarAktor(q.ke), e = Math.min(1, f * 1.7); g.fillStyle = '#f4f1de'; g.fillRect(x1 + (x2 - x1) * e - 2, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 4, 4); g.fillStyle = '#6b4226'; g.fillRect(x1 + (x2 - x1) * e - 1.5, y1 + (y2 - y1) * e - 22 - Math.sin(e * Math.PI) * 6, 3, 1); }
@@ -567,7 +567,8 @@ $('#masuk form').onsubmit = async e => {
   if (!adaStaf && config.worker) fetch(config.worker + '/tamu', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nama: nm, asal }) }).then(() => muatTamu()).catch(() => {});
   $('#masuk').hidden = true; if (adaStaf) $('#bukaKomando').hidden = false;
   const ukuranSlot = Math.min(daftarTamu.filter(q => !(q.n === nm && q.a === asal)).length, 4);
-  parkir = { nama: nm, asal, staf: adaStaf, p: $('#gender').value === 'w', warna: $('#warna').value, slot: SLOT[ukuranSlot], x: adaStaf ? 52.35 : SLOT[4] + 2.35, y: 33.2, ty: SLOT_STAF[acak(SLOT_STAF.length)], fase: 'masuk' };
+  parkir = { nama: nm, asal, staf: adaStaf, p: $('#gender').value === 'w', warna: $('#warna').value, model: $('#modelMobil').value, warnaMobil: $('#warnaMobil').value, slot: SLOT[ukuranSlot], x: adaStaf ? 52.35 : SLOT[4] + 2.35, y: 33.2, ty: SLOT_STAF[acak(SLOT_STAF.length)], fase: 'masuk' };
+  smSimpanMobil($('#modelMobil').value, $('#warnaMobil').value);
   if (adaStaf) { cam.tx = 47; cam.ty = 8; cam.zoom = Math.max(cam.zoom, 1.1); } else { cam.tx = 33; cam.ty = 27; cam.zoom = Math.max(cam.zoom, 1.1); }
 };
 
@@ -791,6 +792,7 @@ function penghalangTamu(nx, ny, t = performance.now()) {
 }
 const PESAN_TABRAK = { mobil: 'Awas, ada mobil lewat!', bus: 'Busnya lagi lewat, tunggu dulu.', truk: 'Truk sampah lagi lewat, awas.', orang: 'Permisi...' };
 function kendaliTamu() {
+  if (simsHalang()) return;
   if (!tamu || tamu.dalam || !$('#ruang').hidden) { $('#aksi').hidden = true; pintuDekat = null; return; }
   // vektor gerak di layar: gabungan joystick dan papan ketik
   let vx = stik.x + (tombol.r ? 1 : 0) - (tombol.l ? 1 : 0), vy = stik.y + (tombol.d ? 1 : 0) - (tombol.u ? 1 : 0);
@@ -867,7 +869,7 @@ fetch('data/agents.json').then(r => r.json()).then(async data => {
   muatAgen(data);
   for (const a of warga) { const b = document.createElement('button'); b.textContent = a.nama; b.style.setProperty('--warna', a.baju); b.onclick = () => { tutupPanel('ruang'); buka(a); }; $('#daftar').append(b); }
   ukur(); cam.zoom = Math.max(.6, Math.min(1.3, cw / 1000));
-  mulaiTaman(); mulaiOB(); mulaiMusik(); aturMode(false); requestAnimationFrame(gambar);
+  mulaiTaman(); mulaiOB(); simsSiapkan(); mulaiMusik(); aturMode(false); requestAnimationFrame(gambar);
   muatSkills(); muatState(); muatRepos(); muatBank(); muatLogoSkill();   // tidak ditunggu: peta tampil duluan, data menyusul
   await muatConfig; { let asal = ''; try { asal = JSON.parse(localStorage.getItem('tamu') || '{}').asal || ''; } catch {} Cuaca.otomatis(config.worker, asal); } muatKerja(); muatTamu();
   setInterval(() => { muatState(); muatSkills(); muatKerja(); muatTamu(); muatRepos(); muatBank(); muatLogoSkill(); }, 5 * 60000);

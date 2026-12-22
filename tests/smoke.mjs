@@ -155,6 +155,26 @@ for (const [nama, dev, q] of skenario) {
       cek(dd.n >= dd.total - 1, 'rapat dadakan: seluruh dosen dipanggil, bukan cuma yang nyambung topik');
       cek(dd.ada, 'rapat dadakan: notulen dadakan masuk ke daftar Notulen');
       cek(dd.buka && dd.li >= dd.total - 1, 'rapat dadakan: daftar hadir bisa dibuka lewat spanduk');
+      // fitur ala Sims: halte, bus, mobil pilihan, kasih makan, duduk, HP
+      const sm = await p.evaluate(async () => {
+        const r = { halte: SM.halte.length, model: parkir.model };
+        const h = SM.halte[0], tujuan = SM.halte.find(x => x !== h && jalurMobil(h.stop, x.stop).length);
+        const c = sekitar(h.sel); tamu.px = c[0]; tamu.py = c[1]; smAksi(0); r.aksiBus = smAksi(0).some(a => a.id === 'bus');
+        smBerangkat('bus', h.stop, tujuan); r.hidden = tamu.naik === true;
+        for (let i = 0; i < 4000 && SM.naik; i++) { SM.naik.tunggu = 0; smLangkah(200); }
+        r.tiba = !SM.naik && !tamu.naik && Math.hypot(tamu.px - tujuan.sel[0], tamu.py - tujuan.sel[1]) < 4;
+        for (const m of Object.keys(MODEL_LABEL)) { parkir.model = m; try { mobil(0, 0, '#f00', true, m); mobil(0, 0, '#f00', false, m); } catch (e) { r.galatMobil = m; } }
+        tamu.px = KOLAM.x + 2; tamu.py = KOLAM.y - 1; r.aksiIkan = smAksi(0).some(a => a.id === 'ikan');
+        const b = BANGKU[0]; smDuduk(b); r.duduk = !!tamu.duduk; smBerdiri(); r.berdiri = !tamu.duduk;
+        tamu.px = 33; tamu.py = 29; const a = warga.find(x => !x.rapat && !x.dadakan && !x.kendali && !x.dalam) || warga[3]; smUndang(a); r.undang = !!a.undang;
+        for (let i = 0; i < 6000 && a.rute.length; i++) langkah(a, 100, 9);
+        return r;
+      });
+      cek(sm.halte >= 8 && sm.aksiBus, 'halte: jaringan halte terpasang dan tombol Naik bus muncul di dekatnya');
+      cek(sm.hidden && sm.tiba, 'bus: pengunjung naik, diantar lewat jalan raya, dan turun di halte tujuan');
+      cek(!sm.galatMobil && sm.model, 'mobil: kelima model (city, suv, sport, matic, pickup) tergambar');
+      cek(sm.aksiIkan && sm.duduk && sm.berdiri, 'aksi: kasih makan ikan, duduk, dan berdiri tersedia');
+      cek(sm.undang, 'HP: warga bisa diundang datang lewat telepon');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;

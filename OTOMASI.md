@@ -273,3 +273,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - TPS di pojok tenggara (jauh dari keramaian), berpagar dengan gerbang, punya tempat daur ulang, tumpukan sampah, beko yang memindahkan sampah ke tungku pembakaran, petugas pemilah dan petugas pembakaran.
 - Parkir belakang kampus (45,3) terpisah dari TPS.
 - Uji cepat: tambahkan `?truk=1` ke alamat situs.
+
+## Fitur ala Sims (pengunjung)
+- Halte: 13 halte (depan kampus, belakang kampus, taman, kafe taman, gedung rapat utama, tiga kawasan industri, kawasan PT, perumahan, GOR, auditorium, timur) terpasang otomatis di jalan raya. Dekati halte, tekan "Naik bus", pilih tujuan.
+- Mobil: pilih model (city car, SUV, sport, matic, pickup) dan warna saat masuk; bisa diganti lewat tombol Mobilku. Pilihan tersimpan di peramban. Dekati mobil, tekan "Naik mobilku", pilih tujuan; mobil tertinggal di tujuan.
+- Dekat kolam atau kandang burung: kasih makan. Dekat bangku: duduk (gerak untuk berdiri).
+- HP: undang warga datang (telepon) atau buka chat WA. Warga yang sedang rapat menolak; undangan berakhir 90 detik setelah tiba.

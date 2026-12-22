@@ -28,6 +28,7 @@
 <link rel="preload" as="script" href="src/hubungan.js">
 <link rel="preload" as="script" href="src/dalam.js">
 <link rel="preload" as="script" href="src/jelajah.js">
+<link rel="preload" as="script" href="src/sims.js">
 <link rel="preload" as="script" href="src/kampus.js">
 
 <link rel="stylesheet" href="src/style.css">
@@ -46,6 +47,8 @@
   <button id="bukaUmum">Pengumuman</button>
   <button id="bukaCuaca">Cuaca</button>
   <button id="bukaMisi">Misi</button>
+  <button id="bukaHP">📱 HP</button>
+  <button id="bukaGarasi">🚗 Mobilku</button>
   <button id="bukaTamu">Buku tamu</button>
   <button id="bukaKomando" hidden>Ruang Komando</button>
   <button id="bukaSuara" aria-pressed="false">Suara</button>
@@ -84,6 +87,9 @@
     <div id="pilihRuang"></div>
   </div>
 </section>
+<section id="hp" class="panel" aria-label="HP" hidden><button class="x" data-tutup="hp" aria-label="Tutup">×</button><h2>📱 Telepon dan WA</h2><p class="kecil">Undang warga kampus datang menemuimu, atau kirim chat WA. Yang sedang rapat tidak bisa datang.</p><input id="cariHP" placeholder="Cari nama atau bidang" autocomplete="off"><ul id="daftarHP"></ul></section>
+<section id="jalan" class="panel" aria-label="Perjalanan" hidden><button class="x" data-tutup="jalan" aria-label="Tutup">×</button><h2 id="judulJalan">Mau ke mana?</h2><div id="tujuanJalan"></div></section>
+<section id="garasi" class="panel" aria-label="Garasi" hidden><button class="x" data-tutup="garasi" aria-label="Tutup">×</button><h2>🚗 Mobilku</h2><label>Model <select id="modelMobil2"><option value="city">City car</option><option value="suv">SUV</option><option value="sport">Mobil sport</option><option value="matic">Mobil matic (MPV)</option><option value="pickup">Pickup</option></select></label> <label>Warna <input id="warnaMobil2" type="color" value="#e11d48"></label><p class="kecil">Naik mobilmu dari dekatnya, atau naik bus dari halte mana saja.</p></section>
 <section id="hadir" class="panel" aria-label="Daftar hadir rapat dadakan" hidden><button class="x" data-tutup="hadir" aria-label="Tutup">×</button><h2>Daftar hadir rapat dadakan</h2><p id="hadirInfo" class="kecil"></p><ul id="hadirDaftar"></ul></section>
 <section id="komando" class="panel" aria-label="Ruang Komando" hidden><button class="x" data-tutup="komando" aria-label="Tutup">×</button><h2>Ruang Komando</h2><p id="statusKomando"></p>
   <textarea id="perintah" rows="4" maxlength="1000" placeholder="Contoh: siapkan draft rapat pengajuan dana BEM untuk acara bulan depan, lengkap dengan RAB"></textarea>
@@ -102,6 +108,7 @@
 <section id="lihat" aria-label="Hasil kerja" hidden><div class="kartu"><button class="x" data-tutup="lihat" aria-label="Tutup">×</button><h2></h2><div id="isiLihat"></div></div></section>
 <section id="tanya" class="panel" aria-label="Tanya Ayu" hidden><button class="x" data-tutup="tanya" aria-label="Tutup">×</button><h2>Tanya Ayu</h2><ul id="chat"></ul>
   <form id="tanyaForm"><input id="pertanyaan" maxlength="200" placeholder="Ketik pertanyaanmu" autocomplete="off"><button>Kirim</button></form></section>
+<div id="aksiSims" hidden></div>
 <div id="dpad" hidden aria-label="Kontrol gerak, geser untuk jalan ke segala arah"><div id="stikKenop"></div></div>
 <button id="aksi" hidden></button>
 <div id="dadakan" hidden role="status"></div>
@@ -115,6 +122,7 @@
     <label>Nama kamu<input id="nama" maxlength="30" required autocomplete="nickname"></label>
     <label>Dari mana?<input id="asal" maxlength="30" required placeholder="kota atau instansi"></label>
     <div class="baris"><label>Karakter<select id="gender"><option value="p">Pria</option><option value="w">Wanita</option></select></label><label>Warna baju<input id="warna" type="color" value="#10b981"></label></div>
+    <div class="baris"><label>Mobil<select id="modelMobil"><option value="city">City car</option><option value="suv">SUV</option><option value="sport">Mobil sport</option><option value="matic">Mobil matic (MPV)</option><option value="pickup">Pickup</option></select></label><label>Warna mobil<input id="warnaMobil" type="color" value="#e11d48"></label></div>
     <label id="barisKunci" hidden>Kata sandi staf<input id="kunci" type="password" autocomplete="current-password"></label>
     <small id="galat" role="status"></small>
     <button>Parkir dan masuk</button>
@@ -125,7 +133,7 @@
 <script>
 // Data skill dibaca dulu supaya peta tahu berapa lahan yang perlu dibangun, lalu berkas dimuat berurutan.
 (async () => {
-  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/kampus.js"];
+  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/sims.js", "src/kampus.js"];
   // Pakai ukuran lahan dari kunjungan sebelumnya supaya tidak menunggu jaringan; data terbaru disimpan untuk kunjungan berikutnya.
   let simpanan = null; try { simpanan = JSON.parse(localStorage.getItem('kampus.kap')); } catch {}
   const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';

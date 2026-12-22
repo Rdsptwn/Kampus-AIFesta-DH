@@ -199,3 +199,14 @@ body.di-ruang #dpad{z-index:6}
 #rencanaDadakan .rencana { margin: 10px 0 0; padding: 8px 10px; border: 1px solid #ffffff2a; border-radius: 10px; font-size: .88em; }
 #rencanaDadakan .rencana b { display: block; margin-bottom: 4px; }
 #rencanaDadakan .rencana li { margin: 3px 0; }
+
+#aksiSims{position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:92vw}
+#aksiSims[hidden]{display:none}
+#aksiSims button{font:inherit;font-weight:600;font-size:13px;border:0;border-radius:99px;background:#ffd166;color:#2b1d00;padding:10px 16px;box-shadow:0 6px 22px #0008;cursor:pointer}
+#tujuanJalan{display:flex;flex-direction:column;gap:6px;max-height:50dvh;overflow:auto}
+#tujuanJalan button,#daftarHP button{font:inherit;font-size:13px;border:1px solid #fff3;border-radius:10px;background:#ffffff14;color:inherit;padding:8px 12px;cursor:pointer;text-align:left}
+#daftarHP{list-style:none;margin:8px 0 0;padding:0;max-height:48dvh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#daftarHP li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#daftarHP li div:last-child{display:flex;gap:6px;flex-shrink:0}
+#cariHP{width:100%;box-sizing:border-box}
+@media (max-width:640px){#aksiSims{bottom:150px}}
