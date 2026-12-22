@@ -575,7 +575,14 @@ $('#masuk form').onsubmit = async e => {
 const ROOT = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';
 const BASE = ROOT + 'data/';
 async function ambil(f, teksSaja) { const r = await fetch(`${ROOT}${f.includes('/') ? '' : 'data/'}${f}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return teksSaja ? r.text() : r.json(); }
-let arsipRapat = [], rapatDipilih = 0;
+let arsipRapat = [], arsipOto = [], arsipDad = [], rapatDipilih = 0;
+const gabungRapat = () => { arsipRapat = [...arsipOto, ...arsipDad].sort((a, b) => new Date(b.waktu) - new Date(a.waktu)); };
+// notulen rapat dadakan masuk ke daftar yang sama dengan rapat otomatis
+function tambahArsipDadakan(daftar) {
+  if (arsipDad.length === daftar.length && arsipDad.every((d, i) => d.siklus === 'dadakan-' + daftar[i].id)) return;
+  arsipDad = daftar.map(x => ({ siklus: 'dadakan-' + x.id, waktu: new Date(x.selesai || x.mulai).toISOString(), tema: '🚨 Rapat dadakan: ' + x.topik, putusan: x.putusan, ringkasan: `${x.ringkasan} Seluruh dosen dipanggil. Pemrakarsa: ${x.pemrakarsa}.`, obrolan: x.pembahasan, peserta: x.peserta }));
+  gabungRapat(); if (!arsipRapat.length) return; rapatDipilih = Math.min(rapatDipilih, arsipRapat.length - 1); isiPilihanRapat(); tampilRapat(arsipRapat[rapatDipilih]);
+}
 function tampilRapat(r) {
   $('#rapat h2').textContent = r.tema;
   $('#rapat p').textContent = `${kapanStr(r.waktu)} WIB · Putusan Rektor: ${r.putusan}. ${r.ringkasan}`;
@@ -595,8 +602,9 @@ async function muatState() {
   try { const s = await ambil('state.json'); if (Array.isArray(s.obrolan)) state = s; } catch { return; }
   if (!state.siklus) return;
   $('#status').textContent = `Rapat terakhir ${kapanStr(state.waktu)} WIB`;
-  try { const a = await ambil('rapat.json'); if (Array.isArray(a) && a.length) arsipRapat = a; } catch {}
-  if (!arsipRapat.length || arsipRapat[0].siklus < state.siklus) arsipRapat = [state, ...arsipRapat.filter(r => r.siklus !== state.siklus)];
+  try { const a = await ambil('rapat.json'); if (Array.isArray(a) && a.length) arsipOto = a; } catch {}
+  if (!arsipOto.length || arsipOto[0].siklus < state.siklus) arsipOto = [state, ...arsipOto.filter(r => r.siklus !== state.siklus)];
+  gabungRapat();
   rapatDipilih = Math.min(rapatDipilih, arsipRapat.length - 1); isiPilihanRapat(); tampilRapat(arsipRapat[rapatDipilih]);
   $('#bukaRapat').hidden = false;
 }

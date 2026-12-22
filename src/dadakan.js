@@ -18,13 +18,7 @@ const kataKunci = s => String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(
 
 // siapa yang dipanggil: yang disebut namanya, atau yang bidangnya nyambung. Rektor selalu hadir. Kata "semua" memanggil seluruh dosen.
 function pesertaDadakan(topik) {
-  const q = ' ' + String(topik).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
-  const ada = k => q.includes(' ' + k + ' ');
-  const semuaDosen = /\b(semua|seluruh|all hands)\b/i.test(topik);
-  let hasil = warga.filter(a => /rektor/i.test(a.jabatan) || ada(a.id) || ada(String(a.nama).toLowerCase().replace(/^(prof|dr|dr\.)\s*/, '')) ||
-    [a.jabatan, a.tugas, a.platform, ...(a.cari || [])].some(s => kataKunci(s).some(ada)));
-  if (semuaDosen || hasil.length < 2) hasil = warga.slice();
-  return hasil.filter(a => !a.kendali && a !== tur?.ayu);
+  return warga.filter(a => !a.kendali && a !== tur?.ayu);   // seluruh dosen dipanggil supaya yang hadir ramai
 }
 
 // ---- perjalanan: jalan ke garasi, nyetir lewat aspal ke lahan parkir, jalan kaki ke gedung. Pulangnya kebalikannya.
@@ -67,8 +61,9 @@ function lanjutDadakan(a) {
 function mulaiDadakan(d) {
   dadakan = d; d.peserta = pesertaDadakan(d.topik).map(a => a.id);
   const sekarang = performance.now();
-  for (const a of warga) if (d.peserta.includes(a.id)) a.dadakan = { fase: 'siap', jalan: sekarang + (30000 + acak(100000)) / SKALA };
-  sapa(`Rapat dadakan: ${d.topik}. ${d.peserta.length} orang dipanggil ke Gedung Rapat Utama.`);
+  for (const a of warga) if (d.peserta.includes(a.id)) a.dadakan = { fase: 'siap', jalan: sekarang + (6000 + acak(50000)) / SKALA };
+  sapa(`Rapat dadakan: ${d.topik}. ${d.peserta.length} orang dipanggil ke Gedung Rapat Utama. Ketuk spanduk merah untuk melihat daftar hadir.`);
+  if (d.pemrakarsa) d.topikLengkap = d.topik;
   banner();
 }
 function akhiriDadakan(segera) {
@@ -88,6 +83,17 @@ function banner() {
   const t = `🚨 Rapat dadakan: ${dadakan.topik} · hadir ${hadir}/${dadakan.peserta.length}`;
   el.hidden = false; if (el.textContent !== t) el.textContent = t;
 }
+const STATUS_DADAKAN = { siap: 'Belum berangkat', kegarasi: 'Menuju garasi', nyetir: 'Di jalan, menyetir', kegedung: 'Jalan ke gedung', rapat: 'Hadir di rapat', bubar: 'Rapat usai', kemobil: 'Pulang', pulang: 'Pulang', kerumah: 'Pulang' };
+let daftarHadirTerakhir = [];
+function isiHadir() {
+  const ul = document.getElementById('hadirDaftar'); if (!ul || document.getElementById('hadir').hidden) return;
+  const baris = dadakan ? warga.filter(a => dadakan.peserta.includes(a.id)).map(a => ({ nama: a.nama, jabatan: a.jabatan, st: a.dadakan ? STATUS_DADAKAN[a.dadakan.fase] || '-' : 'Selesai atau tidak ikut', hadir: a.dadakan?.fase === 'rapat' })) : daftarHadirTerakhir;
+  if (dadakan) daftarHadirTerakhir = baris;
+  baris.sort((u, v) => v.hadir - u.hadir || u.nama.localeCompare(v.nama));
+  document.getElementById('hadirInfo').textContent = dadakan ? `${dadakan.topik}. Hadir ${baris.filter(b => b.hadir).length} dari ${baris.length} yang dipanggil.` : 'Belum ada rapat dadakan yang berjalan. Ini daftar terakhir.';
+  ul.replaceChildren(...baris.map(b => { const li = document.createElement('li'), n = document.createElement('div'), st = document.createElement('span'); n.textContent = `${b.nama} · ${b.jabatan}`; st.textContent = b.st; li.className = b.hadir ? 'hadir' : ''; li.append(n, st); return li; }));
+}
+{ const bn = document.getElementById('dadakan'); if (bn) bn.onclick = () => { tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); document.getElementById('hadir').hidden = false; isiHadir(); }; setInterval(isiHadir, 1000); }
 
 async function muatDadakan() {
   let d = null;
@@ -95,6 +101,7 @@ async function muatDadakan() {
   if (uji) { d = dadakanUji || (dadakanUji = { id: 'uji', topik: uji.slice(0, 120), mulai: Date.now(), sampai: Date.now() + 15 * 60e3 / SKALA }); }
   else if (config.worker) { try { const r = await fetch(config.worker + '/dadakan', { cache: 'no-store' }); if (!r.ok) return; d = await r.json(); } catch { return; } }
   else return;
+  if (config.worker) muatNotulenDadakan();
   if (d && d.id !== dadakanId && Date.now() < d.sampai && warga.length) { dadakanId = d.id; if (dadakan) akhiriDadakan(true); mulaiDadakan(d); }
   else if (dadakan && (!d || d.id !== dadakan.id)) akhiriDadakan(false);
 }
@@ -140,7 +147,7 @@ function dadakanUpdate(dt, t, j) {
     if (!tk || !config.worker) { st.textContent = 'Sesi staf berakhir, masuk lagi.'; return; }
     tbl.disabled = true; st.textContent = 'Memanggil...';
     try {
-      const r = await fetch(config.worker + '/dadakan', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk }, body: JSON.stringify({ topik, menit: +document.getElementById('menitDadakan').value || 20 }) });
+      const r = await fetch(config.worker + '/dadakan', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk }, body: JSON.stringify({ topik, menit: +document.getElementById('menitDadakan').value || 20, oleh: (() => { try { return JSON.parse(localStorage.getItem('tamu')).nama; } catch { return 'Staf'; } })() }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) st.textContent = d.galat || 'Gagal memanggil.';
       else { document.getElementById('topikDadakan').value = ''; st.textContent = 'Panggilan terkirim. Peserta berkumpul dalam 1 sampai 3 menit.'; muatDadakan(); }
@@ -170,4 +177,41 @@ function garasiGambar(T, t) {
     });
     if (a.mobilDi === 'parkir') { const [sx, sy, sam] = slotParkir(a), w = /^#/.test(a.baju) ? a.baju : '#2563c9'; sam ? T(sx, sy + .35, 2, 1.3, () => mobil(sx, sy + .35, w, true)) : T(sx + .35, sy, 1.3, 2, () => mobil(sx + .35, sy, w, false)); }
   }
+}
+
+
+// ---- notulen rapat dadakan (publik) dan rencana tindak lanjut (khusus staf)
+let rencanaTerlihat = new Set();
+async function muatNotulenDadakan() {
+  try {
+    const r = await fetch(config.worker + '/dadakan/riwayat', { cache: 'no-store' }); if (!r.ok) return;
+    const daftar = await r.json(); if (Array.isArray(daftar) && typeof tambahArsipDadakan === 'function') tambahArsipDadakan(daftar);
+  } catch {}
+  const tk = typeof tokenSimpan === 'function' ? tokenSimpan() : null, el = document.getElementById('rencanaDadakan'); if (!tk || !el) return;
+  try {
+    const r = await fetch(config.worker + '/dadakan/rencana', { cache: 'no-store', headers: { authorization: 'Bearer ' + tk } }); if (!r.ok) return;
+    const daftar = await r.json(); if (!Array.isArray(daftar)) return;
+    const nm = id => cariAktor(id)?.nama || id, baru = daftar.filter(x => !rencanaTerlihat.has(x.id));
+    if (rencanaTerlihat.size && baru.length) sapa(`Rencana rapat dadakan "${baru[0].topik.slice(0, 50)}" sudah masuk ke Ruang Komando.`);
+    for (const x of daftar) rencanaTerlihat.add(x.id);
+    el.replaceChildren(...daftar.map(x => {
+      const kotak = document.createElement('div'), h = document.createElement('b'), ul = document.createElement('ul');
+      kotak.className = 'rencana'; h.textContent = `Rencana: ${x.topik}`; ul.style.paddingLeft = '1.1em';
+      for (const t of x.rencana) { const li = document.createElement('li'); li.textContent = `${t.tugas} (${nm(t.pic)}, ${t.tenggat})`; ul.append(li); }
+      const p = document.createElement('p'); p.className = 'kecil'; p.textContent = `Putusan: ${x.putusan}. Diserahkan ke ${x.pemrakarsa}.`; kotak.append(h, p, ul); return kotak;
+    }));
+  } catch {}
+}
+{
+  const bs = document.getElementById('selesaiDadakan');
+  if (bs) bs.onclick = async () => {
+    const tk = tokenSimpan(), st = document.getElementById('statusKomando'); if (!tk || !config.worker) { st.textContent = 'Sesi staf berakhir, masuk lagi.'; return; }
+    bs.disabled = true; st.textContent = 'Menyusun notulen dan rencana...';
+    try {
+      const r = await fetch(config.worker + '/dadakan', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk }, body: JSON.stringify({ selesai: true }) });
+      const d = await r.json().catch(() => ({})); st.textContent = r.ok ? 'Rapat diakhiri, rencana sudah tersusun di bawah.' : d.galat || 'Gagal.';
+      muatDadakan(); setTimeout(muatNotulenDadakan, 1500);
+    } catch { st.textContent = 'Server tidak terjangkau.'; }
+    bs.disabled = false;
+  };
 }

@@ -260,3 +260,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 
 ## Ayu paham kampus
 - Tiap pertanyaan ke Ayu membawa ringkasan fakta terbaru (`faktaAyu` di `ayu.js`): jam dan cuaca, notulen rapat terakhir lengkap dengan peserta, tugas dan pemeriksaan, dosen yang cocok dengan pertanyaan beserta lokasinya sekarang, gedung yang disebut, dan pengumuman hari ini. Worker `/tanya` dengan `agen: 'ayu'` memakai fakta itu sebagai data, menjawab sendiri dengan gaya santai, dan tidak memanggil agen lain. Ayu juga ingat obrolan dengan pengunjung. Tanpa AI, jawaban aturan tetap menjelaskan notulen dan merujuk ke dosen yang tepat.
+
+## Rapat dadakan (diperbarui)
+- Semua dosen dipanggil (kecuali yang sedang dikendalikan dan Ayu), bukan hanya yang nyambung topik.
+- Spanduk rapat dadakan bisa diklik: membuka daftar hadir live (menuju / sudah hadir / belum).
+- Setelah rapat selesai (atau tombol "Akhiri rapat dan buat rencana"), Worker menyusun notulen: pembahasan per dosen, putusan, ringkasan, dan rencana (tugas, PIC, tenggat). Tersimpan di KV `dadakan:riwayat`.
+- Notulen dadakan muncul di panel Notulen; rencana lengkap hanya untuk staf lewat `GET /dadakan/rencana` (token staf). Worker deploy otomatis saat merge.

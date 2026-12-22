@@ -84,11 +84,14 @@
     <div id="pilihRuang"></div>
   </div>
 </section>
+<section id="hadir" class="panel" aria-label="Daftar hadir rapat dadakan" hidden><button class="x" data-tutup="hadir" aria-label="Tutup">×</button><h2>Daftar hadir rapat dadakan</h2><p id="hadirInfo" class="kecil"></p><ul id="hadirDaftar"></ul></section>
 <section id="komando" class="panel" aria-label="Ruang Komando" hidden><button class="x" data-tutup="komando" aria-label="Tutup">×</button><h2>Ruang Komando</h2><p id="statusKomando"></p>
   <textarea id="perintah" rows="4" maxlength="1000" placeholder="Contoh: siapkan draft rapat pengajuan dana BEM untuk acara bulan depan, lengkap dengan RAB"></textarea>
   <button id="kirim">Kirim perintah</button>
-  <p class="kecil">Rapat dadakan: peserta naik mobil dan berkumpul di Gedung Rapat Utama dalam 1 sampai 3 menit. Sebut nama atau bidang, atau tulis "semua".</p>
+  <p class="kecil">Rapat dadakan: peserta naik mobil dan berkumpul di Gedung Rapat Utama dalam 1 sampai 3 menit. Seluruh dosen dipanggil; yang disebut namanya atau bidangnya jadi pembahas utama. Setelah rapat, notulen tercatat dan rencana tindak lanjut masuk ke sini.</p>
   <input id="topikDadakan" maxlength="120" placeholder="Topik rapat dadakan, contoh: Dito dan Festi bahas error LearnHub" autocomplete="off"> <input id="menitDadakan" type="number" min="5" max="60" value="20" aria-label="Lama rapat (menit)" style="width:4.5em"> <button id="kirimDadakan" type="button">Panggil rapat dadakan</button> <button id="batalDadakan" type="button">Bubarkan</button> <button id="beriTahu" type="button">Beri tahu saat selesai</button>
+  <button id="selesaiDadakan" type="button">Akhiri rapat dan buat rencana</button>
+  <div id="rencanaDadakan" aria-live="polite"></div>
   <p id="kuota" class="kecil"></p>
   <div class="cari"><input id="cariRiwayat" type="search" maxlength="60" placeholder="Cari perintah, tim, atau hasil" autocomplete="off"><select id="filterJenis" aria-label="Jenis hasil"><option value="">Semua</option><option value="slide">Slide</option><option value="mockup">Mockup</option><option value="draft">Draft</option></select></div>
   <ul id="riwayat"></ul><button id="lagiRiwayat" type="button" hidden>Tampilkan lebih banyak</button></section>
