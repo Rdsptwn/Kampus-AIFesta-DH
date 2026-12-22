@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-22T01:36:01.966Z",
- "siklus": 17,
+ "waktu": "2026-12-22T04:35:41.173Z",
+ "siklus": 18,
  "pasangan": [
   {
    "a": "nala",
@@ -737,6 +737,64 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Raka, lihat review 3 repo tadi, MiroFish dan G0DM0D3 ditolak karena kurang bukti keamanan."
+    },
+    {
+     "w": "b",
+     "t": "Bener, tapi vercel-labs/skills disetujui. Kita bagi section lulus, pertimbangan, tolak."
+    },
+    {
+     "w": "a",
+     "t": "Setuju, Fesa sudah bikin mockup UI untuk memisahkan mahasiswa."
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi saya masih nanya kenapa tidak langsung masuk daftar mahasiswa?"
+    },
+    {
+     "w": "a",
+     "t": "Karena proses review lengkap, jadi belum final."
+    },
+    {
+     "w": "b",
+     "t": "Oke, nanti kirimkan update ke tim revisi repo."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola AIFesta",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, AIFesta-LearnHub lagi update lowongan otomatis, semua sudah sync."
+    },
+    {
+     "w": "b",
+     "t": "Bener, dan EAProInvesting lagi live data, jadi dashboardnya kelihatan fresh."
+    },
+    {
+     "w": "a",
+     "t": "Di porto_AIFesta_Digitalhub, mereka hapus tabel pembanding, tinggal paket berbayar."
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi saya curhat, deadline update super-app-rw hampir habis."
+    },
+    {
+     "w": "a",
+     "t": "Gak usah khawatir, tim sudah siap CI APK, tinggal finalisasi aturan Firestore."
+    },
+    {
+     "w": "b",
+     "t": "Thanks, saya siap bantu review kode."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
