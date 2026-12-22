@@ -179,7 +179,7 @@ const LANGKAH = [
   { cell: () => pintu(GEDUNG.museum), teks: () => 'Museum AIFesta, menyimpan sejarah dan karya kampus.' },
   { cell: () => pintu(GEDUNG.pelatihan), teks: () => 'Pusat Pendidikan dan Pelatihan, dipimpin Nisa, bekerja sama dengan LearnHub.' },
   { cell: () => pintu(GEDUNG.kesmas), teks: () => 'Prodi Kesehatan Masyarakat, dipimpin Adit, soal kebiasaan hidup sehat.' },
-  { cell: () => pintu(GEDUNG.outsource), teks: () => 'Gedung Outsourcing, markas para OB, petugas taman, dan satpam. Di sebelahnya ada TPS, dan truk sampah datang dua kali sehari.' },
+  { cell: () => pintu(GEDUNG.outsource), teks: () => 'Gedung Outsourcing, markas para OB, petugas taman, dan satpam. Sampah dari seluruh kampus diangkut tiga truk ke TPS di pojok tenggara, tempat ada daur ulang dan pembakaran.' },
   { cell: () => pintu(GEDUNG.hening), teks: () => 'Ruang Hening, tempat tenang untuk berdoa atau merenung bagi siapa pun, apa pun keyakinannya.' },
   { cell: () => pintu(GEDUNG.gor), teks: () => 'GOR Kampus untuk turnamen antarfakultas dan latihan olahraga.' },
   { cell: () => pintu(GEDUNG.kafetaman), teks: () => 'Kafe Taman, ceria dan penuh payung warna-warni. Ada live music tiap hari.' },
@@ -785,7 +785,7 @@ let pintuDekat = null;
 function penghalangTamu(nx, ny, t = performance.now()) {
   for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); if (Math.abs(nx + .5 - (x + 1)) < 1.5 && Math.abs(ny + .5 - (y + .65)) < 1) return 'mobil'; }
   if (typeof BUS !== 'undefined' && Math.abs(nx + .5 - 97.1) < 1.1 && Math.abs(ny + .5 - BUS.y) < 1.8) return 'bus';
-  if (typeof TRUK !== 'undefined' && TRUK.fase !== 'tunggu' && Math.abs(ny + .5 - .95) < 1 && nx + .5 > TRUK.x - .4 && nx + .5 < TRUK.x + 3.5) return 'truk';
+  for (const k of (typeof TRUKS !== 'undefined' ? TRUKS : [])) if (k.fase !== 'parkir' && Math.abs(nx + .5 - k.x) < (k.ax === 'x' ? 1.6 : .9) && Math.abs(ny + .5 - k.y) < (k.ax === 'x' ? .9 : 1.6)) return 'truk';
   for (const a of [...semua(), ...NPC]) if (a !== tamu && !a.dalam && a.jenis !== 'hewan' && !a.sembunyi && a.aktif !== false && Math.hypot(a.px - nx, a.py - ny) < .75) return 'orang';
   return null;
 }

@@ -90,7 +90,7 @@ for (const [nama, dev, q] of skenario) {
         await new Promise(r => setTimeout(r, 22000));
         return { ob: NPC.filter(n => n.jenis === 'ob').length, hewan: NPC.filter(n => n.jenis === 'hewan').length, sisa: GELAS.length, cuci: GELAS.dicuci, pantry: RUANG.kantin.isi.some(x => x.startsWith('pantry')) && RUANG.kantin.isi.some(x => x.startsWith('mejaMakan')) };
       });
-      cek(ob.ob === 8 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
+      cek(ob.ob === 9 && ob.hewan === 7, `OB dan hewan hadir (${ob.ob} OB, ${ob.hewan} hewan)`);
       cek(ob.pantry, 'kafe punya pantry dan meja makan');
       cek(ob.cuci >= 1 && ob.sisa < 3, `OB mengumpulkan dan mencuci gelas (dicuci ${ob.cuci}, sisa ${ob.sisa})`);
       // musik bebas hak cipta, pintu keluar ruangan, tangga kafe, dan pemusik live
@@ -131,14 +131,17 @@ for (const [nama, dev, q] of skenario) {
         const o = GEDUNG.outsource, d = pintu(o), res = { ada: !!o && !!TPS, jalan: jalur(pintu(GEDUNG.kantin), d).length > 0 };
         const zona = Object.values(GEDUNG).some(b => { const dx = b.x + (b.w >> 1); return POHON.some(([x, y]) => x >= dx - 2 && x <= dx + 2 && y >= b.y + b.h - 1 && y <= b.y + b.h + 3); });
         res.pohonDiPintu = zona;
-        TPS.isi = .5; TPS.diangkut = 0; trukMulai(); let n = 0; while (TRUK.fase !== 'tunggu' && n++ < 200000) trukUpdate(50, 8);
-        res.truk = TRUK.fase === 'tunggu' && TPS.diangkut >= 1 && TPS.isi < .05;
-        res.ob = NPC.filter(x => x.jenis === 'ob' && ['gelas', 'sapu', 'sampah'].includes(x.tugas)).length >= 6 && NPC.some(x => x.tugas === 'tps') && NPC.some(x => x.tugas === 'patroli');
+        TPS.isi = .5; TPS.diangkut = 0; res.kont = KONT.length >= 5; res.gerbang = jalur(pintu(GEDUNG.outsource), [108, 107]).length > 0 && jalur(pintu(GEDUNG.outsource), [106, 109]).length > 0;
+        res.jauh = Math.hypot(TPS.x - 45, TPS.y - 3) > 40;
+        let mulai = 0; for (const k of TRUKS) if (trukMulai(k, true)) mulai++; res.mulai = mulai;
+        let n = 0; while (TRUKS.some(k => k.fase !== 'parkir') && n++ < 400000) trukUpdate(50, 8);
+        res.truk = mulai >= 2 && TRUKS.every(k => k.fase === 'parkir') && TPS.diangkut >= 2;
+        res.ob = NPC.filter(x => x.jenis === 'ob' && ['gelas', 'sapu', 'sampah'].includes(x.tugas)).length >= 6 && NPC.filter(x => x.tugas === 'tps').length >= 2 && NPC.some(x => x.tugas === 'patroli');
         return res;
       });
       cek(kb.ada && kb.jalan, 'outsourcing: gedung dan TPS ada, terjangkau lewat jalan');
       cek(!kb.pohonDiPintu, 'taman: tidak ada pohon, lampu, atau bangku yang menghalangi pintu gedung');
-      cek(kb.truk, 'truk sampah: datang, memuat, TPS kosong, lalu pergi'); cek(kb.ob, 'petugas: 6 OB, petugas TPS, dan satpam siang');
+      cek(kb.kont && kb.gerbang && kb.jauh, 'sampah: kontainer jalan ada, TPS jauh dan gerbangnya terjangkau'); cek(kb.truk, 'truk sampah: 3 truk keliling, mengangkut kontainer, bongkar di TPS, lalu parkir'); cek(kb.ob, 'petugas: 6 OB, petugas TPS, dan satpam siang');
       // rapat dadakan: semua dosen dipanggil, ada daftar hadir, notulen dadakan masuk arsip
       const dd = await p.evaluate(() => {
         const n = pesertaDadakan('Dito dan Festi bahas error LearnHub').length;

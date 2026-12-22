@@ -266,3 +266,10 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Spanduk rapat dadakan bisa diklik: membuka daftar hadir live (menuju / sudah hadir / belum).
 - Setelah rapat selesai (atau tombol "Akhiri rapat dan buat rencana"), Worker menyusun notulen: pembahasan per dosen, putusan, ringkasan, dan rencana (tugas, PIC, tenggat). Tersimpan di KV `dadakan:riwayat`.
 - Notulen dadakan muncul di panel Notulen; rencana lengkap hanya untuk staf lewat `GET /dadakan/rencana` (token staf). Worker deploy otomatis saat merge.
+
+## Pengelolaan sampah (diperbarui)
+- OB memungut sampah ke tong kecil, lalu menyetor ke kontainer di pinggir jalan (10 kontainer, terisi bertahap).
+- Tiga truk sampah berangkat Senin sampai Sabtu pukul 07.00 dan 13.00 (menyusul tiap 15 menit), mengangkut kontainer terpenuh lewat jalan raya, lalu bongkar di TPS.
+- TPS di pojok tenggara (jauh dari keramaian), berpagar dengan gerbang, punya tempat daur ulang, tumpukan sampah, beko yang memindahkan sampah ke tungku pembakaran, petugas pemilah dan petugas pembakaran.
+- Parkir belakang kampus (45,3) terpisah dari TPS.
+- Uji cepat: tambahkan `?truk=1` ke alamat situs.

@@ -16,7 +16,7 @@ const INFO = {
   rnd: 'Lab RnD, tempat Dr. Nala menguji dan mengkritik rencana sebelum disetujui.',
   pelatihan: 'Pusat Pendidikan dan Pelatihan, dipimpin Nisa. Bekerja sama dengan LearnHub untuk kurikulum dan jalur belajar.',
   kesmas: 'Prodi Kesehatan Masyarakat, dipimpin Adit. Fokusnya pencegahan penyakit dan kebiasaan hidup sehat, bersama Klinik Kampus.',
-  outsource: 'Gedung Outsourcing dan Fasilitas, markas para OB, petugas taman, dan satpam. Dari sini mereka mulai shift. Sampah dikumpulkan ke TPS di sebelahnya, dan truk sampah datang Senin sampai Sabtu jam setengah delapan pagi dan jam tiga sore.',
+  outsource: 'Gedung Outsourcing dan Fasilitas, markas para OB, petugas taman, dan satpam. Dari sini mereka mulai shift. OB membuang sampah ke tong, lalu ke kontainer di pinggir jalan. Tiga truk sampah mengangkutnya Senin sampai Sabtu mulai jam tujuh pagi dan jam satu siang, dibawa ke TPS di pojok tenggara, jauh dari keramaian. Di TPS ada petugas pemilah, daur ulang, tungku pembakaran, dan beko.',
   hening: 'Ruang Hening, tempat tenang untuk berdoa, beribadah, atau merenung bagi siapa pun, apa pun keyakinannya.',
   gor: 'GOR Kampus untuk latihan, turnamen antarfakultas, dan acara olahraga.',
   kafetaman: 'Kafe Taman yang ceria, banyak payung warna-warni dan balon. Tiap hari ada pemusik yang tampil langsung di panggung kecilnya.',
