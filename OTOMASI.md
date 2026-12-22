@@ -252,3 +252,6 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Tur Ayu kini singgah di semua gedung baru (16 pemberhentian tambahan).
 - Papan Pengumuman memuat acara bulanan BEM yang bergilir menurut minggu dalam bulan (bazar, seminar, turnamen, kampus bersih).
 - Belum dikerjakan: halte dan bus, tabrakan pemain dengan warga dan mobil, interior Gedung Rapat Utama, jadwal kuliah per prodi.
+
+## Ayu paham kampus
+- Tiap pertanyaan ke Ayu membawa ringkasan fakta terbaru (`faktaAyu` di `ayu.js`): jam dan cuaca, notulen rapat terakhir lengkap dengan peserta, tugas dan pemeriksaan, dosen yang cocok dengan pertanyaan beserta lokasinya sekarang, gedung yang disebut, dan pengumuman hari ini. Worker `/tanya` dengan `agen: 'ayu'` memakai fakta itu sebagai data, menjawab sendiri dengan gaya santai, dan tidak memanggil agen lain. Ayu juga ingat obrolan dengan pengunjung. Tanpa AI, jawaban aturan tetap menjelaskan notulen dan merujuk ke dosen yang tepat.

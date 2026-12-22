@@ -28,6 +28,29 @@ const INFO = {
   pabriklearn: 'Pabrik LearnHub, milik Prof. Festi, platform latihan soal dan jalur belajar.',
   pabrikporto: 'Pabrik Portofolio, milik Prof. Fesa, tempat portofolio AIFesta DigitalHub dibuat.'
 };
+// Ringkasan fakta kampus hari ini yang relevan dengan pertanyaan. Dikirim ke AI sebagai data, dan dipakai juga oleh jawaban aturan.
+function faktaAyu(tanya) {
+  const q = ' ' + tanya.toLowerCase().replace(/[?!.,]/g, ' ') + ' ', kata = (q.match(/[a-z]{4,}/g) || []);
+  const lokasi = a => a.dalam ? `di ${RUANG[a.dalam]?.judul || a.dalam}` : 'di luar gedung', nm = a => a.nama.replace(/^(Prof\.|Dr\.|dr\.|Coach)\s+/, '');
+  const nama = id => warga.find(a => a.id === id)?.nama || id, f = [];
+  f.push(`Sekarang ${waktu(jamWIB()).toLowerCase()}, ${String(jamWIB() | 0).padStart(2, '0')}.${String((jamWIB() % 1 * 60) | 0).padStart(2, '0')} WIB.`);
+  const c = Cuaca.kini(); f.push(`Cuaca: ${c.suhu != null ? Math.round(c.suhu) + ' derajat, ' : ''}${c.hujan > .3 ? 'hujan' : 'tidak hujan'}.`);
+  if (state.siklus) {
+    const pes = (state.peserta || []).filter(x => !x.startsWith('mhs:')).map(nama).join(', '), tg = Object.entries(state.tugas || {}).slice(0, 7).map(([id, t]) => `${nama(id)}: ${t}`).join('; ');
+    const per = (state.pemeriksaan || []).map(p => `${nama(p.id)}: ${p.teks}`).join(' | ');
+    f.push(`Notulen rapat terakhir (${kapanStr(state.waktu)} WIB, siklus ${state.siklus}): tema "${state.tema}", putusan Rektor ${state.putusan}. Ringkasan: ${state.ringkasan || '-'}. Peserta: ${pes}. Tugas: ${tg}. Pemeriksaan: ${per}.`);
+  }
+  const disebut = warga.filter(a => q.includes(' ' + tanpaGelar(a.nama) + ' ') || q.includes(' ' + a.id + ' '));
+  const skor = a => { const t = `${a.jabatan} ${a.tugas} ${(a.cari || []).join(' ')} ${state.tugas?.[a.id] || ''}`.toLowerCase(); return kata.filter(k => t.includes(k)).length; };
+  const terkait = disebut.length ? disebut : warga.filter(a => a.id !== 'ayu').map(a => [a, skor(a)]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a]) => a);
+  for (const a of terkait) f.push(`${nm(a)} (${a.jabatan}) sekarang ${lokasi(a)}${a.aktivitas?.kegiatan ? ', kegiatan: ' + a.aktivitas.kegiatan : ''}. Tugas: ${state.tugas?.[a.id] || a.tugas}. Kantor: ${RUANG[a.gedung]?.judul || a.gedung}.${a.platform ? ' Platform: ' + a.platform.nama + ' (' + a.platform.ket + ').' : ''}`);
+  const g = Object.entries(DESKRIPSI).find(([, k]) => k.some(x => q.includes(x)));
+  if (g) f.push(`${INFO[g[0]]} Penghuni tetap: ${warga.filter(a => a.gedung === g[0] || a.pabrik === g[0]).map(nm).join(', ') || '-'}.`);
+  try { f.push('Acara dan pengumuman: ' + daftarPengumuman().slice(0, 4).map(a => a.judul + ' (' + a.teks.slice(0, 70) + ')').join('; ')); } catch { }
+  f.push(`${warga.length} dosen dan staf, ${mhs.length} mahasiswa dari skill lolos ACC.`);
+  return f;
+}
+const konteksAyu = q => faktaAyu(q).join('\n').slice(0, 2100);
 const tanpaGelar = s => s.toLowerCase().replace(/^(prof\.|dr\.|coach)\s+/, '');
 function jawabAyu(tanya) {
   const q = ' ' + tanya.toLowerCase().replace(/[?!.,]/g, ' ') + ' ', ada = (...k) => k.some(x => q.includes(x));
@@ -43,7 +66,8 @@ function jawabAyu(tanya) {
   if (ada('halo', 'hai', 'hello', 'selamat')) return `Halo ${tamu?.nama || ''}! Silakan tanya apa saja soal kampus, orang-orangnya, rapat, atau cara jalan-jalan.`.replace('! ', '! ');
   if (ada('siapa kamu', 'siapa kau', 'kamu siapa', 'ayu')) return 'Aku Ayu, Humas Kampus AIFesta, pemandu tur kampus.';
   if (ada('jam', 'waktu')) return `Sekarang ${waktu(jamWIB()).toLowerCase()}, sekitar pukul ${String(jamWIB() | 0).padStart(2, '0')}.${String((jamWIB() % 1 * 60) | 0).padStart(2, '0')} WIB.`;
-  if (ada('rapat', 'notulen', 'keputusan', 'putusan')) return state.siklus ? `Rapat terakhir ${kapanStr(state.waktu)} WIB membahas "${state.tema}". Putusan Rektor: ${state.putusan}. Detailnya ada di tombol Notulen.` : 'Rapat otomatis belum pernah jalan.';
+  if (ada('rapat', 'notulen', 'keputusan', 'putusan', 'ngebahas', 'dibahas', 'bahas')) { if (state.siklus) { const pes = (state.peserta || []).filter(x => !x.startsWith('mhs:')).map(x => warga.find(a => a.id === x)?.nama).filter(Boolean); return `Rapat terakhir ${kapanStr(state.waktu)} WIB, temanya "${state.tema}". Putusan Rektor: ${state.putusan}. Intinya: ${ringkas(state.ringkasan || '', 170)} Yang ikut: ${pes.slice(0, 8).join(', ')}${pes.length > 8 ? ', dan lainnya' : ''}. Lengkapnya ada di tombol Notulen ya.`; } }
+  if (false) return state.siklus ? `Rapat terakhir ${kapanStr(state.waktu)} WIB membahas "${state.tema}". Putusan Rektor: ${state.putusan}. Detailnya ada di tombol Notulen.` : 'Rapat otomatis belum pernah jalan.';
   if (ada('proyek', 'portofolio', 'pabrik', 'karya') && repos.length) return 'Proyek nyata di pabrik kampus: ' + repos.slice(0, 5).map(r => `${r.nama}${r.deskripsi ? ' (' + r.deskripsi.slice(0, 60) + ')' : ''}`).join('; ') + '. Klik gedung pabriknya untuk lihat kegiatan terbarunya.';
   if (ada('skill', 'github', 'mahasiswa', 'kost')) { const n = st => skills.filter(s => s.status === st).length; return `Skill dicari dosen tiap pagi, diperiksa ahli bidang, keamanan, dan lisensi, lalu di-ACC Rektor. Sekarang ${n('disetujui')} disetujui dan tinggal di kost, ${n('diusulkan')} menunggu, ${n('ditolak')} ditolak.`; }
   if (ada('jalan', 'kontrol', 'keypad', 'gerak', 'pintu', 'masuk')) return 'Pakai tombol panah atau WASD (atau tombol arah di layar) buat jalan. Dekati pintu gedung, lalu tekan Enter atau tombol Masuk. Q dan E memutar peta.';
@@ -52,5 +76,9 @@ function jawabAyu(tanya) {
   const kena = Object.entries(DESKRIPSI).find(([, k]) => k.some(x => q.includes(x)));
   if (kena) { const [id] = kena, isi = warga.filter(a => a.gedung === id || a.pabrik === id).map(nm); return `${INFO[id]}${isi.length ? ' Penghuni: ' + isi.join(', ') + '.' : ''}`; }
   if (ada('berapa', 'jumlah', 'siapa saja', 'dosen', 'agen')) return `Ada ${warga.length} dosen dan staf, ${mhs.length} mahasiswa dari skill yang lolos ACC.`;
+  const kata = (q.match(/[a-z]{4,}/g) || []).filter(k => !/^(yang|dengan|untuk|apakah|bagaimana|gimana|kenapa|tolong|bisa|mau)$/.test(k));
+  const ahli = typeof Pakar !== 'undefined' ? Pakar.rujuk({}, q, warga) : null;
+  if (ahli && ahli.id !== 'ayu') return `Kayaknya itu bidangnya ${ahli.nama} (${ahli.jabatan}), sekarang ${tempat(ahli)}. Kamu bisa klik beliau buat ngobrol langsung.`;
+  if (kata.length) return 'Hmm, aku belum nemu yang pas buat itu. Coba tanya soal orang (misalnya "Siapa Dito?"), gedung ("Ada apa di klinik?"), notulen rapat hari ini, atau cara jalan-jalan, aku bantu sebisanya.';
   return 'Aku belum nangkep. Coba tanya soal salah satu orang (misalnya "Siapa Dito?"), gedung (misalnya "Ada apa di klinik?"), rapat, skill, atau cara jalan-jalan.';
 }

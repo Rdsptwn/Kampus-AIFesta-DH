@@ -803,10 +803,10 @@ $('#aksi').onclick = masukGedung;
 const TANYA = [];
 // Tanya ke AI lewat Worker (dibatasi per pengunjung dan per hari). Gagal atau habis jatah: kembali ke jawaban aturan.
 let aiSisa = null, aiMati = false;
-async function tanyaAI(pertanyaan, agen) {
+async function tanyaAI(pertanyaan, agen, konteks) {
   if (aiMati || aiSisa === 0 || !config.worker) return null;
   try {
-    const tk = tokenSimpan(), r = await fetch(config.worker + '/tanya', { method: 'POST', headers: { 'content-type': 'application/json', ...(tk && { authorization: 'Bearer ' + tk }) }, body: JSON.stringify({ pertanyaan, agen, ...(agen && { riwayat: Ingatan.ambil(agen).riw.slice(-4), ingat: Ingatan.faktaUntuk(agen) }) }), signal: AbortSignal.timeout(15000) });
+    const tk = tokenSimpan(), r = await fetch(config.worker + '/tanya', { method: 'POST', headers: { 'content-type': 'application/json', ...(tk && { authorization: 'Bearer ' + tk }) }, body: JSON.stringify({ pertanyaan, agen, ...(konteks && { konteks }), ...(agen && { riwayat: Ingatan.ambil(agen).riw.slice(-4), ingat: Ingatan.faktaUntuk(agen) }) }), signal: AbortSignal.timeout(15000) });
     const d = await r.json();
     if (r.status === 503) { aiMati = true; return null; }
     if (r.status === 429) { aiSisa = 0; return { habis: true }; }
@@ -820,10 +820,10 @@ async function tanyaAyu(q) {
   TANYA.push(baris); if (TANYA.length > 30) TANYA.shift();
   const gambarChat = () => { $('#chat').replaceChildren(...TANYA.flatMap(([a, b, c]) => [el('li', a, 'tanyaku'), el('li', b + (c ? ` ${c}` : ''), 'jawabayu')])); $('#chat').lastChild.scrollIntoView({ block: 'end' }); };
   gambarChat();
-  const ai = await tanyaAI(q, '');
+  const ai = await tanyaAI(q, 'ayu', konteksAyu(q));
   if (ai?.jawab) { baris[1] = ai.jawab; baris[2] = `(dijawab AI, sisa ${ai.sisa}x hari ini)`; }
   else { baris[1] = jawabAyu(q); if (ai?.habis) baris[2] = '(jatah AI hari ini habis, ini jawaban bawaan)'; else baris[2] = ''; }
-  gambarChat();
+  Ingatan.catat('ayu', q, baris[1]); gambarChat();
   if (ayu) ucap.set(ayu, { teks: baris[1].slice(0, 110), sampai: performance.now() + 7000 });
 }
 function bukaTanya() { tutupPanel('rapat', 'skill', 'komando', 'tamu'); $('#tanya').hidden = false; if (!TANYA.length) { TANYA.push(['', `Halo${tamu ? ' ' + tamu.nama : ''}! Aku Ayu. Tanya apa saja, misalnya "Siapa Dito?", "Ada apa di klinik?", atau "Gimana cara jalan?".`]); $('#chat').replaceChildren(el('li', TANYA[0][1], 'jawabayu')); } $('#pertanyaan').focus(); }

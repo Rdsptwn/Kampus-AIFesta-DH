@@ -118,6 +118,10 @@ for (const [nama, dev, q] of skenario) {
       });
       cek(bg.jenis >= 6 && bg.batang && bg.bersih && bg.tikar >= 3, `taman: beringin, tikar piknik, ${bg.jenis} jenis pohon`);
       cek(bg.ahli && bg.sapa && bg.jelas, 'ahli pabrik menyambut dan menjelaskan platform');
+      // Ayu hafal notulen dan dosen terkait
+      const ay = await p.evaluate(() => { const k = konteksAyu('siapa yang ngurus audit keamanan di rapat tadi?'), r = jawabAyu('rapat tadi ngebahas apa?'); return { k, r, tema: state.tema }; });
+      cek(ay.tema && ay.k.includes(ay.tema) && /Peserta:/.test(ay.k) && /Naufal|Nala/.test(ay.k), 'Ayu: konteks memuat notulen dan dosen terkait');
+      cek(/Rapat terakhir/.test(ay.r) && /Yang ikut/.test(ay.r), 'Ayu: jawaban rapat santai dan lengkap');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }
   cek(err.length === 0, `${nama}: tanpa error halaman${err.length ? ' -> ' + err.slice(0, 3).join(' | ') : ''}`);
