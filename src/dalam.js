@@ -224,7 +224,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   for (const a of penghuni) if (a.slot == null) {
     const bebasSlot = slot.map((_, i) => i).filter(i => !terpakai.has(i));
     a.slot = bebasSlot.length ? bebasSlot[acak(bebasSlot.length)] : -1 - terpakai.size; a.ruang = id; terpakai.add(a.slot);
-    const opsi = KEGIATAN[slot[a.slot]?.j || 'berdiri']; a.kegiatanRuang = opsi[acak(opsi.length)];
+    const opsi = KEGIATAN[slot[a.slot]?.j || 'berdiri']; a.kegiatanRuang = a.kuliah ? 'mengajar kelas' : opsi[acak(opsi.length)];
   }
   // obrolan berpasangan: tiap orang yang punya lawan bicara ngobrol bergantian, yang sendirian mengerjakan kegiatannya
   const kunci = penghuni.map(a => a.id + ':' + a.slot).sort().join('|') + (barista ? 'b' : '');

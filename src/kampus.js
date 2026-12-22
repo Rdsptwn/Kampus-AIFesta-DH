@@ -54,6 +54,8 @@ function tujuan(a, tempat) {
   const id = a.gedung in GEDUNG ? a.gedung : 'kantin';
   return { cell: pintu(GEDUNG[id]), masuk: id };
 }
+const jamKuliah = j => !mingguan() && !/sabtu|saturday/i.test(QS.get('hari') || FMT_HARI.format(new Date())) && ((j >= 8 && j < 10.5) || (j >= 13 && j < 15.5));
+const dosenPengajar = a => a.tipe !== 'mhs' && a.tipe !== 'tamu' && !['rektorat', 'rnd', 'talent', 'kantin', 'bem'].includes(a.gedung) && !a.rapat && !a.pabrik && !/Rektor|Dekan/.test(a.jabatan);
 function rencana(a, j) {
   if (a.tipe === 'tamu') return ['taman', 'gedungLain', 'kantin', 'taman'][acak(4)];
   const r = Math.random();
@@ -63,6 +65,7 @@ function rencana(a, j) {
   if (a.rapat) return 'dpr';
   if (j >= 7 && j < 17.5 && r < (a.pabrik ? .45 : .07)) return 'pabrik';   // pemilik platform sering main ke kantornya, yang lain kadang berkunjung
   if (j >= 6.5 && j < 17.5 && a.id !== 'juno' && r < .17) return 'teras';
+  a.kuliah = false; if (jamKuliah(j) && dosenPengajar(a) && r < .8) { a.kuliah = true; return 'gedung'; }   // jadwal kuliah: dosen mengajar di gedungnya
   if (kerjaOf(a) && j < 17.5) return 'gedung';
   if (a.gedung === 'gym' && j < 17.5 && r < .35) return 'lapangan';
   if (j >= 15.5 && j < 17.5 && r < .18) return 'lapangan';
