@@ -16,9 +16,10 @@ const kafePintu = () => pintu(GEDUNG.kantin);
 const adaLain = (a, tg) => a.kendali || a.rapat || a.dadakan || a.tipe === 'tamu' || a === tur?.ayu || tg;
 
 function mulaiOB() {
-  const d = kafePintu();
-  [['gelas', 'OB Joko', '#2d6a9f', false], ['sapu', 'OB Ujang', '#3b7f5e', false], ['sampah', 'OB Siti', '#9b4f8e', true]].forEach(([tugas, nama, baju, p], i) =>
-    NPC.push({ jenis: 'ob', tugas, id: 'ob' + tugas, nama, no: 30 + i, p, baju, px: d[0] + i, py: d[1], rute: [], diam: 800 + i * 1200, belakang: false, dalam: null, skala: 1, sembunyi: false, bawa: 0, fase: 'jaga', sampai: 0 }));
+  const d = pintu(GEDUNG.outsource);   // semua OB bermarkas di gedung Outsourcing
+  [['gelas', 'OB Joko', '#2d6a9f', false], ['sapu', 'OB Ujang', '#3b7f5e', false], ['sampah', 'OB Siti', '#9b4f8e', true], ['gelas', 'OB Dewi', '#c0562f', true], ['sapu', 'OB Rini', '#4a7aa8', true], ['sampah', 'OB Agus', '#6b5b95', false]].forEach(([tugas, nama, baju, p], i) =>
+    NPC.push({ jenis: 'ob', tugas, id: 'ob' + tugas + (i > 2 ? 2 : ''), nama, no: 30 + i, p, baju, px: d[0] + (i % 4) - 1, py: d[1], rute: [], diam: 800 + i * 900, belakang: false, dalam: null, skala: 1, sembunyi: false, bawa: 0, fase: 'jaga', sampai: 0 }));
+  mulaiKebersihan();
   HEWAN_DAFTAR.forEach(([spesies, warna, nama], i) => {
     const t = titikHewan(i); NPC.push({ jenis: 'hewan', spesies, warna, nama, id: 'hewan' + i, no: i, px: t[0], py: t[1], rute: [], diam: 1000 + i * 700, belakang: false, dalam: null, skala: 1, fase: 'diam', f: Math.random() * 6 });
   });
@@ -48,7 +49,8 @@ function obCuci(a) {   // sampai di kafe: masuk, mencuci gelas di pantry, lalu l
 
 // ---------- OB
 function obUpdate(dt, t, j) {
-  busUpdate(dt);
+  busUpdate(dt); trukUpdate(dt, j);
+  for (let i = GELAS.length - 1; i >= 0; i--) if (!GELAS[i].ambil && t - GELAS[i].t0 > 90000) { GELAS.splice(i, 1); GELAS.dicuci++; }   // gelas yang lama tak terambil disapu bersih petugas
   for (const n of NPC) {
     if (n.jenis === 'hewan') { hewanUpdate(n, dt, t, j); continue; }
     if (n.jenis !== 'ob' || !n.aktif) continue;
@@ -80,9 +82,13 @@ function obUpdate(dt, t, j) {
       if ((n.diam -= dt) > 0) continue;
       const r = BATU[acak(BATU.length)], c = [r[0] + acak(Math.max(1, Math.floor(r[2]))), r[1] + acak(Math.max(1, Math.floor(r[3])))];
       if (!ke(c, 'ke_sapu')) n.diam = 1000;
-    } else {   // sampah: pungut sampah, lalu kosongkan bak
+    } else if (n.tugas === 'tps') tpsKerja(n, t);
+    else if (n.tugas === 'patroli') patroli(n, t);
+    else {   // sampah: pungut sampah, lalu kosongkan bak
+      if (n.fase === 'ke_tps') { n.fase = 'kerja'; n.sampai = t + 1800; n.bawa = 0; n.tong = 0; TPS.isi = Math.min(1, TPS.isi + .1); if (!ucap.has(n)) ucap.set(n, { teks: 'Setoran sampah ke TPS.', sampai: t + 2600 }); continue; }
+      if ((n.tong || 0) >= 3 && (n.diam -= 0) <= 0 && ke([44, 5], 'ke_tps')) continue;
       if (n.fase === 'ke_sampah') { n.fase = 'kerja'; n.sampai = t + 1600; n.menyapu = t + 1600; const i = SAMPAH.indexOf(n.target); if (i >= 0) SAMPAH.splice(i, 1); n.bawa++; continue; }
-      if (n.fase === 'ke_tong') { n.fase = 'kerja'; n.sampai = t + 2000; n.bawa = 0; n.membuang = t + 2000; if (!ucap.has(n) && Math.random() < .5) ucap.set(n, { teks: pilihAcak(OB_LINE.sampah), sampai: t + 3200 }); continue; }
+      if (n.fase === 'ke_tong') { n.fase = 'kerja'; n.sampai = t + 2000; n.bawa = 0; n.tong = (n.tong || 0) + 1; n.membuang = t + 2000; if (!ucap.has(n) && Math.random() < .5) ucap.set(n, { teks: pilihAcak(OB_LINE.sampah), sampai: t + 3200 }); continue; }
       if ((n.diam -= dt) > 0) continue;
       const s = SAMPAH.sort((p, q) => Math.hypot(p.x - n.px, p.y - n.py) - Math.hypot(q.x - n.px, q.y - n.py))[0];
       if (s && Math.random() < .7) { n.target = s; if (ke(sekitar([Math.round(s.x), Math.round(s.y)]), 'ke_sampah')) continue; }
@@ -130,13 +136,14 @@ function hewanGambar(n, t, malam) {
   g.moveTo(x - 4.2 * k * d, ey); g.quadraticCurveTo(x - 7 * k * d, ey - 3 + Math.sin(t / (n.spesies === 'anjing' ? 110 : 320) + n.f) * 2.4, x - 6 * k * d, ey - 6.5 * k); g.stroke();
 }
 function obGambar(T, t, malam) {
+  kebersihanGambar(T, t, malam);
   for (const q of GELAS) T(q.x - .2, q.y - .2, .4, .4, () => gelasKotor(q));
   for (const n of NPC) {
     if (n.jenis === 'hewan') { T(n.px + .2, n.py + .2, .5, .5, () => hewanGambar(n, t, malam)); continue; }
     if (n.jenis !== 'ob' || !n.aktif || n.sembunyi) continue;
     T(n.px + .33, n.py + .33, .4, .4, () => {
       if (n.sx === undefined) return;
-      if (n.tugas === 'sapu' || (n.tugas === 'sampah' && n.menyapu > t)) {
+      if (n.tugas === 'sapu' || ((n.tugas === 'sampah' || n.tugas === 'tps') && n.menyapu > t)) {
         const kerja = n.menyapu > t, ay = kerja ? Math.sin(t / 120) * 3.4 : 0;
         g.strokeStyle = '#7a5234'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(n.sx + 7 + ay * .4, n.sy - 13); g.lineTo(n.sx + 9 + ay, n.sy + 3); g.stroke();
         g.strokeStyle = '#d9b44a'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(n.sx + 7 + ay, n.sy + 3.5); g.lineTo(n.sx + 12 + ay, n.sy + 3.5); g.stroke();

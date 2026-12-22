@@ -179,6 +179,7 @@ const LANGKAH = [
   { cell: () => pintu(GEDUNG.museum), teks: () => 'Museum AIFesta, menyimpan sejarah dan karya kampus.' },
   { cell: () => pintu(GEDUNG.pelatihan), teks: () => 'Pusat Pendidikan dan Pelatihan, dipimpin Nisa, bekerja sama dengan LearnHub.' },
   { cell: () => pintu(GEDUNG.kesmas), teks: () => 'Prodi Kesehatan Masyarakat, dipimpin Adit, soal kebiasaan hidup sehat.' },
+  { cell: () => pintu(GEDUNG.outsource), teks: () => 'Gedung Outsourcing, markas para OB, petugas taman, dan satpam. Di sebelahnya ada TPS, dan truk sampah datang dua kali sehari.' },
   { cell: () => pintu(GEDUNG.hening), teks: () => 'Ruang Hening, tempat tenang untuk berdoa atau merenung bagi siapa pun, apa pun keyakinannya.' },
   { cell: () => pintu(GEDUNG.gor), teks: () => 'GOR Kampus untuk turnamen antarfakultas dan latihan olahraga.' },
   { cell: () => pintu(GEDUNG.kafetaman), teks: () => 'Kafe Taman, ceria dan penuh payung warna-warni. Ada live music tiap hari.' },
@@ -772,6 +773,15 @@ const stik = { x: 0, y: 0 };
   pad.onpointerup = pad.onpointercancel = lepas;
 }
 let pintuDekat = null;
+// tabrakan: pemain tidak bisa menembus mobil di jalan raya, bus, truk sampah, maupun warga yang berdiri di petak tujuan
+function penghalangTamu(nx, ny, t = performance.now()) {
+  for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); if (Math.abs(nx + .5 - (x + 1)) < 1.5 && Math.abs(ny + .5 - (y + .65)) < 1) return 'mobil'; }
+  if (typeof BUS !== 'undefined' && Math.abs(nx + .5 - 97.1) < 1.1 && Math.abs(ny + .5 - BUS.y) < 1.8) return 'bus';
+  if (typeof TRUK !== 'undefined' && TRUK.fase !== 'tunggu' && Math.abs(ny + .5 - .95) < 1 && nx + .5 > TRUK.x - .4 && nx + .5 < TRUK.x + 3.5) return 'truk';
+  for (const a of [...semua(), ...NPC]) if (a !== tamu && !a.dalam && a.jenis !== 'hewan' && !a.sembunyi && a.aktif !== false && Math.hypot(a.px - nx, a.py - ny) < .75) return 'orang';
+  return null;
+}
+const PESAN_TABRAK = { mobil: 'Awas, ada mobil lewat!', bus: 'Busnya lagi lewat, tunggu dulu.', truk: 'Truk sampah lagi lewat, awas.', orang: 'Permisi...' };
 function kendaliTamu() {
   if (!tamu || tamu.dalam || !$('#ruang').hidden) { $('#aksi').hidden = true; pintuDekat = null; return; }
   // vektor gerak di layar: gabungan joystick dan papan ketik
@@ -787,7 +797,9 @@ function kendaliTamu() {
     // delapan arah di grid, dipilih dari sudut terdekat
     const sudut = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * (Math.PI / 4); dx = Math.round(Math.cos(sudut)); dy = Math.round(Math.sin(sudut));
     const cx = Math.round(tamu.px), cy = Math.round(tamu.py), nx = cx + dx, ny = cy + dy;
-    if ((dx || dy) && bebas(nx, ny) && (!dx || !dy || bebas(cx + dx, cy) || bebas(cx, cy + dy))) { tamu.rute = [[nx, ny]]; tamu.laju = .0030 + .0022 * mag; }
+    const halang = (dx || dy) && bebas(nx, ny) ? penghalangTamu(nx, ny) : null;
+    if (halang) { if (!ucap.has(tamu) || !ucap.get(tamu)) ucap.set(tamu, { teks: PESAN_TABRAK[halang], sampai: performance.now() + 1600 }); tamu.tabrak = halang; }
+    else if ((dx || dy) && bebas(nx, ny) && (!dx || !dy || bebas(cx + dx, cy) || bebas(cx, cy + dy))) { tamu.rute = [[nx, ny]]; tamu.laju = .0030 + .0022 * mag; }
   }
   if (aktif.length || tamu.rute.length) { cam.tx = tamu.px; cam.ty = tamu.py; }
   // pintu terdekat

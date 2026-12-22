@@ -141,9 +141,13 @@ function jagaUpdate(n, dt, t) {
   if ((n.diam -= dt) > 0) return;
   const dari = [Math.round(n.px), Math.round(n.py)];
   if (n.id === 'tukang') {
-    if (n.menuju) { n.menuju = false; n.siramSampai = t + 5000; n.diam = 5200; return; }
-    const cand = Array.from({ length: 6 }, () => POHON[acak(POHON.length)]), p = cand.sort((u, v) => Math.hypot(u[0] - n.px, u[1] - n.py) - Math.hypot(v[0] - n.px, v[1] - n.py))[acak(2)], x = Array.isArray(p) ? p[0] : p.x, y = Array.isArray(p) ? p[1] : p.y;
-    n.rute = jalur(dari, sekitar([Math.round(x) + 1, Math.round(y) + 1])); n.menuju = true; n.diam = 0;
+    if (n.menuju) { n.menuju = false; n.siramSampai = t + 5000; n.diam = 5200; if (n.sasaran) n.belakang = n.sasaran[0] + n.sasaran[1] < n.px + n.py + 1; return; }
+    const pool = [...POHON, ...BUNGA], cand = Array.from({ length: 8 }, () => pool[acak(pool.length)]).sort((u, v) => Math.hypot(u[0] - n.px, u[1] - n.py) - Math.hypot(v[0] - n.px, v[1] - n.py)), [x, y] = cand[acak(3)];
+    const sisi = [[x, y + 1], [x + 1, y], [x - 1, y], [x, y - 1]].filter(c => bebas(...c)).sort((u, v) => Math.hypot(u[0] - n.px, u[1] - n.py) - Math.hypot(v[0] - n.px, v[1] - n.py))[0];
+    if (!sisi) { n.diam = 600; return; }
+    const r = jalur(dari, sisi);
+    if (!r.length && (dari[0] !== sisi[0] || dari[1] !== sisi[1])) { n.diam = 800; return; }
+    n.rute = r; n.sasaran = [x + .5, y + .5]; n.menuju = true; n.diam = 0;
   } else {
     const r = Math.random(), c = r < .34 ? titikTaman() : r < .67 ? sekitar([PLAZA.x + acak(PLAZA.w), PLAZA.y + acak(PLAZA.h)]) : sekitar([LOT.x + acak(LOT.w), LOT.y + acak(LOT.h)]);
     n.rute = jalur(dari, c); n.diam = 2500 + acak(4000);
@@ -153,7 +157,10 @@ function alatJaga(n, t, malam) {
   if (n.sx === undefined) return;
   if (n.id === 'tukang') {
     g.fillStyle = '#4a7ab0'; g.fillRect(n.sx + 6, n.sy - 14, 6, 5); g.fillRect(n.sx + 11, n.sy - 15, 3, 2);
-    if (n.siramSampai > t) for (let i = 0; i < 6; i++) { const u = ((t / 260) + i * .17) % 1; g.fillStyle = '#9fd8ff'; g.fillRect(n.sx + 14 + u * 4, n.sy - 14 + u * u * 14, 1.5, 2); }
+    if (n.siramSampai > t && n.sasaran) {
+      const [tx, ty] = P(n.sasaran[0], n.sasaran[1], 10), x0 = n.sx + (n.belakang ? -4 : 12), y0 = n.sy - 14;   // air menyembur ke arah tanaman yang disiram
+      for (let i = 0; i < 9; i++) { const u = ((t / 320) + i * .111) % 1; g.fillStyle = '#9fd8ff'; g.fillRect(x0 + (tx - x0) * u, y0 + (ty - y0) * u - Math.sin(u * Math.PI) * 7, 1.6, 2); }
+    }
   } else if (malam) {
     const d = n.belakang ? -1 : 1, g2 = g.createLinearGradient(n.sx + d * 6, 0, n.sx + d * 48, 0);
     g2.addColorStop(0, 'rgba(255,240,160,.75)'); g2.addColorStop(1, 'rgba(255,240,160,0)');
@@ -166,6 +173,7 @@ function tamanUpdate(dt, t, j) {
   for (const n of NPC) {
     n.aktif = n.jenis === 'musisi' ? musisiAktif(j, hujan) : n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) { n.hadir = false; continue; }
+    if (!n.hadir && ['tukang', 'ronda', 'bersih', 'penjaga'].includes(n.id) && !n.post) { n.hadir = true; const d = pintu(GEDUNG.outsource); n.px = d[0] + (n.no % 4) - 1; n.py = d[1]; n.rute = []; n.diam = 500; }   // mulai shift dari gedung outsourcing
     if (n.jenis === 'ob' || n.jenis === 'hewan' || n.jenis === 'musisi') continue;   // diurus ob.js dan musik.js
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.id === 'tukang' || n.id === 'ronda') { jagaUpdate(n, dt, t); ucapkan(n, n.id === 'tukang' ? ucapTukang : ucapRonda, t); }

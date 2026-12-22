@@ -253,7 +253,10 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Papan Pengumuman memuat acara bulanan BEM yang bergilir menurut minggu dalam bulan (bazar, seminar, turnamen, kampus bersih).
 - Halte di jalan timur dan bus kampus yang bolak-balik, berhenti 6 detik di halte.
 - Jadwal kuliah Senin sampai Jumat (08.00 sampai 10.30, 13.00 sampai 15.30): dosen pengajar menuju gedungnya dan berkegiatan "mengajar kelas"; ada di Papan Pengumuman.
-- Belum dikerjakan: tabrakan pemain dengan warga dan mobil, interior Gedung Rapat Utama.
+- Taman dirapikan: zona di depan pintu semua gedung bebas pohon, lampu, dan bangku; tukang taman berdiri di samping tanaman dan menyiram ke arahnya.
+- Gedung Outsourcing dan Fasilitas (markas OB, petugas taman, satpam) di utara kampus, TPS di sebelahnya (`src/kebersihan.js`). Enam OB, petugas TPS, dan satpam siang. OB sampah menyetor ke TPS tiap tiga bak. Truk sampah datang Senin sampai Sabtu pukul 07.30 dan 15.00 lewat jalan utara, petugas TPS memuat, lalu truk pergi. Gelas yang tak terambil 90 detik disapu otomatis.
+- Interior bertema dan berukuran mengikuti gedung (`L` dan `D` di `RUANG`), dengan `figuran` (staf dan pengunjung tetap) yang bisa disapa: Klinik, Kesmas, Ruang Trading EA Pro (papan saham dan meja trading), Teknik, GOR, Gym, Koperasi, Outsourcing.
+- Gedung Rapat Utama bisa dijelajahi (pintu keluar, mimbar, meja peserta). Pemain tertahan oleh mobil, bus, truk, dan warga di petak tujuan.
 
 ## Ayu paham kampus
 - Tiap pertanyaan ke Ayu membawa ringkasan fakta terbaru (`faktaAyu` di `ayu.js`): jam dan cuaca, notulen rapat terakhir lengkap dengan peserta, tugas dan pemeriksaan, dosen yang cocok dengan pertanyaan beserta lokasinya sekarang, gedung yang disebut, dan pengumuman hari ini. Worker `/tanya` dengan `agen: 'ayu'` memakai fakta itu sebagai data, menjawab sendiri dengan gaya santai, dan tidak memanggil agen lain. Ayu juga ingat obrolan dengan pengunjung. Tanpa AI, jawaban aturan tetap menjelaskan notulen dan merujuk ke dosen yang tepat.
