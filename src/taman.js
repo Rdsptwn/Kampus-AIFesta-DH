@@ -56,7 +56,7 @@ function langkahNpc(n, dt, m) {
 }
 function pakanUpdate(dt, t, j) {
   const p = NPC.find(n => n.id === 'penjaga'), uji = QS.get('pakan');
-  PAKAN.ikan += ((PAKAN.jenis === 'ikan' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan') ? 1 : 0) - PAKAN.ikan) * Math.min(1, dt / 1800);
+  PAKAN.ikan += (((PAKAN.jenis === 'ikan' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan')) || t < SM.pIkan ? 1 : 0) - PAKAN.ikan) * Math.min(1, dt / 1800);
   for (let i = PELET.length - 1; i >= 0; i--) if (t - PELET[i].t0 > PELET[i].dur + (PELET[i].ikan ? 9000 : 16000)) PELET.splice(i, 1);
   if (!p || !p.aktif) return;
   if (!PAKAN.mulai) { PAKAN.mulai = 1; PAKAN.next = t + (uji ? 2500 : 20000); }
@@ -277,7 +277,7 @@ function kandangBurung(t, malam) {
   balok(x + 2.5, y + 4.5, 3, .3, 0, 3, '#7a5234'); balok(x + 6, y + 1.5, .3, 3, 0, 8, '#7a5234');
   const [nx, ny] = NAMPAN(); balok(nx - .7, ny - .3, 1.4, .6, 0, 2.6, '#8a6540'); balok(nx - .6, ny - .2, 1.2, .4, 2.6, 3, '#c9a56b');
   pelet(false, t);
-  const makan = PAKAN.jenis === 'burung' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan');
+  const makan = (PAKAN.jenis === 'burung' && (PAKAN.fase === 'tebar' || PAKAN.fase === 'makan')) || t < SM.pBurung;
   for (const b of BURUNG_KANDANG) {   // burung hinggap dari dahan ke dahan, juga saat malam atau hujan (lebih jarang)
     if (!b.hop && t > (b.tunggu || 0)) {
       const sl = ((b.f * 7) % 1 - .5) * 1.3, tp = makan && Math.random() < .85 ? [nx + sl, ny + (sl > 0 ? .15 : -.15), 3.4] : PERCH_AV[Math.floor(Math.random() * PERCH_AV.length)];
