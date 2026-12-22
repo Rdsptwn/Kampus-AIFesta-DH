@@ -5,7 +5,7 @@ const DESKRIPSI = {
   talent: ['talent', 'rekrut', 'cari skill'], rnd: ['rnd', 'riset', 'penelitian', 'lab '], kantin: ['kafe', 'kantin', 'kopi', 'ngopi', 'makan', 'teras', 'lantai 2', 'panggung', 'band', 'pantry'],
   teknik: ['teknik', 'arsitek', 'insinyur', 'sipil'], klinik: ['klinik', 'dokter', 'sehat', 'kesehatan', 'psikolog'],
   bem: ['bem', 'aspirasi'], gym: ['gym', 'olahraga', 'lapangan', 'bola', 'basket', 'futsal'],
-  kafetaman: ['kafe taman', 'kafe outdoor', 'live music', 'musik'], perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], auditorium: ['auditorium', 'aula'], media: ['studio', 'media', 'podcast'], koperasi: ['koperasi', 'minimarket', 'belanja', 'toko'], asrama: ['asrama', 'dorm'], karir: ['karir', 'alumni', 'kerja', 'lowongan'], museum: ['museum', 'sejarah'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
+  pelatihan: ['pelatihan', 'pendidikan dan pelatihan', 'kursus', 'kurikulum'], kesmas: ['kesehatan masyarakat', 'kesmas'], hening: ['ruang hening', 'ibadah', 'berdoa', 'renung'], gor: ['gor', 'basket', 'futsal', 'olahraga'], kafetaman: ['kafe taman', 'kafe outdoor', 'live music', 'musik'], perpus: ['perpus', 'pustaka', 'baca buku', 'buku'], labdata: ['lab data', 'dataset', 'data & ai'], siber: ['siber', 'keamanan', 'security', 'hacker'], wirausaha: ['bisnis', 'wirausaha', 'startup', 'inkubator'], auditorium: ['auditorium', 'aula'], media: ['studio', 'media', 'podcast'], koperasi: ['koperasi', 'minimarket', 'belanja', 'toko'], asrama: ['asrama', 'dorm'], karir: ['karir', 'alumni', 'kerja', 'lowongan'], museum: ['museum', 'sejarah'], hotel: ['hotel', 'hospitality', 'pariwisata', 'wisata'],
   pabrikea: ['ea pro', 'eapro', 'saham', 'investing'], pabriklearn: ['learnhub', 'learn hub', 'latihan soal'], pabrikporto: ['portofolio', 'porto']
 };
 const INFO = {
@@ -14,6 +14,10 @@ const INFO = {
   ftkh: 'Fakultas Teknologi, Kreatif dan Humaniora, dekannya Prof. Festi. Prodinya Pendidikan, IT, DKV, Bahasa, dan Komunikasi.',
   talent: 'Kantor Talent, pusat pencarian skill dari GitHub oleh para dosen.',
   rnd: 'Lab RnD, tempat Dr. Nala menguji dan mengkritik rencana sebelum disetujui.',
+  pelatihan: 'Pusat Pendidikan dan Pelatihan, dipimpin Nisa. Bekerja sama dengan LearnHub untuk kurikulum dan jalur belajar.',
+  kesmas: 'Prodi Kesehatan Masyarakat, dipimpin Adit. Fokusnya pencegahan penyakit dan kebiasaan hidup sehat, bersama Klinik Kampus.',
+  hening: 'Ruang Hening, tempat tenang untuk berdoa, beribadah, atau merenung bagi siapa pun, apa pun keyakinannya.',
+  gor: 'GOR Kampus untuk latihan, turnamen antarfakultas, dan acara olahraga.',
   kafetaman: 'Kafe Taman yang ceria, banyak payung warna-warni dan balon. Tiap hari ada pemusik yang tampil langsung di panggung kecilnya.',
   kantin: 'Kafe Kampus dengan teras luar, pantry untuk mencuci gelas, dan lantai 2 yang punya panggung band serta pojok baca. Juno jadi barista, dan banyak ide lahir sambil ngopi.',
   teknik: 'Studio Teknik dan Arsitektur di kampus cabang timur, untuk proyek industri, struktur, prototipe, dan denah.',

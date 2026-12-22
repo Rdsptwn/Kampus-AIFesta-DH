@@ -246,3 +246,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ## Taman dan kawasan industri
 - Beringin besar di kuadran tenggara taman (`BERINGIN` di `dunia.js`) dengan empat tikar piknik. Sebagian warga yang ke taman memilih piknik di sini. Pohon lain memakai sembilan ragam (bulat, cemara, palem, berbunga merah muda, musim gugur, hijau kebiruan) dan tiga ukuran.
 - Tiap pabrik (EA Pro, LearnHub, Portofolio) punya ahli (`PEMANDU` di `jelajah.js`). Saat pengunjung masuk, ahli menyapa dan menawarkan penjelasan, ketuk ahli untuk mendengar tiga penjelasan bertahap. Teks penjelasan ada di `PEMANDU`, perbarui bila platform berubah. Tautan repo pengelola tidak ditampilkan.
+
+## Roadmap 3 dan 4: prodi baru, gedung timur, tur, acara BEM
+- Agen baru Nisa (Kaprodi Pendidikan dan Pelatihan) dan Adit (Kaprodi Kesehatan Masyarakat), 40 agen dan 40 rumah. Gedung baru: Pendidikan dan Pelatihan, Kesehatan Masyarakat, Ruang Hening (tempat tenang lintas keyakinan), dan GOR Kampus di lahan timur.
+- Tur Ayu kini singgah di semua gedung baru (16 pemberhentian tambahan).
+- Papan Pengumuman memuat acara bulanan BEM yang bergilir menurut minggu dalam bulan (bazar, seminar, turnamen, kampus bersih).
+- Belum dikerjakan: halte dan bus, tabrakan pemain dengan warga dan mobil, interior Gedung Rapat Utama, jadwal kuliah per prodi.

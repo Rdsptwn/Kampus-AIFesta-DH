@@ -49,7 +49,7 @@ function tujuan(a, tempat) {
   if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
-  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'kafetaman', 'koperasi', 'asrama', 'karir', 'museum'][acak(21)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
+  if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'kafetaman', 'pelatihan', 'kesmas', 'hening', 'gor', 'koperasi', 'asrama', 'karir', 'museum'][acak(21)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (a.pt) return { cell: pintu(a.pt), masuk: 'pt' };
   const id = a.gedung in GEDUNG ? a.gedung : 'kantin';
   return { cell: pintu(GEDUNG[id]), masuk: id };
@@ -163,6 +163,22 @@ const LANGKAH = [
   { cell: () => sekitar([AIR.x + 2, AIR.y + AIR.h + 1]), teks: () => 'Air mancur di tengah kampus, tempat nongkrong dan mikir sebelum rapat.' },
   { cell: () => sekitar([5, 16]), teks: () => `Perumahan mahasiswa. Tiap skill yang lolos ACC jadi mahasiswa dan dapat kamar kost. Sekarang ${mhs.length} penghuni dari ${KOST.length} kamar.` },
   { cell: () => sekitar([58, 12]), teks: () => `Kawasan PT. Skill yang punya halaman web sendiri dapat gedung sendiri. Sekarang ada ${mhs.filter(m => m.pt).length} PT dari ${PT.length} lahan.` },
+  { cell: () => pintu(GEDUNG.perpus), teks: () => 'Perpustakaan Kampus, dikelola Lestari. Rak-raknya menyimpan skill mahasiswa yang lulus sebagai buku.' },
+  { cell: () => pintu(GEDUNG.labdata), teks: () => 'Lab Data dan AI, tempat Satya mengolah data kampus jadi grafik dan temuan.' },
+  { cell: () => pintu(GEDUNG.siber), teks: () => 'Lab Keamanan Siber. Naufal menjaga supaya kunci dan token tidak bocor.' },
+  { cell: () => pintu(GEDUNG.wirausaha), teks: () => 'Inkubator Bisnis, tempat Salsa membimbing ide jadi usaha.' },
+  { cell: () => pintu(GEDUNG.hotel), teks: () => 'Lobi Hospitality, dipimpin Anjani. Tamu kampus disambut ramah di sini.' },
+  { cell: () => pintu(GEDUNG.auditorium), teks: () => 'Auditorium untuk upacara, wisuda, dan seminar besar.' },
+  { cell: () => pintu(GEDUNG.media), teks: () => 'Studio Media, tempat konten dan siaran kampus dibuat.' },
+  { cell: () => pintu(GEDUNG.koperasi), teks: () => 'Koperasi dan Minimarket kampus, buka tiap hari, kadang ada bazar.' },
+  { cell: () => pintu(GEDUNG.asrama), teks: () => 'Asrama Mahasiswa dengan pantry bersama untuk masak dan makan.' },
+  { cell: () => pintu(GEDUNG.karir), teks: () => 'Pusat Karir dan Alumni, tempat latihan wawancara dan konsultasi CV.' },
+  { cell: () => pintu(GEDUNG.museum), teks: () => 'Museum AIFesta, menyimpan sejarah dan karya kampus.' },
+  { cell: () => pintu(GEDUNG.pelatihan), teks: () => 'Pusat Pendidikan dan Pelatihan, dipimpin Nisa, bekerja sama dengan LearnHub.' },
+  { cell: () => pintu(GEDUNG.kesmas), teks: () => 'Prodi Kesehatan Masyarakat, dipimpin Adit, soal kebiasaan hidup sehat.' },
+  { cell: () => pintu(GEDUNG.hening), teks: () => 'Ruang Hening, tempat tenang untuk berdoa atau merenung bagi siapa pun, apa pun keyakinannya.' },
+  { cell: () => pintu(GEDUNG.gor), teks: () => 'GOR Kampus untuk turnamen antarfakultas dan latihan olahraga.' },
+  { cell: () => pintu(GEDUNG.kafetaman), teks: () => 'Kafe Taman, ceria dan penuh payung warna-warni. Ada live music tiap hari.' },
   { cell: () => sekitar([44, 30]), teks: () => 'Itu tadi keliling kampus. Perumahan dosen ada di selatan, di seberang jalan raya. Silakan jalan-jalan sendiri, atau klik gedung buat lihat dalamnya. Kamu juga bisa jalan sendiri pakai panah atau WASD, atau tanya aku apa saja.' }
 ];
 function dekatGuide(c) { const k = sekitar([c[0] + 1, c[1]]); return k[0] === c[0] && k[1] === c[1] ? sekitar([c[0] - 1, c[1]]) : k; }
