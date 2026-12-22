@@ -1,0 +1,144 @@
+{
+ "judul": "Daftar Web Pencarian Lowongan Pekerjaan di Indonesia",
+ "slide": [
+  {
+   "tipe": "judul",
+   "judul": "Pencarian Lowongan Pekerjaan di Indonesia",
+   "isi": "Pengenalan singkat tentang ekosistem lowongan pekerjaan di Indonesia",
+   "poin": [
+    "Ekosistem berbasis web",
+    "Beragam sumber: resmi, pihak ketiga, LPK, yayasan, freelance"
+   ],
+   "ikon": "buku",
+   "catatan": "Sambut audiens dengan energi positif",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Web Resmi Pemerintah",
+   "isi": "Portal resmi pemerintah yang menyediakan lowongan pekerjaan negeri",
+   "poin": [
+    "JDIH (Jaringan Digital Indonesia Hub)",
+    "Lowongan BUMN & BUMD"
+   ],
+   "ikon": "gedung",
+   "catatan": "Tunjukkan contoh URL: https://jdih.bumn.go.id",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Portal Lembaga Pemberdayaan Karya (LPK)",
+   "isi": "LPK yang memfasilitasi pelatihan dan penempatan kerja",
+   "poin": [
+    "LPK Jakarta",
+    "LPK Surabaya"
+   ],
+   "ikon": "tim",
+   "catatan": "Highlight fitur pelatihan dan sertifikasi",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Yayasan Pemberdayaan Pekerja",
+   "isi": "Yayasan yang menyediakan program magang dan lowongan",
+   "poin": [
+    "Yayasan Pembangunan Masyarakat (YPM)",
+    "Yayasan Karya Muda"
+   ],
+   "ikon": "hati",
+   "catatan": "Sertakan contoh URL: https://ypm.or.id",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Website Pihak Ketiga Terpercaya",
+   "isi": "Portal lowongan yang dikelola oleh pihak ketiga dengan database besar",
+   "poin": [
+    "JobStreet Indonesia",
+    "LinkedIn Jobs",
+    "Kalibrr"
+   ],
+   "ikon": "laptop",
+   "catatan": "Bandingkan fitur pencarian dan filter",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Platform Freelance Populer",
+   "isi": "Portal freelance yang menyediakan proyek bagi pekerja lepas",
+   "poin": [
+    "Upwork Indonesia",
+    "Freelancer.com",
+    "Sribulancer"
+   ],
+   "ikon": "roket",
+   "catatan": "Tekankan sistem rating dan escrow",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Fitur Utama Web Resmi",
+   "isi": "Ciri khas fitur yang ditawarkan web resmi",
+   "poin": [
+    "Pencarian berbasis kualifikasi",
+    "Notifikasi lowongan",
+    "Aplikasi mobile"
+   ],
+   "ikon": "lampu",
+   "catatan": "Beri contoh screenshot URL",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Fitur Utama Pihak Ketiga",
+   "isi": "Kelebihan fitur pada portal pihak ketiga",
+   "poin": [
+    "Algoritma rekomendasi",
+    "Chatbot perekrut",
+    "Filter lanjutan"
+   ],
+   "ikon": "dokumen",
+   "catatan": "Bandingkan dengan web resmi",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Fitur Utama LPK & Yayasan",
+   "isi": "Keunggulan layanan LPK dan yayasan",
+   "poin": [
+    "Pelatihan gratis",
+    "Mentor pribadi",
+    "Jaringan kerja"
+   ],
+   "ikon": "perisai",
+   "catatan": "Sorot program sertifikasi",
+   "tautan": []
+  },
+  {
+   "tipe": "poin",
+   "judul": "Fitur Utama Freelance",
+   "isi": "Fitur khas platform freelance",
+   "poin": [
+    "Proyek micro-jobs",
+    "Pembayaran fleksibel",
+    "Portofolio online"
+   ],
+   "ikon": "koin",
+   "catatan": "Tunjukkan contoh proyek",
+   "tautan": []
+  },
+  {
+   "tipe": "penutup",
+   "judul": "Kesimpulan dan Tindakan Selanjutnya",
+   "isi": "Langkah praktis untuk memanfaatkan semua platform",
+   "poin": [
+    "Daftar di minimal dua portal",
+    "Sesuaikan filter pencarian",
+    "Perbarui CV secara rutin"
+   ],
+   "ikon": "piala",
+   "catatan": "Ajak audiens bertanya dan diskusi",
+   "tautan": []
+  }
+ ]
+}

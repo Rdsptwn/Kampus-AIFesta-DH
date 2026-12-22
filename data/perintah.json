@@ -1,5 +1,38 @@
 [
  {
+  "id": "20261222085631",
+  "waktu": "2026-12-22T08:56:35.472Z",
+  "perintah": "buatkan presentasi tentang daftar web pencarian lowongan pekerjaan untuk di indonesia, web resmi, pihak ke 3, lpk,yayasan, ataupun freelance lainnya",
+  "status": "selesai",
+  "judul": "Daftar Web Pencarian Lowongan Pekerjaan di Indonesia",
+  "agen": [
+   "mira",
+   "raka"
+  ],
+  "tugas": {
+   "mira": "Buat slide presentasi 10 slide tentang web pencarian lowongan resmi, pihak ketiga, LPK, yayasan, freelance, dengan contoh URL dan fitur utama",
+   "raka": "Tulis draft Markdown (1.5‑2 halaman) yang memuat struktur slide, poin utama, dan referensi data untuk slide Mira"
+  },
+  "berkas": [
+   {
+    "oleh": "mira",
+    "jenis": "slide",
+    "judul": "Daftar Web Pencarian Lowongan Pekerjaan di Indonesia",
+    "file": "data/hasil/20261222085631/mira.json"
+   },
+   {
+    "oleh": "raka",
+    "jenis": "draft",
+    "judul": "Daftar Web Pencarian Lowongan Pekerjaan di Indonesia",
+    "file": "data/hasil/20261222085631/raka.md"
+   }
+  ],
+  "mahasiswa": [],
+  "putusan": "setuju",
+  "alasan": "",
+  "ringkasan": "Raka telah menyelesaikan draft Markdown berisi struktur slide, poin utama, dan referensi data. Mira akan mengubahnya menjadi slide presentasi 10 slide lengkap dengan contoh URL dan fitur utama. Tidak ada repo mahasiswa terdaftar."
+ },
+ {
   "id": "20261219071206",
   "waktu": "2026-12-19T07:13:46.778Z",
   "perintah": "https://github.com/666ghj/MiroFish https://github.com/vercel-labs/skills https://github.com/elder-plinius/G0DM0D3 coba cek 3 repo ini, dan untuk bagian yang mahasiswa, setuju/ tidak setuju itu di pisahin, dibuat section yang lulus , pertimbangan/proses, dan yang di tolak",
