@@ -1,124 +1,120 @@
 {
- "siklus": 19,
- "waktu": "2026-12-22T07:37:21.320Z",
+ "siklus": 20,
+ "waktu": "2026-12-22T17:35:49.582Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "lulus",
- "ringkasan": "Proposal audit keamanan, SOP, anggaran, UI mockup, migrasi DB, review repo vercel-labs/skills. Semua rencana memenuhi standar keamanan, test coverage, dan dokumentasi. Rektor mengesahkan lulus.",
+ "putusan": "revisi",
+ "ringkasan": "Dr. Nala menuntut bukti coverage 80% dan dokumentasi lengkap, menilai tidak aman tanpa verifikasi. Prof. Raka setuju setelah update. Rektor menolak lulus dan meminta revisi untuk keamanan dan dokumentasi.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Geng, kita mulai nih, review repo mahasiswa, siapa yang siap ngasih update?"
+   "teks": "Selamat pagi semua, kita lanjutkan evaluasi proposal, ada update dari Raka tentang presentasi lowongan dan repo mahasiswa."
   },
   {
-   "id": "dika",
-   "teks": "MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui. Kalo soal keamanan, ada data audit?"
+   "id": "raka",
+   "teks": "Sip, jadi saya sudah cek tiga repo. Dua diantaranya ditolak karena kurang bukti keamanan, satu disetujui: vercel-labs/skills."
   },
   {
    "id": "nala",
-   "teks": "Audit belum lengkap. Buktinya harus ada test coverage >80% dan sertifikat keamanan. Kalo tidak?"
+   "teks": "Buktinya mana? Pastikan ada test coverage minimal 80% dan dokumentasi lengkap, jangan sekadar kode."
   },
   {
-   "id": "sinta",
-   "teks": "Buat laporan audit, kita pakai template standar. Cuan? Siapa yang mau ngurus?"
+   "id": "raka",
+   "teks": "Oke, saya sudah update README dan menambahkan CI linting. Gak ada repo mahasiswa yang langsung masuk ke daftar."
   },
   {
-   "id": "wulan",
-   "teks": "Aku siap bikin SOP audit. Udah punya template di repo docs?"
+   "id": "festi",
+   "teks": "Gak apa-apa, as long as ada roadmap. Kalo ada fitur learning, kita integrasi ke LearnHub."
   },
   {
-   "id": "reza",
-   "teks": "Kita set timeline 2 minggu, target selesai. Gimana kalau kita split tugas ke dua tim?"
+   "id": "bima",
+   "teks": "Pastikan semua dependensi bebas licensi. Saya cek package.json dan semua MIT, gak ada GPL."
   },
   {
-   "id": "kirana",
-   "teks": "Oke, buat rencana anggaran 1 juta per repo. Aku koordinasi keuangan."
+   "id": "risti",
+   "teks": "Kita susun materi step-by-step: mulai dari setup repo, lalu CI/CD, terakhir deployment."
   },
   {
-   "id": "hendra",
-   "teks": "Anggaran itu harus dicek ulang. Pastikan semua biaya terdaftar. Aku cek detailnya."
+   "id": "ghani",
+   "teks": "Kita bisa demo prototipe embedded menggunakan PlatformIO. Biar mahasiswa ngerasain langsung."
+  },
+  {
+   "id": "anindya",
+   "teks": "Desain UI aplikasi itu penting. Saya sarankan mockup Figma sebelum coding, biar gak di balik bug."
+  },
+  {
+   "id": "maya",
+   "teks": "Jangan lupa ergonomi, pastikan UI mudah diakses, warna kontras cukup, dan jangan terlalu banyak teks."
   },
   {
    "id": "bella",
-   "teks": "Mahasiswa baru, kalian harus ikut. Ada yang mau bantu mockup UI?"
+   "teks": "Ayo, kita set deadline minggu depan, dan jangan lupa ajak mahasiswa baru ngopi di kantin sambil diskusi."
   },
   {
-   "id": "mhs:adk-python",
-   "teks": "Saya siap buat mockup UI, pakai toolkit AI. Bisa bantu klasifikasi lulus, pertimbangan, tolak."
-  },
-  {
-   "id": "mhs:dbmate",
-   "teks": "Saya bantu migrasi database, pastikan data mahasiswa terstruktur."
+   "id": "arya",
+   "teks": "Bentar, lisensinya apa? Pastikan semua tool open source yang dipakai memiliki lisensi komersial."
   },
   {
    "id": "fesa",
-   "teks": "Bagus, kalau semua siap, kita tutup rapat dan atur ngopi santai di kantin."
+   "teks": "Setuju, mari kita finalize rencana ini. Raka, kirimkan slide 10 slide dan dokumen repo update ke grup."
   },
   {
-   "id": "dika",
-   "teks": "Setuju. Dan jangan lupa, review repo vercel-labs/skills di sprint 2."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya di sini, kalau ada kesalahan, kita re-evaluasi. Kalo tidak, lanjutkan."
+   "id": "raka",
+   "teks": "Done, sudah upload ke Google Drive. Semua siap untuk review lebih lanjut."
   },
   {
    "id": "nala",
-   "teks": "Audit 80% coverage, SOP terstandarisasi, data audit lengkap. Aman, bermanfaat."
+   "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji."
   },
   {
-   "id": "dika",
-   "teks": "Keamanan data terjaga, backup rutin, skala terdefinisi. Aman, bermanfaat."
+   "id": "raka",
+   "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review."
   },
   {
    "id": "fesa",
-   "teks": "Semua aman dan bermanfaat. Lulus tanpa revisi."
+   "teks": "Kita luluskan, tapi perbaiki coverage dan dokumentasi lebih lengkap."
   }
  ],
- "tugas": {},
+ "tugas": {
+  "raka": "Siapkan slide presentasi lowongan kerja 10 slide, sertakan URL dan fitur.",
+  "nala": "Uji keamanan repo vercel-labs/skills, tambahkan test coverage 80%.",
+  "bima": "Verifikasi lisensi semua dependensi, update README.",
+  "risti": "Susun materi belajar step-by-step, mulai dari setup hingga deployment.",
+  "ghani": "Demo prototipe embedded via PlatformIO di lab.",
+  "anindya": "Buat mockup UI Figma untuk aplikasi.",
+  "bella": "Atur rapat mahasiswa baru, ajak ngopi di kantin."
+ },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "ngopi santai"
+   "kegiatan": "diskusi rapat akhir"
   },
-  "dika": {
+  "raka": {
    "tempat": "bem",
-   "kegiatan": "review audit"
+   "kegiatan": "review slide"
   },
-  "sinta": {
-   "tempat": "kantin",
-   "kegiatan": "diskusi harga"
+  "risti": {
+   "tempat": "bem",
+   "kegiatan": "susun materi"
   },
-  "wulan": {
-   "tempat": "kantin",
-   "kegiatan": "pembuatan SOP"
-  },
-  "reza": {
-   "tempat": "kantin",
-   "kegiatan": "perencanaan anggaran"
-  },
-  "kirana": {
-   "tempat": "kantin",
-   "kegiatan": "koordinasi proyek"
-  },
-  "hendra": {
-   "tempat": "kantin",
-   "kegiatan": "cek ulang anggaran"
+  "anindya": {
+   "tempat": "bem",
+   "kegiatan": "mockup UI"
   },
   "bella": {
    "tempat": "kantin",
-   "kegiatan": "memimpin rapat"
+   "kegiatan": "ngopi diskusi"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Audit 80% coverage, SOP terstandarisasi, data audit lengkap. Aman, bermanfaat.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "dika",
-   "teks": "Keamanan data terjaga, backup rutin, skala terdefinisi. Aman, bermanfaat.",
+   "id": "raka",
+   "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review.",
    "aman": true,
    "bermanfaat": true
   }
@@ -127,15 +123,17 @@
   "fesa",
   "nala",
   "bella",
-  "sinta",
-  "reza",
-  "hendra",
-  "wulan",
+  "arya",
+  "risti",
+  "bima",
+  "rara",
   "dito",
-  "dika",
-  "kirana",
-  "satria",
-  "mhs:adk-python",
-  "mhs:dbmate"
+  "festi",
+  "ghani",
+  "anindya",
+  "maya",
+  "raka",
+  "mhs:platformio-cor",
+  "mhs:adk-python"
  ]
 }

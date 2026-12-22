@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 20,
+  "waktu": "2026-12-22T17:35:49.582Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Dr. Nala menuntut bukti coverage 80% dan dokumentasi lengkap, menilai tidak aman tanpa verifikasi. Prof. Raka setuju setelah update. Rektor menolak lulus dan meminta revisi untuk keamanan dan dokumentasi.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi semua, kita lanjutkan evaluasi proposal, ada update dari Raka tentang presentasi lowongan dan repo mahasiswa."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, jadi saya sudah cek tiga repo. Dua diantaranya ditolak karena kurang bukti keamanan, satu disetujui: vercel-labs/skills."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Pastikan ada test coverage minimal 80% dan dokumentasi lengkap, jangan sekadar kode."
+   },
+   {
+    "id": "raka",
+    "teks": "Oke, saya sudah update README dan menambahkan CI linting. Gak ada repo mahasiswa yang langsung masuk ke daftar."
+   },
+   {
+    "id": "festi",
+    "teks": "Gak apa-apa, as long as ada roadmap. Kalo ada fitur learning, kita integrasi ke LearnHub."
+   },
+   {
+    "id": "bima",
+    "teks": "Pastikan semua dependensi bebas licensi. Saya cek package.json dan semua MIT, gak ada GPL."
+   },
+   {
+    "id": "risti",
+    "teks": "Kita susun materi step-by-step: mulai dari setup repo, lalu CI/CD, terakhir deployment."
+   },
+   {
+    "id": "ghani",
+    "teks": "Kita bisa demo prototipe embedded menggunakan PlatformIO. Biar mahasiswa ngerasain langsung."
+   },
+   {
+    "id": "anindya",
+    "teks": "Desain UI aplikasi itu penting. Saya sarankan mockup Figma sebelum coding, biar gak di balik bug."
+   },
+   {
+    "id": "maya",
+    "teks": "Jangan lupa ergonomi, pastikan UI mudah diakses, warna kontras cukup, dan jangan terlalu banyak teks."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, kita set deadline minggu depan, dan jangan lupa ajak mahasiswa baru ngopi di kantin sambil diskusi."
+   },
+   {
+    "id": "arya",
+    "teks": "Bentar, lisensinya apa? Pastikan semua tool open source yang dipakai memiliki lisensi komersial."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, mari kita finalize rencana ini. Raka, kirimkan slide 10 slide dan dokumen repo update ke grup."
+   },
+   {
+    "id": "raka",
+    "teks": "Done, sudah upload ke Google Drive. Semua siap untuk review lebih lanjut."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review."
+   },
+   {
+    "id": "fesa",
+    "teks": "Kita luluskan, tapi perbaiki coverage dan dokumentasi lebih lengkap."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 19,
   "waktu": "2026-12-22T07:37:21.320Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",

@@ -1,7 +1,43 @@
 {
- "waktu": "2026-12-22T07:37:22.060Z",
- "siklus": 19,
+ "waktu": "2026-12-22T17:36:10.652Z",
+ "siklus": 20,
  "pasangan": [
+  {
+   "a": "ghani",
+   "b": "dito",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Ghani, lo liat update Raka soal repo? MiroFish dan G0DM0D3 ditolak, tapi vercel-labs disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Dito, dan saya cek. Jadi, kita fokus pada vercel-labs dan bikin dashboard revisi mahasiswa?"
+    },
+    {
+     "w": "a",
+     "t": "Tapi dr. Nala masih minta bukti coverage 80%. Ada data coverage baru?"
+    },
+    {
+     "w": "b",
+     "t": "Kita kirim laporan coverage bulan lalu, plus update keamanan. Gimana kalau kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi dulu. Setelah itu, presentasi lowongan kerja di Indonesia harus diupdate juga."
+    },
+    {
+     "w": "b",
+     "t": "Ya, Raka udah siapkan draft markdown, Mira tinggal bikin slide 10. Kapan deadline?"
+    },
+    {
+     "w": "a",
+     "t": "Sampai jam 4 sore, kalau belum, kita atur meeting virtual. Gimana, setuju?"
+    }
+   ]
+  },
   {
    "a": "nala",
    "b": "bagas",
@@ -737,6 +773,64 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh {A}, Dr. Nala bilang coverage 80% belum udah cukup, jadi kita perlu update data security"
+    },
+    {
+     "w": "b",
+     "t": "Iya, {B}, Prof. Raka setuju, tapi Rektor menolak lulus, harus revisi documentation"
+    },
+    {
+     "w": "a",
+     "t": "Maka aku bakal buat slide presentasi update 80% dan proof security"
+    },
+    {
+     "w": "b",
+     "t": "Tapi {B}, jangan lupa sertakan contoh URL dari repo vercel-labs/skills yang sudah disetujui"
+    },
+    {
+     "w": "a",
+     "t": "Oke, aku kirim draft Markdown, Mira nanti bikin slide 10 slide lengkap"
+    },
+    {
+     "w": "b",
+     "t": "Sementara kamu cek repo MiroFish dan G0DM0D3, catat alasan tolak untuk rapat selanjutnya"
+    }
+   ]
+  },
+  {
+   "topik": "Perintah Raka tentang Lowongan Pekerjaan",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Halo {A}, Raka udah finish draft Markdown daftar web lowongan, termasuk LPK dan freelance"
+    },
+    {
+     "w": "b",
+     "t": "Kirimkan link slide ke Mira, dia mau bikin 10 slide visual"
+    },
+    {
+     "w": "a",
+     "t": "Sambil itu, saya cek 3 repo GitHub yang diminta, dan hanya vercel-labs/skills lolos"
+    },
+    {
+     "w": "b",
+     "t": "Buat section 'lulus' dan 'tolak' di presentasi, {A} supaya jelas"
+    },
+    {
+     "w": "a",
+     "t": "Tapi {B}, kenapa repo belum masuk daftar mahasiswa? Raka mau tau alasan revisi"
+    },
+    {
+     "w": "b",
+     "t": "Mira, Kenzo, Dika, Bima, Sinta udah siap mockup dashboard, API, SOP, jadi tinggal finalisasi"
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal Mahasiswa",
    "baris": [
