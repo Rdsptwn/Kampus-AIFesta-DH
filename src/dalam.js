@@ -334,8 +334,13 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   urutkan(benda).forEach(b => b.gambar());
   if (malam) { g.fillStyle = '#10163a33'; g.fillRect(0, 0, rW, rH); for (const x of R.W ? [6, 16, 26] : [Wd * .3, Wd * .7]) cahaya(...P(x, R.W ? 12 : 4, R.W ? 80 : 40), R.W ? 120 : 70, '#ffd98030'); }
   // nama dan kegiatan di atas kepala
+  const terisi = [], tabrak = (x, y, w, h) => terisi.some(r => x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1]);   // label tidak boleh bertumpuk
+  caption.sort((p, q) => P(p[1].x, p[1].y)[1] - P(q[1].x, q[1].y)[1]);
   for (const [a, s, kegiatan] of caption) {
-    const [sx, sy] = P(s.x, s.y), y0 = sy - 38 + (!['berdiri', 'olahraga', 'periksa', 'operasi'].includes(s.j) ? 3 : 0);
+    const [sx, sy] = P(s.x, s.y); let y0 = sy - 38 + (!['berdiri', 'olahraga', 'periksa', 'operasi'].includes(s.j) ? 3 : 0);
+    const wn = a.nama.length * 3.6 * FZ + 8, wk = kegiatan.length * 2.9 * FZ + 8, hn = 7.5 * FZ;
+    for (let i = 0; i < 6 && (tabrak(sx - wn / 2, y0 - hn / 2, wn, hn) || tabrak(sx - wk / 2, y0 + 8 - hn / 2, wk, hn)); i++) y0 -= 8 * FZ;
+    terisi.push([sx - wn / 2, y0 - hn / 2, wn, hn]); const tampilK = !tabrak(sx - wk / 2, y0 + 8 - hn / 2, wk, hn); if (tampilK) terisi.push([sx - wk / 2, y0 + 8 - hn / 2, wk, hn]);
     plakat(a.nama, sx, y0, 5.5 * FZ, '#fff', '#151327cc');
     const u = bicara?.get(a.id) || lokal.get(a.id);
     if (u) {
@@ -344,7 +349,7 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
       const w = Math.max(...baris.map(b => g.measureText(b).width)) + 8, h = baris.length * 7 * FZ + 6, x = Math.min(Math.max(sx - w / 2, 2), rW - 2 - w), y = Math.max(y0 - 8 - h, 2);
       g.fillStyle = '#fffaf0'; g.strokeStyle = '#e9c46a'; g.lineWidth = .6; g.beginPath(); g.roundRect(x, y, w, h, 3); g.fill(); g.stroke();
       g.fillStyle = '#151327'; baris.forEach((b, i) => g.fillText(b, x + 4, y + 6 * FZ + i * 7 * FZ));
-    } else plakat(kegiatan, sx, y0 + 8, 4.6 * FZ, '#f7e7b2', '#151327a0');
+    } else if (tampilK) plakat(kegiatan, sx, y0 + 8, 4.6 * FZ, '#f7e7b2', '#151327a0');
   }
   for (const f of R.figuran || []) { const [sx, sy] = P(f.x, f.y), y0 = sy - 38 + (f.duduk ? 3 : 0); plakat(f.nama, sx, y0, 5.5 * FZ, '#fff', '#151327cc'); plakat(f.peran, sx, y0 + 8, 4.6 * FZ, '#f7e7b2', '#151327a0'); }
   for (const [dari, ke, f] of tawarAktif) { // gelas kopi berpindah tangan

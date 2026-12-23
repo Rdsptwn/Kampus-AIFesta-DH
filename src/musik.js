@@ -62,5 +62,5 @@ function halteGambar(T, t, malam) {
     balok(hx + .1, hy + .5, .5, 1.6, 0, 8, '#8c5a3c'); balok(hx + .05, hy + .45, .6, 1.7, 8, 9.5, '#c99a6b');
     const [a, b] = P(hx + .4, hy + 1.4, 48); g.fillStyle = '#fff'; g.fillRect(a - 7, b - 5, 14, 9); g.fillStyle = '#e63946'; g.font = 'bold 6px sans-serif'; g.fillText('HALTE', a - 6, b + 1);
   });
-  for (const b of BUSES) if (b.ok) T(b.x - 1.9, b.y - 1.9, 3.8, 3.8, () => smBus(b.x, b.y, b.ax, b.sg));
+  for (const b of BUSES) if (b.ok) { const gx = b.x + (b.ox || 0), gy = b.y + (b.oy || 0); T(gx - 1.9, gy - 1.9, 3.8, 3.8, () => { const al = g.globalAlpha; g.globalAlpha = al * (b.a ?? 1); smBus(gx, gy, b.ax, b.sg); g.globalAlpha = al; }); }
 }
