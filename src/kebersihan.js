@@ -58,6 +58,7 @@ function trukMulai(k, paksa) {
 }
 function trukLangkah(k, dt) {
   const tujuan = k.rute[0]; if (!tujuan) return true;
+  if (typeof lalinTunggu === 'function' && lalinTunggu(k, k.x, k.y, k.ax, k.sg, 1.4, dt)) return false;
   const dx = tujuan[0] - k.x, dy = tujuan[1] - k.y, d = Math.hypot(dx, dy), s = LAJU_TRUK * dt;
   if (d <= s) { k.x = tujuan[0]; k.y = tujuan[1]; k.rute.shift(); return !k.rute.length; }
   k.x += dx / d * s; k.y += dy / d * s;

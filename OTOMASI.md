@@ -287,3 +287,9 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Tombol "Daftar penduduk" (di atas deretan nama) dan menu Penduduk: nama, jabatan, dan kegiatan terkini seluruh dosen, petugas, dan mahasiswa. Tombol 📍 menyorot orangnya di peta.
 - Dosen dan staf yang pernah dibuka profil atau chatnya jadi "kenalan" (tersimpan di peramban) dan bisa diundang lewat telepon atau dichat lewat WA. Yang belum dikenal terkunci.
 - Figuran di ruangan memakai nama orang, bukan sebutan generik.
+
+## Lalu lintas dan kendaraan darurat
+- Mobil jalan raya kini bersimulasi: menjaga jarak, tidak saling menembus, dan berhenti di lampu merah. Lampu dan rambu (batas kecepatan, P, STOP) terpasang di persimpangan jalan raya utama; siklus lampu 30 detik.
+- Bus, truk sampah, mobil pengunjung, dan unit darurat mengikuti aturan yang sama (macet lebih dari 6 detik: dipersilakan lewat pelan agar tidak buntu).
+- Mobil pengunjung diparkir otomatis (valet) di tempat parkir resmi terdekat (Parkir Timur 1 dan 2), tidak di tengah jalan. Lokasi mobil tampil di panel Mobilku.
+- Pos darurat di timur laut: 1 ambulans, 1 pemadam, 1 polisi. Acak tiap 3 sampai 6 menit terjadi kecelakaan (dua mobil bertabrakan, lalu lintas mengantre) atau kontainer sampah terbakar; unit berangkat, bekerja sekitar 22 detik, lalu pulang. Uji cepat: `?darurat=tabrakan` atau `?darurat=api`.

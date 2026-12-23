@@ -76,20 +76,23 @@ function smBukaTujuan(mode, dari) {
 function smBerangkat(mode, ini, ke) {
   const r = jalurMobil(ini, ke.stop).map(smPusat); if (!r.length) { sapa('Jalannya tidak tersambung.'); return; }
   let mulai = smPusat(ini), model = 'bus', warna = '#f4b400';
-  if (mode === 'mobil') { mulai = [parkir.x + (parkir.arah ? 1 : .65), parkir.y + (parkir.arah ? .65 : 1)]; model = parkir.model || 'city'; warna = parkir.warnaMobil || '#e11d48'; parkir.naik = true; }
+  if (mode === 'mobil') { mulai = [parkir.x + (parkir.arah ? 1 : .65), parkir.y + (parkir.arah ? .65 : 1)]; model = parkir.model || 'city'; warna = parkir.warnaMobil || '#e11d48'; parkir.naik = true; parkir.stall0 = parkir.stall; if (parkir.stall) { parkir.stall.terisi = false; parkir.stall = null; } }
   tamu.naik = true; tamu.rute = []; if (tur) akhiriTur();
-  SM.naik = { mode, x: mulai[0], y: mulai[1], ax: 'y', sg: 1, rute: [smPusat(ini), ...r], ke, tunggu: mode === 'bus' ? 1500 : 500, model, warna };
+  SM.naik = { mode, x: mulai[0], y: mulai[1], ax: 'y', sg: 1, stop: ke.stop, rute: [...(mode === 'mobil' && parkir.stall0 ? [[parkir.stall0.x + .65, parkir.stall0.jalan[1] + .5]] : []), smPusat(ini), ...r], ke, tunggu: mode === 'bus' ? 1500 : 500, model, warna };
   Suara.pintu && Suara.pintu(); sapa((mode === 'bus' ? 'Bus berangkat ke ' : 'Meluncur ke ') + ke.nama + '.');
 }
 function smTiba() {
   const v = SM.naik, ke = v.ke, c = sekitar(ke.sel);
   tamu.px = c[0]; tamu.py = c[1]; tamu.naik = false; tamu.rute = []; cam.tx = tamu.px; cam.ty = tamu.py;
-  if (v.mode === 'mobil') { parkir.naik = false; parkir.arah = v.ax === 'x'; parkir.x = v.x - (parkir.arah ? 1 : .65); parkir.y = v.y - (parkir.arah ? .65 : 1); parkir.fase = 'selesai'; }
+  if (v.mode === 'mobil') {   // mobil diparkir otomatis di tempat parkir resmi terdekat
+    if (!valetMulai(ke.stop, v)) { parkir.naik = false; parkir.arah = v.ax === 'x'; parkir.x = v.x - (parkir.arah ? 1 : .65); parkir.y = v.y - (parkir.arah ? .65 : 1); parkir.fase = 'selesai'; }
+  }
   SM.naik = null; sapa('Tiba di ' + ke.nama + '.');
 }
 function smLangkah(dt) {
   const v = SM.naik;
   if (v.tunggu > 0) { v.tunggu -= dt; return; }
+  if (lalinTunggu(v, v.x, v.y, v.ax, v.sg, v.mode === 'bus' ? 1.7 : 1, dt)) return;
   const tj = v.rute[0]; if (!tj) { smTiba(); return; }
   const dx = tj[0] - v.x, dy = tj[1] - v.y, d = Math.hypot(dx, dy), s = (v.mode === 'bus' ? .0062 : .0075) * dt;
   if (d <= s) { v.x = tj[0]; v.y = tj[1]; v.rute.shift(); return; }
@@ -129,7 +132,7 @@ function smAksi(t) {
   const h = SM.halte.map(h => [h, Math.hypot(h.sel[0] - px, h.sel[1] - py)]).sort((p, q) => p[1] - q[1])[0];
   if (h && h[1] < 3) a.push({ id: 'bus', teks: '🚌 Naik bus (' + h[0].nama + ')', fn: () => smBukaTujuan('bus', h[0]) });
   if (parkir && parkir.fase === 'selesai' && !parkir.naik && Math.hypot(parkir.x + 1 - px, parkir.y + 1 - py) < 3.6) {
-    const s = smAspalDekat(Math.round(parkir.x + 1), Math.round(parkir.y + 1));
+    const s = parkir.stall ? parkir.stall.jalan : smAspalDekat(Math.round(parkir.x + 1), Math.round(parkir.y + 1));
     if (s) a.push({ id: 'mobil', teks: '🚗 Naik mobilku', fn: () => smBukaTujuan('mobil', { nama: 'mobilmu', stop: s }) });
   }
   return a;
@@ -205,7 +208,7 @@ setInterval(() => { try { if (!document.querySelector('#hp').hidden && document.
 { const b = document.createElement('button'); b.textContent = '📋 Daftar penduduk'; b.className = 'daftarPenduduk'; b.onclick = smBukaHP; document.querySelector('#daftar').prepend(b); }
 
 // ---- garasi: ganti model dan warna mobil
-document.querySelector('#bukaGarasi').onclick = () => { if (!parkir) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#modelMobil2').value = parkir.model || 'city'; $('#warnaMobil2').value = parkir.warnaMobil || '#e11d48'; $('#garasi').hidden = false; };
+document.querySelector('#bukaGarasi').onclick = () => { if (!parkir) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#modelMobil2').value = parkir.model || 'city'; $('#warnaMobil2').value = parkir.warnaMobil || '#e11d48'; $('#infoGarasi').textContent = parkir.naik ? 'Mobilmu sedang jalan.' : 'Mobilmu terparkir di ' + (parkir.stall ? parkir.stall.lot : 'Parkir Tamu') + '.'; $('#garasi').hidden = false; };
 const smQ = q => document.querySelector(q);
 const smTerapkanMobil = () => { if (!parkir) return; parkir.model = $('#modelMobil2').value; parkir.warnaMobil = $('#warnaMobil2').value; smSimpanMobil(parkir.model, parkir.warnaMobil); };
 document.querySelector('#modelMobil2').onchange = smTerapkanMobil; document.querySelector('#warnaMobil2').oninput = smTerapkanMobil;
@@ -239,6 +242,7 @@ function simsGambar(T, t, malam) {
       const [a, b] = P(x + .5, y + .5, 22); g.fillStyle = '#fff'; g.fillRect(a - 9, b - 4, 18, 6); g.fillStyle = '#e63946'; g.font = 'bold 5px sans-serif'; g.fillText('HALTE', a - 8, b);
     });
   }
+  if (SM.valet) { const q = SM.valet; T(q.x - 1.9, q.y - 1.9, 3.8, 3.8, () => { const ax = q.ax === 'x'; mobil(q.x - (ax ? 1 : .65), q.y - (ax ? .65 : 1), q.warna, ax, q.model); }); }
   const v = SM.naik; if (!v) return;
   T(v.x - 1.9, v.y - 1.9, 3.8, 3.8, () => {
     if (v.mode === 'bus') smBus(v.x, v.y, v.ax, v.sg);
