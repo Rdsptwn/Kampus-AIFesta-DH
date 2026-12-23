@@ -2,7 +2,7 @@
 // serta HP untuk menelepon atau WA warga kampus dan mengundang mereka datang.
 const SM = { halte: [], naik: null, pIkan: 0, pBurung: 0, pel: 0, sig: '', cek: 0, siap: false };
 const MODEL_LABEL = { city: 'City car', suv: 'SUV', sport: 'Mobil sport', matic: 'Mobil matic (MPV)', pickup: 'Pickup' };
-const HALTE_ANCHOR = [['Depan Kampus', 32, 29], ['Belakang Kampus', 41, 9], ['Taman Kota', 30, 94], ['Kafe Taman', 71, 102], ['Gedung Rapat Utama', 34, 80], ['Kawasan Industri Barat', 14, 63], ['Kawasan Industri Tengah', 48, 63], ['Kawasan Industri Timur', 82, 63], ['Kawasan PT', 60, 16], ['Perumahan', 10, 41], ['GOR', 107, 77], ['Auditorium', 107, 15], ['Parkir Timur 1', 137, 31], ['Taman Timur', 128, 49], ['Parkir Timur 2', 128, 78], ['Hutan Kota', 128, 99], ['Plaza Tenggara', 128, 103]];
+const HALTE_ANCHOR = [['Depan Kampus', 32, 29], ['Belakang Kampus', 41, 9], ['Taman Kota', 30, 94], ['Kafe Taman', 71, 102], ['Gedung Rapat Utama', 34, 80], ['Kawasan Industri Barat', 14, 63], ['Kawasan Industri Tengah', 48, 63], ['Kawasan Industri Timur', 82, 63], ['Kawasan PT', 60, 16], ['Perumahan', 10, 41], ['GOR', 107, 77], ['Auditorium', 107, 15], ['Parkir Timur 1', 137, 31], ['Taman Timur', 128, 49], ['Parkir Timur 2', 128, 78], ['Hutan Kota', 128, 99], ['Plaza Tenggara', 128, 103], ['Sentra Ibadah Barat', 156, 29], ['Sentra Ibadah Timur', 182, 37]];
 const smPusat = c => [c[0] + .5, c[1] + .5];
 const smJarakRect = (px, py, r) => Math.hypot(Math.max(r.x - px, 0, px - (r.x + r.w)), Math.max(r.y - py, 0, py - (r.y + r.h)));
 

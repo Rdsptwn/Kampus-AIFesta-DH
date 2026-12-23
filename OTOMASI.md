@@ -302,3 +302,7 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Dosen yang bepergian jauh antara rumah dan kampus naik mobil (jalan ke mobil, menyetir, lalu jalan lagi).
 - Pos darurat bisa diklik (Komandan, damkar, paramedis, polisi). Kebakaran kontainer digambar lebih besar, warga sekitar panik dan menjauh.
 - Sentra Ibadah (masjid, gereja, pura, vihara) di timur. Tiap penduduk punya agama yang tetap (dari id) dan menjalankan jadwalnya: salat lima waktu dan Jumat, ibadah Minggu dan misa Sabtu, tri sandhya, puja bakti. Tambah tautan perpustakaan di `PERPUS_TAUTAN` (dalam.js).
+
+### Rumah ibadah (PR 7)
+- Interior tiap rumah ibadah dibuat sesuai tradisinya: masjid (mihrab, mimbar, saf sajadah, bedug, rak Quran, tempat wudu), gereja (altar, salib, bangku, kaca patri, organ, lilin), pura (padmasana, sesajen, gamelan, kulkul), vihara (altar Buddha, dupa, bantal meditasi, lonceng, lampion).
+- Peta diperluas ke timur (W=204) jadi "Sentra Ibadah": keempat rumah ibadah berselang-seling utara/selatan jalan raya, jarak antar-bangunan >= 14 petak (dicek di tests/smoke.mjs). Jalan lingkar timur tetap di x=140, ada jalan lingkar baru di tepi timur dan dua halte bus baru.
