@@ -56,6 +56,7 @@ setInterval(() => {
 const HALTE = [98.2, 56.5], BUS = { y: 4, arah: 1, henti: 0, sudahBerhenti: false };
 function busUpdate(dt) {
   if (BUS.henti > 0) { BUS.henti -= dt; return; }
+  if (typeof lalinTunggu === 'function' && lalinTunggu(BUS, 97.1, BUS.y, 'y', BUS.arah, 1.7, dt)) return;
   BUS.y += BUS.arah * dt * .0026;
   if (BUS.y > RING - 3) { BUS.y = RING - 3; BUS.arah = -1; BUS.henti = 4000; BUS.sudahBerhenti = false; }
   if (BUS.y < 5) { BUS.y = 5; BUS.arah = 1; BUS.henti = 4000; BUS.sudahBerhenti = false; }

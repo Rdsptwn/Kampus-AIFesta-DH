@@ -134,7 +134,7 @@ for (const [nama, dev, q] of skenario) {
         TPS.isi = .5; TPS.diangkut = 0; res.kont = KONT.length >= 5; res.gerbang = jalur(pintu(GEDUNG.outsource), [108, 107]).length > 0 && jalur(pintu(GEDUNG.outsource), [106, 109]).length > 0;
         res.jauh = Math.hypot(TPS.x - 45, TPS.y - 3) > 40;
         let mulai = 0; for (const k of TRUKS) if (trukMulai(k, true)) mulai++; res.mulai = mulai;
-        let n = 0; while (TRUKS.some(k => k.fase !== 'parkir') && n++ < 400000) trukUpdate(50, 8);
+        LALIN.uji = true; let n = 0; while (TRUKS.some(k => k.fase !== 'parkir') && n++ < 400000) trukUpdate(50, 8); LALIN.uji = false;
         res.truk = mulai >= 2 && TRUKS.every(k => k.fase === 'parkir') && TPS.diangkut >= 2;
         res.ob = NPC.filter(x => x.jenis === 'ob' && ['gelas', 'sapu', 'sampah'].includes(x.tugas)).length >= 6 && NPC.filter(x => x.tugas === 'tps').length >= 2 && NPC.some(x => x.tugas === 'patroli');
         return res;
@@ -161,7 +161,7 @@ for (const [nama, dev, q] of skenario) {
         const h = SM.halte[0], tujuan = SM.halte.find(x => x !== h && jalurMobil(h.stop, x.stop).length);
         const c = sekitar(h.sel); tamu.px = c[0]; tamu.py = c[1]; smAksi(0); r.aksiBus = smAksi(0).some(a => a.id === 'bus');
         smBerangkat('bus', h.stop, tujuan); r.hidden = tamu.naik === true;
-        for (let i = 0; i < 4000 && SM.naik; i++) { SM.naik.tunggu = 0; smLangkah(200); }
+        LALIN.uji = true; for (let i = 0; i < 4000 && SM.naik; i++) { SM.naik.tunggu = 0; smLangkah(200); } LALIN.uji = false;
         r.tiba = !SM.naik && !tamu.naik && Math.hypot(tamu.px - tujuan.sel[0], tamu.py - tujuan.sel[1]) < 4;
         for (const m of Object.keys(MODEL_LABEL)) { parkir.model = m; try { mobil(0, 0, '#f00', true, m); mobil(0, 0, '#f00', false, m); } catch (e) { r.galatMobil = m; } }
         tamu.px = KOLAM.x + 2; tamu.py = KOLAM.y - 1; r.aksiIkan = smAksi(0).some(a => a.id === 'ikan');
@@ -188,11 +188,28 @@ for (const [nama, dev, q] of skenario) {
       });
       cek(pd.baris > 40 && pd.job && pd.giat, 'daftar penduduk: nama, jabatan, dan kegiatan tampil');
       cek(pd.kunci2 === pd.kunci1 - 1 && pd.member, 'kontak: hanya yang sudah dikenal bisa dihubungi, tanpa nama generik');
+      // lalu lintas: lampu, jaga jarak, tidak saling menembus, parkir resmi, kendaraan darurat
+      const ll = await p.evaluate(async () => {
+        lalinSiap(); const r = {}; r.lampu = LALIN.lampu.length >= 1; r.st = [lampuKini('x', 1000), lampuKini('y', 1000)].join();
+        r.merahBerhenti = (() => { const j = LALIN.lampu[0], t = 14000; return lalinTahan(j.c0 - 1.4, 33, 'x', 1, 1, t) && !lalinTahan(j.c0 - 1.4, 33, 'x', 1, 1, 1000); })();
+        // dua mobil sejalur tidak boleh bertumpuk meski dilepas lama
+        for (const c of LALIN.mobil) { c.rusak = false; } let minGap = 99;
+        for (let i = 0; i < 6000; i++) { lalinMobilUpdate(50, 5000 + i * 50); for (const dir of [1, -1]) { const l = LALIN.mobil.filter(c => c.sg === dir).sort((a, b) => a.x - b.x); for (let k = 1; k < l.length; k++) minGap = Math.min(minGap, l[k].x - l[k - 1].x); } }
+        r.jarak = minGap > 1.8;
+        r.stall = STALL_T.filter(s => !s.ada).length >= 8;
+        const ok = lalinKejadian('tabrakan'); r.kej = ok && LALIN.kejadian.mobil.every(c => c.rusak);
+        for (let i = 0; i < 40000 && LALIN.kejadian; i++) lalinDaruratUpdate(50, performance.now() + i * 50 + 1e6 * (i > 0));
+        r.unit = LALIN.unit.every(u => u.fase === 'parkir') || !!LALIN.kejadian;
+        return r;
+      });
+      cek(ll.lampu && ll.merahBerhenti, 'lalu lintas: lampu merah menahan mobil di garis stop');
+      cek(ll.jarak, 'lalu lintas: mobil sejalur menjaga jarak dan tidak saling menembus');
+      cek(ll.stall && ll.kej, 'darurat: kecelakaan memanggil unit, tempat parkir resmi tersedia');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;
         const pt = petaRuang('dpr'), d = pintuY('dpr'), rt = jalurRuang(pt, [pt.lebar - 1.5, pt.tinggi - 1.2], (x, y) => x <= 1 && Math.abs(y - d - .5) < 1.2, [.6, d + .5]);
-        const mobil = MOBIL_RAYA[0], [mx, my] = posMobilRaya(mobil, 1000);
+        lalinSiap(); const mobil = LALIN.mobil[0], mx = mobil.x, my = mobil.y;
         return { r, dpr: rt.length > 0 && pt.benda.some(b => b.jenis === 'pintuKeluar'), tabrak: penghalangTamu(Math.round(mx + 1), Math.round(my + .5), 1000) === 'mobil' };
       });
       cek(Object.values(it.r).every(n => n >= 3), 'interior: tiap ruangan tematik berisi beberapa orang');

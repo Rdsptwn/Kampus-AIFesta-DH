@@ -335,7 +335,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -374,8 +374,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); kotaGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
-  for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); T(x, y, 2, 1.3, () => mobil(x, y, m[0])); }
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); kotaGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
   if (parkir && !parkir.naik) { const arahX = parkir.arah ?? (parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'); T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.warnaMobil || (parkir.staf ? '#111827' : '#e11d48'), arahX, parkir.model)); }
@@ -785,7 +784,8 @@ const stik = { x: 0, y: 0 };
 let pintuDekat = null;
 // tabrakan: pemain tidak bisa menembus mobil di jalan raya, bus, truk sampah, maupun warga yang berdiri di petak tujuan
 function penghalangTamu(nx, ny, t = performance.now()) {
-  for (const m of MOBIL_RAYA) { const [x, y] = posMobilRaya(m, t); if (Math.abs(nx + .5 - (x + 1)) < 1.5 && Math.abs(ny + .5 - (y + .65)) < 1) return 'mobil'; }
+  for (const c of LALIN.mobil) if (Math.abs(nx + .5 - (c.x + 1)) < 1.5 && Math.abs(ny + .5 - (c.y + .65)) < 1) return 'mobil';
+  for (const u of LALIN.unit) if (u.fase !== 'parkir' && Math.abs(nx + .5 - u.x) < (u.ax === 'x' ? 1.8 : .9) && Math.abs(ny + .5 - u.y) < (u.ax === 'x' ? .9 : 1.8)) return 'mobil';
   if (typeof BUS !== 'undefined' && Math.abs(nx + .5 - 97.1) < 1.1 && Math.abs(ny + .5 - BUS.y) < 1.8) return 'bus';
   for (const k of (typeof TRUKS !== 'undefined' ? TRUKS : [])) if (k.fase !== 'parkir' && Math.abs(nx + .5 - k.x) < (k.ax === 'x' ? 1.6 : .9) && Math.abs(ny + .5 - k.y) < (k.ax === 'x' ? .9 : 1.6)) return 'truk';
   for (const a of [...semua(), ...NPC]) if (a !== tamu && !a.dalam && a.jenis !== 'hewan' && !a.sembunyi && a.aktif !== false && Math.hypot(a.px - nx, a.py - ny) < .75) return 'orang';
