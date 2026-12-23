@@ -39,10 +39,10 @@ const GEDUNG = {
   asrama: { x: 68, y: 85, w: 12, h: 8, nama: 'ASRAMA', t: 40, atap: '#6b4f9a', tembok: '#e4dcf0' },
   karir: { x: 84, y: 85, w: 10, h: 7, nama: 'KARIR & ALUMNI', t: 38, atap: '#2e6f95', tembok: '#dbe9f2' },
   pelatihan: { x: 99, y: 38, w: 11, h: 7, nama: 'PENDIDIKAN & PELATIHAN', t: 34, atap: '#d4a017', tembok: '#f6ecc8' },
-  masjid: { x: 118, y: 84, w: 10, h: 7, nama: 'MASJID AL-IKHLAS', t: 32, atap: '#1f7a4d', tembok: '#f1efe4' },
-  gereja: { x: 130, y: 84, w: 8, h: 7, nama: 'GEREJA KASIH', t: 38, atap: '#8d99ae', tembok: '#f6f1ea' },
-  pura: { x: 118, y: 93, w: 9, h: 5, nama: 'PURA SARASWATI', t: 28, atap: '#6b5b4b', tembok: '#d8cfc0' },
-  vihara: { x: 130, y: 93, w: 8, h: 5, nama: 'VIHARA DHARMA', t: 28, atap: '#c0392b', tembok: '#f3e3b8' },
+  masjid: { x: 117, y: 93, w: 9, h: 5, nama: 'MASJID AL-IKHLAS', t: 32, atap: '#1f7a4d', tembok: '#f1efe4' },
+  gereja: { x: 131, y: 83, w: 8, h: 6, nama: 'GEREJA KASIH', t: 38, atap: '#8d99ae', tembok: '#f6f1ea' },
+  pura: { x: 117, y: 84, w: 8, h: 5, nama: 'PURA SARASWATI', t: 28, atap: '#6b5b4b', tembok: '#d8cfc0' },
+  vihara: { x: 131, y: 94, w: 8, h: 4, nama: 'VIHARA DHARMA', t: 28, atap: '#c0392b', tembok: '#f3e3b8' },
   kesmas: { x: 99, y: 55, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
   outsource: { x: 39, y: 3, w: 5, h: 4, nama: 'OUTSOURCING & FASILITAS', t: 30, atap: '#e07b39', tembok: '#fbe5d0' },
   hening: { x: 112, y: 41, w: 7, h: 6, nama: 'RUANG HENING', t: 30, atap: '#8b7fc7', tembok: '#efe9f7' },
@@ -92,7 +92,6 @@ const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6,
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
     [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
 ASPAL.push([0, 63, W, 2]);
-BATU.push([117, 91, 22, 1], [117, 98, 22, 1], [128, 83, 2, 15]);   // jalan setapak antar rumah ibadah
 BATU.push([PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
   const tinggi = RING + 2 - Y_EKSTRA;
@@ -174,7 +173,9 @@ for (let x = 118; x <= 138; x++) for (let y = 83; y <= 98; y++) if (hash(x * 53 
 for (let x = 118; x <= 138; x++) for (let y = 3; y <= 19; y++) if (hash(x * 59 + y * 89 + 13) % 7 === 0 && !dalamJalan(x, y) && !bebasTimur(x, y)) POHON.push([x, y]);
 // beringin besar di tengah kuadran taman tenggara, dengan tikar piknik di bawah rindangnya
 const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
-for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (['masjid', 'gereja', 'pura', 'vihara'].some(id => { const b = GEDUNG[id]; return x >= b.x - 1 && x <= b.x + b.w && y >= b.y - 1 && y <= b.y + b.h + 1; })) POHON.splice(i, 1); }
+// rumah ibadah dan bundaran dibiarkan lapang: lampu, bangku, bunga, dan pohon yang mengganggu disingkirkan
+const ZONA_BERSIH = [...['masjid', 'gereja', 'pura', 'vihara'].map(id => { const b = GEDUNG[id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 6]; }), [BUNDARAN.x - BUNDARAN.luar - 1.5, BUNDARAN.y - BUNDARAN.luar - 1.5, 2 * BUNDARAN.luar + 3, 2 * BUNDARAN.luar + 3]];
+for (const arr of [POHON, LAMPU, BANGKU, BUNGA]) for (let i = arr.length - 1; i >= 0; i--) { const [x, y] = arr[i]; if (ZONA_BERSIH.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) arr.splice(i, 1); }
 for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 32 && x <= 45 && y >= 99 && y <= 109) POHON.splice(i, 1); }
 // zona depan pintu tiap bangunan dibiarkan kosong: tidak ada pohon, lampu, atau bangku yang menghalangi jalan masuk
 for (const b of semuaBangunan()) {

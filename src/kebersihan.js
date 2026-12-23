@@ -16,7 +16,7 @@ const trukLibur = () => mingguan();
 function aspalDekat(x, y) { for (const [dx, dy] of [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, -2], [2, 0], [-2, 0]]) if (ASPAL_CELL.has((x + dx) + ',' + (y + dy))) return [x + dx, y + dy]; return null; }
 function siapkanKontainer() {
   if (KONT.length) return;
-  const pintus = Object.values(GEDUNG).map(pintu), terlarang = [TH, PLAZA, PARKIR, LAP, PARKIR_STAF, AIR, AIR2, KOLAM, BURUNG, TPS, PARKIR_BELAKANG, { x: 12, y: 2, w: 16, h: 8 }, { x: 65, y: 101, w: 16, h: 11 }];
+  const pintus = Object.values(GEDUNG).map(pintu), terlarang = [TH, PLAZA, PARKIR, LAP, PARKIR_STAF, AIR, AIR2, KOLAM, BURUNG, TPS, PARKIR_BELAKANG, { x: 12, y: 2, w: 16, h: 8 }, { x: 65, y: 101, w: 16, h: 11 }, ...ZONA_BERSIH.map(([x, y, w, h]) => ({ x, y, w, h }))];
   const bebasLahan = (x, y) => x > 1 && y > 2 && x < W - 2 && y < RING - 1 && !padat.has(x + ',' + y) && !dalamJalan(x, y) && !ASPAL_CELL.has(x + ',' + y) && !terlarang.some(r => dlm(x, y, r, 1)) && !pintus.some(d => Math.hypot(d[0] - x, d[1] - y) < 4);
   const nyambung = new Set([GERBANG_KELUAR.join(',')]), antre = [GERBANG_KELUAR];
   for (let n = 0; n < antre.length; n++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = [antre[n][0] + dx, antre[n][1] + dy], kk = q.join(','); if (ASPAL_CELL.has(kk) && !nyambung.has(kk)) { nyambung.add(kk); antre.push(q); } }
