@@ -215,6 +215,10 @@ for (const [nama, dev, q] of skenario) {
         r.trotoarJalan = !BATU.some(([x, y, w, h]) => false);
         r.pos = typeof RUANG.posdarurat === 'object' && RUANG.posdarurat.figuran.length >= 4;
         r.ibadah = ['masjid', 'gereja', 'pura', 'vihara'].every(id => GEDUNG[id] && RUANG[id].figuran.length >= 3);
+        const ib = ['masjid', 'gereja', 'pura', 'vihara'].map(id => GEDUNG[id]); let dekat = 1e9;
+        for (const m of ib) for (const n of ib) if (m !== n) dekat = Math.min(dekat, Math.hypot(m.x - n.x, m.y - n.y));
+        r.ibadahJauh = dekat >= 14 && ib.every(g => jalur(pintu(GEDUNG.gor), pintu(g)).length > 0);
+        r.ibadahIsi = ['masjid', 'gereja', 'pura', 'vihara'].every(id => RUANG[id].isi.length >= 8 && RUANG[id].isi.every(i => PERABOT[i.split(':')[0]] && UKURAN[i.split(':')[0]]));
         r.agama = new Set(warga.map(a => agamaDari(a))).size >= 3;
         r.jadwal = jadwalIbadah('Islam', 2).length === 5 && jadwalIbadah('Kristen', 0).length === 2 && jadwalIbadah('Katolik', 6).length === 1;
         const a = { id: 'uji-muslim', agama: 'Islam' }; r.salat = ibadahSekarang(a, 12.1) === 'masjid' || ibadahSekarang({ id: 'uji-2', agama: 'Islam' }, 12.1) === 'masjid' || ibadahSekarang({ id: 'uji-3', agama: 'Islam' }, 12.1) === 'masjid';
@@ -225,7 +229,7 @@ for (const [nama, dev, q] of skenario) {
         return r;
       });
       cek(pk.bundaran && pk.yBundaran, 'bundaran: pulau di tengah, mobil raya membelok mengelilingi');
-      cek(pk.pos && pk.ibadah && pk.agama && pk.jadwal && pk.salat, 'sentra ibadah dan pos darurat: ruangan berisi orang, agama dan jadwal ibadah berjalan');
+      cek(pk.pos && pk.ibadah && pk.ibadahJauh && pk.ibadahIsi && pk.agama && pk.jadwal && pk.salat, 'sentra ibadah dan pos darurat: ruangan berisi orang, agama dan jadwal ibadah berjalan');
       cek(pk.perpus && pk.kesmas && pk.api, 'perpustakaan memuat tautan F15, kesmas tidak menutup trotoar, kebakaran memicu kepanikan');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {

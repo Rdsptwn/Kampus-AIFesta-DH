@@ -1,6 +1,6 @@
 // Jelajah isi ruangan: karakter tamu dan para penghuni bisa berjalan di dalam ruangan, dan benda-bendanya bisa diperiksa.
 // Gerak: WASD/panah, joystick di layar, atau ketuk lantai. Ketuk benda untuk berjalan ke sana lalu memeriksanya, ketuk orang untuk menyapa.
-const NAMA_BENDA = { meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', pemandu: 'Ahli pabrik', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca', mimbar: 'Mimbar', papanTubuh: 'Poster anatomi', papanGrafik: 'Papan grafik kesehatan', papanSaham: 'Papan harga saham', papanSkor: 'Papan skor', rangka: 'Model kerangka', lemariObat: 'Lemari obat', trading: 'Meja trading', maket: 'Maket gedung', kasir: 'Meja kasir', ringBasket: 'Ring basket', lokerStaf: 'Loker petugas', trolley: 'Troli kebersihan', figuran: 'Orang' };
+const NAMA_BENDA = { mihrab: 'Mihrab', mimbarMasjid: 'Mimbar masjid', sajadah: 'Sajadah', rakQuran: 'Rak Al-Quran', kaligrafi: 'Kaligrafi', wudhu: 'Tempat wudu', rakSepatu: 'Rak sepatu', bedug: 'Bedug', bangkuGereja: 'Bangku gereja', altar: 'Altar', mimbarGereja: 'Mimbar firman', organ: 'Organ gereja', lilin: 'Lilin', kacaPatri: 'Kaca patri', padmasana: 'Padmasana', arca: 'Arca', sesajen: 'Canang dan dupa', gamelan: 'Gamelan', kulkul: 'Kulkul', altarBuddha: 'Altar Buddha', dupaStand: 'Dupa', bantalMeditasi: 'Bantal meditasi', lonceng: 'Lonceng', lampion: 'Lampion', rakSutra: 'Rak kitab sutra', meja: 'Meja kerja', rak: 'Rak', rapat: 'Meja rapat', tanaman: 'Tanaman', sofa: 'Sofa', papan: 'Papan tulis', kanvas: 'Kanvas sketsa', server: 'Server', lab: 'Meja eksperimen', mesinKopi: 'Mesin kopi', bar: 'Bar kopi', konveyor: 'Sabuk produksi', rapatBesar: 'Meja rapat besar', kasur: 'Kasur periksa', beban: 'Alat beban', treadmill: 'Treadmill', mejaBundar: 'Meja bundar', pantry: 'Meja pantry', mejaMakan: 'Meja makan', pintuKeluar: 'Pintu keluar', pemandu: 'Ahli pabrik', panggung: 'Panggung band', tangga: 'Tangga', rakBaca: 'Rak baca', mimbar: 'Mimbar', papanTubuh: 'Poster anatomi', papanGrafik: 'Papan grafik kesehatan', papanSaham: 'Papan harga saham', papanSkor: 'Papan skor', rangka: 'Model kerangka', lemariObat: 'Lemari obat', trading: 'Meja trading', maket: 'Maket gedung', kasir: 'Meja kasir', ringBasket: 'Ring basket', lokerStaf: 'Loker petugas', trolley: 'Troli kebersihan', figuran: 'Orang' };
 const JEL = { id: null, x: 0, y: 0, rute: [], tujuan: null, belakang: false, jalan: false, duduk: 0, dekat: null, tanda: null, t: 0 };
 const PETA_RUANG = {};
 
@@ -9,7 +9,7 @@ function pintuY(id) {   // baris pintu keluar di dinding kiri: pilih yang depann
   if (PINTU_Y[id] !== undefined) return PINTU_Y[id];
   if (RUANG[id].W) return PINTU_Y[id] = 19;   // aula besar: pintu di sisi depan dinding kiri
   const R = RUANG[id], blok = new Set();
-  for (const sx of R.isi || []) { const [jenis, pos] = sx.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1]; for (let i = x; i < x + w; i++) for (let j = y; j < y + (/^papan/.test(jenis) ? 1 : h); j++) blok.add(i + ',' + j); }
+  for (const sx of R.isi || []) { const [jenis, pos] = sx.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1]; if (DATAR.includes(jenis)) continue; for (let i = x; i < x + w; i++) for (let j = y; j < y + (/^papan/.test(jenis) ? 1 : h); j++) blok.add(i + ',' + j); }
   for (const y of [5, 4, 6, 3, 2, 1]) if (![0, 1, 2].some(x => blok.has(x + ',' + y)) && ![0, 1, 2].some(x => blok.has(x + ',' + (y + 1)))) return PINTU_Y[id] = y;
   return PINTU_Y[id] = 5;
 }
@@ -20,6 +20,7 @@ function petaRuang(id) {
   if (!R.W) for (const s of R.isi) {
     const [jenis, pos] = s.split(':'), [x, y] = pos.split(',').map(Number), [w, h] = UKURAN[jenis] || [1, 1];
     const tebal = /^papan/.test(jenis) ? 1 : h;
+    if (DATAR.includes(jenis)) continue;   // alas lantai tidak menghalangi
     if (!/^papan/.test(jenis) || y > 0) for (let i = x; i < x + w; i++) for (let j = y; j < y + tebal; j++) blok.add(i + ',' + j);
     benda.push({ jenis, x, y, w, h: tebal, key: id + ':' + s });
   } else {   // aula besar: tiang, mimbar tengah, serta meja dan kursi peserta tidak bisa dilewati; lorong di antara lingkaran tetap terbuka
@@ -202,6 +203,30 @@ function periksaBenda(b) {
     case 'panggung': { const l = typeof Suara !== 'undefined' ? Suara.lagu() : ''; teks = `Panggung kecil dengan drum, gitar, keyboard, dan mikrofon. ${l ? 'Sedang dimainkan: ' + l + '.' : 'Nyalakan Suara untuk mendengar lagunya.'}`; break; }
     case 'rakBaca': teks = pilihAcakJ(['Rak buku untuk bersantai: novel ringan, komik, dan majalah teknologi.', 'Kamu mengambil satu buku, membaca beberapa halaman, lalu mengembalikannya.', 'Ada catatan: "Boleh dibaca di tempat, jangan lupa kembalikan."']); break;
     case 'mejaMakan': teks = 'Meja makan dengan piring, cangkir, dan sendok di tiap kursi. Siap untuk makan bersama.'; break;
+    case 'mihrab': teks = 'Mihrab, relung yang menandai arah kiblat. Imam berdiri di depannya saat memimpin salat.'; break;
+    case 'mimbarMasjid': teks = 'Mimbar kayu bertingkat untuk khotbah Jumat.'; break;
+    case 'sajadah': teks = 'Sajadah tergelar rapi dalam saf. Alas kaki ditinggal di rak sepatu.'; break;
+    case 'rakQuran': teks = 'Rak berisi Al-Quran dan buku tuntunan ibadah untuk jamaah.'; break;
+    case 'kaligrafi': teks = 'Kaligrafi Arab berhuruf emas di atas latar hijau.'; break;
+    case 'wudhu': teks = 'Tempat wudu: keran berderet dan lantai keramik, supaya jamaah suci sebelum salat.'; break;
+    case 'bedug': teks = 'Bedug besar yang dipukul menjelang azan.'; break;
+    case 'bangkuGereja': teks = 'Bangku panjang dari kayu jati. Jemaat duduk berjajar menghadap altar.'; break;
+    case 'altar': teks = 'Altar berkain putih dengan salib besar dan dua lilin menyala.'; break;
+    case 'mimbarGereja': teks = 'Mimbar tempat firman dibacakan dan khotbah disampaikan.'; break;
+    case 'organ': teks = 'Organ pipa yang mengiringi nyanyian jemaat.'; break;
+    case 'lilin': teks = 'Lilin menyala sebagai tanda doa.'; break;
+    case 'kacaPatri': teks = 'Kaca patri berwarna menyaring cahaya menjadi bercak merah, biru, dan emas.'; break;
+    case 'padmasana': teks = 'Padmasana, tahta batu tempat persembahan kepada Sang Hyang Widhi.'; break;
+    case 'arca': teks = 'Arca penjaga dari batu dengan kain poleng.'; break;
+    case 'sesajen': teks = 'Canang berisi bunga warna-warni dan dupa yang mengepul pelan.'; break;
+    case 'gamelan': teks = 'Perangkat gamelan yang dimainkan saat upacara.'; break;
+    case 'kulkul': teks = 'Kulkul, kentongan kayu yang dipukul untuk memanggil warga banjar.'; break;
+    case 'altarBuddha': teks = 'Patung Buddha emas duduk bersila di atas teratai, diapit lilin yang menyala.'; break;
+    case 'dupaStand': teks = 'Pedupaan dengan tiga batang dupa menyala.'; break;
+    case 'bantalMeditasi': teks = 'Bantal meditasi berjajar untuk duduk bersila dan menenangkan napas.'; break;
+    case 'lonceng': teks = 'Lonceng perunggu yang dipukul sebelum puja bakti.'; break;
+    case 'lampion': teks = 'Lampion merah berpendar hangat.'; break;
+    case 'rakSutra': teks = 'Rak kitab sutra dan buku ajaran Dharma.'; break;
     case 'mejaBundar': teks = 'Meja bundar dengan taplak kotak-kotak. Ada menu kecil dan lilin.'; break;
     case 'papanTubuh': teks = 'Poster anatomi tubuh manusia dengan label otot dan organ. Berguna buat pelajaran pertolongan pertama.'; break;
     case 'papanGrafik': teks = 'Grafik cakupan imunisasi, kebiasaan cuci tangan, dan kasus penyakit musiman di kampus. Angkanya contoh untuk edukasi.'; break;
