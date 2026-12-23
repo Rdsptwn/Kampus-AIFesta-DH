@@ -208,6 +208,7 @@ for (const [nama, dev, q] of skenario) {
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;
+        for (const id of ['hotel', 'rnd', 'perpus', 'labdata', 'siber', 'museum', 'auditorium', 'media', 'wirausaha']) r['t_' + id] = (RUANG[id].figuran || []).filter(f => f.nama && !/^(Member|Tamu|Staf|Mahasiswa)$/.test(f.nama)).length;
         const pt = petaRuang('dpr'), d = pintuY('dpr'), rt = jalurRuang(pt, [pt.lebar - 1.5, pt.tinggi - 1.2], (x, y) => x <= 1 && Math.abs(y - d - .5) < 1.2, [.6, d + .5]);
         lalinSiap(); const mobil = LALIN.mobil[0], mx = mobil.x, my = mobil.y;
         return { r, dpr: rt.length > 0 && pt.benda.some(b => b.jenis === 'pintuKeluar'), tabrak: penghalangTamu(Math.round(mx + 1), Math.round(my + .5), 1000) === 'mobil' };

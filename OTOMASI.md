@@ -293,3 +293,4 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Bus, truk sampah, mobil pengunjung, dan unit darurat mengikuti aturan yang sama (macet lebih dari 6 detik: dipersilakan lewat pelan agar tidak buntu).
 - Mobil pengunjung diparkir otomatis (valet) di tempat parkir resmi terdekat (Parkir Timur 1 dan 2), tidak di tengah jalan. Lokasi mobil tampil di panel Mobilku.
 - Pos darurat di timur laut: 1 ambulans, 1 pemadam, 1 polisi. Acak tiap 3 sampai 6 menit terjadi kecelakaan (dua mobil bertabrakan, lalu lintas mengantre) atau kontainer sampah terbakar; unit berangkat, bekerja sekitar 22 detik, lalu pulang. Uji cepat: `?darurat=tabrakan` atau `?darurat=api`.
+- Sembilan ruangan tematik terakhir (hotel, RnD, perpustakaan, lab data, siber, museum, auditorium, media, wirausaha) kini lebih luas, berperabot sesuai fungsi, dan berisi tiga sampai empat orang bernama.
