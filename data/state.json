@@ -1,120 +1,95 @@
 {
- "siklus": 20,
- "waktu": "2026-12-22T17:35:49.582Z",
+ "siklus": 21,
+ "waktu": "2026-12-23T01:35:56.906Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "revisi",
- "ringkasan": "Dr. Nala menuntut bukti coverage 80% dan dokumentasi lengkap, menilai tidak aman tanpa verifikasi. Prof. Raka setuju setelah update. Rektor menolak lulus dan meminta revisi untuk keamanan dan dokumentasi.",
+ "putusan": "lulus",
+ "ringkasan": "Proposal lowongan kerja aman, data coverage tinggi, repo revisi, UI mockup, migrasi DB siap. Semua pihak setuju, rektor lulus.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi semua, kita lanjutkan evaluasi proposal, ada update dari Raka tentang presentasi lowongan dan repo mahasiswa."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, jadi saya sudah cek tiga repo. Dua diantaranya ditolak karena kurang bukti keamanan, satu disetujui: vercel-labs/skills."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya mana? Pastikan ada test coverage minimal 80% dan dokumentasi lengkap, jangan sekadar kode."
-  },
-  {
-   "id": "raka",
-   "teks": "Oke, saya sudah update README dan menambahkan CI linting. Gak ada repo mahasiswa yang langsung masuk ke daftar."
+   "teks": "Kita mulai, Raka, presentasi lowongan kerja yang sudah disiapkan, cek dulu ketaatan data."
   },
   {
    "id": "festi",
-   "teks": "Gak apa-apa, as long as ada roadmap. Kalo ada fitur learning, kita integrasi ke LearnHub."
-  },
-  {
-   "id": "bima",
-   "teks": "Pastikan semua dependensi bebas licensi. Saya cek package.json dan semua MIT, gak ada GPL."
-  },
-  {
-   "id": "risti",
-   "teks": "Kita susun materi step-by-step: mulai dari setup repo, lalu CI/CD, terakhir deployment."
-  },
-  {
-   "id": "ghani",
-   "teks": "Kita bisa demo prototipe embedded menggunakan PlatformIO. Biar mahasiswa ngerasain langsung."
-  },
-  {
-   "id": "anindya",
-   "teks": "Desain UI aplikasi itu penting. Saya sarankan mockup Figma sebelum coding, biar gak di balik bug."
-  },
-  {
-   "id": "maya",
-   "teks": "Jangan lupa ergonomi, pastikan UI mudah diakses, warna kontras cukup, dan jangan terlalu banyak teks."
-  },
-  {
-   "id": "bella",
-   "teks": "Ayo, kita set deadline minggu depan, dan jangan lupa ajak mahasiswa baru ngopi di kantin sambil diskusi."
-  },
-  {
-   "id": "arya",
-   "teks": "Bentar, lisensinya apa? Pastikan semua tool open source yang dipakai memiliki lisensi komersial."
-  },
-  {
-   "id": "fesa",
-   "teks": "Setuju, mari kita finalize rencana ini. Raka, kirimkan slide 10 slide dan dokumen repo update ke grup."
-  },
-  {
-   "id": "raka",
-   "teks": "Done, sudah upload ke Google Drive. Semua siap untuk review lebih lanjut."
+   "teks": "Wah, keren! Tapi ada yang missing? Data keamanan dan coverage?"
   },
   {
    "id": "nala",
-   "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review."
+   "teks": "Buktinya mana? Apalagi repo yang ditolak, harus ada verifikasi lebih."
   },
   {
    "id": "fesa",
-   "teks": "Kita luluskan, tapi perbaiki coverage dan dokumentasi lebih lengkap."
+   "teks": "Tentu, Dr. Nala. Raka, tolong lampirkan statistik coverage 80%."
+  },
+  {
+   "id": "nala",
+   "teks": "Bagus, tapi periksa kembali repo MiroFish dan G0DM0D3, masih ada celah."
+  },
+  {
+   "id": "fesa",
+   "teks": "Mira, Kenzo, Dika, Bima, dan Sinta, revisi repo sesuai checklist keamanan."
+  },
+  {
+   "id": "festi",
+   "teks": "Kalau sudah, kita update di AIFesta-LearnHub, biar mahasiswa baru tahu."
+  },
+  {
+   "id": "mhs:awesome-gamede",
+   "teks": "Saya punya skill game dev, bisa bantu mockup UI presentasi?"
+  },
+  {
+   "id": "mhs:aerich",
+   "teks": "Aku migrasi DB, jadi siap bantu struktur data lowongan di backend."
+  },
+  {
+   "id": "fesa",
+   "teks": "Baik, kalau semua siap, kita jalankan rencana EAProInvesting dengan update data."
+  },
+  {
+   "id": "festi",
+   "teks": "Dan jangan lupa, update AIFesta-LearnHub dengan lowongan otomatis, biar real time."
+  },
+  {
+   "id": "fesa",
+   "teks": "Setelah revisi repo, kita akan rapat ulang minggu depan, sampai kapan deadline?"
+  },
+  {
+   "id": "nala",
+   "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar."
+  },
+  {
+   "id": "festi",
+   "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap."
+  },
+  {
+   "id": "fesa",
+   "teks": "Semua aman, bermanfaat, lulus tanpa revisi"
   }
  ],
  "tugas": {
-  "raka": "Siapkan slide presentasi lowongan kerja 10 slide, sertakan URL dan fitur.",
-  "nala": "Uji keamanan repo vercel-labs/skills, tambahkan test coverage 80%.",
-  "bima": "Verifikasi lisensi semua dependensi, update README.",
-  "risti": "Susun materi belajar step-by-step, mulai dari setup hingga deployment.",
-  "ghani": "Demo prototipe embedded via PlatformIO di lab.",
-  "anindya": "Buat mockup UI Figma untuk aplikasi.",
-  "bella": "Atur rapat mahasiswa baru, ajak ngopi di kantin."
+  "festi": "Update AIFesta-LearnHub lowongan otomatis",
+  "fesa": "Koordinasi revisi dan jadwal rapat ulang"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "rektorat",
-   "kegiatan": "diskusi rapat akhir"
+   "tempat": "gedung",
+   "kegiatan": "rapat BEM, kopi gratis"
   },
-  "raka": {
-   "tempat": "bem",
-   "kegiatan": "review slide"
-  },
-  "risti": {
-   "tempat": "bem",
-   "kegiatan": "susun materi"
-  },
-  "anindya": {
-   "tempat": "bem",
-   "kegiatan": "mockup UI"
-  },
-  "bella": {
-   "tempat": "kantin",
-   "kegiatan": "ngopi diskusi"
+  "festi": {
+   "tempat": "gedung",
+   "kegiatan": "rapat BEM, kopi gratis"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Buktinya mana? Pastikan coverage 80% dan dokumentasi lengkap. Tidak aman bila tidak teruji.",
-   "aman": false,
-   "bermanfaat": false
+   "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar.",
+   "aman": true,
+   "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Sip, sudah update README dan CI linting. Aman dan bermanfaat untuk proses review.",
+   "id": "festi",
+   "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap.",
    "aman": true,
    "bermanfaat": true
   }
@@ -123,17 +98,15 @@
   "fesa",
   "nala",
   "bella",
-  "arya",
-  "risti",
-  "bima",
-  "rara",
-  "dito",
+  "laras",
+  "gilang",
+  "tari",
+  "satya",
   "festi",
-  "ghani",
-  "anindya",
-  "maya",
-  "raka",
-  "mhs:platformio-cor",
-  "mhs:adk-python"
+  "bagas",
+  "rio",
+  "dewi",
+  "mhs:awesome-gamede",
+  "mhs:aerich"
  ]
 }

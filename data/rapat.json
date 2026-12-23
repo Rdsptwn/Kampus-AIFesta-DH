@@ -1,5 +1,88 @@
 [
  {
+  "siklus": 21,
+  "waktu": "2026-12-23T01:35:56.906Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "lulus",
+  "ringkasan": "Proposal lowongan kerja aman, data coverage tinggi, repo revisi, UI mockup, migrasi DB siap. Semua pihak setuju, rektor lulus.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Kita mulai, Raka, presentasi lowongan kerja yang sudah disiapkan, cek dulu ketaatan data."
+   },
+   {
+    "id": "festi",
+    "teks": "Wah, keren! Tapi ada yang missing? Data keamanan dan coverage?"
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Apalagi repo yang ditolak, harus ada verifikasi lebih."
+   },
+   {
+    "id": "fesa",
+    "teks": "Tentu, Dr. Nala. Raka, tolong lampirkan statistik coverage 80%."
+   },
+   {
+    "id": "nala",
+    "teks": "Bagus, tapi periksa kembali repo MiroFish dan G0DM0D3, masih ada celah."
+   },
+   {
+    "id": "fesa",
+    "teks": "Mira, Kenzo, Dika, Bima, dan Sinta, revisi repo sesuai checklist keamanan."
+   },
+   {
+    "id": "festi",
+    "teks": "Kalau sudah, kita update di AIFesta-LearnHub, biar mahasiswa baru tahu."
+   },
+   {
+    "id": "mhs:awesome-gamede",
+    "teks": "Saya punya skill game dev, bisa bantu mockup UI presentasi?"
+   },
+   {
+    "id": "mhs:aerich",
+    "teks": "Aku migrasi DB, jadi siap bantu struktur data lowongan di backend."
+   },
+   {
+    "id": "fesa",
+    "teks": "Baik, kalau semua siap, kita jalankan rencana EAProInvesting dengan update data."
+   },
+   {
+    "id": "festi",
+    "teks": "Dan jangan lupa, update AIFesta-LearnHub dengan lowongan otomatis, biar real time."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setelah revisi repo, kita akan rapat ulang minggu depan, sampai kapan deadline?"
+   },
+   {
+    "id": "nala",
+    "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar."
+   },
+   {
+    "id": "festi",
+    "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap."
+   },
+   {
+    "id": "fesa",
+    "teks": "Semua aman, bermanfaat, lulus tanpa revisi"
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "festi",
+    "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 20,
   "waktu": "2026-12-22T17:35:49.582Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
