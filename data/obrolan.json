@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-23T10:36:03.552Z",
- "siklus": 23,
+ "waktu": "2026-12-23T17:25:13.180Z",
+ "siklus": 24,
  "pasangan": [
   {
    "a": "reza",
@@ -1041,6 +1041,52 @@
    "baris": [
     {
      "w": "a",
+     "t": "Gua baru aja cek laporan audit, semua CI jalan, dana udah disetujui, tinggal finalisasi SOP."
+    },
+    {
+     "w": "b",
+     "t": "Wah, mantap! Kapan presentasi final? Boleh aku bantu slide?"
+    },
+    {
+     "w": "a",
+     "t": "Tgl minggu depan, ya? Gua siapin template, nanti share ke semua."
+    },
+    {
+     "w": "b",
+     "t": "Sip, nanti aku review. Oh ya, ada kopi?"
+    }
+   ]
+  },
+  {
+   "topik": "Tugas Revisi Repo Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Mira udah finish mockup dashboard, tapi belum ada SOP laporan masalah."
+    },
+    {
+     "w": "b",
+     "t": "Kita perlu update dokumentasi, ya? Boleh aku bantu drafting API?"
+    },
+    {
+     "w": "a",
+     "t": "Thanks, bro! Kalo ada error, aku siap bantu debug."
+    },
+    {
+     "w": "b",
+     "t": "Oke, nanti share di channel, ya. Boleh kopi juga?"
+    },
+    {
+     "w": "a",
+     "t": "Tawar: kopi deh, ngebantu ngebuat mood kerja."
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
      "t": "Eh, tadi Raka finish draft slide tentang lowongan kerja, siap present?"
     },
     {
@@ -1664,48 +1710,6 @@
     {
      "w": "b",
      "t": "Sudah, tiga kali update, tinggal deploy."
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal Mahasiswa",
-   "baris": [
-    {
-     "w": "b",
-     "t": "{B}: Iya, cuma vercel-labs/skills yang lolos, sisanya ditolak karena kurang bukti keamanan."
-    },
-    {
-     "w": "b",
-     "t": "{B}: Siap, buat section lulus dulu, lalu tulis alasan tiap tolak, supaya mahasiswa ngerti."
-    },
-    {
-     "w": "b",
-     "t": "{B}: Rektor minta revisi bukti audit sebelum ACC, jadi harus cepat."
-    },
-    {
-     "w": "a",
-     "t": "{A}: Sip, saya update di repo GitHub, kasih tau kalau sudah selesai. Makasih!"
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola EAProInvesting",
-   "baris": [
-    {
-     "w": "b",
-     "t": "{B}: Iya, commit baru nambahin cache-bust asset version, jadi data fresh."
-    },
-    {
-     "w": "b",
-     "t": "{B}: Gak, semua sync berjalan normal, tapi nanti cek log."
-    },
-    {
-     "w": "a",
-     "t": "{A}: Oke, saya cek. Kalau ada issue, kabari Dito dulu."
-    },
-    {
-     "w": "b",
-     "t": "{B}: Thanks, {A}. Kalau ada update lagi, kabari di channel."
     }
    ]
   }

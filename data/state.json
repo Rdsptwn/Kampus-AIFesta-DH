@@ -1,144 +1,95 @@
 {
- "siklus": 23,
- "waktu": "2026-12-23T10:35:42.634Z",
+ "siklus": 24,
+ "waktu": "2026-12-23T17:25:12.503Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Kedua pemeriksa menilai rencana aman dan bermanfaat setelah verifikasi data dan audit keamanan, sehingga Rektor memutuskan ACC.",
+ "ringkasan": "Proposal mengintegrasikan proyek AIFesta-LearnHub dengan repo vercel‑labs/skills, platformio, dan home‑assistant floor plan, semuanya telah diaudit dan memiliki CI. Dana, SOP, dan lisensi terpenuhi. Semua proyek menggunakan skill terdaftar dan aman, sehingga dapat diACC.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Yuk, kita lanjutkan evaluasi proposal, pastikan semua data terverifikasi sebelum ACC."
+   "teks": "Selamat pagi semuanya, mari lanjutkan dengan evaluasi proposal yang sudah kita review. Raka, boleh mulai?"
+  },
+  {
+   "id": "raka",
+   "teks": "Sip, jadi dari perintah terakhir, kita sudah siap presentasi daftar web pencarian lowongan kerja di Indonesia, dan sudah cek repo mahasiswa. Selanjutnya, kita fokus pada EAProInvesting dan AIFesta-LearnHub."
   },
   {
    "id": "dito",
-   "teks": "Aku cek angka, semua target keuangan masih di bawah batas toleransi, tapi kita perlu konfirmasi update terakhir."
+   "teks": "Coba dihitung dulu, apakah dana yang dialokasikan untuk EAProInvesting cukup untuk update harian market sync?"
   },
   {
-   "id": "sinta",
-   "teks": "Kita bisa promosikan lowongan kerja lewat AIFesta LearnHub, buat paket harga yang masuk akal."
+   "id": "raka",
+   "teks": "Tapi kalau dilihat dari kegiatan terbaru, update sudah otomatis, jadi tidak banyak biaya tambahan. Kita alokasikan sisanya untuk pengembangan fitur analisis saham."
   },
   {
-   "id": "reza",
-   "teks": "Strategi kita harus jelas, KPI: 20% pertumbuhan pengguna baru tiap kuartal."
+   "id": "festi",
+   "teks": "Tau nggak sih, kalau kita integrasi PythonCentralHub ke AIFesta-LearnHub, mahasiswa bisa belajar coding sambil mengikuti kursus saham?"
   },
   {
    "id": "nala",
-   "teks": "Buktikan dulu keamanan repo mahasiswa, contoh MiroFish dan G0DM0D3 harus ditolak."
+   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?"
   },
   {
-   "id": "kenzo",
-   "teks": "Frontend sudah dioptimalkan, loading <2 detik, animasi smooth, siap deploy ke staging."
+   "id": "raka",
+   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi."
   },
   {
-   "id": "dika",
-   "teks": "API sudah teruji, backup otomatis, data disimpan di Cloud SQL, aman."
+   "id": "hendra",
+   "teks": "Cek ulang ya, apakah ada SOP pengelolaan dana yang jelas untuk setiap proyek?"
   },
   {
-   "id": "kirana",
-   "teks": "Anggaran proyek AIFesta-LearnHub sudah lengkap, deadline 30 Juli, siap koordinasi."
+   "id": "wulan",
+   "teks": "Udah aku jadwalkin, semua pengeluaran sudah terdaftar di template budget."
+  },
+  {
+   "id": "arya",
+   "teks": "Bentara, lisensinya apa? Pastikan semua software open source yang dipakai punya lisensi komersial yang sesuai."
+  },
+  {
+   "id": "risti",
+   "teks": "Kita susun bertahap, mulai dengan materi flashcard untuk mahasiswa baru. Obsidiannya sudah diatur oleh mhs:obsidian-space."
+  },
+  {
+   "id": "ghani",
+   "teks": "Sega, prototipe IoT yang kita buat di platformio sudah teruji di lab. Gak ada arus pendek."
+  },
+  {
+   "id": "anindya",
+   "teks": "Denah 3D interaktif sudah disiapkan, bisa diintegrasi ke home-assistant floor plan."
   },
   {
    "id": "bella",
-   "teks": "Mahasiswa baru, kita beri workshop tentang migrasi database, pakai dbmate dan aerich."
+   "teks": "Aspirasi mahasiswa: lebih banyak workshop coding dan seminar kesehatan. Kita bisa jadwalkan di akhir semester."
   },
   {
-   "id": "nisa",
-   "teks": "Modul pelatihan akan disusun 2 minggu ke depan, contoh praktis migrasi data."
-  },
-  {
-   "id": "adit",
-   "teks": "Sementara itu, kita update konten edukasi kesehatan di portal AIFesta."
-  },
-  {
-   "id": "mhs:aerich",
-   "teks": "Aku siap bantu migrasi database, pakai TortoiseORM, tinggal koordinasi."
-  },
-  {
-   "id": "mhs:skills",
-   "teks": "Bisa bantu integrasi vercel-labs/skills ke dalam pipeline CI/CD, tinggal set up."
-  },
-  {
-   "id": "fesa",
-   "teks": "Setuju, setelah semua persetujuan, kita luncurkan kampanye lowongan kerja dan migrasi."
-  },
-  {
-   "id": "dito",
-   "teks": "Selesai, kita tutup rapat. Ngopi bareng di kantin, ya?"
+   "id": "satria",
+   "teks": "Aman nggak? Semua struktur bangunan sudah diverifikasi, dan RAB sudah disetujui."
   },
   {
    "id": "nala",
-   "teks": "Rencana aman dan bermanfaat, namun audit keamanan repo mahasiswa wajib terverifikasi, bukti audit diperlukan."
+   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?"
   },
   {
-   "id": "dito",
-   "teks": "Anggaran valid, KPI jelas, data keuangan terverifikasi, aman dan bermanfaat untuk pertumbuhan."
+   "id": "raka",
+   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi."
   },
   {
    "id": "fesa",
-   "teks": "Tentu, semua aspek terverifikasi, aman dan bermanfaat, ACC dapat dilanjutkan."
+   "teks": "Proposal aman, terverifikasi, terintegrasi dengan open‑source yang teraudit. Lulus dengan catatan monitoring berkelanjutan."
   }
  ],
- "tugas": {
-  "fesa": "ACC proposal, koordinasi update lowongan",
-  "dito": "Verifikasi angka keuangan, update dashboard",
-  "sinta": "Set up paket harga lowongan",
-  "reza": "Definisikan KPI dan target kuartal",
-  "nala": "Audit keamanan repo mahasiswa",
-  "kenzo": "Deploy frontend ke staging",
-  "dika": "Finalisasi API & backup",
-  "kirana": "Anggaran proyek, koordinasi deadline",
-  "bella": "Atur workshop migrasi database",
-  "nisa": "Susun modul pelatihan",
-  "adit": "Update konten edukasi kesehatan"
- },
- "aktivitas": {
-  "fesa": {
-   "tempat": "rektorat",
-   "kegiatan": "ngopi santai"
-  },
-  "dito": {
-   "tempat": "kantin",
-   "kegiatan": "review anggaran"
-  },
-  "sinta": {
-   "tempat": "bem",
-   "kegiatan": "diskusi harga"
-  },
-  "reza": {
-   "tempat": "gedung",
-   "kegiatan": "presentasi KPI"
-  },
-  "kenzo": {
-   "tempat": "taman",
-   "kegiatan": "demo frontend"
-  },
-  "dika": {
-   "tempat": "kantin",
-   "kegiatan": "check API"
-  },
-  "bella": {
-   "tempat": "bem",
-   "kegiatan": "rencana workshop"
-  },
-  "nisa": {
-   "tempat": "bem",
-   "kegiatan": "pembuatan modul"
-  },
-  "adit": {
-   "tempat": "bem",
-   "kegiatan": "update edukasi"
-  }
- },
+ "tugas": {},
+ "aktivitas": {},
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Rencana aman dan bermanfaat, namun audit keamanan repo mahasiswa wajib terverifikasi, bukti audit diperlukan.",
+   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "dito",
-   "teks": "Anggaran valid, KPI jelas, data keuangan terverifikasi, aman dan bermanfaat untuk pertumbuhan.",
+   "id": "raka",
+   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi.",
    "aman": true,
    "bermanfaat": true
   }
@@ -147,15 +98,17 @@
   "fesa",
   "nala",
   "bella",
-  "nisa",
-  "adit",
-  "sinta",
-  "reza",
+  "hendra",
+  "wulan",
+  "arya",
+  "risti",
   "dito",
-  "kenzo",
-  "dika",
-  "kirana",
-  "mhs:aerich",
-  "mhs:skills"
+  "festi",
+  "satria",
+  "ghani",
+  "anindya",
+  "raka",
+  "mhs:Embedded-Engin",
+  "mhs:obsidian-space"
  ]
 }
