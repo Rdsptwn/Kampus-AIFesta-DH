@@ -112,7 +112,7 @@ function unitLangkah(u, dt) {
   const dx = tj[0] - u.x, dy = tj[1] - u.y, d = Math.hypot(dx, dy), s = .0085 * dt;
   if (d <= s) { u.x = tj[0]; u.y = tj[1]; u.rute.shift(); return !u.rute.length; }
   u.x += dx / d * s; u.y += dy / d * s;
-  if (Math.abs(dx) > Math.abs(dy)) { u.ax = 'x'; u.sg = dx > 0 ? 1 : -1; } else { u.ax = 'y'; u.sg = dy > 0 ? 1 : -1; }
+  if (Math.abs(dx) > Math.abs(dy) * 1.4) { u.ax = 'x'; u.sg = dx > 0 ? 1 : -1; } else if (Math.abs(dy) > Math.abs(dx) * 1.4) { u.ax = 'y'; u.sg = dy > 0 ? 1 : -1; }   // arah hanya berganti bila jelas, tidak goyang di tikungan
   return false;
 }
 function lalinKejadian(jenis) {
@@ -156,6 +156,8 @@ function lalinPanik(kj) {
 }
 function lalinDaruratUpdate(dt, t) {
   for (const u of LALIN.unit) {
+    const bergerak = u.fase !== 'parkir', tx = bergerak && u.ax === 'y' ? (u.sg > 0 ? .55 : -.55) : 0, ty = bergerak && u.ax === 'x' ? (u.sg > 0 ? -.55 : .55) : 0;   // jalan di lajur kiri
+    u.ox = (u.ox || 0) + (tx - (u.ox || 0)) * Math.min(1, dt * .006); u.oy = (u.oy || 0) + (ty - (u.oy || 0)) * Math.min(1, dt * .006);
     if (u.fase === 'berangkat' || u.fase === 'pulang') {
       if (unitLangkah(u, dt)) { if (u.fase === 'berangkat') { u.fase = 'tugas'; u.t = 0; } else { u.fase = 'parkir'; u.ax = 'y'; u.sg = -1; } }
     } else if (u.fase === 'tugas') u.t += dt;
@@ -247,7 +249,8 @@ function lalinGambar(T, t, malam) {
   const kj = LALIN.kejadian;
   for (const u of LALIN.unit) {
     const L = u.jenis === 'damkar' ? 3.4 : 2.7, warna = u.jenis === 'damkar' ? '#d62828' : u.jenis === 'ambulans' ? '#f8f9fa' : '#2563eb', atap = u.jenis === 'damkar' ? '#e63946' : u.jenis === 'ambulans' ? '#ffffff' : '#f8f9fa';
-    T(u.x - 1.8, u.y - 1.8, 3.6, 3.6, () => kendGbr(u.x, u.y, u.ax, u.sg, L, warna, atap, u.fase !== 'parkir', t, u.jenis));
+    const gx = u.x + (u.ox || 0), gy = u.y + (u.oy || 0);
+    T(gx - 1.8, gy - 1.8, 3.6, 3.6, () => kendGbr(gx, gy, u.ax, u.sg, L, warna, atap, u.fase !== 'parkir', t, u.jenis));
     if (u.fase === 'tugas' && kj) {   // petugas bekerja di lokasi
       const tx = kj.x, ty = kj.y;
       if (u.jenis === 'damkar') { for (let i = 0; i < 8; i++) { const f = ((t / 500) + i / 8) % 1, [a, b] = P(u.x + (tx - u.x) * f, u.y + (ty - u.y) * f, 16 + Math.sin(f * 3.14) * 10); g.fillStyle = 'rgba(150,210,255,.85)'; g.beginPath(); g.arc(a, b, 1.5, 0, 7); g.fill(); } }
