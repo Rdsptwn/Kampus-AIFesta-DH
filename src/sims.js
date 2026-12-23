@@ -94,10 +94,13 @@ function smBusUpdate(dt) {
   if (!SM.halte.length) return;
   const w = smRuteBus(); if (!w.length) return;
   for (const b of BUSES) {
+    b.a = Math.min(1, (b.a ?? 0) + dt / 2500);
     if (b.henti > 0) { b.henti -= dt; if (b.henti <= 0) b.diHalte = null; continue; }
-    if (lalinTunggu(b, b.x, b.y, b.ax, b.sg, 1.7, dt)) continue;
+    if (lalinTunggu(b, b.x + (b.ox || 0), b.y + (b.oy || 0), b.ax, b.sg, 1.7, dt)) continue;
     const tj = w[b.k].c, dx = tj[0] - b.x, dy = tj[1] - b.y, d = Math.hypot(dx, dy), s = BUS_LAJU * dt;
-    if (d > .01) { if (Math.abs(dx) > Math.abs(dy)) { b.ax = 'x'; b.sg = dx > 0 ? 1 : -1; } else { b.ax = 'y'; b.sg = dy > 0 ? 1 : -1; } b.arah = b.sg; }
+    if (d > .01) { if (Math.abs(dx) > Math.abs(dy) * 1.4) { b.ax = 'x'; b.sg = dx > 0 ? 1 : -1; } else if (Math.abs(dy) > Math.abs(dx) * 1.4) { b.ax = 'y'; b.sg = dy > 0 ? 1 : -1; } b.arah = b.sg; }
+    const tx = b.ax === 'y' ? (b.sg > 0 ? .55 : -.55) : 0, ty = b.ax === 'x' ? (b.y >= 32 && b.y < 36 ? (b.sg > 0 ? 32.3 : 33.9) - b.y : b.sg > 0 ? -.55 : .55) : 0;   // jalan di lajur kiri seperti mobil lain
+    b.ox = (b.ox || 0) + (tx - (b.ox || 0)) * Math.min(1, dt * .004); b.oy = (b.oy || 0) + (ty - (b.oy || 0)) * Math.min(1, dt * .004);
     if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }
     else { b.x += dx / d * s; b.y += dy / d * s; }
   }

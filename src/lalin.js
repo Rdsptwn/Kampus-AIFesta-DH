@@ -31,7 +31,7 @@ function lalinSiap() {
 function lalinDaftar() {
   const d = [];
   for (const c of LALIN.mobil) d.push({ ref: c, x: c.x + 1, y: c.y + .65, ax: 'x', sg: c.sg, half: 1 });
-  for (const b of BUSES) if (b.ok) d.push({ ref: b, x: b.x, y: b.y, ax: b.ax, sg: b.sg, half: 1.7 });
+  for (const b of BUSES) if (b.ok) d.push({ ref: b, x: b.x + (b.ox || 0), y: b.y + (b.oy || 0), ax: b.ax, sg: b.sg, half: 1.7 });
   for (const k of TRUKS) if (k.fase !== 'parkir') d.push({ ref: k, x: k.x, y: k.y, ax: k.ax, sg: k.sg, half: 1.4 });
   if (SM.naik && SM.naik.mode !== 'bus') d.push({ ref: SM.naik, x: SM.naik.x, y: SM.naik.y, ax: SM.naik.ax, sg: SM.naik.sg, half: SM.naik.mode === 'bus' ? 1.7 : 1 });
   if (SM.valet) d.push({ ref: SM.valet, x: SM.valet.x, y: SM.valet.y, ax: SM.valet.ax, sg: SM.valet.sg, half: 1 });
