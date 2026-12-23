@@ -874,7 +874,7 @@
   "sampai": "Dapat dipakai terus, update rutin",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-22",
+  "dicek": "2026-12-23",
   "ulasan": [
    {
     "id": "nadia",
@@ -905,5 +905,96 @@
   },
   "panduan": "data/panduan/gamedev-skills__awesome-gamedev-agent-skills.md",
   "panduanOleh": "nadia"
+ },
+ {
+  "repo": "exelearning/exelearning",
+  "penemu": "festi",
+  "untuk": "festi",
+  "lisensi": "AGPL-3.0",
+  "bintang": 165,
+  "skor": 9,
+  "homepage": "https://exelearning.net/",
+  "kegunaan": "pembuatan dan publikasi materi pembelajaran",
+  "manfaat": "menyediakan sumber belajar terbuka",
+  "sampai": "jika masih relevan dengan kebutuhan pendidikan",
+  "status": "ditolak",
+  "ditemukan": "2026-12-23",
+  "dicek": "2026-12-23",
+  "ulasan": [
+   {
+    "id": "festi",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Sangat cocok buat bikin materi pembelajaran terbuka!"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gak ada kode berbahaya, semua open source. Gas ngoding, siap review lebih lanjut kalau perlu!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "AGPL-3.0 aman, tidak ada data pribadi. Perhatikan lisensi saat integrasi."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: make.bat, make.cmd",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Pindai tinggi menandakan risiko keamanan; tanpa verifikasi lebih lanjut, tidak dapat ACC.",
+   "tanggal": "2026-12-23"
+  }
+ },
+ {
+  "repo": "Ravikisha/PythonCentralHub",
+  "penemu": "festi",
+  "untuk": "festi",
+  "lisensi": "MIT",
+  "bintang": 106,
+  "skor": 8,
+  "homepage": "https://python-central-hub.vercel.app/",
+  "kegunaan": "kursus Python interaktif",
+  "manfaat": "mendukung edukasi coding",
+  "sampai": "selama platform aktif",
+  "status": "disetujui",
+  "ditemukan": "2026-12-23",
+  "dicek": "2026-12-23",
+  "ulasan": [
+   {
+    "id": "festi",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Wow, keren! Repo ini pasti bantu banyak orang belajar Python, tau nggak sih?"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo edukasi Python, lisensi MIT, aman, gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo MIT, tidak ada risiko hukum. Bisa dipelajari, tidak disalin."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Repo edukatif aman, manfaat tinggi, tidak ada risiko hukum. ACC sesuai kebijakan",
+   "tanggal": "2026-12-23"
+  },
+  "panduan": "data/panduan/Ravikisha__PythonCentralHub.md",
+  "panduanOleh": "festi"
  }
 ]
