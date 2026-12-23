@@ -13,7 +13,7 @@ const OB_LINE = {
   sampah: ['Bak sampahnya sudah penuh.', 'Buang sampah pada tempatnya ya.', 'Sampahnya saya angkut dulu.', 'Kampus bersih, hati senang.']
 };
 const kafePintu = () => pintu(GEDUNG.kantin);
-const adaLain = (a, tg) => a.kendali || a.rapat || a.dadakan || a.tipe === 'tamu' || a === tur?.ayu || tg;
+const adaLain = (a, tg) => a.kendali || a.rapat || a.dadakan || a.komut || a.tipe === 'tamu' || a === tur?.ayu || tg;
 
 function mulaiOB() {
   const d = pintu(GEDUNG.outsource);   // semua OB bermarkas di gedung Outsourcing

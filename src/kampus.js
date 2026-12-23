@@ -44,6 +44,7 @@ function tujuan(a, tempat) {
   if (tempat === 'lapangan') return { cell: sekitar([LAP.x + 1 + acak(LAP.w - 2), LAP.y + 1 + acak(LAP.h - 2)]), masuk: null, main: true };
   if (tempat === 'pabrik') { const id = a.pabrik || Object.keys(GEDUNG).filter(k => GEDUNG[k].pabrik)[acak(3)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
+  if (IBADAH_ID.includes(tempat)) return { cell: pintu(GEDUNG[tempat]), masuk: tempat, ibadah: true };
   if (tempat === 'bem') return { cell: pintu(GEDUNG.bem), masuk: 'bem' };
   if (tempat === 'dpr') return { cell: pintu(GEDUNG.dpr), masuk: 'dpr' };
   if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
@@ -58,6 +59,7 @@ const jamKuliah = j => !mingguan() && !/sabtu|saturday/i.test(QS.get('hari') || 
 const dosenPengajar = a => a.tipe !== 'mhs' && a.tipe !== 'tamu' && !['rektorat', 'rnd', 'talent', 'kantin', 'bem'].includes(a.gedung) && !a.rapat && !a.pabrik && !/Rektor|Dekan/.test(a.jabatan);
 function rencana(a, j) {
   if (a.tipe === 'tamu') return ['taman', 'gedungLain', 'kantin', 'taman'][acak(4)];
+  const ib = ibadahSekarang(a, j); if (ib) { a.aktivitas = { tempat: ib, kegiatan: 'beribadah (' + agamaDari(a) + ')' }; return ib; }
   const r = Math.random();
   if (acaraNow && !a.rapat && j >= 5.5 && j < 21.5) return 'acara';
   if (mingguan()) { if (j < 6.5 || j >= 21.5) return 'rumah'; return j < 8 ? (r < .5 ? 'rumah' : 'tamanHijau') : j >= 11.5 && j < 13.5 && r < .3 ? 'kantin' : r < .35 ? 'rumah' : r < .75 ? 'tamanHijau' : r < .85 ? 'taman' : r < .93 ? 'lapangan' : 'kantin'; }
@@ -89,6 +91,7 @@ function mulai(a, j) {
   a.duduk = null;
   const tj = tujuan(a, tempat);
   if (a.dalam && tj.masuk === a.dalam) { a.diam = a.rapat ? 1e9 : 8000 + acak(20000); return; }
+  if (komuterMobil(a, tj)) return;
   a.tuju = tj; a.dalam = null; a.ruang = null;
   a.rute = jalur([Math.round(a.px), Math.round(a.py)], a.tuju.cell); a.diam = 0;
   if (!a.rute.length) tiba(a);
@@ -96,9 +99,10 @@ function mulai(a, j) {
 function tiba(a) {
   if (a.tuju?.cuci && obCuci(a)) return;
   if (a.dadakan && lanjutDadakan(a)) return;
+  if (a.komut && lanjutKomut(a)) return;
   const tj = a.tuju;
   if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
-  if (tj?.masuk && (tj.masuk === 'rumah' || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
+  if (tj?.masuk && (tj.masuk === 'rumah' || tj.ibadah || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
   else a.diam = 2500 + acak(6000);
 }
 function aturRapat(j) {
@@ -374,7 +378,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); kotaGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); kotaGambar(T, t, malam); ibadahGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
   if (parkir && !parkir.naik) { const arahX = parkir.arah ?? (parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'); T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.warnaMobil || (parkir.staf ? '#111827' : '#e11d48'), arahX, parkir.model)); }
@@ -442,7 +446,7 @@ function buka(a) {
   } else if (a.tipe === 'tamu') kartu({ judul: a.nama, sub: a.jabatan + (lencana() ? ' · ' + lencana()[1] + ' ' + lencana()[2] : ''), teks: 'Itu kamu. Klik gedung untuk lihat dalamnya, atau klik orang untuk kenalan. Buka menu Misi untuk kumpulkan lencana.' });
   else {
     const u = state.obrolan.filter(o => o.id === a.id).pop(), akt = state.aktivitas?.[a.id];
-    kartu({ judul: a.nama, sub: a.jabatan, teks: 'Tugas: ' + (state.tugas?.[a.id] || a.tugas),
+    kartu({ judul: a.nama, sub: a.jabatan + ' · ' + agamaDari(a), teks: 'Tugas: ' + (state.tugas?.[a.id] || a.tugas),
       kecil: u ? `“${u.teks}”` : (state.siklus ? 'Belum ikut rapat terakhir.' : 'Obrolan muncul setelah rapat pertama.'), tautan: a.platform ? [{ nama: a.platform.nama, url: a.platform.url }] : [] });
     if (akt?.kegiatan) $('#profil small').textContent += ` Rencana: ${akt.kegiatan}.`;
     $('#profil small').textContent += ` Suasana hati: ${suasanaHati(a)}. ${ringkasHubungan(a)}`;
@@ -451,11 +455,14 @@ function buka(a) {
   }
   jangkar(); cam.tx = a.px + .5; cam.ty = a.py + .5; setTimeout(() => { if (!tur) cam.tx = null; }, 1500);
 }
+// tautan yang boleh ditampilkan di perpustakaan (sudah mendapat izin pemiliknya); tambahkan di sini bila ada situs lain
+const PERPUS_TAUTAN = [['F15 Library: kumpulan buku gratis', 'https://www.f15library.com']];
 function bukaRuang(id) {
   if (tamu?.dalam) tamu.dalam = null;
   ruangAktif = id; buka(null); $('#ruang').hidden = false; tutupPanel('rapat', 'skill');
   $('#ruang h2').textContent = RUANG[id].judul; siapkanKanvasRuang($('#kanvasRuang'), id);
   $('#ruang .platform').replaceChildren(...warga.filter(a => a.pabrik === id && a.platform).map(a => { const e = document.createElement('a'); e.href = a.platform.url; e.target = '_blank'; e.rel = 'noopener'; e.textContent = `${a.platform.nama} ↗`; return e; }));
+  if (id === 'perpus') for (const [n, u] of PERPUS_TAUTAN) { const e = document.createElement('a'); e.href = u; e.target = '_blank'; e.rel = 'noopener noreferrer'; e.textContent = n + ' ↗'; $('#ruang .platform').append(e); }
   const pemilikPabrik = warga.find(a => a.pabrik === id), proyek = repos.filter(r => pemilikPabrik && r.pemilikAgen === pemilikPabrik.id);
   if (proyek.length) { const w = $('#ruang .platform'); for (const r of proyek) w.append(el('small', `Kegiatan terbaru ${r.nama}: ${(r.commit || []).slice(0, 2).join('; ') || 'belum ada'}`)); }
   for (const b of $('#pilihRuang').children) b.setAttribute('aria-pressed', b.dataset.id === id);
@@ -468,11 +475,13 @@ function klikPeta(cx, cy) {
   const kena = [];
   const coba = (b, jenis, idx) => { for (let z = 0; z <= b.t + 16; z += 6) { const [gx, gy] = layarKeDunia(X, Y + z); if (gx >= b.x && gx <= b.x + b.w && gy >= b.y && gy <= b.y + b.h) { const [rx, ry] = rotasi(b.x + b.w / 2, b.y + b.h / 2); kena.push({ b, jenis, idx, d: rx + ry }); return; } } };
   jangkar();
+  coba({ ...STASIUN, t: 30 }, 'pos', 0);
   for (const [id, b] of Object.entries(GEDUNG)) coba(b, 'gedung', id);
   KOST.forEach((b, i) => coba(b, 'kost', i)); PT.forEach((b, i) => coba(b, 'pt', i)); RUMAH.forEach((b, i) => coba(b, 'rumah', i));
   kena.sort((p, q) => q.d - p.d);
   const k = kena[0]; if (!k) return buka(null);
   if (k.jenis === 'gedung') return bukaRuang(k.idx);
+  if (k.jenis === 'pos') return bukaRuang('posdarurat');
   if (k.jenis === 'rumah') { const d = warga[k.idx]; return kartu({ judul: `Rumah ${d.nama}`, sub: d.jabatan, teks: 'Perumahan dosen. Malam hari lampunya menyala kalau penghuninya pulang.' }); }
   if (k.jenis === 'kost') { const m = mhs.find(x => x.kost === k.idx); return m ? buka(m) : kartu({ judul: 'Kamar kost kosong', teks: 'Akan terisi kalau ada skill yang lolos pemeriksaan dan di-ACC Rektor.' }); }
   const m = mhs.find(x => x.ptIdx === k.idx);
@@ -786,7 +795,7 @@ let pintuDekat = null;
 function penghalangTamu(nx, ny, t = performance.now()) {
   for (const c of LALIN.mobil) if (Math.abs(nx + .5 - (c.x + 1)) < 1.5 && Math.abs(ny + .5 - (c.y + .65)) < 1) return 'mobil';
   for (const u of LALIN.unit) if (u.fase !== 'parkir' && Math.abs(nx + .5 - u.x) < (u.ax === 'x' ? 1.8 : .9) && Math.abs(ny + .5 - u.y) < (u.ax === 'x' ? .9 : 1.8)) return 'mobil';
-  if (typeof BUS !== 'undefined' && Math.abs(nx + .5 - 97.1) < 1.1 && Math.abs(ny + .5 - BUS.y) < 1.8) return 'bus';
+  for (const b of BUSES) if (b.ok && Math.abs(nx + .5 - b.x) < (b.ax === 'x' ? 1.9 : 1.1) && Math.abs(ny + .5 - b.y) < (b.ax === 'x' ? 1.1 : 1.9)) return 'bus';
   for (const k of (typeof TRUKS !== 'undefined' ? TRUKS : [])) if (k.fase !== 'parkir' && Math.abs(nx + .5 - k.x) < (k.ax === 'x' ? 1.6 : .9) && Math.abs(ny + .5 - k.y) < (k.ax === 'x' ? .9 : 1.6)) return 'truk';
   for (const a of [...semua(), ...NPC]) if (a !== tamu && !a.dalam && a.jenis !== 'hewan' && !a.sembunyi && a.aktif !== false && Math.hypot(a.px - nx, a.py - ny) < .75) return 'orang';
   return null;

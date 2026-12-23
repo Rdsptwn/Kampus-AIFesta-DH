@@ -66,12 +66,71 @@ function smBus(x, y, ax, sg) {
 function smBukaTujuan(mode, dari) {
   if (!tamu || tamu.dalam) return;
   if (SM.naik) return;
-  const ini = dari.stop, daftar = SM.halte.filter(h => h !== dari && jalurMobil(ini, h.stop).length);
+  const ini = dari.stop, daftar = SM.halte.filter(h => h !== dari && (mode === 'bus' || jalurMobil(ini, h.stop).length));
   $('#judulJalan').textContent = (mode === 'bus' ? '🚌 Naik bus dari ' + dari.nama : '🚗 Naik ' + (MODEL_LABEL[parkir?.model] || 'mobil') + ' mu') + ' — mau ke mana?';
   const box = $('#tujuanJalan'); box.textContent = '';
-  for (const h of daftar) { const b = document.createElement('button'); b.textContent = h.nama; b.onclick = () => { tutupPanel('jalan'); smBerangkat(mode, ini, h); }; box.append(b); }
+  for (const h of daftar) { const b = document.createElement('button'); b.textContent = h.nama; b.onclick = () => { tutupPanel('jalan'); if (mode === 'bus') smTungguBus(dari, h); else smBerangkat(mode, ini, h); }; box.append(b); }
   if (!daftar.length) box.textContent = 'Belum ada tujuan yang terhubung.';
   $('#jalan').hidden = false;
+}
+
+// ---- bus kampus: dua bus berkeliling semua halte, berhenti sebentar di tiap halte, patuh lampu dan menjaga jarak. Penumpang harus menunggu di halte.
+const BUS_LAJU = .0040, BUS_HENTI = 7000;
+function smRuteBus() {
+  if (SM.ruteBus) return SM.ruteBus;
+  const sisa = SM.halte.slice(), urut = [sisa.shift()];
+  while (sisa.length) { const l = urut[urut.length - 1]; sisa.sort((p, q) => Math.hypot(p.stop[0] - l.stop[0], p.stop[1] - l.stop[1]) - Math.hypot(q.stop[0] - l.stop[0], q.stop[1] - l.stop[1])); urut.push(sisa.shift()); }
+  const w = [];
+  urut.forEach((h, i) => {
+    w.push({ c: smPusat(h.stop), h: h.id });
+    const n = urut[(i + 1) % urut.length], r = jalurMobil(h.stop, n.stop).map(smPusat);
+    r.slice(0, -1).forEach(c => w.push({ c }));
+  });
+  SM.ruteBus = w;
+  BUSES.forEach((b, i) => { const k = Math.floor(w.length * i / BUSES.length); b.k = (k + 1) % w.length; b.x = w[k].c[0]; b.y = w[k].c[1]; b.ok = true; b.henti = 2500; b.diHalte = w[k].h ?? null; });
+  return w;
+}
+function smBusUpdate(dt) {
+  if (!SM.halte.length) return;
+  const w = smRuteBus(); if (!w.length) return;
+  for (const b of BUSES) {
+    if (b.henti > 0) { b.henti -= dt; if (b.henti <= 0) b.diHalte = null; continue; }
+    if (lalinTunggu(b, b.x, b.y, b.ax, b.sg, 1.7, dt)) continue;
+    const tj = w[b.k].c, dx = tj[0] - b.x, dy = tj[1] - b.y, d = Math.hypot(dx, dy), s = BUS_LAJU * dt;
+    if (d > .01) { if (Math.abs(dx) > Math.abs(dy)) { b.ax = 'x'; b.sg = dx > 0 ? 1 : -1; } else { b.ax = 'y'; b.sg = dy > 0 ? 1 : -1; } b.arah = b.sg; }
+    if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }
+    else { b.x += dx / d * s; b.y += dy / d * s; }
+  }
+  // penumpang yang menunggu naik begitu bus berhenti di halte mereka
+  const tg = SM.tunggu;
+  if (tg && !SM.naik && tamu) {
+    if (Math.hypot(tamu.px - tg.dari.sel[0], tamu.py - tg.dari.sel[1]) > 6 || tamu.dalam) { SM.tunggu = null; sapa('Batal naik bus karena kamu menjauh dari halte.'); return; }
+    const b = BUSES.find(q => q.ok && q.henti > 800 && q.diHalte === tg.dari.id);
+    if (b) {
+      SM.tunggu = null; tamu.naik = true; tamu.rute = []; if (tur) akhiriTur();
+      SM.naik = { mode: 'bus', bus: b, x: b.x, y: b.y, ax: b.ax, sg: b.sg, ke: tg.ke };
+      b.henti = Math.max(b.henti, 2500); Suara.pintu && Suara.pintu(); sapa('Naik bus menuju ' + tg.ke.nama + '. Duduk manis ya.');
+    }
+  }
+}
+function smEtaBus(h) {
+  const w = SM.ruteBus; if (!w) return null; let best = null;
+  for (const b of BUSES) {
+    if (!b.ok) continue;
+    if (b.diHalte === h.id && b.henti > 0) return 0;
+    let x = b.x, y = b.y, k = b.k, dt = Math.max(0, b.henti) / 1000;
+    for (let i = 0; i < w.length + 2; i++) {
+      const q = w[k % w.length]; dt += Math.hypot(q.c[0] - x, q.c[1] - y) / (BUS_LAJU * 1000); x = q.c[0]; y = q.c[1];
+      if (q.h === h.id) { best = best === null ? dt : Math.min(best, dt); break; }
+      if (q.h !== undefined) dt += BUS_HENTI / 1000;
+      k++;
+    }
+  }
+  return best;
+}
+function smTungguBus(dari, ke) {
+  smRuteBus(); SM.tunggu = { dari, ke };
+  const e = smEtaBus(dari); sapa(`Menunggu bus ke ${ke.nama}${e ? ` (sekitar ${Math.round(e)} detik)` : ''}. Tetap di dekat halte.`);
 }
 function smBerangkat(mode, ini, ke) {
   const r = jalurMobil(ini, ke.stop).map(smPusat); if (!r.length) { sapa('Jalannya tidak tersambung.'); return; }
@@ -91,6 +150,11 @@ function smTiba() {
 }
 function smLangkah(dt) {
   const v = SM.naik;
+  if (v.mode === 'bus') {   // penumpang ikut bus sampai halte tujuan
+    const b = v.bus; v.x = b.x; v.y = b.y; v.ax = b.ax; v.sg = b.sg;
+    if (b.henti > 300 && b.diHalte === v.ke.id) { b.henti = Math.max(b.henti, 1500); smTiba(); }
+    return;
+  }
   if (v.tunggu > 0) { v.tunggu -= dt; return; }
   if (lalinTunggu(v, v.x, v.y, v.ax, v.sg, v.mode === 'bus' ? 1.7 : 1, dt)) return;
   const tj = v.rute[0]; if (!tj) { smTiba(); return; }
@@ -129,6 +193,7 @@ function smAksi(t) {
   if (smJarakRect(px, py, BURUNG) < 3.5) a.push({ id: 'burung', teks: '🐦 Kasih makan burung', fn: () => smKasih('burung', performance.now()) });
   const bk = BANGKU.map(b => [b, Math.hypot(b[0] - px, b[1] - py)]).sort((p, q) => p[1] - q[1])[0];
   if (bk && bk[1] < 2) a.push({ id: 'duduk', teks: '🪑 Duduk', fn: () => smDuduk(bk[0]) });
+  if (SM.tunggu) { const e = smEtaBus(SM.tunggu.dari); return [{ id: 'batalBus', teks: `⏳ Menunggu bus ke ${SM.tunggu.ke.nama}${e ? ' (±' + Math.round(e) + ' dtk)' : ''} · Batal`, fn: () => { SM.tunggu = null; } }]; }
   const h = SM.halte.map(h => [h, Math.hypot(h.sel[0] - px, h.sel[1] - py)]).sort((p, q) => p[1] - q[1])[0];
   if (h && h[1] < 3) a.push({ id: 'bus', teks: '🚌 Naik bus (' + h[0].nama + ')', fn: () => smBukaTujuan('bus', h[0]) });
   if (parkir && parkir.fase === 'selesai' && !parkir.naik && Math.hypot(parkir.x + 1 - px, parkir.y + 1 - py) < 3.6) {
@@ -153,6 +218,7 @@ function smJabatan(a) { return a.jabatan || SM_JABATAN_NPC[a.id] || (a.jenis ===
 function smStatus(a) {   // kegiatan terkini
   if (a.undang) return a.undang.tiba ? 'sedang bersama pengunjung' : 'menuju ke pengunjung';
   if (a.dadakan) return 'menuju rapat dadakan';
+  if (a.komut) return a.mobil ? 'menyetir mobil' : 'berjalan ke mobilnya';
   if (a.rapat) return 'sedang rapat';
   if (a.dalam) return 'di dalam ' + (RUANG[a.dalam]?.judul || 'gedung');
   if (a.duduk) return 'duduk santai';
@@ -169,7 +235,7 @@ function smUndang(a) {
   if (!tamu) { sapa('Masuk dulu ya.'); return; }
   if (tamu.dalam) { sapa('Kamu lagi di dalam ruangan. Keluar dulu, baru undang.'); return; }
   if (a.undang) { sapa(a.nama + ' sudah dalam perjalanan.'); return; }
-  if (a.rapat || a.dadakan || a.kendali) { sapa(a.nama + ' lagi sibuk dan tidak bisa datang sekarang.'); return; }
+  if (a.rapat || a.dadakan || a.komut || a.kendali) { sapa(a.nama + ' lagi sibuk dan tidak bisa datang sekarang.'); return; }
   let pos = [Math.round(a.px), Math.round(a.py)];
   if (a.dalam) { const b = GEDUNG[a.dalam]; if (b) { pos = pintu(b); a.px = pos[0]; a.py = pos[1]; } a.dalam = null; }
   const tujuan = sekitar([Math.round(tamu.px), Math.round(tamu.py)]), r = jalur(pos, tujuan);
@@ -243,7 +309,7 @@ function simsGambar(T, t, malam) {
     });
   }
   if (SM.valet) { const q = SM.valet; T(q.x - 1.9, q.y - 1.9, 3.8, 3.8, () => { const ax = q.ax === 'x'; mobil(q.x - (ax ? 1 : .65), q.y - (ax ? .65 : 1), q.warna, ax, q.model); }); }
-  const v = SM.naik; if (!v) return;
+  const v = SM.naik; if (!v || v.mode === 'bus') return;
   T(v.x - 1.9, v.y - 1.9, 3.8, 3.8, () => {
     if (v.mode === 'bus') smBus(v.x, v.y, v.ax, v.sg);
     else { const ax = v.ax === 'x'; mobil(v.x - (ax ? 1 : .65), v.y - (ax ? .65 : 1), v.warna, ax, v.model); }

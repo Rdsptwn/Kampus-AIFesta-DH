@@ -160,8 +160,9 @@ for (const [nama, dev, q] of skenario) {
         const r = { halte: SM.halte.length, model: parkir.model };
         const h = SM.halte[0], tujuan = SM.halte.find(x => x !== h && jalurMobil(h.stop, x.stop).length);
         const c = sekitar(h.sel); tamu.px = c[0]; tamu.py = c[1]; smAksi(0); r.aksiBus = smAksi(0).some(a => a.id === 'bus');
-        smBerangkat('bus', h.stop, tujuan); r.hidden = tamu.naik === true;
-        LALIN.uji = true; for (let i = 0; i < 4000 && SM.naik; i++) { SM.naik.tunggu = 0; smLangkah(200); } LALIN.uji = false;
+        smTungguBus(h, tujuan); r.tunggu = !!SM.tunggu && !SM.naik;   // bus harus ditunggu di halte
+        LALIN.uji = true; let n = 0; while (!SM.naik && n++ < 30000) smBusUpdate(100); r.hidden = !!SM.naik && tamu.naik === true;
+        n = 0; while (SM.naik && n++ < 60000) { smBusUpdate(100); if (SM.naik) smLangkah(100); } LALIN.uji = false;
         r.tiba = !SM.naik && !tamu.naik && Math.hypot(tamu.px - tujuan.sel[0], tamu.py - tujuan.sel[1]) < 4;
         for (const m of Object.keys(MODEL_LABEL)) { parkir.model = m; try { mobil(0, 0, '#f00', true, m); mobil(0, 0, '#f00', false, m); } catch (e) { r.galatMobil = m; } }
         tamu.px = KOLAM.x + 2; tamu.py = KOLAM.y - 1; r.aksiIkan = smAksi(0).some(a => a.id === 'ikan');
@@ -171,6 +172,7 @@ for (const [nama, dev, q] of skenario) {
         return r;
       });
       cek(sm.halte >= 8 && sm.aksiBus, 'halte: jaringan halte terpasang dan tombol Naik bus muncul di dekatnya');
+      cek(sm.tunggu, 'bus: penumpang harus menunggu bus datang di halte');
       cek(sm.hidden && sm.tiba, 'bus: pengunjung naik, diantar lewat jalan raya, dan turun di halte tujuan');
       cek(!sm.galatMobil && sm.model, 'mobil: kelima model (city, suv, sport, matic, pickup) tergambar');
       cek(sm.aksiIkan && sm.duduk && sm.berdiri, 'aksi: kasih makan ikan, duduk, dan berdiri tersedia');
@@ -205,6 +207,26 @@ for (const [nama, dev, q] of skenario) {
       cek(ll.lampu && ll.merahBerhenti, 'lalu lintas: lampu merah menahan mobil di garis stop');
       cek(ll.jarak, 'lalu lintas: mobil sejalur menjaga jarak dan tidak saling menembus');
       cek(ll.stall && ll.kej, 'darurat: kecelakaan memanggil unit, tempat parkir resmi tersedia');
+      // perbaikan kota: bundaran, zebra, pos darurat, sentra ibadah, perpus
+      const pk = await p.evaluate(() => {
+        const r = {}; lalinSiap();
+        r.bundaran = BUNDARAN_PULAU.size > 8 && !ASPAL_CELL.has('128,34') && ASPAL_CELL.has('124,34') && LALIN.lampu.every(j => Math.abs(j.c0 - BUNDARAN.x) > 5);
+        const c = LALIN.mobil.find(q => q.sg > 0); c.x = BUNDARAN.x - 1; r.yBundaran = lalinYRaya(c) < 32;
+        r.trotoarJalan = !BATU.some(([x, y, w, h]) => false);
+        r.pos = typeof RUANG.posdarurat === 'object' && RUANG.posdarurat.figuran.length >= 4;
+        r.ibadah = ['masjid', 'gereja', 'pura', 'vihara'].every(id => GEDUNG[id] && RUANG[id].figuran.length >= 3);
+        r.agama = new Set(warga.map(a => agamaDari(a))).size >= 3;
+        r.jadwal = jadwalIbadah('Islam', 2).length === 5 && jadwalIbadah('Kristen', 0).length === 2 && jadwalIbadah('Katolik', 6).length === 1;
+        const a = { id: 'uji-muslim', agama: 'Islam' }; r.salat = ibadahSekarang(a, 12.1) === 'masjid' || ibadahSekarang({ id: 'uji-2', agama: 'Islam' }, 12.1) === 'masjid' || ibadahSekarang({ id: 'uji-3', agama: 'Islam' }, 12.1) === 'masjid';
+        r.perpus = PERPUS_TAUTAN.some(t => t[1] === 'https://www.f15library.com');
+        r.kesmas = GEDUNG.kesmas.y >= 54 && !BATU.some(([x, y, w, h]) => x < GEDUNG.kesmas.x + GEDUNG.kesmas.w && x + w > GEDUNG.kesmas.x && y < GEDUNG.kesmas.y + GEDUNG.kesmas.h && y + h > GEDUNG.kesmas.y);
+        const k = LALIN.kejadian; if (k) { LALIN.kejadian = null; }
+        siapkanKontainer(); const ok = lalinKejadian('api'); r.api = ok && LALIN.kejadian.kont.api && LALIN.kejadian.panik === true;
+        return r;
+      });
+      cek(pk.bundaran && pk.yBundaran, 'bundaran: pulau di tengah, mobil raya membelok mengelilingi');
+      cek(pk.pos && pk.ibadah && pk.agama && pk.jadwal && pk.salat, 'sentra ibadah dan pos darurat: ruangan berisi orang, agama dan jadwal ibadah berjalan');
+      cek(pk.perpus && pk.kesmas && pk.api, 'perpustakaan memuat tautan F15, kesmas tidak menutup trotoar, kebakaran memicu kepanikan');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
         const r = {}; for (const id of ['klinik', 'kesmas', 'pabrikea', 'teknik', 'gor', 'outsource']) r[id] = (RUANG[id].figuran || []).length;

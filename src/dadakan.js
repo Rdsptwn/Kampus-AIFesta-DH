@@ -37,6 +37,29 @@ function nyetir(a, dari, ke) {
   return a.rute.length > 0;
 }
 function turunMobil(a) { a.mobil = false; if (a.lajuAsli !== undefined) { a.laju = a.lajuAsli ?? undefined; a.lajuAsli = undefined; } }
+// ---- komuter harian: dosen yang bepergian jauh (rumah ke kampus atau sebaliknya) naik mobil, bukan jalan kaki
+function komuterMobil(a, tj) {
+  if (a.kendali || a.dadakan || a.komut || a.rapat || a === tur?.ayu || a.tipe !== 'dosen' || !a.rumah?.sel || !tj?.cell) return false;
+  const dari = [Math.round(a.px), Math.round(a.py)];
+  if (Math.hypot(dari[0] - tj.cell[0], dari[1] - tj.cell[1]) < 28 || Math.random() > .65) return false;
+  if (tj.masuk === 'rumah') {   // pulang: jalan ke mobil di tepi jalan, lalu menyetir
+    const awal = aspalTerdekat(dari[0], dari[1]); if (!awal) return false;
+    a.komut = { fase: 'kemobil', awal }; a.dalam = null; a.ruang = null;
+    if (!jalanKaki(a, awal)) { a.komut = null; return false; }
+    return true;
+  }
+  const ke = aspalTerdekat(tj.cell[0], tj.cell[1]); if (!ke || a.dalam !== 'rumah') return false;   // berangkat hanya dari rumah
+  a.komut = { fase: 'berangkat', tj }; a.dalam = null; a.ruang = null; a.tuju = null; a.diam = 0;
+  if (!nyetir(a, a.rumah.sel, ke)) { a.komut = null; return false; }
+  return true;
+}
+function lanjutKomut(a) {
+  const d = a.komut; if (!d) return false;
+  if (d.fase === 'kemobil') { d.fase = 'pulang'; if (!nyetir(a, d.awal, a.rumah.sel)) lanjutKomut(a); return true; }
+  if (d.fase === 'pulang') { turunMobil(a); d.fase = 'kerumah'; if (!jalanKaki(a, pintu(a.rumah), 'rumah')) { a.komut = null; return false; } return true; }
+  if (d.fase === 'berangkat') { turunMobil(a); d.fase = 'tiba'; if (!jalanKaki(a, d.tj.cell, d.tj.masuk)) { a.komut = null; return false; } return true; }
+  a.komut = null; return false;
+}
 function berangkatGarasi(a) {
   const d = a.dadakan, dirumah = a.dalam === 'rumah';
   d.fase = 'kegarasi'; d.awal = dirumah ? a.rumah.sel : aspalTerdekat(Math.round(a.px), Math.round(a.py)) || a.rumah.sel;
@@ -61,7 +84,7 @@ function lanjutDadakan(a) {
 function mulaiDadakan(d) {
   dadakan = d; d.peserta = pesertaDadakan(d.topik).map(a => a.id);
   const sekarang = performance.now();
-  for (const a of warga) if (d.peserta.includes(a.id)) a.dadakan = { fase: 'siap', jalan: sekarang + (6000 + acak(50000)) / SKALA };
+  for (const a of warga) if (d.peserta.includes(a.id)) { if (a.komut) { turunMobil(a); a.komut = null; } a.dadakan = { fase: 'siap', jalan: sekarang + (6000 + acak(50000)) / SKALA }; }
   sapa(`Rapat dadakan: ${d.topik}. ${d.peserta.length} orang dipanggil ke Gedung Rapat Utama. Ketuk spanduk merah untuk melihat daftar hadir.`);
   if (d.pemrakarsa) d.topikLengkap = d.topik;
   banner();

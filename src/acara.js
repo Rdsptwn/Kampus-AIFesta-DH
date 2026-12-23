@@ -127,7 +127,7 @@ function acaraUpdate(dt, t, j) {
   const ev = acaraAktif(j), id = ev?.id || null;
   if (id !== (acaraNow?.id || null)) {
     acaraNow = ev;
-    for (const a of semuaWarga()) if (!a.kendali && !a.rapat && !a.dadakan && a !== tur?.ayu) { a.rute = []; a.diam = 0; a.dalam = null; a.duduk = null; if (!ev) a.diam = acak(5000); }
+    for (const a of semuaWarga()) if (!a.kendali && !a.rapat && !a.dadakan && !a.komut && a !== tur?.ayu) { a.rute = []; a.diam = 0; a.dalam = null; a.duduk = null; if (!ev) a.diam = acak(5000); }
     const bar = $('#acaraInfo');
     if (ev) { bar.textContent = ev.ikon + ' ' + ev.nama + ' sedang berlangsung di lapangan kampus'; bar.hidden = false; } else bar.hidden = true;
   }
