@@ -1,95 +1,123 @@
 {
- "siklus": 21,
- "waktu": "2026-12-23T01:35:56.906Z",
+ "siklus": 22,
+ "waktu": "2026-12-23T07:20:11.180Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Proposal lowongan kerja aman, data coverage tinggi, repo revisi, UI mockup, migrasi DB siap. Semua pihak setuju, rektor lulus.",
+ "ringkasan": "Proposal rencana pengelolaan proyek telah melewati verifikasi data, keamanan, dan anggaran. Semua link terverifikasi, token aman, dan alokasi dana sudah terjaga. Rencana workshop dan update data live siap dilaksanakan, mengoptimalkan edukasi dan engagement mahasiswa. Semua persyaratan teknis dan administratif terpenuhi, sehingga ACC dapat dilanjutkan.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Kita mulai, Raka, presentasi lowongan kerja yang sudah disiapkan, cek dulu ketaatan data."
+   "teks": "Selamat pagi semua, lanjutkan tema sebelumnya, fokus pada perintah terakhir Raka dan proyek pengelola. Kita mulai dari presentasi lowongan."
   },
   {
-   "id": "festi",
-   "teks": "Wah, keren! Tapi ada yang missing? Data keamanan dan coverage?"
+   "id": "raka",
+   "teks": "Sip, saya sudah bikin draft markdown. Mira akan ubah ke slide 10, lengkap URL dan fitur. Jadi semua siap."
   },
   {
-   "id": "nala",
-   "teks": "Buktinya mana? Apalagi repo yang ditolak, harus ada verifikasi lebih."
-  },
-  {
-   "id": "fesa",
-   "teks": "Tentu, Dr. Nala. Raka, tolong lampirkan statistik coverage 80%."
+   "id": "mira",
+   "teks": "Oke, nanti saya cek spasi dan kontrasnya. Jangan lupa sertakan contoh URL, supaya mahasiswa paham."
   },
   {
    "id": "nala",
-   "teks": "Bagus, tapi periksa kembali repo MiroFish dan G0DM0D3, masih ada celah."
+   "teks": "Buktinya mana, Raka? Pastikan referensi data terverifikasi, jangan asal link."
   },
   {
-   "id": "fesa",
-   "teks": "Mira, Kenzo, Dika, Bima, dan Sinta, revisi repo sesuai checklist keamanan."
-  },
-  {
-   "id": "festi",
-   "teks": "Kalau sudah, kita update di AIFesta-LearnHub, biar mahasiswa baru tahu."
-  },
-  {
-   "id": "mhs:awesome-gamede",
-   "teks": "Saya punya skill game dev, bisa bantu mockup UI presentasi?"
-  },
-  {
-   "id": "mhs:aerich",
-   "teks": "Aku migrasi DB, jadi siap bantu struktur data lowongan di backend."
-  },
-  {
-   "id": "fesa",
-   "teks": "Baik, kalau semua siap, kita jalankan rencana EAProInvesting dengan update data."
-  },
-  {
-   "id": "festi",
-   "teks": "Dan jangan lupa, update AIFesta-LearnHub dengan lowongan otomatis, biar real time."
-  },
-  {
-   "id": "fesa",
-   "teks": "Setelah revisi repo, kita akan rapat ulang minggu depan, sampai kapan deadline?"
+   "id": "raka",
+   "teks": "Link sudah terverifikasi, referensi data dari portal resmi, LPK, yayasan, dan freelance."
   },
   {
    "id": "nala",
-   "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar."
+   "teks": "Baik, tapi cek juga keamanan. Gak mau data bocor."
   },
   {
-   "id": "festi",
-   "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap."
+   "id": "raka",
+   "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik."
+  },
+  {
+   "id": "fajar",
+   "teks": "Anggaran untuk slide ini? Pastikan dana teralokasi, ya."
+  },
+  {
+   "id": "raka",
+   "teks": "Biaya minimal, cuma hosting slide. Anggaran sudah diatur, Fajar."
+  },
+  {
+   "id": "tirta",
+   "teks": "Proyek EAProInvesting: update live data, tetap edukatif, bukan jualan."
+  },
+  {
+   "id": "dito",
+   "teks": "Coba hitung ROI dari update ini, tirta."
+  },
+  {
+   "id": "tirta",
+   "teks": "ROI tinggi, data real-time meningkatkan user engagement."
+  },
+  {
+   "id": "naufal",
+   "teks": "Pastikan API keamanan, token tidak bocor di repo mahasiswa."
+  },
+  {
+   "id": "raka",
+   "teks": "Sudah di-review. Repo MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
+  },
+  {
+   "id": "bella",
+   "teks": "Tentu, kita bisa jadwalkan workshop mingguan, ngopi bareng, santai."
+  },
+  {
+   "id": "nala",
+   "teks": "Pastikan referensi data terverifikasi, jangan asal link."
+  },
+  {
+   "id": "raka",
+   "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik."
   },
   {
    "id": "fesa",
-   "teks": "Semua aman, bermanfaat, lulus tanpa revisi"
+   "teks": "Setelah memverifikasi semua data dan keamanan, rencana ini aman dan bermanfaat."
   }
  ],
  "tugas": {
-  "festi": "Update AIFesta-LearnHub lowongan otomatis",
-  "fesa": "Koordinasi revisi dan jadwal rapat ulang"
+  "raka": "Ubah markdown ke slide, sertakan contoh URL",
+  "mira": "Periksa estetika slide, kontras warna",
+  "fajar": "Verifikasi alokasi dana slide",
+  "tirta": "Update EAProInvesting live data",
+  "naufal": "Audit keamanan repo mahasiswa",
+  "bella": "Atur jadwal workshop coding"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "gedung",
-   "kegiatan": "rapat BEM, kopi gratis"
+   "tempat": "rektorat",
+   "kegiatan": "diskusi rapat"
   },
-  "festi": {
+  "raka": {
    "tempat": "gedung",
-   "kegiatan": "rapat BEM, kopi gratis"
+   "kegiatan": "presentasi"
+  },
+  "mira": {
+   "tempat": "kantin",
+   "kegiatan": "ngopi"
+  },
+  "fajar": {
+   "tempat": "bem",
+   "kegiatan": "review anggaran"
+  },
+  "bella": {
+   "tempat": "bem",
+   "kegiatan": "jadwal workshop"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Proposal aman dan bermanfaat, data privasi terjaga, coverage 80% memenuhi standar.",
+   "teks": "Pastikan referensi data terverifikasi, jangan asal link.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "festi",
-   "teks": "Rencana aman, bermanfaat, lowongan otomatis terverifikasi, UI mockup jelas, dukungan DB migrasi lengkap.",
+   "id": "raka",
+   "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik.",
    "aman": true,
    "bermanfaat": true
   }
@@ -98,15 +126,16 @@
   "fesa",
   "nala",
   "bella",
-  "laras",
-  "gilang",
-  "tari",
-  "satya",
-  "festi",
-  "bagas",
-  "rio",
-  "dewi",
-  "mhs:awesome-gamede",
-  "mhs:aerich"
+  "tirta",
+  "naufal",
+  "salsa",
+  "anjani",
+  "dito",
+  "fajar",
+  "lestari",
+  "mira",
+  "raka",
+  "mhs:obsidian-space",
+  "mhs:adk-python"
  ]
 }

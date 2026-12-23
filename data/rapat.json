@@ -1,5 +1,100 @@
 [
  {
+  "siklus": 22,
+  "waktu": "2026-12-23T07:20:11.180Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "lulus",
+  "ringkasan": "Proposal rencana pengelolaan proyek telah melewati verifikasi data, keamanan, dan anggaran. Semua link terverifikasi, token aman, dan alokasi dana sudah terjaga. Rencana workshop dan update data live siap dilaksanakan, mengoptimalkan edukasi dan engagement mahasiswa. Semua persyaratan teknis dan administratif terpenuhi, sehingga ACC dapat dilanjutkan.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi semua, lanjutkan tema sebelumnya, fokus pada perintah terakhir Raka dan proyek pengelola. Kita mulai dari presentasi lowongan."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, saya sudah bikin draft markdown. Mira akan ubah ke slide 10, lengkap URL dan fitur. Jadi semua siap."
+   },
+   {
+    "id": "mira",
+    "teks": "Oke, nanti saya cek spasi dan kontrasnya. Jangan lupa sertakan contoh URL, supaya mahasiswa paham."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, Raka? Pastikan referensi data terverifikasi, jangan asal link."
+   },
+   {
+    "id": "raka",
+    "teks": "Link sudah terverifikasi, referensi data dari portal resmi, LPK, yayasan, dan freelance."
+   },
+   {
+    "id": "nala",
+    "teks": "Baik, tapi cek juga keamanan. Gak mau data bocor."
+   },
+   {
+    "id": "raka",
+    "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik."
+   },
+   {
+    "id": "fajar",
+    "teks": "Anggaran untuk slide ini? Pastikan dana teralokasi, ya."
+   },
+   {
+    "id": "raka",
+    "teks": "Biaya minimal, cuma hosting slide. Anggaran sudah diatur, Fajar."
+   },
+   {
+    "id": "tirta",
+    "teks": "Proyek EAProInvesting: update live data, tetap edukatif, bukan jualan."
+   },
+   {
+    "id": "dito",
+    "teks": "Coba hitung ROI dari update ini, tirta."
+   },
+   {
+    "id": "tirta",
+    "teks": "ROI tinggi, data real-time meningkatkan user engagement."
+   },
+   {
+    "id": "naufal",
+    "teks": "Pastikan API keamanan, token tidak bocor di repo mahasiswa."
+   },
+   {
+    "id": "raka",
+    "teks": "Sudah di-review. Repo MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
+   },
+   {
+    "id": "bella",
+    "teks": "Tentu, kita bisa jadwalkan workshop mingguan, ngopi bareng, santai."
+   },
+   {
+    "id": "nala",
+    "teks": "Pastikan referensi data terverifikasi, jangan asal link."
+   },
+   {
+    "id": "raka",
+    "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setelah memverifikasi semua data dan keamanan, rencana ini aman dan bermanfaat."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Pastikan referensi data terverifikasi, jangan asal link.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "raka",
+    "teks": "Sudah ada checklist keamanan. Tidak ada token bocor, semua publik.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 21,
   "waktu": "2026-12-23T01:35:56.906Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",

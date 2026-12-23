@@ -1,7 +1,112 @@
 {
- "waktu": "2026-12-23T01:36:08.541Z",
- "siklus": 21,
+ "waktu": "2026-12-23T07:20:38.274Z",
+ "siklus": 22,
  "pasangan": [
+  {
+   "a": "tirta",
+   "b": "salsa",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka, presentasi lowongan pekerjaan sudah siap 10 slide, link LPK dan freelance sudah terupdate."
+    },
+    {
+     "w": "b",
+     "t": "Mantap, cek juga repo mahasiswa, vercel-labs/skills disetujui, dua lainnya ditolak, siap di-merge?"
+    },
+    {
+     "w": "a",
+     "t": "Udah, aku sisipin section lulus/ditolak, dan mockup dashboard sudah di-attach di repo."
+    },
+    {
+     "w": "b",
+     "t": "Bener, sekarang fokus update EAProInvesting live data, ada bug di chart?"
+    },
+    {
+     "w": "a",
+     "t": "Gak, data live sudah konsisten, cuma perlu refresh API endpoint tiap jam."
+    },
+    {
+     "w": "b",
+     "t": "Oke, sambil ngopi? Punya kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Buat kopi, ya, supaya tetap produktif sambil ngurus update proyek."
+    }
+   ]
+  },
+  {
+   "a": "bella",
+   "b": "dito",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gue udah cek proposal EAProInvesting, semua data live, aman, siap ACC, apa rencana workshopnya?"
+    },
+    {
+     "w": "b",
+     "t": "Workshop di ruang AIFesta-LearnHub, update lowongan otomatis, nanti presentasi di 2 jam, siap?"
+    },
+    {
+     "w": "a",
+     "t": "Tapi, Raka bilang vercel-labs/skills disetujui, MiroFish ditolak, gimana reaksi mahasiswa?"
+    },
+    {
+     "w": "b",
+     "t": "Mira udah buat mockup dashboard, jadi mahasiswa bisa cek statusnya, tapi kita butuh feedback lebih detail."
+    },
+    {
+     "w": "a",
+     "t": "Kita kirimkan kopi virtual ke Raka, semangatnya naik, kopi?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Thanks, kopi virtual udah dikirim, semangat naik, siap review repo lagi."
+    }
+   ]
+  },
+  {
+   "a": "fajar",
+   "b": "festi",
+   "topik": "Evaluasi Proposal & Repo Mahasiswa",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gua liat review repo, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills oke, Raka, apa target selanjutnya?"
+    },
+    {
+     "w": "b",
+     "t": "Bener, Fajar, targetnya update slide proposal dan presentasi lowongan kerja, plus siapkan coffee break buat brainstorming",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, sambil ngopi, kita bahas workshop live, pastikan data update real-time dan link aman, ga mau ada glitch"
+    },
+    {
+     "w": "b",
+     "t": "Oke, makasih, Fajar. Gua udah cek link, semuanya terverifikasi, token aman, dana terjaga, tinggal ACC aja"
+    },
+    {
+     "w": "a",
+     "t": "Mantap, jadi rencana presentasi 10 slide, contoh URL, fitur utama, dan diskusi tentang pengelola EAProInvesting, ya"
+    },
+    {
+     "w": "b",
+     "t": "Yuk, kita set timeline, 15 menit untuk slide, 10 menit Q&A, dan 5 menit untuk coffee refill",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Setuju, dan jangan lupa update dashboard mahasiswa, Bima, Dika, Sinta, pastikan SOP pelaporan sudah lengkap"
+    }
+   ]
+  },
   {
    "a": "festi",
    "b": "lestari",
@@ -835,6 +940,39 @@
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, tim, rencana workshop sudah siap, semua link terverifikasi dan token aman."
+    },
+    {
+     "w": "b",
+     "t": "Oke, saya cek data live, semua update lancar, tinggal finalisasi slide Raka."
+    },
+    {
+     "w": "a",
+     "t": "Bisa kasih preview slide tentang lowongan kerja, Raka udah siap presentasi?"
+    },
+    {
+     "w": "b",
+     "t": "Siap, slide 10 sudah di-prepare, nanti saya kirim link ke repo."
+    },
+    {
+     "w": "a",
+     "t": "Mantap, nanti saya review di GitHub, pastikan tidak ada repo yang di-skip."
+    },
+    {
+     "w": "b",
+     "t": "Iya, kalau ada yang ditolak, kita pisahkan section lulus/ditolak."
+    },
+    {
+     "w": "a",
+     "t": "Selesai, semua persyaratan teknis terpenuhi, ACC siap dilanjutkan."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
