@@ -294,3 +294,11 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Mobil pengunjung diparkir otomatis (valet) di tempat parkir resmi terdekat (Parkir Timur 1 dan 2), tidak di tengah jalan. Lokasi mobil tampil di panel Mobilku.
 - Pos darurat di timur laut: 1 ambulans, 1 pemadam, 1 polisi. Acak tiap 3 sampai 6 menit terjadi kecelakaan (dua mobil bertabrakan, lalu lintas mengantre) atau kontainer sampah terbakar; unit berangkat, bekerja sekitar 22 detik, lalu pulang. Uji cepat: `?darurat=tabrakan` atau `?darurat=api`.
 - Sembilan ruangan tematik terakhir (hotel, RnD, perpustakaan, lab data, siber, museum, auditorium, media, wirausaha) kini lebih luas, berperabot sesuai fungsi, dan berisi tiga sampai empat orang bernama.
+
+## Perbaikan kota (PR 4)
+- Pencarian skill harian: cron GitHub 08.43 sering tidak jalan, jadi Worker memanggil workflow dengan `tugas=skill` bila hari ini (WIB) belum ada pencarian. Tugas ini hanya menjalankan pencarian dan peninjauan skill, bukan rapat.
+- Bus kampus: dua bus berkeliling semua halte (rute lewat jalan aspal), berhenti sebentar di tiap halte, patuh lampu merah dan menjaga jarak. Penumpang memilih tujuan lalu menunggu di halte sampai bus berhenti di situ.
+- Bundaran di jalan raya timur (tugu dan air mancur di tengah). Mobil jalan raya membelok mengelilingi pulau. Trotoar tidak lagi menutupi jalan, diganti zebra cross.
+- Dosen yang bepergian jauh antara rumah dan kampus naik mobil (jalan ke mobil, menyetir, lalu jalan lagi).
+- Pos darurat bisa diklik (Komandan, damkar, paramedis, polisi). Kebakaran kontainer digambar lebih besar, warga sekitar panik dan menjauh.
+- Sentra Ibadah (masjid, gereja, pura, vihara) di timur. Tiap penduduk punya agama yang tetap (dari id) dan menjalankan jadwalnya: salat lima waktu dan Jumat, ibadah Minggu dan misa Sabtu, tri sandhya, puja bakti. Tambah tautan perpustakaan di `PERPUS_TAUTAN` (dalam.js).

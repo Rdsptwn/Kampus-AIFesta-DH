@@ -53,16 +53,8 @@ setInterval(() => {
 }, 1000);
 
 // ---------- halte dan bus kampus: bus bolak-balik di jalan timur dan berhenti di halte
-const HALTE = [98.2, 56.5], BUS = { y: 4, arah: 1, henti: 0, sudahBerhenti: false };
-function busUpdate(dt) {
-  if (BUS.henti > 0) { BUS.henti -= dt; return; }
-  if (typeof lalinTunggu === 'function' && lalinTunggu(BUS, 97.1, BUS.y, 'y', BUS.arah, 1.7, dt)) return;
-  BUS.y += BUS.arah * dt * .0026;
-  if (BUS.y > RING - 3) { BUS.y = RING - 3; BUS.arah = -1; BUS.henti = 4000; BUS.sudahBerhenti = false; }
-  if (BUS.y < 5) { BUS.y = 5; BUS.arah = 1; BUS.henti = 4000; BUS.sudahBerhenti = false; }
-  if (!BUS.sudahBerhenti && Math.abs(BUS.y - (HALTE[1] + 1)) < .15) { BUS.henti = 6500; BUS.sudahBerhenti = true; }
-  if (Math.abs(BUS.y - (HALTE[1] + 1)) > 3) BUS.sudahBerhenti = false;
-}
+const HALTE = [98.2, 56.5], BUS = { id: 0, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUS2 = { id: 1, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUSES = [BUS, BUS2];
+function busUpdate(dt) { smBusUpdate(dt); }
 function halteGambar(T, t, malam) {
   const [hx, hy] = HALTE;
   T(hx, hy, 1.4, 3, () => {
@@ -70,11 +62,5 @@ function halteGambar(T, t, malam) {
     balok(hx + .1, hy + .5, .5, 1.6, 0, 8, '#8c5a3c'); balok(hx + .05, hy + .45, .6, 1.7, 8, 9.5, '#c99a6b');
     const [a, b] = P(hx + .4, hy + 1.4, 48); g.fillStyle = '#fff'; g.fillRect(a - 7, b - 5, 14, 9); g.fillStyle = '#e63946'; g.font = 'bold 6px sans-serif'; g.fillText('HALTE', a - 6, b + 1);
   });
-  const y = BUS.y, x = 96.45;
-  T(x, y - 1.7, 1.3, 3.4, () => {
-    balok(x, y - 1.6, 1.3, 3.2, 0, 16, '#f4b400'); balok(x + .05, y - 1.55, 1.2, 3.1, 16, 22, '#ffd966');
-    for (let i = 0; i < 4; i++) kiri(x, y - 1.35 + i * .75, .5, .55, 10, 19, '#9fd8f0');
-    balok(x + .1, y + 1.45, 1.1, .1, 3, 8, '#e63946');
-    for (const dy of [-1.1, 1.0]) { const [a, b] = P(x + 1.3, y + dy, 1); g.fillStyle = '#1b1b2f'; g.fillRect(a - 2, b - 3, 4, 4); }
-  });
+  for (const b of BUSES) if (b.ok) T(b.x - 1.9, b.y - 1.9, 3.8, 3.8, () => smBus(b.x, b.y, b.ax, b.sg));
 }

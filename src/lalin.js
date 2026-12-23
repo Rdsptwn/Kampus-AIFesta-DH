@@ -12,7 +12,7 @@ function lampuKini(ax, t) {
 function lalinSiap() {
   if (LALIN.siap) return; LALIN.siap = true;
   // persimpangan: kolom jalan yang memotong jalan raya utama, dikelompokkan berpasangan
-  const kol = []; for (let x = 0; x < W; x++) if (ASPAL_CELL.has(x + ',31') && ASPAL_CELL.has(x + ',37')) kol.push(x);
+  const kol = []; for (let x = 0; x < W; x++) if (ASPAL_CELL.has(x + ',31') && ASPAL_CELL.has(x + ',37') && Math.abs(x + .5 - BUNDARAN.x) > BUNDARAN.luar + 1) kol.push(x);
   for (let i = 0; i < kol.length;) { let j = i; while (kol[j + 1] === kol[j] + 1) j++; LALIN.lampu.push({ c0: kol[i], c1: kol[j] }); i = j + 1; }
   // mobil jalan raya
   const dasar = MOBIL_RAYA.concat([['#ef4444', 0, 1, 0], ['#06b6d4', 0, -1, 0], ['#8b5cf6', 0, 1, 0], ['#f59e0b', 0, -1, 0]]);
@@ -31,9 +31,9 @@ function lalinSiap() {
 function lalinDaftar() {
   const d = [];
   for (const c of LALIN.mobil) d.push({ ref: c, x: c.x + 1, y: c.y + .65, ax: 'x', sg: c.sg, half: 1 });
-  if (typeof BUS !== 'undefined') d.push({ ref: BUS, x: 97.1, y: BUS.y, ax: 'y', sg: BUS.arah, half: 1.7 });
+  for (const b of BUSES) if (b.ok) d.push({ ref: b, x: b.x, y: b.y, ax: b.ax, sg: b.sg, half: 1.7 });
   for (const k of TRUKS) if (k.fase !== 'parkir') d.push({ ref: k, x: k.x, y: k.y, ax: k.ax, sg: k.sg, half: 1.4 });
-  if (SM.naik) d.push({ ref: SM.naik, x: SM.naik.x, y: SM.naik.y, ax: SM.naik.ax, sg: SM.naik.sg, half: SM.naik.mode === 'bus' ? 1.7 : 1 });
+  if (SM.naik && SM.naik.mode !== 'bus') d.push({ ref: SM.naik, x: SM.naik.x, y: SM.naik.y, ax: SM.naik.ax, sg: SM.naik.sg, half: SM.naik.mode === 'bus' ? 1.7 : 1 });
   if (SM.valet) d.push({ ref: SM.valet, x: SM.valet.x, y: SM.valet.y, ax: SM.valet.ax, sg: SM.valet.sg, half: 1 });
   for (const u of LALIN.unit) if (u.fase !== 'parkir') d.push({ ref: u, x: u.x, y: u.y, ax: u.ax, sg: u.sg, half: 1.5 });
   return d;
@@ -67,6 +67,13 @@ function lalinTunggu(ref, cx, cy, ax, sg, half, dt) {
   s.bl = 0; return false;
 }
 
+// lajur mobil membelok mengelilingi pulau bundaran (searah jarum jam, jalan kiri)
+function lalinYRaya(c) {
+  const dasar = c.sg > 0 ? 32.3 : 33.9, dx = c.x + 1 - BUNDARAN.x, R = (BUNDARAN.pulau + BUNDARAN.luar) / 2;
+  if (Math.abs(dx) >= R - .05) return dasar;
+  const busur = c.sg > 0 ? BUNDARAN.y - Math.sqrt(R * R - dx * dx) : BUNDARAN.y + Math.sqrt(R * R - dx * dx), lc = dasar + .65;
+  return (c.sg > 0 ? Math.min(busur, lc) : Math.max(busur, lc)) - .65;
+}
 // ---- pergerakan mobil jalan raya
 function lalinMobilUpdate(dt, t) {
   for (const dir of [1, -1]) {
@@ -82,7 +89,7 @@ function lalinMobilUpdate(dt, t) {
       else if (lalinHalang(c, c.x + 1, c.y + .65, 'x', dir, 1)) target = 0;
       const langkah = (target < c.v ? .00016 : .00004) * dt;
       c.v += Math.max(-langkah, Math.min(langkah, target - c.v));
-      c.x += dir * c.v * dt;
+      c.x += dir * c.v * dt; c.y = lalinYRaya(c);
       if (dir > 0 && c.x > W + 4) { if (!lajur.some(o => o !== c && o.x < 14)) c.x = -6; }
       if (dir < 0 && c.x < -6) { if (!lajur.some(o => o !== c && o.x > W - 14)) c.x = W + 4; }
     });
@@ -112,10 +119,14 @@ function lalinKejadian(jenis) {
   if (LALIN.kejadian) return false;
   const t = performance.now();
   if (jenis === 'tabrakan') {
-    const arah = Math.random() < .5 ? 1 : -1, lajur = LALIN.mobil.filter(c => c.sg === arah && c.x > 14 && c.x < W - 14 && !c.rusak).sort((a, b) => a.x - b.x), a = lajur[Math.floor(lajur.length / 2)] || lajur[0];
-    if (!a) return false;
-    const b = LALIN.mobil.filter(c => c.sg === arah && c !== a && !c.rusak && (arah > 0 ? c.x > a.x : c.x < a.x)).sort((p, q) => arah * (p.x - q.x))[0];
-    if (!b) return false;
+    const mulaiArah = Math.random() < .5 ? 1 : -1; let arah = mulaiArah, a, b;
+    for (const ar of [mulaiArah, -mulaiArah]) {   // coba kedua arah sampai ada dua mobil berurutan
+      const lajur = LALIN.mobil.filter(c => c.sg === ar && c.x > 14 && c.x < W - 14 && !c.rusak).sort((p, q) => p.x - q.x), kandidat = lajur[Math.floor(lajur.length / 2)] || lajur[0];
+      if (!kandidat) continue;
+      const depan = LALIN.mobil.filter(c => c.sg === ar && c !== kandidat && !c.rusak && (ar > 0 ? c.x > kandidat.x : c.x < kandidat.x)).sort((p, q) => ar * (p.x - q.x))[0];
+      if (depan) { a = kandidat; b = depan; arah = ar; break; }
+    }
+    if (!a || !b) return false;
     b.x = a.x + arah * 2.1; a.v = b.v = 0; a.rusak = b.rusak = true;
     const cx = Math.round(a.x + 1), baris = arah > 0 ? 35 : 32;
     LALIN.kejadian = { jenis, mobil: [a, b], x: a.x + 2, y: a.y + .65, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx, baris], polisi: [cx + 3, baris], damkar: [cx - 3, baris] }, tangani: 0 };
@@ -124,11 +135,24 @@ function lalinKejadian(jenis) {
   } else {
     siapkanKontainer(); const k = KONT[Math.floor(Math.random() * KONT.length)]; if (!k) return false;
     k.api = true; LALIN.kejadian = { jenis: 'api', kont: k, x: k.x + .5, y: k.y + .5, mulai: t, fase: 'dipanggil', sasaran: { damkar: k.stop, ambulans: null, polisi: null }, tangani: 0 };
-    sapa('🔥 Kontainer sampah terbakar! Pemadam berangkat.');
+    const dekat = Object.values(GEDUNG).sort((p, q) => Math.hypot(p.x + p.w / 2 - k.x, p.y + p.h / 2 - k.y) - Math.hypot(q.x + q.w / 2 - k.x, q.y + q.h / 2 - k.y))[0];
+    sapa('🔥 Kontainer sampah terbakar dekat ' + (dekat?.nama || 'kampus') + '! Pemadam berangkat.');
   }
-  const kj = LALIN.kejadian;
+  const kj = LALIN.kejadian; lalinPanik(kj);
   for (const u of LALIN.unit) { const ke = kj.sasaran[u.jenis]; if (ke && jalurMobil([140, Math.round(u.y)], ke).length) unitBerangkat(u, kj, ke); }
   return true;
+}
+// warga di sekitar lokasi kejadian panik dan menjauh
+function lalinPanik(kj) {
+  if (kj.panik) return; kj.panik = true;
+  const t = performance.now(), api = kj.jenis === 'api', orang = [...warga, ...mhs, ...NPC.filter(n => n.jenis === 'pelari' || n.jenis === 'anak')].filter(a => !a.dalam && !a.mobil && !a.kendali && a !== tamu && a !== tur?.ayu && Math.hypot(a.px - kj.x, a.py - kj.y) < (api ? 13 : 9));
+  let bicara = 0;
+  for (const a of orang) {
+    const dx = a.px - kj.x, dy = a.py - kj.y, d = Math.hypot(dx, dy) || 1, ke = sekitar([Math.round(a.px + dx / d * (api ? 16 : 7)), Math.round(a.py + dy / d * (api ? 16 : 7))]);
+    const r = jalur([Math.round(a.px), Math.round(a.py)], ke);
+    if (r.length) { a.tuju = { cell: ke, masuk: null }; a.rute = r; a.diam = 0; a.duduk = null; }
+    if (bicara < 6) { bicara++; ucap.set(a, { teks: api ? pilihAcak(['Kebakaran! Menjauh, menjauh!', 'Api! Cepat lari!', 'Panggil pemadam!']) : pilihAcak(['Astaga, tabrakan!', 'Semua minggir, kasih jalan ambulans!', 'Ada yang terluka?']), sampai: t + 6000 }); }
+  }
 }
 function lalinDaruratUpdate(dt, t) {
   for (const u of LALIN.unit) {
@@ -209,6 +233,7 @@ function lalinGambar(T, t, malam) {
   for (const j of LALIN.lampu) {
     for (const [x, y, ax] of [[j.c0 - .9, 30.7, 'x'], [j.c1 + 2, 36.4, 'x'], [j.c1 + 2, 30.7, 'y'], [j.c0 - .9, 36.4, 'y']]) T(x, y, .4, .4, () => lampuGbr(x, y, ax, t));
   }
+  bundaranGambar(T, t);
   for (const [x, y, teks, w, bg] of RAMBU) T(x, y, .3, .3, () => rambuGbr(x, y, teks, w, bg));
   for (const c of LALIN.mobil) T(c.x, c.y, 2, 1.3, () => { mobil(c.x, c.y, c.warna, true, c.model); if (c.rusak) { asap(c.x + 1, c.y + .65, 14, t, malam); const ph = Math.floor(t / 400) % 2, [a, b] = P(c.x + 1, c.y + .65, 24); g.fillStyle = ph ? '#fbbf24' : '#7c4a00'; g.fillRect(a - 2, b - 2, 4, 3); } });
   // pos darurat
@@ -229,5 +254,28 @@ function lalinGambar(T, t, malam) {
       else for (const dx of [-.6, .6]) T(tx + dx - .3, ty + 1.3 - .3, .6, .6, () => { const [a, b] = P(tx + dx, ty + 1.3, 0); lonjong(a, b, 5, 2, '#0004'); g.fillStyle = u.jenis === 'ambulans' ? '#22c55e' : '#1e3a8a'; g.fillRect(a - 2.5, b - 11, 5, 8); g.fillStyle = '#f1c9a5'; g.beginPath(); g.arc(a, b - 13, 2.2, 0, 7); g.fill(); });
     }
   }
-  if (kj?.jenis === 'api' && kj.kont.api) { const k = kj.kont; T(k.x, k.y, 1, 1, () => { for (let i = 0; i < 4; i++) { const f = Math.abs(Math.sin(t / 110 + i * 1.7)), [a, b] = P(k.x + .3 + i * .13, k.y + .5, 12 + f * 8); g.fillStyle = i % 2 ? '#fb923c' : '#facc15'; g.beginPath(); g.ellipse(a, b, 2.6, 4 + f * 3, 0, 0, 7); g.fill(); } asap(k.x + .5, k.y + .5, 16, t, malam); }); }
+  if (kj?.jenis === 'api' && kj.kont.api) {
+    const k = kj.kont;
+    T(k.x - .5, k.y - .5, 2, 2, () => {
+      const [ga, gb] = P(k.x + .5, k.y + .5, 8); const gl = g.createRadialGradient(ga, gb, 2, ga, gb, 42); gl.addColorStop(0, 'rgba(255,140,30,.55)'); gl.addColorStop(1, 'rgba(255,80,0,0)'); g.fillStyle = gl; g.beginPath(); g.arc(ga, gb, 42, 0, 7); g.fill();
+      for (let i = 0; i < 9; i++) { const f = Math.abs(Math.sin(t / 95 + i * 1.9)), [a, b] = P(k.x + .1 + (i % 3) * .35, k.y + .15 + Math.floor(i / 3) * .35, 10 + f * 6); g.fillStyle = i % 3 === 0 ? '#ef4444' : i % 3 === 1 ? '#fb923c' : '#facc15'; g.beginPath(); g.ellipse(a, b - 6 - f * 6, 3.4 - f * .6, 8 + f * 8, 0, 0, 7); g.fill(); }
+      for (let i = 0; i < 5; i++) { const f = ((t / 600) + i / 5) % 1, [a, b] = P(k.x + .5 + Math.sin(i * 2.3 + t / 400) * .5, k.y + .5, 24 + f * 30); g.fillStyle = `rgba(255,${180 - f * 80},40,${1 - f})`; g.fillRect(a, b, 2, 2); }
+      asap(k.x + .5, k.y + .5, 26, t, malam);
+    });
+  }
+}
+
+function bundaranGambar(T, t) {
+  const { x: cx, y: cy, pulau } = BUNDARAN, cincin = (r, z) => { g.beginPath(); for (let a = 0; a < 24; a++) { const [p, q] = P(cx + Math.cos(a / 24 * 6.2832) * r, cy + Math.sin(a / 24 * 6.2832) * r, z); a ? g.lineTo(p, q) : g.moveTo(p, q); } g.closePath(); };
+  T(cx - .02, cy - .02, .04, .04, () => {   // lantai pulau
+    cincin(pulau + .15, 0); g.fillStyle = '#d6d0c0'; g.fill();
+    cincin(pulau - .1, 1); g.fillStyle = '#5fa044'; g.fill();
+    cincin(1.5, 3); g.fillStyle = '#b9b3a3'; g.fill(); cincin(1.3, 3); g.fillStyle = '#4aa3d8'; g.fill();
+  });
+  T(cx - .7, cy - .7, 1.4, 1.4, () => {
+    balok(cx - .5, cy - .5, 1, 1, 3, 10, '#c9c2b0'); balok(cx - .22, cy - .22, .44, .44, 10, 42, '#e8e2d0'); balok(cx - .3, cy - .3, .6, .6, 42, 46, '#f1c453');
+    const [a, b] = P(cx, cy, 52); g.fillStyle = '#ffb703'; g.beginPath(); g.ellipse(a, b, 3, 5 + Math.sin(t / 150), 0, 0, 7); g.fill(); g.fillStyle = '#ffe08a'; g.beginPath(); g.ellipse(a, b + 1, 1.5, 3, 0, 0, 7); g.fill();
+    for (let i = 0; i < 12; i++) { const ang = i / 12 * 6.2832, f = ((t / 700) + i / 12) % 1, r = .4 + f * 1.0, [p, q] = P(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 5 + Math.sin(f * 3.14) * 14); g.fillStyle = `rgba(190,230,255,${.9 - f * .6})`; g.beginPath(); g.arc(p, q, 1.3, 0, 7); g.fill(); }
+  });
+  for (const [dx, dy, c] of [[1.9, 0, '#2f8f3a'], [-1.9, 0, '#e76f51'], [0, 1.9, '#e9c46a'], [0, -1.9, '#2f8f3a'], [1.35, 1.35, '#f4a261'], [-1.35, -1.35, '#e76f51'], [1.35, -1.35, '#e9c46a'], [-1.35, 1.35, '#2f8f3a']]) T(cx + dx - .25, cy + dy - .25, .5, .5, () => { const [p, q] = P(cx + dx, cy + dy, 2); lonjong(p, q + 2, 7, 3, '#0003'); g.fillStyle = c; g.beginPath(); g.arc(p, q - 2, 3.4, 0, 7); g.fill(); });
 }

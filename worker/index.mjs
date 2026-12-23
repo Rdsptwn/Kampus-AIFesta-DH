@@ -42,6 +42,22 @@ async function cadanganRapat(env) {
 }
 
 
+// Cadangan pencarian skill harian: cron GitHub jam 08.43 sering tidak jalan, jadi Worker memanggil tugas "skill" kalau hari ini (WIB) belum ada pencarian.
+async function cadanganSkill(env) {
+  if (!env.GH_TOKEN) return;
+  const wib = new Date(Date.now() + 7 * 3600e3), hari = wib.toISOString().slice(0, 10);
+  if (wib.getUTCHours() < 9) return;
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/skills.json?t=${Date.now()}`);
+    const d = await r.json();
+    if (d.some(x => x.ditemukan === hari || x.dicek === hari)) return;
+  } catch { return; }
+  await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/kampus.yml/dispatches`, {
+    method: 'POST', headers: { authorization: `Bearer ${env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'kampus-aifesta-worker', 'content-type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { tugas: 'skill' } })
+  }).catch(() => {});
+}
+
 // ---- Rapat dadakan: notulen dan rencana tindak lanjut disusun Worker sendiri begitu rapat selesai, lalu rencana hanya terbaca oleh staf.
 async function agenKampus(env) {
   if (!kampus.t || Date.now() - kampus.t > 600e3) {
@@ -95,7 +111,7 @@ async function cadanganDadakan(env) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(cadanganRapat(env)); ctx.waitUntil(cadanganDadakan(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(cadanganRapat(env)); ctx.waitUntil(cadanganSkill(env)); ctx.waitUntil(cadanganDadakan(env)); },
   async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url), ip = req.headers.get('cf-connecting-ip') || 'x';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });

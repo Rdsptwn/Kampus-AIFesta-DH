@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tugas:
-        description: 'semua (default) atau rapat (dipanggil Worker sebagai cadangan jadwal)'
+        description: 'semua (default), rapat, atau skill (dipanggil Worker sebagai cadangan jadwal)'
         default: 'semua'
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Rapat
-        if: github.event.schedule != '43 1 * * *'
+        if: github.event.schedule != '43 1 * * *' && github.event.inputs.tugas != 'skill'
         run: node scripts/think.mjs
         env:
           TUGAS: ${{ github.event.inputs.tugas }}
