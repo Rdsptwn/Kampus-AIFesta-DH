@@ -1,5 +1,92 @@
 [
  {
+  "siklus": 28,
+  "waktu": "2026-12-24T10:35:40.961Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "lulus",
+  "ringkasan": "Proposal meliputi audit token, backup, update cost sheet, proposal terpisah, prototipe embedded, demo platformio. Semua disetujui oleh Nala dan Raka; rencana aman, teruji, dan bermanfaat. Rektor menetapkan lulus.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Gue setuju, rekan, kita mulai dari revisi audit token dulu biar aman, nanti Rektor pasti senang."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, jadi kita pakai GitHub Actions buat otomatisasi, tapi ga lupa backup data di repo terpisah."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Pastikan token disimpan di secret manager, jangan di hardcode di repo."
+   },
+   {
+    "id": "raka",
+    "teks": "Oke, saya tambahin step audit token di workflow, nanti dikirim ke Nala buat verifikasi."
+   },
+   {
+    "id": "sinta",
+    "teks": "Kalo udah, kita update harga jasa pengembangan UI, biar masuk ke cost sheet."
+   },
+   {
+    "id": "hendra",
+    "teks": "Dicek ulang angka di cost sheet, jangan sampe ada typo, nanti auditnya akan terhambat."
+   },
+   {
+    "id": "reza",
+    "teks": "Intinya, timeline: minggu ini audit token, minggu depan update harga, minggu ketiga review ulang."
+   },
+   {
+    "id": "kirana",
+    "teks": "Buat proposal terpisah, anggaran, dan jadwal, biar jelas bagi klien internal AIFesta."
+   },
+   {
+    "id": "satria",
+    "teks": "Kalau soal struktur, pastikan semua load balancer dan backup server terdaftar."
+   },
+   {
+    "id": "ghani",
+    "teks": "Aku siap bantu prototipe embedded system untuk monitoring health, pakai platformio di repo."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, mahasiswa juga ikut presentasi, biar mereka tau cara kerja proyek ini."
+   },
+   {
+    "id": "mhs:platformio-cor",
+    "teks": "Aku sudah setup board di platformio, bisa share demo nanti di rapat."
+   },
+   {
+    "id": "fesa",
+    "teks": "Terima kasih semua, kita selesai. Selanjutnya ngopi bareng di kantin sambil review draft final."
+   },
+   {
+    "id": "nala",
+    "teks": "Token disimpan di secret manager, tidak hardcode. Audit di workflow. Aman, bermanfaat."
+   },
+   {
+    "id": "raka",
+    "teks": "GitHub Actions otomatisasi, backup terpisah. Aman, bermanfaat."
+   },
+   {
+    "id": "fesa",
+    "teks": "Semua langkah aman, terstruktur. Proposal lengkap dan audit token terjaga. Lulus tanpa revisi."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Token disimpan di secret manager, tidak hardcode. Audit di workflow. Aman, bermanfaat.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "raka",
+    "teks": "GitHub Actions otomatisasi, backup terpisah. Aman, bermanfaat.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 27,
   "waktu": "2026-12-24T07:29:23.429Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",

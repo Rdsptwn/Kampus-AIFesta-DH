@@ -1,7 +1,107 @@
 {
- "waktu": "2026-12-24T04:35:53.833Z",
- "siklus": 26,
+ "waktu": "2026-12-24T10:36:06.035Z",
+ "siklus": 28,
  "pasangan": [
+  {
+   "a": "raka",
+   "b": "festi",
+   "topik": "Evaluasi Proposal & Tugas Raka",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka, audit token udah diadd ke workflow? Gak ada error, semua hijau, gas terus merge?"
+    },
+    {
+     "w": "b",
+     "t": "Sip, bro. Tapi saya nyarankan cek lagi repo vercel-labs/skills, biar aman sebelum push."
+    },
+    {
+     "w": "a",
+     "t": "Oke, saya review lagi. By the way, mau ngopi? Aku bawa kopi latte, ngasih tawar?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Kopi latte? Wah, makasih! Sambil ngopi, kita cek status MiroFish dan G0DM0D3, pastikan keputusan jelas."
+    },
+    {
+     "w": "a",
+     "t": "Setuju, repo ditolak karena keamanan. Biar transparan, kita buat section 'Lulus' dan 'Tolak' di slide."
+    },
+    {
+     "w": "b",
+     "t": "Bener, dan jangan lupa update slide dengan URL vercel-labs/skills, plus contoh fitur utama, biar jelas."
+    }
+   ]
+  },
+  {
+   "a": "sinta",
+   "b": "risti",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Wih, Raka udah selesai draft presentasi lowongan, nih. Ada kopi?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Kopi, thanks! Tapi gue masih ngerjain update cost sheet, jangan lupa review proposal mahasiswa."
+    },
+    {
+     "w": "a",
+     "t": "Oke, gue cek repo MiroFish, G0DM0D3, dan vercel-labs. Gak ada yang langsung masuk daftar mahasiswa, soalnya belum diverifikasi."
+    },
+    {
+     "w": "b",
+     "t": "Sip, jadi vercel-labs disetujui, sisanya ditolak. Gimana soal tugas Mira, Kenzo, Dika, Bima, dan Sinta?"
+    },
+    {
+     "w": "a",
+     "t": "Mereka udah siap mockup dashboard dan SOP pelaporan masalah, bisa langsung dipakai. Gak ada masalah lagi."
+    },
+    {
+     "w": "b",
+     "t": "Mantap! Sekarang fokus ke EAProInvesting, update cache-bust asset, biar data live. Gimana progres?"
+    },
+    {
+     "w": "a",
+     "t": "Sudah sync, tapi masih cek sync market data. Kalau semua oke, kita siap presentasi besok."
+    }
+   ]
+  },
+  {
+   "a": "hendra",
+   "b": "anjani",
+   "topik": "Rapat evaluasi proposal dan tugas harian",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, gue cek ulang cost sheet, masih ada selisih seribu perak, dicek ulang ya"
+    },
+    {
+     "w": "b",
+     "t": "Woi, sip, gue juga cek proposal MiroFish, G0DM0D3 ditolak, tapi vercel-labs/skills disetujui"
+    },
+    {
+     "w": "a",
+     "t": "Kalo mau ngopi, kopi hitam, kopi susu, mau?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Thanks, kopi susu, siap ngopi sambil cek update EAProInvesting yang baru cache-bust asset version"
+    },
+    {
+     "w": "a",
+     "t": "Lain kali kalau ada tugas baru, kasih tau dulu, biar bisa cek ulang angkanya lagi"
+    },
+    {
+     "w": "b",
+     "t": "Oke, dan kalau ada rencana demo platformio, kabarin ya, biar kita koordinasi tim"
+    }
+   ]
+  },
   {
    "a": "tirta",
    "b": "salsa",
@@ -1203,6 +1303,56 @@
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
     {
+     "w": "b",
+     "t": "Iya, {B}. Semua disetujui, Raka kasih nodus buat update cost sheet."
+    },
+    {
+     "w": "b",
+     "t": "Betul, {A}. Mira yang ngubah markdown ke slide, nanti tambahin URL contoh."
+    },
+    {
+     "w": "b",
+     "t": "Ya, {B}. Kita pisahin section lulus dan ditolak, biar jelas prosesnya."
+    },
+    {
+     "w": "b",
+     "t": "Mira, Kenzo, Dika, Bima, Sinta udah siap mockup, dashboard, API, dokumen, jadi langsung masuk."
+    },
+    {
+     "w": "b",
+     "t": "Sip, {B}, kopi deh, biar tetap fokus!"
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola & Mahasiswa Aktif",
+   "baris": [
+    {
+     "w": "b",
+     "t": "Iya, {B}. Juga daily market sync terus live data."
+    },
+    {
+     "w": "b",
+     "t": "Nice, {A}. Bisa integrasi sama platformio-core untuk tutorial praktis."
+    },
+    {
+     "w": "b",
+     "t": "Kalo update lowongan otomatis, pastikan linknya terupdate, {A}."
+    },
+    {
+     "w": "b",
+     "t": "Betul, {B}. CI APK juga diatur, jadi deploy lebih cepat."
+    },
+    {
+     "w": "b",
+     "t": "Sip, {B}, kopi lagi, biar tetap semangat!"
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
      "w": "a",
      "t": "Gue sih ngebahas proposal EAProInvesting, semua live updatenya sudah stabil, bro."
     },
@@ -1847,64 +1997,6 @@
     {
      "w": "b",
      "t": "Baik, kita siapkan laporan revisi."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola EAProInvesting",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Hari ini update live data, tiga chore selesai."
-    },
-    {
-     "w": "b",
-     "t": "Gimana status deploy ke staging?"
-    },
-    {
-     "w": "a",
-     "t": "Sudah, butuh review keamanan dulu."
-    },
-    {
-     "w": "b",
-     "t": "Kalau aman, push ke prod."
-    },
-    {
-     "w": "a",
-     "t": "Selesai, siap deploy."
-    },
-    {
-     "w": "b",
-     "t": "Terima kasih, semangat terus."
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal Mahasiswa",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, Raka udah review repo MiroFish dan G0DM0D3, semuanya ditolak."
-    },
-    {
-     "w": "b",
-     "t": "Ya, karena kurang bukti keamanan dan manfaat. Skills tetap lulus, aman dan bernilai."
-    },
-    {
-     "w": "a",
-     "t": "Tapi Rektor minta revisi audit, jadi kita harus update dokumentasi."
-    },
-    {
-     "w": "b",
-     "t": "Setuju, Mira dan tim udah siap draft API dan SOP. Kita bagi section lulus, pertimbangan, tolak."
-    },
-    {
-     "w": "a",
-     "t": "Kita cek link GitHub, pastikan semua repo terupdate. Raka, siap?"
-    },
-    {
-     "w": "b",
-     "t": "Siap, abis revisi, kirim ke rektor. Gak mau lagi ketinggalan deadline."
     }
    ]
   }
