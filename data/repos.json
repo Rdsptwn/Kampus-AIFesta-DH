@@ -9,8 +9,8 @@
   "diperbarui": "2026-12-24",
   "commit": [
    "chore(data): live",
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync"
+   "chore(data): live",
+   "chore(data): live"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
@@ -22,7 +22,7 @@
   "bahasa": "JavaScript",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
-  "diperbarui": "2026-12-23",
+  "diperbarui": "2026-12-24",
   "commit": [
    "Perbarui lowongan otomatis",
    "Perbarui lowongan otomatis",
