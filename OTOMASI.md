@@ -331,3 +331,7 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Bis, ambulans, polisi, dan damkar hanya memakai jalan umum (`JALAN_UMUM` di `src/darurat.js`), tidak lagi lewat lahan parkir atau halaman rumah.
 - Halte otomatis menempel ke sel jalan terdekat; bis berhenti di tepi jalan, penumpang menunggu, naik, dan turun.
 - Kecelakaan: kerucut dan pita pembatas, petugas mengatur lalu lintas, olah TKP, tandu dibawa ke ambulans. Kebakaran: selang, semprotan air, area dibatasi.
+
+## PR 11: Barista, pelayan, dan piring kotor
+- Kafe Kampus dan Kafe Taman punya barista di balik bar; kafe juga punya pelayan yang berkeliling mengangkat gelas dan piring.
+- Gelas dan piring kotor muncul di meja ruangan sesuai jumlah orang di dalam, lalu dibersihkan pelayan (kafe) atau OB gelas (ruangan lain). Tidak ada lagi gelas statis di meja yang tampak seperti sisa.
