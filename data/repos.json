@@ -8,9 +8,9 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-24",
   "commit": [
+   "chore(data): live",
    "chore: cache-bust asset version",
-   "chore(data): daily market sync",
-   "chore(data): live"
+   "chore(data): daily market sync"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
