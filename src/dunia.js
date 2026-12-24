@@ -5,7 +5,7 @@ const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
 // lahan kosong langsung tampil: minimal 4 baris kost dan 3 baris PT tambahan sudah disiapkan, lalu bertambah sesuai kebutuhan
 const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(10, Math.max(3, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0));
 const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
-const H_DASAR = 124, W = 204, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING = H - 4;
+const H_DASAR = 124, W = 224, WJ = 202, H = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING = H - 4;
 V.W = W; V.H = H;
 const kt = (x, y, w, h, e = {}) => ({ x: x + OX, y: y + OY, w, h, ...e });
 const GEDUNG = {
@@ -42,6 +42,7 @@ const GEDUNG = {
   masjid: { x: 146, y: 23, w: 9, h: 5, nama: 'MASJID AL-IKHLAS', t: 32, atap: '#1f7a4d', tembok: '#f1efe4' },
   gereja: { x: 158, y: 40, w: 8, h: 6, nama: 'GEREJA KASIH', t: 38, atap: '#8d99ae', tembok: '#f6f1ea' },
   pura: { x: 172, y: 23, w: 8, h: 5, nama: 'PURA SARASWATI', t: 28, atap: '#6b5b4b', tembok: '#d8cfc0' },
+  stasiun: { x: 204, y: 64, w: 7, h: 9, nama: 'STASIUN KERETA API', t: 34, atap: '#1d4e89', tembok: '#e8e2d0' },
   vihara: { x: 188, y: 40, w: 8, h: 4, nama: 'VIHARA DHARMA', t: 28, atap: '#c0392b', tembok: '#f3e3b8' },
   kesmas: { x: 99, y: 55, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
   outsource: { x: 39, y: 3, w: 5, h: 4, nama: 'OUTSOURCING & FASILITAS', t: 30, atap: '#e07b39', tembok: '#fbe5d0' },
@@ -86,12 +87,12 @@ const SLOT_PARKIR = [
 const PARKIR_EKSTRA = [[22, 23], [24, 23], [39, 23], [41, 23], ...[22, 24, 26, 28, 30, 32, 34, 39, 41].map(x => [x, 28])];
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
-const ASPAL = [[0, 32, W, 4], [0, 50, W, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
+const ASPAL = [[0, 32, W, 4], [0, 50, WJ, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
 const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6, 17, 28, 2], [6, 16, 2, 1], [32, 16, 2, 1], [6, 19, 2, 1], [32, 19, 2, 1], [17, 11, 6, 1], [17, 16, 6, 1], [17, 11, 1, 6], [22, 11, 1, 6]]
-  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, W - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
+  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, WJ - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
-    [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, W, 1], [0, 52, W, 2], [12, 53, 1, 1]]);
-ASPAL.push([0, 63, W, 2]);
+    [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, WJ, 1], [0, 52, WJ, 2], [12, 53, 1, 1]]);
+ASPAL.push([0, 63, WJ, 2]);
 BATU.push([PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2], [15, 109, 34, 2], [15, 88, 2, 23], [47, 88, 2, 23], [17, 99, 30, 1], [29, 90, 2, 19]);
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
   const tinggi = RING + 2 - Y_EKSTRA;
@@ -102,8 +103,8 @@ if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
 const ASPAL_ATAS = [[0, 36, 2, 15], [47, 36, 2, 15], [44, 40, 8, 4], [LOT.x, LOT.y, LOT.w, LOT.h], [LOT2.x, LOT2.y, LOT2.w, LOT2.h], [22, 23, 20, 8]];
 for (const r of RUMAH) ASPAL_ATAS.push([r.gx, r.gy, 2, 3], r.baris ? [r.gx, 47, 2, 3] : [r.gx, r.gy - 1, 2, 1]);
 // ---- perluasan: jalan lingkar utara dan selatan, jalan raya timur, jalan prodi, dan penghubung. Semua saling tersambung, tidak ada jalan buntu.
-const JALAN_BARU = [[0, 0, W, 2], [0, RING, W, 2], [96, 2, 2, RING], [64, 79, W - 64, 2], [64, 100, W - 64, 2], [80, 81, 2, 19], [80, 102, 2, RING - 102],
-  [2, 52, 2, 11], [72, 52, 2, 11], [90, 52, 2, 11], [140, 2, 2, RING], [W - 4, 2, 2, RING]];   // x=140: jalan lingkar timur; W-4: jalan lingkar paling timur di tepi Sentra Ibadah
+const JALAN_BARU = [[0, 0, WJ, 2], [0, RING, WJ, 2], [96, 2, 2, RING], [64, 79, WJ - 64, 2], [64, 100, WJ - 64, 2], [80, 81, 2, 19], [80, 102, 2, RING - 102],
+  [2, 52, 2, 11], [72, 52, 2, 11], [90, 52, 2, 11], [140, 2, 2, RING], [WJ - 2, 2, 2, RING]];   // x=140: jalan lingkar timur; W-4: jalan lingkar paling timur di tepi Sentra Ibadah
 ASPAL_ATAS.push(...JALAN_BARU);
 // ---- bundaran di jalan raya timur: jalan melingkar dengan tugu dan air mancur di tengah supaya lalu lintas tidak macet
 const BUNDARAN = { x: 128, y: 34, luar: 4.4, pulau: 2.3 }, BUNDARAN_SEL = new Set(), BUNDARAN_PULAU = new Set();
@@ -174,7 +175,8 @@ for (let x = 118; x <= 138; x++) for (let y = 3; y <= 19; y++) if (hash(x * 59 +
 // beringin besar di tengah kuadran taman tenggara, dengan tikar piknik di bawah rindangnya
 const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
 // rumah ibadah dan bundaran dibiarkan lapang: lampu, bangku, bunga, dan pohon yang mengganggu disingkirkan
-const ZONA_BERSIH = [...['masjid', 'gereja', 'pura', 'vihara'].map(id => { const b = GEDUNG[id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 6]; }), [BUNDARAN.x - BUNDARAN.luar - 1.5, BUNDARAN.y - BUNDARAN.luar - 1.5, 2 * BUNDARAN.luar + 3, 2 * BUNDARAN.luar + 3]];
+const REL = { x: 214, w: 2 }, PERON = { x: 211, y: 58, w: 3, h: 26 };   // rel kereta membujur utara-selatan, memotong jalan raya di y 32-35
+const ZONA_BERSIH = [[REL.x - 3, 0, 8, 200], [204, 56, 10, 30], ...['masjid', 'gereja', 'pura', 'vihara'].map(id => { const b = GEDUNG[id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 6]; }), [BUNDARAN.x - BUNDARAN.luar - 1.5, BUNDARAN.y - BUNDARAN.luar - 1.5, 2 * BUNDARAN.luar + 3, 2 * BUNDARAN.luar + 3]];
 for (const arr of [POHON, LAMPU, BANGKU, BUNGA]) for (let i = arr.length - 1; i >= 0; i--) { const [x, y] = arr[i]; if (ZONA_BERSIH.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) arr.splice(i, 1); }
 for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 32 && x <= 45 && y >= 99 && y <= 109) POHON.splice(i, 1); }
 // zona depan pintu tiap bangunan dibiarkan kosong: tidak ada pohon, lampu, atau bangku yang menghalangi jalan masuk
@@ -192,6 +194,7 @@ for (let i = 0; i < 12; i++) { if (i < 3 || i > 6) isi(TPS.x + i, TPS.y, 1, 1); 
 for (let j = 1; j < 7; j++) { isi(TPS.x, TPS.y + j, 1, 1); isi(TPS.x + 11, TPS.y + j, 1, 1); }   // pagar TPS, gerbang di x107-110   // kontainer TPS dan tumpukan sampah   // batang beringin
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
+isi(REL.x, 0, REL.w, 31); isi(REL.x, 37, REL.w, H - 37);   // rel tidak bisa diinjak, kecuali di perlintasan jalan raya
 isi(DANAU_T.x, DANAU_T.y, DANAU_T.w, DANAU_T.h); isi(STASIUN.x, STASIUN.y, STASIUN.w, STASIUN.h); isi(GAZEBO_T.x, GAZEBO_T.y, GAZEBO_T.w, GAZEBO_T.h); for (const m of MOBIL_PARKIR) isi(Math.floor(m.x), Math.floor(m.y), 1, 2);
 isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
 for (const [px, py] of [[38, 92], [42, 94], [39, 96], [44, 97]]) isi(px, py, 2, 2);

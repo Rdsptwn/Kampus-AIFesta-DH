@@ -339,7 +339,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -378,7 +378,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); kotaGambar(T, t, malam); ibadahGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); keretaGambar(T, t, malam); kotaGambar(T, t, malam); ibadahGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
   if (parkir && !parkir.naik) { const arahX = parkir.arah ?? (parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'); T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.warnaMobil || (parkir.staf ? '#111827' : '#e11d48'), arahX, parkir.model)); }

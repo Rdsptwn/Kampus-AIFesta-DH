@@ -48,6 +48,9 @@ function lalinHalang(ref, cx, cy, ax, sg, half) {
 }
 // apakah kendaraan harus berhenti di garis stop lampu merah
 function lalinTahan(cx, cy, ax, sg, half, t) {
+  if (typeof KRT !== 'undefined' && KRT.palang > .3 && ax === 'x' && cy > AVENUE.y0 - .5 && cy < AVENUE.y1 + .5) {   // palang kereta turun
+    const d = sg > 0 ? (KRT.xBarat - .6) - (cx + half) : (cx - half) - (KRT.xTimur + .6); if (d >= -.05 && d < 2.4) return true;
+  }
   const st = lampuKini(ax, t); if (st === 'hijau') return false;
   for (const j of LALIN.lampu) {
     let d;

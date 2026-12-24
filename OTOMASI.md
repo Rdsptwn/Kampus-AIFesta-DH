@@ -306,3 +306,10 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 ### Rumah ibadah (PR 7)
 - Interior tiap rumah ibadah dibuat sesuai tradisinya: masjid (mihrab, mimbar, saf sajadah, bedug, rak Quran, tempat wudu), gereja (altar, salib, bangku, kaca patri, organ, lilin), pura (padmasana, sesajen, gamelan, kulkul), vihara (altar Buddha, dupa, bantal meditasi, lonceng, lampion).
 - Peta diperluas ke timur (W=204) jadi "Sentra Ibadah": keempat rumah ibadah berselang-seling utara/selatan jalan raya, jarak antar-bangunan >= 14 petak (dicek di tests/smoke.mjs). Jalan lingkar timur tetap di x=140, ada jalan lingkar baru di tepi timur dan dua halte bus baru.
+
+## Armada bus dan kereta api (PR 8)
+- Bus kampus sekarang 4 armada, tersebar rata di rute yang mengelilingi semua halte, sehingga waktu tunggu penumpang jauh lebih singkat.
+- Peta diperluas lagi ke timur (W=224). Di tepi timur ada rel kereta api membujur utara-selatan, Stasiun Kereta Api (bisa dimasuki: loket, ruang tunggu, Kepala Stasiun, Petugas Tiket, Masinis), peron beratap, dan perlintasan sebidang dengan jalan raya utama.
+- Kereta datang bergantian dari utara dan selatan tiap 1-2 menit, melambat, berhenti 9 detik di stasiun, lalu lanjut. Tidak ada yang perlu dijalankan manual: semuanya diatur `src/kereta.js`.
+- Palang kereta: sekitar 4 detik sebelum kereta tiba palang turun, lampu merah berkedip bergantian, dan semua mobil di jalan raya berhenti di belakang garis; palang naik lagi setelah ekor kereta lewat. Jalan lain tidak memotong rel, jadi hanya ada satu perlintasan.
+- Parameter `?kereta=1` pada URL mempercepat kemunculan kereta untuk uji coba.
