@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 27,
+  "waktu": "2026-12-24T07:29:23.429Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Proposal mengintegrasi lowongan otomatis dengan GitHub Actions, dbmate migrasi, aksesibilitas UI, reminder kesehatan, dan dokumentasi. Dr. Nala menuntut bukti audit token, Dika menegaskan backup & monitoring. Rektor menyetujui lulus namun memerlukan revisi audit.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua! Kita lanjut dari lulusnya proposal, fokus ke integrasi lowongan otomatis lewat GitHub Actions."
+   },
+   {
+    "id": "nala",
+    "teks": "Bagus, tapi bukti audit token harus jelas. Siapa yang tanggung jawab audit?"
+   },
+   {
+    "id": "dika",
+    "teks": "Aku yang ngurus backup, pakai dbmate untuk migrasi. Data lowongan disimpan di Postgres, aman."
+   },
+   {
+    "id": "kenzo",
+    "teks": "Frontendnya bakal responsive, pakai lazy load, jadi loading cepat. Kalo ada data, API bakal dipanggil async."
+   },
+   {
+    "id": "mira",
+    "teks": "Desain UI konsisten, warna biru dan putih, kontras tinggi, biar mudah diakses semua."
+   },
+   {
+    "id": "salsa",
+    "teks": "Model bisnisnya? Kita target sponsor industri untuk listing lowongan premium."
+   },
+   {
+    "id": "anjani",
+    "teks": "Penerapan hospitality? Bisa tampilkan banner acara kuliah lapangan di landing page."
+   },
+   {
+    "id": "nisa",
+    "teks": "Modul pelatihan: tutorial membuat API lowongan, lengkap dengan contoh kode."
+   },
+   {
+    "id": "adit",
+    "teks": "Kita tambahkan fitur kesehatan: reminder break kerja, tips ergonomi di sidebar."
+   },
+   {
+    "id": "nala",
+    "teks": "Kritik: pastikan data di GitHub Actions tidak bocor. Gunakan secret management."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, Dr. Nala. Kita juga atur timeline: sprint 2 minggu, review setiap akhir sprint."
+   },
+   {
+    "id": "dika",
+    "teks": "Backup otomatis ke S3 setiap 24 jam. Monitoring lewat Grafana."
+   },
+   {
+    "id": "kenzo",
+    "teks": "Animasi loading minimal, biar ringan. Kita pakai CSS keyframes."
+   },
+   {
+    "id": "mira",
+    "teks": "Mockup final dikirim ke Rektor untuk konfirmasi. Aku siap revisi kalau ada feedback."
+   },
+   {
+    "id": "nala",
+    "teks": "Bukti audit token dan secret management wajib, gunakan GitHub secrets dan audit log. Kritis: bukti keamanan harus jelas."
+   },
+   {
+    "id": "dika",
+    "teks": "Migrasi dbmate aman, backup S3 setiap 24 jam, monitoring Grafana. Pastikan skala dan backup diuji secara menyeluruh."
+   },
+   {
+    "id": "fesa",
+    "teks": "Plan aman dan bermanfaat, namun perlu verifikasi audit token. Lulus dengan revisi detail audit."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Bukti audit token dan secret management wajib, gunakan GitHub secrets dan audit log. Kritis: bukti keamanan harus jelas.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "dika",
+    "teks": "Migrasi dbmate aman, backup S3 setiap 24 jam, monitoring Grafana. Pastikan skala dan backup diuji secara menyeluruh.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 26,
   "waktu": "2026-12-24T04:35:39.326Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
