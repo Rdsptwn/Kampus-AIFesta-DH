@@ -53,7 +53,7 @@ setInterval(() => {
 }, 1000);
 
 // ---------- halte dan bus kampus: bus bolak-balik di jalan timur dan berhenti di halte
-const HALTE = [98.2, 56.5], BUS = { id: 0, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUS2 = { id: 1, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUSES = [BUS, BUS2];
+const HALTE = [98.2, 56.5], BUS = { id: 0, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUS2 = { id: 1, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUS3 = { id: 2, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUS4 = { id: 3, x: 97.1, y: 4, ax: 'y', sg: 1, arah: 1, k: 0, henti: 0, diHalte: null, ok: false }, BUSES = [BUS, BUS2, BUS3, BUS4];
 function busUpdate(dt) { smBusUpdate(dt); }
 function halteGambar(T, t, malam) {
   const [hx, hy] = HALTE;
