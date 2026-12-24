@@ -245,6 +245,15 @@ for (const [nama, dev, q] of skenario) {
         return { r, dpr: rt.length > 0 && pt.benda.some(b => b.jenis === 'pintuKeluar'), tabrak: penghalangTamu(Math.round(mx + 1), Math.round(my + .5), 1000) === 'mobil' };
       });
       cek(Object.values(it.r).every(n => n >= 3), 'interior: tiap ruangan tematik berisi beberapa orang');
+      const kd = await p.evaluate(() => {
+        let semuaHalte = SM.halte.every(h => { const c = jalanUmumTerdekat(h.stop); return JALAN_UMUM.has(c[0] + ',' + c[1]); });
+        const rt = jalurUmum([32, 32], [137, 32]); const ok = {};
+        for (const j of ['tabrakan', 'api']) { LALIN.kejadian = null; lalinKejadian(j); try { daruratGambar((x, y, w, h, f) => {}, performance.now(), false); ok[j] = true; } catch { ok[j] = false; } }
+        LALIN.kejadian = null; PENUMPANG.length = 0; penumpangUpdate(40000, performance.now());
+        return { semuaHalte, rute: rt.length > 10, tabrakan: ok.tabrakan, api: ok.api };
+      });
+      cek(kd.semuaHalte && kd.rute, 'bis dan unit darurat: halte di tepi jalan umum, rute hanya lewat jalan raya');
+      cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
       cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }
   } catch (e) { err.push('tes: ' + e.message.split('\n')[0]); }

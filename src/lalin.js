@@ -48,6 +48,10 @@ function lalinHalang(ref, cx, cy, ax, sg, half) {
 }
 // apakah kendaraan harus berhenti di garis stop lampu merah
 function lalinTahan(cx, cy, ax, sg, half, t) {
+  const kk = LALIN.kejadian;
+  if (kk?.jenis === 'tabrakan' && ax === 'x' && sg === kk.arah && LALIN.unit.some(u => u.jenis === 'polisi' && u.fase === 'tugas')) {   // jalur ditutup polisi
+    const kx = kk.x - kk.arah * 5, d = sg > 0 ? kx - (cx + half) : (cx - half) - kx; if (d >= -.05 && d < 2.4) return true;
+  }
   if (typeof KRT !== 'undefined' && KRT.palang > .3 && ax === 'x' && cy > AVENUE.y0 - .5 && cy < AVENUE.y1 + .5) {   // palang kereta turun
     const d = sg > 0 ? (KRT.xBarat - .6) - (cx + half) : (cx - half) - (KRT.xTimur + .6); if (d >= -.05 && d < 2.4) return true;
   }
@@ -102,11 +106,11 @@ function lalinMobilUpdate(dt, t) {
 // ---- unit darurat
 const POS_DARURAT = { x: 140, ke: [140, 8] };
 function unitBerangkat(u, sasaran, ke) {
-  const dari = [140, Math.round(u.y)], r = jalurMobil(dari, ke).map(c => [c[0] + .5, c[1] + .5]);
+  const dari = [140, Math.round(u.y)], r = jalurUmum(dari, ke).map(c => [c[0] + .5, c[1] + .5]);
   u.rute = [[140.5, u.y], ...r]; u.fase = 'berangkat'; u.sasaran = ke; u.t = 0;
 }
 function unitPulang(u) {
-  const dari = [Math.floor(u.x), Math.floor(u.y)], r = jalurMobil(dari, [140, Math.round(u.rumah[1])]).map(c => [c[0] + .5, c[1] + .5]);
+  const dari = [Math.floor(u.x), Math.floor(u.y)], r = jalurUmum(dari, [140, Math.round(u.rumah[1])]).map(c => [c[0] + .5, c[1] + .5]);
   u.rute = [...r, [140.5, u.rumah[1]], [u.rumah[0], u.rumah[1]]]; u.fase = 'pulang';
 }
 function unitLangkah(u, dt) {
@@ -131,8 +135,8 @@ function lalinKejadian(jenis) {
     }
     if (!a || !b) return false;
     b.x = a.x + arah * 2.1; a.v = b.v = 0; a.rusak = b.rusak = true;
-    const cx = Math.round(a.x + 1), baris = arah > 0 ? 35 : 32;
-    LALIN.kejadian = { jenis, mobil: [a, b], x: a.x + 2, y: a.y + .65, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx, baris], polisi: [cx + 3, baris], damkar: [cx - 3, baris] }, tangani: 0 };
+    const cx = Math.round(a.x + 1), baris = 35;   // kendaraan darurat parkir di lajur tepi selatan, tidak di lajur lalu lintas
+    LALIN.kejadian = { jenis, arah, mobil: [a, b], x: a.x + 2, y: a.y + .65, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx, baris], polisi: [cx - arah * 7, baris], damkar: [cx + arah * 5, baris] }, tangani: 0 };
     sapa('🚨 Kecelakaan di Jl. Raya! Ambulans, polisi, dan pemadam berangkat.');
     for (const w of warga.filter(w => !w.dalam && !w.mobil).sort((p, q) => Math.hypot(p.px - a.x, p.py - 33) - Math.hypot(q.px - a.x, q.py - 33)).slice(0, 2)) ucap.set(w, { teks: pilihAcak(['Ada kecelakaan! Panggil ambulans!', 'Astaga, mobilnya tabrakan!']), sampai: t + 6000 });
   } else {
@@ -142,7 +146,7 @@ function lalinKejadian(jenis) {
     sapa('🔥 Kontainer sampah terbakar dekat ' + (dekat?.nama || 'kampus') + '! Pemadam berangkat.');
   }
   const kj = LALIN.kejadian; lalinPanik(kj);
-  for (const u of LALIN.unit) { const ke = kj.sasaran[u.jenis]; if (ke && jalurMobil([140, Math.round(u.y)], ke).length) unitBerangkat(u, kj, ke); }
+  for (const u of LALIN.unit) { const ke = kj.sasaran[u.jenis]; if (ke && jalurUmum([140, Math.round(u.y)], ke).length) unitBerangkat(u, kj, ke); }
   return true;
 }
 // warga di sekitar lokasi kejadian panik dan menjauh
@@ -254,11 +258,6 @@ function lalinGambar(T, t, malam) {
     const L = u.jenis === 'damkar' ? 3.4 : 2.7, warna = u.jenis === 'damkar' ? '#d62828' : u.jenis === 'ambulans' ? '#f8f9fa' : '#2563eb', atap = u.jenis === 'damkar' ? '#e63946' : u.jenis === 'ambulans' ? '#ffffff' : '#f8f9fa';
     const gx = u.x + (u.ox || 0), gy = u.y + (u.oy || 0);
     T(gx - 1.8, gy - 1.8, 3.6, 3.6, () => kendGbr(gx, gy, u.ax, u.sg, L, warna, atap, u.fase !== 'parkir', t, u.jenis));
-    if (u.fase === 'tugas' && kj) {   // petugas bekerja di lokasi
-      const tx = kj.x, ty = kj.y;
-      if (u.jenis === 'damkar') { for (let i = 0; i < 8; i++) { const f = ((t / 500) + i / 8) % 1, [a, b] = P(u.x + (tx - u.x) * f, u.y + (ty - u.y) * f, 16 + Math.sin(f * 3.14) * 10); g.fillStyle = 'rgba(150,210,255,.85)'; g.beginPath(); g.arc(a, b, 1.5, 0, 7); g.fill(); } }
-      else for (const dx of [-.6, .6]) T(tx + dx - .3, ty + 1.3 - .3, .6, .6, () => { const [a, b] = P(tx + dx, ty + 1.3, 0); lonjong(a, b, 5, 2, '#0004'); g.fillStyle = u.jenis === 'ambulans' ? '#22c55e' : '#1e3a8a'; g.fillRect(a - 2.5, b - 11, 5, 8); g.fillStyle = '#f1c9a5'; g.beginPath(); g.arc(a, b - 13, 2.2, 0, 7); g.fill(); });
-    }
   }
   if (kj?.jenis === 'api' && kj.kont.api) {
     const k = kj.kont;
