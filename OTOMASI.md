@@ -326,3 +326,8 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - **Musim akademik** (UAS, libur, wisuda, orientasi, Pekan Kreatif) mengubah jadwal dan dekorasi.
 - **Jam sibuk** (06.30-08.30 dan 16.30-18.30 hari kerja): lalu lintas padat merayap dan polisi mengatur di bundaran.
 - Parameter `?tgl=YYYY-MM-DD` mengubah tanggal simulasi untuk uji coba.
+
+## PR 10: Bis di pinggir jalan, penumpang, dan adegan TKP
+- Bis, ambulans, polisi, dan damkar hanya memakai jalan umum (`JALAN_UMUM` di `src/darurat.js`), tidak lagi lewat lahan parkir atau halaman rumah.
+- Halte otomatis menempel ke sel jalan terdekat; bis berhenti di tepi jalan, penumpang menunggu, naik, dan turun.
+- Kecelakaan: kerucut dan pita pembatas, petugas mengatur lalu lintas, olah TKP, tandu dibawa ke ambulans. Kebakaran: selang, semprotan air, area dibatasi.

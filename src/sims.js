@@ -82,8 +82,8 @@ function smRuteBus() {
   while (sisa.length) { const l = urut[urut.length - 1]; sisa.sort((p, q) => Math.hypot(p.stop[0] - l.stop[0], p.stop[1] - l.stop[1]) - Math.hypot(q.stop[0] - l.stop[0], q.stop[1] - l.stop[1])); urut.push(sisa.shift()); }
   const w = [];
   urut.forEach((h, i) => {
-    w.push({ c: smPusat(h.stop), h: h.id });
-    const n = urut[(i + 1) % urut.length], r = jalurMobil(h.stop, n.stop).map(smPusat);
+    w.push({ c: smPusat(jalanUmumTerdekat(h.stop)), h: h.id });
+    const n = urut[(i + 1) % urut.length], r = jalurUmum(h.stop, n.stop).map(smPusat);
     r.slice(0, -1).forEach(c => w.push({ c }));
   });
   SM.ruteBus = w;
