@@ -49,12 +49,12 @@ function obCuci(a) {   // sampai di kafe: masuk, mencuci gelas di pantry, lalu l
 
 // ---------- OB
 function obUpdate(dt, t, j) {
-  busUpdate(dt); trukUpdate(dt, j);
+  busUpdate(dt); trukUpdate(dt, j); kotorUpdate(dt, t);
   for (let i = GELAS.length - 1; i >= 0; i--) if (!GELAS[i].ambil && t - GELAS[i].t0 > 90000) { GELAS.splice(i, 1); GELAS.dicuci++; }   // gelas yang lama tak terambil disapu bersih petugas
   for (const n of NPC) {
     if (n.jenis === 'hewan') { hewanUpdate(n, dt, t, j); continue; }
     if (n.jenis !== 'ob' || !n.aktif) continue;
-    if (n.sembunyi) { if (t > n.sampai) { n.sembunyi = false; n.fase = 'jaga'; GELAS.dicuci += n.bawa; n.bawa = 0; ucap.set(n, { teks: OB_LINE.gelas[3], sampai: t + 3000 }); } continue; }
+    if (n.sembunyi) { if (t > n.sampai) { n.sembunyi = false; n.fase = 'jaga'; GELAS.dicuci += n.bawa; n.bawa = 0; if (n.ruangTarget) { const k = KOTOR[n.ruangTarget]; if (k) { GELAS.dicuci += Math.ceil(k.n); k.n = 0; k.ob = 0; } n.ruangTarget = null; } ucap.set(n, { teks: OB_LINE.gelas[3], sampai: t + 3000 }); } continue; }
     const jalan = langkahNpc(n, dt, .0023), dari = () => [Math.round(n.px), Math.round(n.py)], ke = (c, fase) => { const r = jalur(dari(), c); if (!r.length && (Math.round(n.px) !== c[0] || Math.round(n.py) !== c[1])) return false; n.rute = r; n.fase = fase; return true; };
     if (jalan) continue;
     if (n.fase === 'kerja') { if (t < n.sampai) continue; n.fase = 'jaga'; n.diam = 1500 + acak(2500); }
@@ -70,10 +70,12 @@ function obUpdate(dt, t, j) {
         if (!ke(kafePintu(), 'ke_kafe')) { n.bawa = 0; n.fase = 'jaga'; }
         continue;
       }
+      if (n.fase === 'ke_ruang') { n.sembunyi = true; n.sampai = t + 7000; if (KOTOR[n.ruangTarget]) KOTOR[n.ruangTarget].ob = t + 7000; continue; }   // membersihkan meja di dalam ruangan
       if (n.fase === 'ke_kafe') { n.sembunyi = true; n.sampai = t + 6500; continue; }   // masuk pantry, mencuci
       if ((n.diam -= dt) > 0) continue;
       const q = GELAS.filter(x => !x.ambil && t - x.t0 > 6000).sort((p, r) => Math.hypot(p.x - n.px, p.y - n.py) - Math.hypot(r.x - n.px, r.y - n.py))[0];
       if (q) { n.target = q; if (ke(sekitar([Math.round(q.x), Math.round(q.y)]), 'ke_gelas')) continue; }
+      const kr = ruangKotor(n.px, n.py); if (kr && !q) { n.ruangTarget = kr; const d = pintu(GEDUNG[kr]); if (ke(d, 'ke_ruang')) continue; n.ruangTarget = null; }
       n.diam = 3000 + acak(4000);
       if (Math.random() < .35) { const d = kafePintu(); ke([d[0] + acak(5) - 2, d[1]], 'jaga'); }
       if (!ucap.has(n) && Math.random() < .3) ucap.set(n, { teks: pilihAcak(OB_LINE.gelas.slice(0, 3)), sampai: t + 3200 });
@@ -155,4 +157,44 @@ function obGambar(T, t, malam) {
   }
   // gelas di tangan orang yang sedang mengembalikannya ke pantry
   for (const a of warga.concat(mhs)) if (a.bawaGelas && !a.dalam) T(a.px + .33, a.py + .33, .3, .3, () => { const [sx, sy] = layarAktor(a); kotakG(sx + 5, sy - 14, 3.5, 3.5, '#f4f1de'); kotakG(sx + 5, sy - 14, 3.5, 1, '#6b4226'); });
+}
+
+// ---------- piring dan gelas kotor di dalam ruangan
+// Orang yang berada di dalam ruangan meninggalkan gelas dan piring di meja. Di kafe pelayan terus mengangkatnya,
+// di ruangan lain OB gelas datang membersihkan.
+const KOTOR = {};   // id ruangan -> {n: jumlah kotor 0..8, ob: waktu OB selesai membersihkan}
+const RUANG_KAFE = ['kantin', 'kantin2', 'kafetaman'];
+const MEJA_KOTOR = { meja: [14, [[.5, .7], [1.5, .7]], 2, 1], mejaMakan: [14.5, [[.5, .7], [1.5, 1.1], [2.4, .7], [1.2, 1.4]], 3, 2], mejaBundar: [13, [[.6, .8], [1.4, 1.3], [1, .6]], 2, 2], rapat: [13.5, [[.6, .6], [2.2, .6], [1.5, 1.4]], 3, 2], rapatBesar: [13.5, [[.8, .5], [2.4, 1.4], [4, .5], [5, 1.3]], 6, 2] };
+function kotorUpdate(dt, t) {
+  const hit = {};
+  for (const a of warga) if (a.dalam && !a.pergi && !a.mobil && typeof RUANG !== 'undefined' && RUANG[a.dalam] && RUANG[a.dalam].isi) hit[a.dalam] = (hit[a.dalam] || 0) + 1;
+  for (const id in hit) { const k = KOTOR[id] || (KOTOR[id] = { n: 0, ob: 0 }); k.n = Math.min(8, k.n + dt * hit[id] * (RUANG_KAFE.includes(id) ? .00003 : .00001)); }
+  for (const id of RUANG_KAFE) { const k = KOTOR[id]; if (k && k.n > 0) k.n = Math.max(0, k.n - dt * .00012); }   // pelayan kafe mengangkat terus
+}
+function ruangKotor(px, py) {   // ruangan non-kafe yang paling kotor dan dekat, untuk dibersihkan OB
+  let best = null, nilai = 2.5;
+  for (const id in KOTOR) { const k = KOTOR[id]; if (RUANG_KAFE.includes(id) || k.ob > performance.now() || !GEDUNG[id]) continue; if (k.n > nilai) { nilai = k.n; best = id; } }
+  return best;
+}
+function barangKotor(i, x, y, z) {
+  const [a, b] = P(x, y, z);
+  if (i % 2) { lonjong(a, b, 3.2, 1.6, '#fafafa'); lonjong(a, b - .3, 2, 1, '#e8dcc0'); g.fillStyle = '#b5472f'; g.fillRect(a - 1.2, b - .9, 1.6, .9); g.fillStyle = '#7a5230'; g.fillRect(a + .8, b - .6, .8, .6); g.fillStyle = '#b8c0c8'; g.fillRect(a + 3.4, b - 1, 3, .8); }
+  else { g.fillStyle = '#f4f1de'; g.fillRect(a - 2, b - 4, 4, 4); g.fillStyle = '#3a2314'; g.fillRect(a - 1.5, b - 4, 3, 1); g.fillStyle = '#6b4226'; g.fillRect(a + 1.5, b - 3, .8, 2.4); g.fillStyle = '#6b422655'; g.fillRect(a - 3, b - .2, 2.4, .8); }
+}
+function kotorRuangGambar(id, R, tambah, t) {
+  const k = KOTOR[id], meja = [], spot = [];
+  for (const s of R.isi) { const [jenis, pos] = s.split(':'), d = MEJA_KOTOR[jenis]; if (!d) continue; const [x, y] = pos.split(',').map(Number); meja.push({ x, y, w: d[2], h: d[3] }); for (const [dx, dy] of d[1]) spot.push({ x: x + dx, y: y + dy, z: d[0], px: x + d[2] - .3, py: y + d[3] - .3 }); }
+  if (!meja.length) return;
+  if (k && k.n > .05) { const jml = Math.min(spot.length, Math.ceil(k.n)); for (let i = 0; i < jml; i++) { const q = spot[(i * 3) % spot.length]; tambah(q.px, q.py, .3, .3, () => barangKotor(i, q.x, q.y, q.z)); } }
+  const kafe = RUANG_KAFE.includes(id), obAda = k && k.ob > t;
+  if (!kafe && !obAda) return;
+  const bersih = k && k.n > .3, fase = t / 5200, i0 = Math.floor(fase) % meja.length, i1 = (i0 + 1) % meja.length, f = fase % 1, gerak = f > .6 ? (f - .6) / .4 : 0;
+  const tp = m => [m.x + m.w / 2, m.y + m.h + .5], a = (bersih || obAda) ? tp(meja[i0]) : [4.3, 2.4], c = (bersih || obAda) ? tp(meja[i1]) : a;
+  const px = a[0] + (c[0] - a[0]) * gerak, py = a[1] + (c[1] - a[1]) * gerak, jalan = gerak > 0 && gerak < 1;
+  tambah(px - .25, py - .25, .5, .5, () => {
+    const [sx, sy] = P(px, py); lonjong(sx, sy + 2, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
+    g.drawImage(sprite({ id: kafe ? 'pelayan' + id : 'obruang', no: kafe ? 1 : 3, baju: kafe ? '#9b2c2c' : '#2d6a9f', p: kafe }, false, 0), sx - 10, sy - 30 - (jalan ? Math.abs(Math.sin(t / 130)) * 1.2 : 0));
+    const [tx, ty] = P(px + .3, py - .1, 15); g.fillStyle = '#c9ccd8'; g.fillRect(tx - 4, ty, 8, 1.2); if (bersih || obAda) { g.fillStyle = '#f4f1de'; g.fillRect(tx - 2, ty - 3, 3, 3); g.fillRect(tx + 1, ty - 2, 3, 2); }
+    plakat(kafe ? 'Pelayan' : 'OB Gelas', sx, sy - 37, 5.5, '#fff', '#151327cc');
+  });
 }

@@ -253,6 +253,13 @@ for (const [nama, dev, q] of skenario) {
         return { semuaHalte, rute: rt.length > 10, tabrakan: ok.tabrakan, api: ok.api };
       });
       cek(kd.semuaHalte && kd.rute, 'bis dan unit darurat: halte di tepi jalan umum, rute hanya lewat jalan raya');
+      const kf = await p.evaluate(() => {
+        KOTOR.kafetaman = { n: 5, ob: 0 }; KOTOR.rnd = { n: 5, ob: 0 }; let ok = true;
+        try { for (const id of ['kafetaman', 'kantin', 'rnd']) { bukaRuang(id); } } catch { ok = false; }
+        const n0 = KOTOR.kafetaman.n; kotorUpdate(30000, performance.now());
+        return { ok, bersih: KOTOR.kafetaman.n < n0, ruang: ruangKotor(0, 0) === 'rnd' };
+      });
+      cek(kf.ok && kf.bersih && kf.ruang, 'kafe: barista dan pelayan, gelas piring kotor dibersihkan pelayan atau OB');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
       cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }
