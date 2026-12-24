@@ -1,95 +1,136 @@
 {
- "siklus": 24,
- "waktu": "2026-12-23T17:25:12.503Z",
+ "siklus": 25,
+ "waktu": "2026-12-24T01:35:39.748Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Proposal mengintegrasikan proyek AIFesta-LearnHub dengan repo vercel‑labs/skills, platformio, dan home‑assistant floor plan, semuanya telah diaudit dan memiliki CI. Dana, SOP, dan lisensi terpenuhi. Semua proyek menggunakan skill terdaftar dan aman, sehingga dapat diACC.",
+ "ringkasan": "Evaluasi menunjukkan rencana aman dan bermanfaat. Semua pemeriksa setuju dengan bukti dan prosedur yang jelas. Rektor menyetujui lulus dengan catatan dokumentasi lengkap.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi semuanya, mari lanjutkan dengan evaluasi proposal yang sudah kita review. Raka, boleh mulai?"
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, jadi dari perintah terakhir, kita sudah siap presentasi daftar web pencarian lowongan kerja di Indonesia, dan sudah cek repo mahasiswa. Selanjutnya, kita fokus pada EAProInvesting dan AIFesta-LearnHub."
-  },
-  {
-   "id": "dito",
-   "teks": "Coba dihitung dulu, apakah dana yang dialokasikan untuk EAProInvesting cukup untuk update harian market sync?"
-  },
-  {
-   "id": "raka",
-   "teks": "Tapi kalau dilihat dari kegiatan terbaru, update sudah otomatis, jadi tidak banyak biaya tambahan. Kita alokasikan sisanya untuk pengembangan fitur analisis saham."
+   "teks": "Selamat pagi, semua. Kita mulai dari hasil evaluasi proposal mahasiswa, khususnya repo vercel‑labs/skills yang disetujui."
   },
   {
    "id": "festi",
-   "teks": "Tau nggak sih, kalau kita integrasi PythonCentralHub ke AIFesta-LearnHub, mahasiswa bisa belajar coding sambil mengikuti kursus saham?"
+   "teks": "Tau nggak, Raka sudah siap presentasi tentang lowongan kerja? Itu bakal jadi materi unggulan LearnHub."
+  },
+  {
+   "id": "bima",
+   "teks": "Pastikan scriptnya aman, ya. Saya cek log keamanan, belum ada malware."
+  },
+  {
+   "id": "rara",
+   "teks": "Kalau visualnya, saya siap bantu bikin banner yang vibes-nya dapet banget."
+  },
+  {
+   "id": "laras",
+   "teks": "Gak ada masalah bahasa, semua subtitle sudah diterjemahkan ke Inggris dan Jawa."
+  },
+  {
+   "id": "gilang",
+   "teks": "Kita pakai storytelling di landing page, biar pesan nempel di minda mahasiswa."
   },
   {
    "id": "nala",
-   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?"
+   "teks": "Buktinya mana, Raka? Ada CI/CD untuk repo vercel‑labs/skills?"
   },
   {
-   "id": "raka",
-   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi."
+   "id": "mhs:obsidian-space",
+   "teks": "Saya bisa bantu integrasi flashcard otomatis ke LearnHub, biar materi lebih interaktif."
   },
   {
-   "id": "hendra",
-   "teks": "Cek ulang ya, apakah ada SOP pengelolaan dana yang jelas untuk setiap proyek?"
-  },
-  {
-   "id": "wulan",
-   "teks": "Udah aku jadwalkin, semua pengeluaran sudah terdaftar di template budget."
-  },
-  {
-   "id": "arya",
-   "teks": "Bentara, lisensinya apa? Pastikan semua software open source yang dipakai punya lisensi komersial yang sesuai."
-  },
-  {
-   "id": "risti",
-   "teks": "Kita susun bertahap, mulai dengan materi flashcard untuk mahasiswa baru. Obsidiannya sudah diatur oleh mhs:obsidian-space."
-  },
-  {
-   "id": "ghani",
-   "teks": "Sega, prototipe IoT yang kita buat di platformio sudah teruji di lab. Gak ada arus pendek."
-  },
-  {
-   "id": "anindya",
-   "teks": "Denah 3D interaktif sudah disiapkan, bisa diintegrasi ke home-assistant floor plan."
+   "id": "mhs:platformio-cor",
+   "teks": "Saya juga cek modul embedded di repo, cocok untuk workshop AIFesta."
   },
   {
    "id": "bella",
-   "teks": "Aspirasi mahasiswa: lebih banyak workshop coding dan seminar kesehatan. Kita bisa jadwalkan di akhir semester."
+   "teks": "Kita rencanain event ngopi bareng developer, biar networking lebih santai."
   },
   {
-   "id": "satria",
-   "teks": "Aman nggak? Semua struktur bangunan sudah diverifikasi, dan RAB sudah disetujui."
+   "id": "rio",
+   "teks": "Ayo gerak, tapi sebelum itu, jangan lupa pemanasan mental sebelum coding."
   },
   {
-   "id": "nala",
-   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?"
+   "id": "bagas",
+   "teks": "Dan pastikan makanan di kantin sehat, gigi mahasiswa tetap gembira."
   },
   {
-   "id": "raka",
-   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi."
+   "id": "maya",
+   "teks": "Ingat minum air, tidur cukup. Kesehatan campus tetap prioritas."
   },
   {
    "id": "fesa",
-   "teks": "Proposal aman, terverifikasi, terintegrasi dengan open‑source yang teraudit. Lulus dengan catatan monitoring berkelanjutan."
+   "teks": "Selesai, kita set timeline: presentasi minggu depan, workshop minggu berikutnya."
+  },
+  {
+   "id": "nala",
+   "teks": "Buktinya mana? CI/CD harus teruji, log keamanan lengkap, dan modul terverifikasi. Pastikan semua sertifikat open-source valid."
+  },
+  {
+   "id": "festi",
+   "teks": "Tau nggak sih, repo vercel‑labs/skills sudah disetujui. Integrasi LearnHub akan memperluas akses belajar mahasiswa dengan materi terstruktur."
+  },
+  {
+   "id": "fesa",
+   "teks": "Proyek aman, bermanfaat, dan sudah tervalidasi. Lulus dengan catatan kelengkapan dokumentasi CI/CD."
   }
  ],
- "tugas": {},
- "aktivitas": {},
+ "tugas": {
+  "fesa": "Koordinasi timeline presentasi dan workshop",
+  "festi": "Integrasi repo vercel‑labs/skills ke LearnHub",
+  "bima": "Audit keamanan skrip baru",
+  "rara": "Desain visual landing page",
+  "laras": "Terjemahkan materi ke bahasa lokal",
+  "gilang": "Tulis naskah storytelling",
+  "nala": "Uji CI/CD pipeline",
+  "bella": "Atur event ngopi developer",
+  "rio": "Sosialisasi pentingnya pemanasan",
+  "bagas": "Cek menu kantin",
+  "maya": "Promosikan kesehatan"
+ },
+ "aktivitas": {
+  "fesa": {
+   "tempat": "rektorat",
+   "kegiatan": "pembahasan akhir proyek"
+  },
+  "festi": {
+   "tempat": "bem",
+   "kegiatan": "pameran inovasi"
+  },
+  "bima": {
+   "tempat": "gedung",
+   "kegiatan": "audit keamanan"
+  },
+  "rara": {
+   "tempat": "taman",
+   "kegiatan": "desain visual"
+  },
+  "laras": {
+   "tempat": "kantin",
+   "kegiatan": "terjemahan"
+  },
+  "gilang": {
+   "tempat": "lapangan",
+   "kegiatan": "storytelling"
+  },
+  "bella": {
+   "tempat": "bem",
+   "kegiatan": "ngopi"
+  },
+  "bagas": {
+   "tempat": "kantin",
+   "kegiatan": "cek menu"
+  }
+ },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Buktinya mana, apakah ada validasi keamanan pada repo vercel-labs/skills yang sudah disetujui?",
+   "teks": "Buktinya mana? CI/CD harus teruji, log keamanan lengkap, dan modul terverifikasi. Pastikan semua sertifikat open-source valid.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Iya, repo itu sudah lolos audit keamanan, dan memiliki CI yang rutin memeriksa dependency. Jadi aman untuk diintegrasi.",
+   "id": "festi",
+   "teks": "Tau nggak sih, repo vercel‑labs/skills sudah disetujui. Integrasi LearnHub akan memperluas akses belajar mahasiswa dengan materi terstruktur.",
    "aman": true,
    "bermanfaat": true
   }
@@ -98,17 +139,15 @@
   "fesa",
   "nala",
   "bella",
-  "hendra",
-  "wulan",
-  "arya",
-  "risti",
-  "dito",
+  "bima",
+  "rara",
+  "laras",
+  "gilang",
   "festi",
-  "satria",
-  "ghani",
-  "anindya",
-  "raka",
-  "mhs:Embedded-Engin",
-  "mhs:obsidian-space"
+  "maya",
+  "bagas",
+  "rio",
+  "mhs:obsidian-space",
+  "mhs:platformio-cor"
  ]
 }

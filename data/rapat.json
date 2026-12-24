@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 25,
+  "waktu": "2026-12-24T01:35:39.748Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "lulus",
+  "ringkasan": "Evaluasi menunjukkan rencana aman dan bermanfaat. Semua pemeriksa setuju dengan bukti dan prosedur yang jelas. Rektor menyetujui lulus dengan catatan dokumentasi lengkap.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua. Kita mulai dari hasil evaluasi proposal mahasiswa, khususnya repo vercel‑labs/skills yang disetujui."
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak, Raka sudah siap presentasi tentang lowongan kerja? Itu bakal jadi materi unggulan LearnHub."
+   },
+   {
+    "id": "bima",
+    "teks": "Pastikan scriptnya aman, ya. Saya cek log keamanan, belum ada malware."
+   },
+   {
+    "id": "rara",
+    "teks": "Kalau visualnya, saya siap bantu bikin banner yang vibes-nya dapet banget."
+   },
+   {
+    "id": "laras",
+    "teks": "Gak ada masalah bahasa, semua subtitle sudah diterjemahkan ke Inggris dan Jawa."
+   },
+   {
+    "id": "gilang",
+    "teks": "Kita pakai storytelling di landing page, biar pesan nempel di minda mahasiswa."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, Raka? Ada CI/CD untuk repo vercel‑labs/skills?"
+   },
+   {
+    "id": "mhs:obsidian-space",
+    "teks": "Saya bisa bantu integrasi flashcard otomatis ke LearnHub, biar materi lebih interaktif."
+   },
+   {
+    "id": "mhs:platformio-cor",
+    "teks": "Saya juga cek modul embedded di repo, cocok untuk workshop AIFesta."
+   },
+   {
+    "id": "bella",
+    "teks": "Kita rencanain event ngopi bareng developer, biar networking lebih santai."
+   },
+   {
+    "id": "rio",
+    "teks": "Ayo gerak, tapi sebelum itu, jangan lupa pemanasan mental sebelum coding."
+   },
+   {
+    "id": "bagas",
+    "teks": "Dan pastikan makanan di kantin sehat, gigi mahasiswa tetap gembira."
+   },
+   {
+    "id": "maya",
+    "teks": "Ingat minum air, tidur cukup. Kesehatan campus tetap prioritas."
+   },
+   {
+    "id": "fesa",
+    "teks": "Selesai, kita set timeline: presentasi minggu depan, workshop minggu berikutnya."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? CI/CD harus teruji, log keamanan lengkap, dan modul terverifikasi. Pastikan semua sertifikat open-source valid."
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak sih, repo vercel‑labs/skills sudah disetujui. Integrasi LearnHub akan memperluas akses belajar mahasiswa dengan materi terstruktur."
+   },
+   {
+    "id": "fesa",
+    "teks": "Proyek aman, bermanfaat, dan sudah tervalidasi. Lulus dengan catatan kelengkapan dokumentasi CI/CD."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? CI/CD harus teruji, log keamanan lengkap, dan modul terverifikasi. Pastikan semua sertifikat open-source valid.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "festi",
+    "teks": "Tau nggak sih, repo vercel‑labs/skills sudah disetujui. Integrasi LearnHub akan memperluas akses belajar mahasiswa dengan materi terstruktur.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 24,
   "waktu": "2026-12-23T17:25:12.503Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
