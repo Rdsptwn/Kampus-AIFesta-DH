@@ -313,3 +313,16 @@ Perintah dari Ruang Komando dikerjakan `scripts/perintah.mjs`: Rektor dan Raka m
 - Kereta datang bergantian dari utara dan selatan tiap 1-2 menit, melambat, berhenti 9 detik di stasiun, lalu lanjut. Tidak ada yang perlu dijalankan manual: semuanya diatur `src/kereta.js`.
 - Palang kereta: sekitar 4 detik sebelum kereta tiba palang turun, lampu merah berkedip bergantian, dan semua mobil di jalan raya berhenti di belakang garis; palang naik lagi setelah ekor kereta lewat. Jalan lain tidak memotong rel, jadi hanya ada satu perlintasan.
 - Parameter `?kereta=1` pada URL mempercepat kemunculan kereta untuk uji coba.
+
+## Program Kampus (PR 9)
+Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang sudah ada (agen, skill, rapat), tanpa perawatan manual. Menu "🎓 Program" menampilkan:
+- **Peringkat divisi** pekan ini (rapat, temuan skill, kegiatan) dan **poin kontribusi** per penduduk.
+- **Kuliah umum** sore hari kerja di Auditorium, topiknya dari skill terbaru; hari Kamis diisi kuliah tamu dari kampus mitra (materi ditulis di kode, bukan diambil dari luar). Catatannya masuk menu Notulen.
+- **Klub**: baca (perpus), riset (RnD), olahraga (lapangan), seni (taman hijau); anggota berkumpul sesuai jadwal.
+- **Pasar akhir pekan** di lapangan (Sabtu, Minggu, dan tiap hari saat Pekan Kreatif) dengan 6 lapak dan tombol beli.
+- **Perjalanan kereta**: beberapa penduduk berangkat dari stasiun, hilang dari peta beberapa jam, lalu pulang membawa oleh-oleh topik. Ayu menyambut tamu di peron pagi dan sore.
+- **Inkubator ide** (skill baru menjadi usulan, dinilai dosen, yang lolos dapat ruang dan anggaran), **mentoring** (Rabu 15.00 di Kafe Taman), **kemampuan divisi** dari skill, dan **rapor bulanan** Prof. Fesa dengan rekomendasi otomatis.
+- **Hari besar** dihitung otomatis (hijriah dari Intl, Paskah dengan rumus Meeus, Nyepi/Waisak/Imlek dari fase bulan, plus tanggal tetap): kuliah libur, umat beribadah pagi hari, perayaan bersama lintas agama jam 16.00, umbul-umbul di tiang lampu.
+- **Musim akademik** (UAS, libur, wisuda, orientasi, Pekan Kreatif) mengubah jadwal dan dekorasi.
+- **Jam sibuk** (06.30-08.30 dan 16.30-18.30 hari kerja): lalu lintas padat merayap dan polisi mengatur di bundaran.
+- Parameter `?tgl=YYYY-MM-DD` mengubah tanggal simulasi untuk uji coba.

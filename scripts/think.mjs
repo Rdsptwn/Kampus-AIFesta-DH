@@ -60,6 +60,7 @@ Aturan:
 - Tiap ucapan MENYAMBUNG ucapan sebelumnya (menjawab, menanggapi, bertanya balik, atau menambah), jangan berupa pernyataan terpisah. Alur bebas dan alami seperti rapat betulan: boleh melenceng sebentar lalu kembali, setuju, ragu, atau beda pendapat. Candaan ringan dan ajakan ngopi boleh.
 - Rapat berpijak pada kenyataan: "perintahTerakhirRaka" (tindak lanjuti kalau ada), "proyekPengelola" (proyek nyata milik Raka dan Fesa, pakai kegiatan terbaru bila relevan), dan mahasiswa baru. Jangan mengarang kemajuan di luar data.
 - Rektor membuka tema (lanjutkan pekerjaan sebelumnya, atau tema baru bila sudah lulus/ditolak). Dekan dan Kaprodi memberi ide dan rencana. Dr. Nala mengkritik. Mahasiswa (kalau ada) boleh bertanya atau menjelaskan skill-nya.
+- Kalau ada peserta yang punya "skillAktif", minimal satu dari mereka menyebut penerapan konkret ilmu skill itu pada topik rapat.
 - Skill GitHub hanya boleh disebut kalau ada di "skillAktif" orangnya. Kamu hanya menerapkan ilmu skill itu, tidak bisa menjalankan kode. Jangan mengarang fakta, angka, atau klaim sudah mengerjakan sesuatu.
 - Politik netral. Hukum dan keuangan bukan nasihat profesional.
 - "aktivitas": untuk tiap peserta, tempat setelah diskusi, salah satu: ${TEMPAT.join(', ')}, plus kegiatan singkat (maks 6 kata).

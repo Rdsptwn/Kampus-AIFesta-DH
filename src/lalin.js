@@ -83,7 +83,7 @@ function lalinMobilUpdate(dt, t) {
     const lajur = LALIN.mobil.filter(c => c.sg === dir).sort((a, b) => dir * (b.x - a.x));
     lajur.forEach((c, i) => {
       if (c.rusak) { c.v = 0; return; }
-      let target = c.vmax; const depan = lajur[i - 1];
+      let target = c.vmax * progFaktorLalin(); const depan = lajur[i - 1];
       if (depan) {
         const gap = dir > 0 ? depan.x - (c.x + 2) : c.x - (depan.x + 2);
         if (gap > -3 && gap < 1.4) target = 0; else if (gap > -3 && gap < 4.5) target = Math.min(target, Math.max(0, depan.v) + (gap - 1.4) * .0006);

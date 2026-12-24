@@ -30,6 +30,7 @@
 <link rel="preload" as="script" href="src/jelajah.js">
 <link rel="preload" as="script" href="src/lalin.js">
 <link rel="preload" as="script" href="src/kereta.js">
+<link rel="preload" as="script" href="src/program.js">
 <link rel="preload" as="script" href="src/kota.js">
 <link rel="preload" as="script" href="src/ibadah.js">
 <link rel="preload" as="script" href="src/sims.js">
@@ -47,6 +48,7 @@
   <button id="masukRuang">Dalam ruangan</button>
   <button id="bukaRapat" hidden>Notulen</button>
   <button id="bukaSkill">Mahasiswa</button>
+  <button id="bukaProgram">🎓 Program</button>
   <button id="bukaTanya">Tanya Ayu</button>
   <button id="bukaUmum">Pengumuman</button>
   <button id="bukaCuaca">Cuaca</button>
@@ -78,6 +80,7 @@
 </section>
 <section id="rapat" class="panel" aria-label="Notulen rapat" hidden><button class="x" data-tutup="rapat" aria-label="Tutup">×</button><h2></h2><select id="pilihRapat" aria-label="Pilih rapat" hidden></select><small id="rapatCatatan"></small><p></p><ul></ul></section>
 <section id="skill" class="panel" aria-label="Daftar mahasiswa" hidden><button class="x" data-tutup="skill" aria-label="Tutup">×</button><h2>Daftar Mahasiswa</h2><p></p><div id="skillIsi"></div></section>
+<section id="program" class="panel" aria-label="Program kampus" hidden><button class="x" data-tutup="program" aria-label="Tutup">×</button><h2>Program Kampus</h2><div id="programIsi"></div></section>
 <section id="ruang" aria-label="Dalam ruangan" hidden>
   <div class="kartu">
     <button class="x" data-tutup="ruang" aria-label="Tutup">×</button>
@@ -137,7 +140,7 @@
 <script>
 // Data skill dibaca dulu supaya peta tahu berapa lahan yang perlu dibangun, lalu berkas dimuat berurutan.
 (async () => {
-  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/kota.js", "src/ibadah.js", "src/sims.js", "src/lalin.js", "src/kereta.js", "src/kampus.js"];
+  const urut = ["src/sprite.js", "src/iso.js", "src/tampil.js", "src/suara.js", "src/cuaca.js", "src/bahasa.js", "src/obrol.js", "src/pakar.js", "src/ayu.js", "src/dunia.js", "src/taman.js", "src/kebersihan.js", "src/ob.js", "src/musik.js", "src/dadakan.js", "src/acara.js", "src/hubungan.js", "src/dalam.js", "src/jelajah.js", "src/kota.js", "src/ibadah.js", "src/sims.js", "src/lalin.js", "src/kereta.js", "src/program.js", "src/kampus.js"];
   // Pakai ukuran lahan dari kunjungan sebelumnya supaya tidak menunggu jaringan; data terbaru disimpan untuk kunjungan berikutnya.
   let simpanan = null; try { simpanan = JSON.parse(localStorage.getItem('kampus.kap')); } catch {}
   const root = location.hostname.endsWith('github.io') ? 'https://raw.githubusercontent.com/Rdsptwn/Kampus-AIFesta-DH/main/' : '';

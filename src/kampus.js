@@ -45,21 +45,25 @@ function tujuan(a, tempat) {
   if (tempat === 'pabrik') { const id = a.pabrik || Object.keys(GEDUNG).filter(k => GEDUNG[k].pabrik)[acak(3)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
   if (tempat === 'teras') { const kosong = KURSI_TERAS.filter(k => !kursiPakai.has(k.idx)); if (kosong.length) { const k = kosong[acak(kosong.length)]; kursiPakai.set(k.idx, a); return { cell: [k.x, k.y], masuk: null, seat: k }; } return { cell: titikTaman(), masuk: null }; }
   if (IBADAH_ID.includes(tempat)) return { cell: pintu(GEDUNG[tempat]), masuk: tempat, ibadah: true };
+  if (tempat === 'pasar') { const l = progHariIni().pasar?.lapak.find(q => q.id === a.id); if (l) return { cell: sekitar([l.x + 1, l.y + 2]), masuk: null }; return { cell: sekitar([LAP.x + 1 + acak(LAP.w - 2), LAP.y + 1 + acak(LAP.h - 2)]), masuk: null }; }
   if (tempat === 'bem') return { cell: pintu(GEDUNG.bem), masuk: 'bem' };
   if (tempat === 'dpr') return { cell: pintu(GEDUNG.dpr), masuk: 'dpr' };
   if (tempat === 'tamanHijau') return { cell: sekitar([TH.x + 2 + acak(TH.w - 4), TH.y + 2 + acak(TH.h - 4)]), masuk: null };
   if (tempat === 'kantin') return { cell: pintu(GEDUNG.kantin), masuk: 'kantin' };
   if (tempat === 'rektorat') return { cell: pintu(GEDUNG.rektorat), masuk: 'rektorat' };
   if (tempat === 'gedungLain') { const id = ['febh', 'ftkh', 'talent', 'rnd', 'teknik', 'klinik', 'gym', 'perpus', 'perpus', 'labdata', 'labdata', 'siber', 'wirausaha', 'hotel', 'auditorium', 'media', 'koperasi', 'kafetaman', 'pelatihan', 'kesmas', 'hening', 'gor', 'koperasi', 'asrama', 'karir', 'museum'][acak(21)]; return { cell: pintu(GEDUNG[id]), masuk: id }; }
+  if (tempat !== 'gedung' && tempat in GEDUNG) return { cell: pintu(GEDUNG[tempat]), masuk: tempat, pasti: true };
   if (a.pt) return { cell: pintu(a.pt), masuk: 'pt' };
   const id = a.gedung in GEDUNG ? a.gedung : 'kantin';
   return { cell: pintu(GEDUNG[id]), masuk: id };
 }
-const jamKuliah = j => !mingguan() && !/sabtu|saturday/i.test(QS.get('hari') || FMT_HARI.format(new Date())) && ((j >= 8 && j < 10.5) || (j >= 13 && j < 15.5));
+const jamKuliah = j => !mingguan() && !progLibur() && !/sabtu|saturday/i.test(QS.get('hari') || FMT_HARI.format(new Date())) && ((j >= 8 && j < 10.5) || (j >= 13 && j < 15.5));
 const dosenPengajar = a => a.tipe !== 'mhs' && a.tipe !== 'tamu' && !['rektorat', 'rnd', 'talent', 'kantin', 'bem'].includes(a.gedung) && !a.rapat && !a.pabrik && !/Rektor|Dekan/.test(a.jabatan);
 function rencana(a, j) {
+  a.aktivitasProg = null;
   if (a.tipe === 'tamu') return ['taman', 'gedungLain', 'kantin', 'taman'][acak(4)];
-  const ib = ibadahSekarang(a, j); if (ib) { a.aktivitas = { tempat: ib, kegiatan: 'beribadah (' + agamaDari(a) + ')' }; return ib; }
+  const ib = ibadahSekarang(a, j); if (ib) { a.aktivitasProg = { tempat: ib, kegiatan: 'beribadah (' + agamaDari(a) + ')' }; return ib; }
+  const pg = programRencana(a, j); if (pg) return pg;
   const r = Math.random();
   if (acaraNow && !a.rapat && j >= 5.5 && j < 21.5) return 'acara';
   if (mingguan()) { if (j < 6.5 || j >= 21.5) return 'rumah'; return j < 8 ? (r < .5 ? 'rumah' : 'tamanHijau') : j >= 11.5 && j < 13.5 && r < .3 ? 'kantin' : r < .35 ? 'rumah' : r < .75 ? 'tamanHijau' : r < .85 ? 'taman' : r < .93 ? 'lapangan' : 'kantin'; }
@@ -82,10 +86,10 @@ function rencana(a, j) {
 function mulai(a, j) {
   if (a.duduk && a.tipe !== 'tamu' && obTinggalGelas(a)) return;   // selesai duduk: tinggalkan gelas atau pergi mencucinya
   const tempat = rencana(a, j), kj = kerjaOf(a);
-  a.aktivitas = state.aktivitas?.[a.id] && state.aktivitas[a.id].tempat === tempat ? state.aktivitas[a.id] : null;
+  a.aktivitas = state.aktivitas?.[a.id] && state.aktivitas[a.id].tempat === tempat ? state.aktivitas[a.id] : a.aktivitasProg?.tempat === tempat ? a.aktivitasProg : null;
   if (tempat === 'gedung' && kj) a.aktivitas = { tempat, kegiatan: 'ngerjain: ' + kj.slice(0, 40) };
-  if (tempat === 'tamanHijau') a.aktivitas = { tempat, kegiatan: 'libur, jalan santai di taman hijau' };
-  if (tempat === 'lapangan') a.aktivitas = { tempat, kegiatan: a.gedung === 'gym' ? 'melatih tim' : 'main bola' };
+  if (tempat === 'tamanHijau' && !a.aktivitas) a.aktivitas = { tempat, kegiatan: 'libur, jalan santai di taman hijau' };
+  if (tempat === 'lapangan' && !a.aktivitas) a.aktivitas = { tempat, kegiatan: a.gedung === 'gym' ? 'melatih tim' : 'main bola' };
   if (a.dalam === 'rumah' && tempat === 'rumah') { a.diam = 8000; return; }
   for (const [i, u] of kursiPakai) if (u === a) kursiPakai.delete(i);
   a.duduk = null;
@@ -102,7 +106,7 @@ function tiba(a) {
   if (a.komut && lanjutKomut(a)) return;
   const tj = a.tuju;
   if (tj?.seat) { a.duduk = tj.seat; a.px = tj.seat.x; a.py = tj.seat.y; a.belakang = false; a.diam = 15000 + acak(35000); return; }
-  if (tj?.masuk && (tj.masuk === 'rumah' || tj.ibadah || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
+  if (tj?.masuk && (tj.masuk === 'rumah' || tj.ibadah || tj.pasti || a.rapat || Math.random() < .8)) { a.dalam = tj.masuk; a.diam = a.rapat && tj.masuk === 'dpr' ? 1e9 : tj.masuk === 'rumah' ? 25000 + acak(40000) : 18000 + acak(40000); }
   else a.diam = 2500 + acak(6000);
 }
 function aturRapat(j) {
@@ -233,7 +237,7 @@ function selesaiParkir() {
   const pos = parkir.staf ? sekitar([Math.round(parkir.x + 2.6), Math.round(parkir.y)]) : sekitar([parkir.slot, PARKIR.y - 1]);
   tamu = buatAktor({ id: 'tamu', tipe: 'tamu', no: 3, p: parkir.p, baju: parkir.warna || '#10b981', laju: .0042, nama: parkir.nama, jabatan: parkir.staf ? 'Pengelola (staf)' : 'Tamu dari ' + parkir.asal, pos, gedung: 'taman', diam: 1e9, kendali: true });
   if (parkir.staf) { sapa(`Selamat datang, ${parkir.nama}. Ruang Komando siap.`); bukaKomando(); }
-  else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}! Panah atau WASD buat jalan, Enter buat masuk pintu.`); mulaiTur(); }
+  else { sapa(`Selamat datang, ${parkir.nama} dari ${parkir.asal}! Panah atau WASD buat jalan, Enter buat masuk pintu.`); mulaiTur(); setTimeout(() => toast('Ayu biasa menyambut tamu di peron Stasiun Kereta Api (pagi dan sore). Mampir kalau mau lihat kereta lewat.'), 6000); }
   $('#dpad').hidden = false; document.body.classList.add('ada-tamu');
 }
 function majuMobilTamu(dt) {
@@ -378,7 +382,7 @@ function gambarIsi(t) {
   for (const [x, y] of LAMPU) T(x + .3, y + .3, .4, .4, () => lampu(x, y, malam));
   for (const [x, y] of BANGKU) T(x + .1, y, .8, 1, () => { balok(x + .15, y, .2, 1, 0, 16, '#7a5234'); balok(x + .35, y, .45, 1, 5, 8, '#b07d4f'); });
   T(AIR.x, AIR.y, AIR.w, AIR.h, () => airMancur(t));
-  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); keretaGambar(T, t, malam); kotaGambar(T, t, malam); ibadahGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
+  tamanGambar(T, t, malam, j); obGambar(T, t, malam); simsGambar(T, t, malam); lalinGambar(T, t, malam); keretaGambar(T, t, malam); programGambar(T, t, malam); kotaGambar(T, t, malam); ibadahGambar(T, t, malam); musikGambar(T, t, malam); acaraGambar(T, t, malam, j);
   const lain = daftarTamu.filter(q => !(parkir && q.n === parkir.nama && q.a === parkir.asal)).slice(0, 4), idxSendiri = parkir ? SLOT.indexOf(parkir.slot) : -1;
   lain.forEach((q, i) => { const x = SLOT[i < idxSendiri || idxSendiri < 0 ? i : i + 1] + .35, y = PARKIR.y + .5; T(x, y, 1.3, 2, () => mobil(x, y, MOBIL_TAMU[hashStr(q.n) % MOBIL_TAMU.length], false)); });
   if (parkir && !parkir.naik) { const arahX = parkir.arah ?? (parkir.staf ? parkir.fase !== 'masuk' : parkir.fase === 'belok'); T(parkir.x, parkir.y, arahX ? 2 : 1.3, arahX ? 1.3 : 2, () => mobil(parkir.x, parkir.y, parkir.warnaMobil || (parkir.staf ? '#111827' : '#e11d48'), arahX, parkir.model)); }
@@ -410,7 +414,7 @@ function gambarIsi(t) {
 
   // ruangan terbuka
   if (!$('#ruang').hidden) {
-    const penghuni = semua().filter(a => a.dalam === ruangAktif && a.tipe !== 'tamu'), bicara = new Map();
+    const penghuni = semua().filter(a => a.dalam === ruangAktif && a.tipe !== 'tamu' && !a.pergi), bicara = new Map();
     jelajahUpdate(t);
     for (const [a, u] of ucap) bicara.set(a.id, u.teks);
     gambarRuang($('#kanvasRuang').getContext('2d'), ruangAktif, penghuni, t, malam, bicara); jangkar();
@@ -527,6 +531,7 @@ function isiCuaca() {
 $('#bukaCuaca').onclick = () => { const p = $('#cuacaPanel'); if (!p.hidden) { p.hidden = true; return; } tutupPanel('rapat', 'skill', 'komando', 'tamu', 'tanya'); isiCuaca(); p.hidden = false; };
 $('#cuacaKota').onsubmit = async e => { e.preventDefault(); const v = $('#cuacaKota input').value; const ok = await Cuaca.setKota(v); $('#cuacaInfo').textContent = ok ? 'Lokasi diganti, cuaca dimuat ulang.' : 'Kota tidak ditemukan.'; if (ok) setTimeout(isiCuaca, 1500); };
 $('#bukaUmum').onclick = () => { if ($('#umum').hidden) bukaPengumuman(); else $('#umum').hidden = true; };
+$('#bukaProgram').onclick = progToggle;
 $('#bukaRapat').onclick = () => { $('#rapat').hidden = !$('#rapat').hidden; tutupPanel('skill', 'komando', 'tamu'); };
 $('#bukaSkill').onclick = async () => {
   const panel = $('#skill'); panel.hidden = !panel.hidden; if (panel.hidden) return;
@@ -586,7 +591,7 @@ const ROOT = location.hostname.endsWith('github.io') ? 'https://raw.githubuserco
 const BASE = ROOT + 'data/';
 async function ambil(f, teksSaja) { const r = await fetch(`${ROOT}${f.includes('/') ? '' : 'data/'}${f}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(8000) }); if (!r.ok) throw 0; return teksSaja ? r.text() : r.json(); }
 let arsipRapat = [], arsipOto = [], arsipDad = [], rapatDipilih = 0;
-const gabungRapat = () => { arsipRapat = [...arsipOto, ...arsipDad].sort((a, b) => new Date(b.waktu) - new Date(a.waktu)); };
+const gabungRapat = () => { arsipRapat = [...arsipOto, ...arsipDad, ...progArsip()].sort((a, b) => new Date(b.waktu) - new Date(a.waktu)); };
 // notulen rapat dadakan masuk ke daftar yang sama dengan rapat otomatis
 function tambahArsipDadakan(daftar) {
   if (arsipDad.length === daftar.length && arsipDad.every((d, i) => d.siklus === 'dadakan-' + daftar[i].id)) return;
@@ -595,7 +600,7 @@ function tambahArsipDadakan(daftar) {
 }
 function tampilRapat(r) {
   $('#rapat h2').textContent = r.tema;
-  $('#rapat p').textContent = `${kapanStr(r.waktu)} WIB · Putusan Rektor: ${r.putusan}. ${r.ringkasan}`;
+  $('#rapat p').textContent = `${kapanStr(r.waktu)} WIB · ${r.jenis === 'kuliah' ? '' : 'Putusan Rektor: ' + r.putusan + '. '}${r.ringkasan}`;
   const nm = id => cariAktor(id)?.nama || id;
   $('#rapat ul').replaceChildren(...r.obrolan.map((o, i) => { const li = document.createElement('li'), n = document.createElement('b'), pb = r.obrolan[i - 1]; n.textContent = `${nm(o.id)} → ${i === 0 ? 'semua peserta' : pb.id === o.id ? 'melanjutkan' : nm(pb.id)}: `; li.append(n, o.teks); return li; }),
     ...(r.pemeriksaan || []).map(p => { const li = document.createElement('li'); li.textContent = `Pemeriksaan ${nm(p.id)}: ${p.aman ? 'aman' : 'TIDAK aman'}, ${p.bermanfaat ? 'bermanfaat' : 'kurang bermanfaat'}.`; li.className = 'periksa'; return li; }));

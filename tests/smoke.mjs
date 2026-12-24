@@ -46,7 +46,7 @@ for (const [nama, dev, q] of skenario) {
   p.on('pageerror', e => err.push(e.message));
   p.on('console', m => { if (m.type() === 'error' && /Gagal menggambar/.test(m.text())) err.push(m.text()); });
   try {
-    await p.goto(base + q, { waitUntil: 'load' });
+    await p.goto(base + q + (q.includes('tgl=') ? '' : '&tgl=2026-11-17'), { waitUntil: 'load' });
     await p.waitForSelector('#masuk input', { state: 'visible', timeout: 15000 });
     await p.fill('#masuk input >> nth=0', 'Tes'); await p.fill('#masuk input >> nth=1', 'CI');
     await p.click('text=Parkir dan masuk'); await p.waitForTimeout(5000);
@@ -219,6 +219,9 @@ for (const [nama, dev, q] of skenario) {
         for (const m of ib) for (const n of ib) if (m !== n) dekat = Math.min(dekat, Math.hypot(m.x - n.x, m.y - n.y));
         KRT.palang = 1; const tahan = lalinTahan(208.5, 32.3, 'x', 1, 1, 0); KRT.palang = 0; const lepas = !lalinTahan(208.5, 32.3, 'x', 1, 1, 0);
         r.kereta = BUSES.length >= 4 && !!RUANG.stasiun && !!GEDUNG.stasiun && padat.has(REL.x + ',10') && !padat.has(REL.x + ',33') && tahan && lepas && W >= REL.x + 6;
+        const pv = progHariIni(); progTampil();
+        let galat = 0; for (const o of [...warga, ...mhs]) for (const jj of [8, 9.5, 12, 16.3, 20]) { try { programRencana(o, jj); } catch { galat++; } }
+        r.program = progBesar('2026-12-25')?.nama === 'Hari Natal' && progMusim('2027-04-14').id === 'kreatif' && pv.klub.length === 4 && pv.klub.every(c => c.anggota.length > 0) && progPeringkat().length > 0 && !!progRapor().nama && document.querySelectorAll('#programIsi details').length >= 10 && galat === 0 && progBangun('2027-01-14').kuliah?.mitra && progBangun('2027-02-13').pasar?.lapak.length === 6 && progFaktorLalin() <= 1 && !!GEDUNG.stasiun;
         r.ibadahJauh = dekat >= 14 && ib.every(g => jalur(pintu(GEDUNG.gor), pintu(g)).length > 0);
         r.ibadahIsi = ['masjid', 'gereja', 'pura', 'vihara'].every(id => RUANG[id].isi.length >= 8 && RUANG[id].isi.every(i => PERABOT[i.split(':')[0]] && UKURAN[i.split(':')[0]]));
         r.agama = new Set(warga.map(a => agamaDari(a))).size >= 3;
@@ -231,7 +234,7 @@ for (const [nama, dev, q] of skenario) {
         return r;
       });
       cek(pk.bundaran && pk.yBundaran, 'bundaran: pulau di tengah, mobil raya membelok mengelilingi');
-      cek(pk.pos && pk.ibadah && pk.ibadahJauh && pk.kereta && pk.ibadahIsi && pk.agama && pk.jadwal && pk.salat, 'sentra ibadah dan pos darurat: ruangan berisi orang, agama dan jadwal ibadah berjalan');
+      cek(pk.pos && pk.ibadah && pk.ibadahJauh && pk.kereta && pk.program && pk.ibadahIsi && pk.agama && pk.jadwal && pk.salat, 'sentra ibadah dan pos darurat: ruangan berisi orang, agama dan jadwal ibadah berjalan');
       cek(pk.perpus && pk.kesmas && pk.api, 'perpustakaan memuat tautan F15, kesmas tidak menutup trotoar, kebakaran memicu kepanikan');
       // interior bertema, gedung rapat utama bisa dijelajahi, tabrakan
       const it = await p.evaluate(() => {
