@@ -18,6 +18,7 @@ const Cuaca = (() => {
     else if (kode === 63 || kode === 81 || kode === 61 || kode === 80 || kode === 66 || curah >= .7) jenis = 'hujan'; else if (kode >= 51 && kode <= 57) jenis = 'gerimis';
     else if (kode === 45 || kode === 48) jenis = 'kabut';
     if ((jenis === 'gerimis' || jenis === 'hujan' || jenis === 'lebat') && curah < .1) jenis = 'mendung';   // kode hujan tanpa curah hujan: anggap mendung saja, supaya tidak hujan palsu
+    if ((jenis === 'gerimis' || jenis === 'hujan' || jenis === 'lebat') && awanPersen < 60) jenis = awanPersen > 35 ? 'berawan' : 'cerah';   // hujan butuh awan tebal; model sering melebih-lebihkan curah saat langit sebenarnya terang
     return jenis;
   };
   function isi(jenis, suhu, nyata) {
