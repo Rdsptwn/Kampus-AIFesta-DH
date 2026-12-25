@@ -123,7 +123,7 @@ function stasiunUpdate(dt, t) {
     const banyak = 2 + acak(3);
     for (let i = 0; i < banyak; i++) {
       const n = pnpBuat(REL.x - .4, K.yStn - 5 + i * 2.3, 'turunKA'); n.fase = 'turunKA'; n.peron = true; n.alamat = 'Kota sekitar';
-      const gd = Object.values(GEDUNG), tujuan = sekitar(pintu(gd[acak(gd.length)])), keluar = [Math.round(PERON.x + 1), Math.round(K.yStn + (i - 1) * 2)];
+      const gd = Object.values(GEDUNG).filter(b => b !== GEDUNG.lapas), tujuan = sekitar(pintu(gd[acak(gd.length)])), keluar = [Math.round(PERON.x + 1), Math.round(K.yStn + (i - 1) * 2)];
       n.rute = [[PERON.x + 1.2, n.py], ...jalur(keluar, tujuan)]; PENUMPANG.push(n);
     }
   }

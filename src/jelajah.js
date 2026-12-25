@@ -199,7 +199,7 @@ function periksaBenda(b) {
     case 'pantry': teks = pilihAcakJ(['Wastafel pantry. Di rak ada piring dan cangkir bersih yang ditata rapi, plus sendok di lacinya.', `Cangkir bekas kopi dicuci di sini. ${typeof GELAS !== 'undefined' && GELAS.dicuci ? GELAS.dicuci + ' gelas sudah dicuci hari ini.' : 'Belum ada gelas kotor hari ini.'}`, 'Spons, sabun cuci, dan lap bersih tersedia. Tertulis: cuci gelasmu sendiri ya.']); break;
     case 'pemandu': { const pm = PEMANDU[id]; if (!pm) { teks = 'Halo!'; break; } JEL.pjl = ((JEL.pjl ?? -1) + 1) % pm.jelas.length; infoRuang(`${pm.nama}, ${pm.jab}`, pm.jelas[JEL.pjl] + (JEL.pjl < pm.jelas.length - 1 ? ' Ketuk aku lagi untuk lanjut.' : ' Ada lagi yang mau ditanyakan?')); return; }
     case 'pintuKeluar': try { Suara.pintu(); } catch { } tutupPanel('ruang'); return;
-    case 'tangga': try { Suara.pintu(); } catch { } bukaRuang(id === 'kantin' ? 'kantin2' : 'kantin'); return;
+    case 'tangga': try { Suara.pintu(); } catch { } bukaRuang(({ kantin: 'kantin2', kantin2: 'kantin', rs: 'rs2', rs2: 'rs' })[id] || 'kantin'); return;
     case 'panggung': { const l = typeof Suara !== 'undefined' ? Suara.lagu() : ''; teks = `Panggung kecil dengan drum, gitar, keyboard, dan mikrofon. ${l ? 'Sedang dimainkan: ' + l + '.' : 'Nyalakan Suara untuk mendengar lagunya.'}`; break; }
     case 'rakBaca': teks = pilihAcakJ(['Rak buku untuk bersantai: novel ringan, komik, dan majalah teknologi.', 'Kamu mengambil satu buku, membaca beberapa halaman, lalu mengembalikannya.', 'Ada catatan: "Boleh dibaca di tempat, jangan lupa kembalikan."']); break;
     case 'mejaMakan': teks = 'Meja makan dengan piring, cangkir, dan sendok di tiap kursi. Siap untuk makan bersama.'; break;
