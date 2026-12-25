@@ -347,3 +347,7 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Pedagang keliling bernama (cilok, es teh, bakso, jamu, kopi sepeda) berkeliling antar titik ramai pukul 08.00 sampai 17.30, berteriak, dan dihampiri warga yang sedang santai.
 - Balai Warga (gedung serba guna) dengan ruangan sendiri; acara mingguan: senam, arisan RW, latihan pentas, posyandu, pertemuan lintas agama.
 - Penumpang komuter bernama menunggu di peron, naik saat kereta berhenti, dan yang turun berjalan ke tempat tujuan.
+
+## PR 14: Polisi, pemadam, dan rumah sakit terpisah
+- Pos Darurat Terpadu dibongkar. Kantor Polisi (Polsek), Rumah Sakit Kasih Sehat, dan Pos Pemadam Kebakaran berdiri sendiri, berjauhan, masing-masing dengan interior lengkap dan petugasnya.
+- Unit (patroli, ambulans, damkar) parkir di halaman gedungnya, lalu berangkat lewat jalan raya terdekat. Salib merah, bintang polisi, dan menara pemadam menandai gedungnya.

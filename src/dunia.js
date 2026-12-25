@@ -44,6 +44,9 @@ const GEDUNG = {
   pura: { x: 172, y: 23, w: 8, h: 5, nama: 'PURA SARASWATI', t: 28, atap: '#6b5b4b', tembok: '#d8cfc0' },
   stasiun: { x: 204, y: 64, w: 7, h: 9, nama: 'STASIUN KERETA API', t: 34, atap: '#1d4e89', tembok: '#e8e2d0' },
   balai: { x: 118, y: 6, w: 12, h: 8, nama: 'BALAI WARGA (SERBA GUNA)', t: 30, atap: '#d97706', tembok: '#fde7c3' },
+  polsek: { x: 82, y: 22, w: 12, h: 7, nama: 'KANTOR POLISI (POLSEK)', t: 30, atap: '#1d3557', tembok: '#dde6f3' },
+  rs: { x: 120, y: 21, w: 14, h: 8, nama: 'RUMAH SAKIT KASIH SEHAT', t: 34, atap: '#2a9d8f', tembok: '#f4faf9' },
+  damkar: { x: 170, y: 40, w: 12, h: 8, nama: 'POS PEMADAM KEBAKARAN', t: 30, atap: '#b91c1c', tembok: '#f3e1de' },
   vihara: { x: 188, y: 40, w: 8, h: 4, nama: 'VIHARA DHARMA', t: 28, atap: '#c0392b', tembok: '#f3e3b8' },
   kesmas: { x: 99, y: 55, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
   outsource: { x: 39, y: 3, w: 5, h: 4, nama: 'OUTSOURCING & FASILITAS', t: 30, atap: '#e07b39', tembok: '#fbe5d0' },
@@ -139,8 +142,6 @@ for (const [li, L] of PARKIR_T.entries()) for (const [bi, by] of [[0, L.y], [1, 
   const hh = hash(li * 977 + bi * 131 + i * 17 + 3); if (hh % 10 < 4) continue;
   MOBIL_PARKIR.push({ x: L.x + i * 2 + .35, y: by + .1, warna: ['#e11d48', '#2563c9', '#f4b400', '#10b981', '#8b5cf6', '#f97316', '#e5e7eb', '#1f2937', '#06b6d4'][hh % 9], model: ['city', 'suv', 'sport', 'matic', 'pickup'][(hh >> 4) % 5] });
 }
-const STASIUN = { x: 126, y: 5, w: 9, h: 5 }, APRON = { x: 135, y: 3, w: 5, h: 14 };   // pos ambulans, pemadam, dan polisi
-ZONA_TIMUR.push(STASIUN, APRON);
 const STALL_T = [];   // tempat parkir yang bisa dimasuki lurus dari jalan raya: {x, y, lot, jalan:[kolom, baris], ada}
 for (const [li, L] of PARKIR_T.entries()) for (const [bi, by] of [[0, L.y], [1, L.y + 5]]) for (let i = 0; i < 9; i++) {
   const sisi = li === 0 ? (bi === 1 ? 32 : null) : (bi === 0 ? 64 : 79); if (sisi == null) continue;
@@ -178,7 +179,7 @@ for (let x = 118; x <= 138; x++) for (let y = 3; y <= 19; y++) if (hash(x * 59 +
 const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
 // rumah ibadah dan bundaran dibiarkan lapang: lampu, bangku, bunga, dan pohon yang mengganggu disingkirkan
 const REL = { x: 214, w: 2 }, PERON = { x: 211, y: 58, w: 3, h: 26 };   // rel kereta membujur utara-selatan, memotong jalan raya di y 32-35
-const ZONA_BERSIH = [[REL.x - 3, 0, 8, 200], [204, 56, 10, 30], ...['masjid', 'gereja', 'pura', 'vihara'].map(id => { const b = GEDUNG[id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 6]; }), [BUNDARAN.x - BUNDARAN.luar - 1.5, BUNDARAN.y - BUNDARAN.luar - 1.5, 2 * BUNDARAN.luar + 3, 2 * BUNDARAN.luar + 3]];
+const ZONA_BERSIH = [[REL.x - 3, 0, 8, 200], [204, 56, 10, 30], ...['masjid', 'gereja', 'pura', 'vihara', 'polsek', 'rs', 'damkar', 'balai'].map(id => { const b = GEDUNG[id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 6]; }), [BUNDARAN.x - BUNDARAN.luar - 1.5, BUNDARAN.y - BUNDARAN.luar - 1.5, 2 * BUNDARAN.luar + 3, 2 * BUNDARAN.luar + 3]];
 for (const arr of [POHON, LAMPU, BANGKU, BUNGA]) for (let i = arr.length - 1; i >= 0; i--) { const [x, y] = arr[i]; if (ZONA_BERSIH.some(([a, b, w, h]) => x >= a && x <= a + w && y >= b && y <= b + h)) arr.splice(i, 1); }
 for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 32 && x <= 45 && y >= 99 && y <= 109) POHON.splice(i, 1); }
 // zona depan pintu tiap bangunan dibiarkan kosong: tidak ada pohon, lampu, atau bangku yang menghalangi jalan masuk
@@ -197,7 +198,7 @@ for (let j = 1; j < 7; j++) { isi(TPS.x, TPS.y + j, 1, 1); isi(TPS.x + 11, TPS.y
 [...POHON, ...LAMPU, ...BANGKU].forEach(([x, y]) => isi(x, y, 1, 1));
 isi(AIR.x, AIR.y, AIR.w, AIR.h);
 isi(REL.x, 0, REL.w, 31); isi(REL.x, 37, REL.w, H - 37);   // rel tidak bisa diinjak, kecuali di perlintasan jalan raya
-isi(DANAU_T.x, DANAU_T.y, DANAU_T.w, DANAU_T.h); isi(STASIUN.x, STASIUN.y, STASIUN.w, STASIUN.h); isi(GAZEBO_T.x, GAZEBO_T.y, GAZEBO_T.w, GAZEBO_T.h); for (const m of MOBIL_PARKIR) isi(Math.floor(m.x), Math.floor(m.y), 1, 2);
+isi(DANAU_T.x, DANAU_T.y, DANAU_T.w, DANAU_T.h); isi(GAZEBO_T.x, GAZEBO_T.y, GAZEBO_T.w, GAZEBO_T.h); for (const m of MOBIL_PARKIR) isi(Math.floor(m.x), Math.floor(m.y), 1, 2);
 isi(KOLAM.x, KOLAM.y, KOLAM.w, KOLAM.h); isi(AIR2.x, AIR2.y, AIR2.w, AIR2.h); isi(BURUNG.x, BURUNG.y, BURUNG.w, BURUNG.h);
 for (const [px, py] of [[38, 92], [42, 94], [39, 96], [44, 97]]) isi(px, py, 2, 2);
 MEJA_TERAS.forEach(([x, y]) => isi(x, y, 1, 1));

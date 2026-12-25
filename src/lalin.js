@@ -22,8 +22,8 @@ function lalinSiap() {
     LALIN.mobil.push({ warna: m[0], sg, ax: 'x', x: sg > 0 ? -4 + (n - 1) * 22 : W + 4 - (n - 1) * 22, y: sg > 0 ? 32.3 : 33.9, v: 0, vmax: LALIN_LAJU[i % LALIN_LAJU.length], model: ['city', 'suv', 'matic', 'sport', 'pickup'][i % 5], rusak: false });
   });
   // unit darurat di pos timur laut
-  const slot = [[136.2, 7, 'ambulans'], [137.8, 7, 'damkar'], [136.2, 12, 'polisi']];
-  for (const [x, y, jenis] of slot) LALIN.unit.push({ jenis, x, y, rumah: [x, y], ax: 'y', sg: -1, rute: [], fase: 'parkir', t: 0, sasaran: null });
+  const slot = [[127, 30.2, 'ambulans', 1], [87, 29.4, 'polisi', 1], [176, 49.4, 'damkar', 1]];   // tiap unit parkir di halaman gedungnya sendiri
+  for (const [x, y, jenis, sg] of slot) LALIN.unit.push({ jenis, x, y, rumah: [x, y], ax: 'y', sg, rute: [], fase: 'parkir', t: 0, sasaran: null });
   LALIN.berikut = performance.now() + (QS.get('darurat') ? 6000 : 150000 + Math.random() * 120000);
 }
 
@@ -104,14 +104,14 @@ function lalinMobilUpdate(dt, t) {
 }
 
 // ---- unit darurat
-const POS_DARURAT = { x: 140, ke: [140, 8] };
+function unitGerbang(u) { return jalanUmumTerdekat([Math.floor(u.rumah[0]), Math.floor(u.rumah[1])]); }   // sel jalan raya terdekat dari gedung unit
 function unitBerangkat(u, sasaran, ke) {
-  const dari = [140, Math.round(u.y)], r = jalurUmum(dari, ke).map(c => [c[0] + .5, c[1] + .5]);
-  u.rute = [[140.5, u.y], ...r]; u.fase = 'berangkat'; u.sasaran = ke; u.t = 0;
+  const d = unitGerbang(u), r = jalurUmum(d, ke).map(c => [c[0] + .5, c[1] + .5]);
+  u.rute = [[u.x, u.y], [d[0] + .5, d[1] + .5], ...r]; u.fase = 'berangkat'; u.sasaran = ke; u.t = 0;
 }
 function unitPulang(u) {
-  const dari = [Math.floor(u.x), Math.floor(u.y)], r = jalurUmum(dari, [140, Math.round(u.rumah[1])]).map(c => [c[0] + .5, c[1] + .5]);
-  u.rute = [...r, [140.5, u.rumah[1]], [u.rumah[0], u.rumah[1]]]; u.fase = 'pulang';
+  const d = unitGerbang(u), dari = jalanUmumTerdekat([Math.floor(u.x), Math.floor(u.y)]), r = jalurUmum(dari, d).map(c => [c[0] + .5, c[1] + .5]);
+  u.rute = [...r, [d[0] + .5, d[1] + .5], [u.rumah[0], u.rumah[1]]]; u.fase = 'pulang';
 }
 function unitLangkah(u, dt) {
   const tj = u.rute[0]; if (!tj) return true;
@@ -146,7 +146,7 @@ function lalinKejadian(jenis) {
     sapa('🔥 Kontainer sampah terbakar dekat ' + (dekat?.nama || 'kampus') + '! Pemadam berangkat.');
   }
   const kj = LALIN.kejadian; lalinPanik(kj);
-  for (const u of LALIN.unit) { const ke = kj.sasaran[u.jenis]; if (ke && jalurUmum([140, Math.round(u.y)], ke).length) unitBerangkat(u, kj, ke); }
+  for (const u of LALIN.unit) { const ke = kj.sasaran[u.jenis]; if (ke && jalurUmum(unitGerbang(u), ke).length) unitBerangkat(u, kj, ke); }
   return true;
 }
 // warga di sekitar lokasi kejadian panik dan menjauh
@@ -245,14 +245,6 @@ function lalinGambar(T, t, malam) {
   bundaranGambar(T, t);
   for (const [x, y, teks, w, bg] of RAMBU) T(x, y, .3, .3, () => rambuGbr(x, y, teks, w, bg));
   for (const c of LALIN.mobil) T(c.x, c.y, 2, 1.3, () => { mobil(c.x, c.y, c.warna, true, c.model); if (c.rusak) { asap(c.x + 1, c.y + .65, 14, t, malam); const ph = Math.floor(t / 400) % 2, [a, b] = P(c.x + 1, c.y + .65, 24); g.fillStyle = ph ? '#fbbf24' : '#7c4a00'; g.fillRect(a - 2, b - 2, 4, 3); } });
-  // pos darurat
-  const S = STASIUN;
-  T(S.x, S.y, S.w, S.h, () => {
-    lantai(APRON.x, APRON.y, APRON.w, APRON.h, '#6b7078', 1);
-    balok(S.x, S.y, S.w, S.h, 0, 26, '#f1ebe0'); balok(S.x - .3, S.y - .3, S.w + .6, S.h + .6, 26, 30, '#c0392b');
-    for (const dy of [.8, 3]) balok(S.x + S.w - .05, S.y + dy, .1, 1.3, 0, 16, '#374151');
-    kotaPapan(S.x + S.w / 2, S.y + S.h, 'POS DARURAT', 38);
-  });
   const kj = LALIN.kejadian;
   for (const u of LALIN.unit) {
     const L = u.jenis === 'damkar' ? 3.4 : 2.7, warna = u.jenis === 'damkar' ? '#d62828' : u.jenis === 'ambulans' ? '#f8f9fa' : '#2563eb', atap = u.jenis === 'damkar' ? '#e63946' : u.jenis === 'ambulans' ? '#ffffff' : '#f8f9fa';
