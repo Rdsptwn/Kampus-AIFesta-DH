@@ -3,7 +3,7 @@
 const JALAN_UMUM = new Set();
 (() => {
   const tambah = r => { for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) JALAN_UMUM.add(i + ',' + j); };
-  ASPAL.forEach(tambah); JALAN_BARU.forEach(tambah); tambah([0, 36, 2, 15]); tambah([47, 36, 2, 15]);
+  ASPAL.forEach(tambah); JALAN_BARU.forEach(tambah); tambah([0, 34, 2, 17]); tambah([47, 34, 2, 17]);
   for (const k of BUNDARAN_SEL) JALAN_UMUM.add(k); for (const k of BUNDARAN_PULAU) JALAN_UMUM.delete(k);
 })();
 const JALAN_SNAP = new Map();

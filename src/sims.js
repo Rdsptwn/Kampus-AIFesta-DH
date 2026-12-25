@@ -107,7 +107,7 @@ function smBusUpdate(dt) {
     const r = smJalanRect(b.x, b.y, b.ax), pinggir = b.diHalte != null && b.henti > 0, hl = pinggir ? SM.halte[b.diHalte] : null;
     let tx = 0, ty = 0;
     if (r && b.ax === 'y') { const kanan = pinggir && hl && hl.sel ? hl.sel[0] + .5 > r.x + r[2] / 2 : b.sg > 0; tx = (kanan ? r[0] + r[2] - .6 : r[0] + .6) - b.x; if (!pinggir) tx = (b.sg > 0 ? r[0] + r[2] * .75 : r[0] + r[2] * .25) - b.x; }
-    else if (r && b.ax === 'x') { if (b.y >= 32 && b.y < 36) ty = (b.sg > 0 ? 32.3 : 33.9) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
+    else if (r && b.ax === 'x') { if (b.y >= 32 && b.y < 34) ty = (b.sg > 0 ? 32.3 : 33.9) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
     b.ox = (b.ox || 0) + (tx - (b.ox || 0)) * Math.min(1, dt * .004); b.oy = (b.oy || 0) + (ty - (b.oy || 0)) * Math.min(1, dt * .004);
     if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }
     else { b.x += dx / d * s; b.y += dy / d * s; }
