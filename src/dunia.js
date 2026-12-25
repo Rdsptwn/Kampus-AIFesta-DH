@@ -43,6 +43,7 @@ const GEDUNG = {
   gereja: { x: 158, y: 40, w: 8, h: 6, nama: 'GEREJA KASIH', t: 38, atap: '#8d99ae', tembok: '#f6f1ea' },
   pura: { x: 172, y: 23, w: 8, h: 5, nama: 'PURA SARASWATI', t: 28, atap: '#6b5b4b', tembok: '#d8cfc0' },
   stasiun: { x: 204, y: 64, w: 7, h: 9, nama: 'STASIUN KERETA API', t: 34, atap: '#1d4e89', tembok: '#e8e2d0' },
+  balai: { x: 118, y: 6, w: 12, h: 8, nama: 'BALAI WARGA (SERBA GUNA)', t: 30, atap: '#d97706', tembok: '#fde7c3' },
   vihara: { x: 188, y: 40, w: 8, h: 4, nama: 'VIHARA DHARMA', t: 28, atap: '#c0392b', tembok: '#f3e3b8' },
   kesmas: { x: 99, y: 55, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
   outsource: { x: 39, y: 3, w: 5, h: 4, nama: 'OUTSOURCING & FASILITAS', t: 30, atap: '#e07b39', tembok: '#fbe5d0' },

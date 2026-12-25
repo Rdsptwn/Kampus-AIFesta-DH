@@ -341,3 +341,9 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Pemusik di panggung memakai sprite yang sama dengan warga lain.
 - Jalur pejalan kaki memilih zebra cross, tidak menyeberang sembarang. Penumpang menunggu di halte, bukan di jalan; bis memakai lajur absolut dan menepi di halte.
 - Jalur batu sepanjang y=41 dibatasi di kampus barat; pohon acak di depan Gedung Rapat Utama dihapus; tempat sampah di samping bangku; kereta digambar setelah rel; lencana rumah ibadah lebih dekat ke atap.
+
+## PR 13: Sensus warga, pedagang keliling, Balai Warga, penumpang kereta
+- Semua penduduk non-agen (anak, pelari, petugas, pedagang) punya nama pribadi, pekerjaan, dan alamat rumah. Ringkasan sensus tampil di Daftar penduduk.
+- Pedagang keliling bernama (cilok, es teh, bakso, jamu, kopi sepeda) berkeliling antar titik ramai pukul 08.00 sampai 17.30, berteriak, dan dihampiri warga yang sedang santai.
+- Balai Warga (gedung serba guna) dengan ruangan sendiri; acara mingguan: senam, arisan RW, latihan pentas, posyandu, pertemuan lintas agama.
+- Penumpang komuter bernama menunggu di peron, naik saat kereta berhenti, dan yang turun berjalan ke tempat tujuan.

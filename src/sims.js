@@ -276,7 +276,7 @@ function isiHP() {
     for (const a of isi) { ul.append(smBaris(a, SM.kenal.has(a.id))); total++; }
   }
   if (!total) ul.textContent = 'Tidak ada yang cocok.';
-  ul.scrollTop = atas; $('#infoHP').textContent = `${warga.length + NPC.length + mhs.length} penduduk. Kenalan: ${SM.kenal.size} dari ${warga.length} dosen dan staf.`;
+  ul.scrollTop = atas; $('#infoHP').textContent = `${warga.length + NPC.length + mhs.length} penduduk. Kenalan: ${SM.kenal.size} dari ${warga.length} dosen dan staf. ` + (typeof sensusRingkas === 'function' ? sensusRingkas() : '');
 }
 const smBukaHP = () => { if (!tamu) { sapa('Isi nama dulu dan parkir ya.'); return; } $('#hp').hidden = false; isiHP(); };
 document.querySelector('#bukaHP').onclick = smBukaHP;

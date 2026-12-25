@@ -352,7 +352,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); pedagangUpdate(dt, t, j, Cuaca.kini().hujan > 0); stasiunUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -915,7 +915,7 @@ function sebarKerumunan() {
   for (const l of grup.values()) {
     l.sort((p, q) => (p.id > q.id) - (p.id < q.id));
     l.forEach((a, i) => {
-      const n = l.length, r = n > 1 ? .26 + Math.min(.12, n * .02) : 0, ang = i / n * Math.PI * 2 + 1, tx = Math.cos(ang) * r, ty = Math.sin(ang) * r;
+      const n = l.length, r = n > 1 ? .4 + Math.min(.15, n * .025) : 0, ang = i / n * Math.PI * 2 + 1, tx = Math.cos(ang) * r, ty = Math.sin(ang) * r;
       a.jit = a.jit || [0, 0]; a.jit[0] += (tx - a.jit[0]) * .12; a.jit[1] += (ty - a.jit[1]) * .12;
     });
   }
