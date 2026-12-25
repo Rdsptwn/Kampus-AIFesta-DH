@@ -260,6 +260,13 @@ for (const [nama, dev, q] of skenario) {
         return { ok, bersih: KOTOR.kafetaman.n < n0, ruang: ruangKotor(0, 0) === 'rnd' };
       });
       cek(kf.ok && kf.bersih && kf.ruang, 'kafe: barista dan pelayan, gelas piring kotor dibersihkan pelayan atau OB');
+      const sn = await p.evaluate(() => {
+        const anonim = NPC.filter(n => n.jenis !== 'hewan' && /^(Anak|Pelari|Satpam|Protokol|Pengurus|Humas|Petugas)$/.test(n.nama));
+        const dag = NPC.filter(n => n.jenis === 'pedagang');
+        return { siap: sensusSiap, anonim: anonim.length, tanpaKerja: NPC.filter(n => n.jenis !== 'hewan' && !n.jabatan && n.jenis !== 'ob' && n.jenis !== 'musisi').length, dag: dag.length, balai: !!GEDUNG.balai && !!RUANG.balai, acara: !!progBalai(6, 8), ring: /Sensus/.test(sensusRingkas()) };
+      });
+      cek(sn.siap && sn.anonim === 0 && sn.tanpaKerja === 0 && sn.dag >= 4, 'sensus: semua penduduk bernama, punya pekerjaan dan rumah, pedagang keliling ada');
+      cek(sn.balai && sn.acara && sn.ring, 'Balai Warga ada, punya ruangan dan jadwal acara warga');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
       cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }

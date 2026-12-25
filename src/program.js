@@ -131,6 +131,13 @@ function progBangun(tgl) {
 }
 function warga_senior() { return (typeof warga !== 'undefined' ? warga : []).filter(a => a.id !== 'fesa' && a.id !== 'raka' && /Prof|Dekan|Kaprodi|Dokter|Pustakawan|Insinyur|Arsitek/.test(a.jabatan || '') || /Dekan|Kaprodi/.test(a.jabatan || '')); }
 
+// acara warga di Balai Warga: jadwal pekanan tetap
+const PROG_BALAI = [
+  { hari: 6, dari: 7, sampai: 9, nama: 'Senam sehat warga', hadir: 30 }, { hari: 0, dari: 15, sampai: 17.5, nama: 'Arisan dan rapat RW', hadir: 30 },
+  { hari: 2, dari: 19, sampai: 20.5, nama: 'Latihan pentas seni warga', hadir: 22 }, { hari: 5, dari: 9, sampai: 11, nama: 'Posyandu dan penyuluhan kesehatan', hadir: 22 },
+  { hari: 3, dari: 19, sampai: 21, nama: 'Pertemuan warga lintas agama', hadir: 25 },
+];
+function progBalai(hari, j) { return PROG_BALAI.find(b => b.hari === hari && j >= b.dari && j < b.sampai) || null; }
 // ---- rencana harian yang disisipkan ke jadwal tiap penduduk; mengembalikan tempat atau null
 function programRencana(a, j) {
   if (a.tipe === 'tamu' || a.rapat || a.id === 'fesa') return null;
@@ -163,6 +170,8 @@ function programRencana(a, j) {
     if (ps.lapak.some(l => l.id === a.id)) return set('pasar', 'jualan di pasar');
     if (progH('belanja' + a.id + tgl) % 100 < 35) return set('lapangan', 'belanja di pasar');
   }
+  // acara warga di Balai Warga (gedung serba guna)
+  const bw = progBalai(v.hari, j); if (bw && progH('balai' + a.id + tgl + bw.nama) % 100 < bw.hadir) return set('balai', bw.nama);
   // mentoring: Rabu sore bertemu di kafe taman
   if (v.hari === 3 && j >= 15 && j < 16 && v.mentor.some(m => m.mentor === a.id || m.mentee === a.id)) return set('kafetaman', 'sesi mentoring mingguan');
   return null;

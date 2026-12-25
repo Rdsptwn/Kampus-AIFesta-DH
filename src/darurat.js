@@ -24,8 +24,10 @@ function jalurUmum(a, b) {
 
 // ---- penumpang bus: menunggu di halte, naik saat bus berhenti, dan turun lalu berjalan pergi
 const PENUMPANG = []; let pnpNo = 0;
+const PNP_NAMA = ['Pak Yusuf', 'Bu Dewi', 'Mas Arya', 'Mbak Lina', 'Pak Hadi', 'Bu Endang', 'Dik Rizky', 'Mbak Tania', 'Pak Agus', 'Bu Sari', 'Mas Fikri', 'Mbak Wulan', 'Pak Rudi', 'Bu Tuti', 'Mas Bayu', 'Mbak Citra', 'Pak Nanang', 'Bu Mirna'];
+const PNP_KERJA = ['Pedagang pasar', 'Guru honorer', 'Karyawan bank', 'Perawat', 'Teknisi', 'Mahasiswa pascasarjana', 'Pegawai kelurahan', 'Wirausaha online', 'Penulis lepas'];
 const PNP_BAJU = ['#e11d48', '#2563eb', '#16a34a', '#f59e0b', '#8b5cf6', '#0d9488', '#ec4899', '#64748b'];
-function pnpBuat(x, y, fase) { return { jenis: 'penumpang', id: 'pnp' + pnpNo++, nama: 'Penumpang', no: 60 + acak(30), p: Math.random() < .5, baju: PNP_BAJU[acak(8)], px: x, py: y, rute: [], belakang: false, dalam: null, skala: 1, aktif: true, sembunyi: false, fase, alpha: 1, ke: null }; }
+function pnpBuat(x, y, fase) { const no = pnpNo, nm = PNP_NAMA[no * 7 % PNP_NAMA.length]; return { jenis: 'penumpang', id: 'pnp' + pnpNo++, nama: nm, jabatan: PNP_KERJA[no * 5 % PNP_KERJA.length] + ' · komuter dari kota sekitar', no: 60 + acak(30), p: Math.random() < .5, baju: PNP_BAJU[acak(8)], px: x, py: y, rute: [], belakang: false, dalam: null, skala: 1, aktif: true, sembunyi: false, fase, alpha: 1, ke: null }; }
 function penumpangUpdate(dt, t) {
   if (!SM.halte?.length || !SM.ruteBus) return;
   const tunggu = id => PENUMPANG.filter(n => n.fase === 'tunggu' && n.halte === id);
@@ -47,11 +49,11 @@ function penumpangUpdate(dt, t) {
   for (let i = PENUMPANG.length - 1; i >= 0; i--) {
     const n = PENUMPANG[i];
     if (n.fase === 'naik' && (!n.bus.layan || n.bus.henti <= 0)) { n.fase = 'tunggu'; const h = SM.halte[n.halte]; n.rute = h ? [[(h.sel ? h.sel[0] : h.x) + .1 + Math.random() * .8, (h.sel ? h.sel[1] : h.y) + .15 + Math.random() * .7]] : []; }
-    if (n.rute.length) { langkahNpc(n, dt, .0016); if (!n.rute.length) { if (n.fase === 'naik') n.fase = 'masuk'; else if (n.fase === 'turun') n.fase = 'pergi'; } }
+    if (n.rute.length) { langkahNpc(n, dt, .0016); if (!n.rute.length) { if (n.fase === 'naik' || n.fase === 'naikKA') n.fase = 'masuk'; else if (n.fase === 'turun' || n.fase === 'turunKA') n.fase = 'pergi'; } }
     if (n.fase === 'masuk' || n.fase === 'pergi') { n.alpha -= dt / 1200; if (n.alpha <= 0) PENUMPANG.splice(i, 1); }
   }
 }
-function penumpangGambar(T, t) { for (const n of PENUMPANG) T(n.px + .3, n.py + .3, .4, .4, () => { const a = g.globalAlpha; g.globalAlpha = a * Math.max(0, n.alpha); gambarNpc(n, t); g.globalAlpha = a; }); }
+function penumpangGambar(T, t) { for (const n of PENUMPANG) T(n.px + .3, n.py + .3, .4, .4, () => { const a = g.globalAlpha; g.globalAlpha = a * Math.max(0, n.alpha); if (n.peron) { g.save(); g.translate(0, -3); gambarNpc(n, t); g.restore(); } else gambarNpc(n, t); g.globalAlpha = a; }); }
 
 // ---- adegan lokasi kejadian
 function petugasGbr(x, y, baju, helm, o = {}) {
@@ -104,4 +106,27 @@ function daruratGambar(T, t, malam) {
     for (const [ox, oy] of [[-1.4, -1.4], [2.4, -1.4], [2.4, 2.4], [-1.4, 2.4]]) T(k.x + ox - .2, k.y + oy - .2, .4, .4, () => kerucutGbr(k.x + ox + .5, k.y + oy + .5));
     T(k.x, k.y, 1, 1, () => { pitaGbr(k.x - .9, k.y - .9, k.x + 1.9, k.y - .9); pitaGbr(k.x + 1.9, k.y - .9, k.x + 1.9, k.y + 1.9); pitaGbr(k.x + 1.9, k.y + 1.9, k.x - .9, k.y + 1.9); pitaGbr(k.x - .9, k.y + 1.9, k.x - .9, k.y - .9); });
   }
+}
+
+// ---- penumpang kereta: menunggu di peron, naik saat kereta berhenti, dan penumpang yang baru tiba berjalan ke kota
+let stasiunTerakhir = null;
+function stasiunUpdate(dt, t) {
+  const K = KRT, j = jamWIB(), pintuBawah = [REL.x - .6, K.yStn];
+  const tunggu = PENUMPANG.filter(n => n.fase === 'peron');
+  if (j >= 5 && j < 21.5 && tunggu.length < 4 && Math.random() < dt / 16000) {
+    const n = pnpBuat(PERON.x + .5 + Math.random() * 1.6, K.yStn - 7 + Math.random() * 14, 'peron'); n.fase = 'peron'; n.peron = true; n.alamat = 'Kota sekitar'; PENUMPANG.push(n);
+  }
+  const k = K.k, henti = k && k.fase === 'henti';
+  if (henti && stasiunTerakhir !== k) {
+    stasiunTerakhir = k;
+    for (const n of tunggu) { n.fase = 'naikKA'; n.rute = [[REL.x - .4, n.py]]; n.peron = true; }
+    const banyak = 2 + acak(3);
+    for (let i = 0; i < banyak; i++) {
+      const n = pnpBuat(REL.x - .4, K.yStn - 5 + i * 2.3, 'turunKA'); n.fase = 'turunKA'; n.peron = true; n.alamat = 'Kota sekitar';
+      const gd = Object.values(GEDUNG), tujuan = sekitar(pintu(gd[acak(gd.length)])), keluar = [Math.round(PERON.x + 1), Math.round(K.yStn + (i - 1) * 2)];
+      n.rute = [[PERON.x + 1.2, n.py], ...jalur(keluar, tujuan)]; PENUMPANG.push(n);
+    }
+  }
+  if (!henti) for (const n of PENUMPANG) if (n.fase === 'naikKA') { n.fase = 'peron'; }
+  for (const n of PENUMPANG) if (n.peron && n.fase === 'turunKA' && n.px < PERON.x - .2) n.peron = false;
 }

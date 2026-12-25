@@ -171,10 +171,10 @@ function alatJaga(n, t, malam) {
 function tamanUpdate(dt, t, j) {
   const rapatDekat = !!dadakan || !!QS.get('rapat') || (j >= 6 && j < 21 && (jendelaRapat(j) || jendelaRapat(j + .4))), siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.jenis === 'musisi' ? musisiAktif(j, hujan) : n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    n.aktif = n.jenis === 'pedagang' ? n.aktif : n.jenis === 'musisi' ? musisiAktif(j, hujan) : n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) { n.hadir = false; ucap.delete(n); continue; }
     if (!n.hadir && ['tukang', 'ronda', 'bersih', 'penjaga'].includes(n.id) && !n.post) { n.hadir = true; const d = pintu(GEDUNG.outsource); n.px = d[0] + (n.no % 4) - 1; n.py = d[1]; n.rute = []; n.diam = 500; }   // mulai shift dari gedung outsourcing
-    if (n.jenis === 'ob' || n.jenis === 'hewan' || n.jenis === 'musisi') continue;   // diurus ob.js dan musik.js
+    if (n.jenis === 'ob' || n.jenis === 'hewan' || n.jenis === 'musisi' || n.jenis === 'pedagang') continue;   // diurus ob.js dan musik.js
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.id === 'tukang' || n.id === 'ronda') { jagaUpdate(n, dt, t); ucapkan(n, n.id === 'tukang' ? ucapTukang : ucapRonda, t); }
     else if (n.jenis === 'anak') {
@@ -352,6 +352,10 @@ function burungLangit(t, j) {
   }
 }
 function gambarNpc(n, t) {
+  if (n.jenis === 'pedagang' && n.a < 1) { const a0 = g.globalAlpha; g.globalAlpha = a0 * Math.max(0, n.a); n.a = n.a ?? 1; try { gambarNpc2(n, t); } finally { g.globalAlpha = a0; } return; }
+  gambarNpc2(n, t);
+}
+function gambarNpc2(n, t) {
   const [x, y] = n.jenis === 'pelari' ? P(n.px, n.py) : P(n.px + .5, n.py + .5);
   let yy = y, xx = x, pose = n.jenis === 'pelari' || n.rute?.length ? 1 + Math.floor(t / (n.jenis === 'pelari' ? 130 : 160)) % 2 : 0;
   n.sx = x; n.sy = y;
@@ -365,8 +369,9 @@ function gambarNpc(n, t) {
   n.sx = xx; n.sy = yy;
   const k = n.skala; lonjong(xx, y, 8 * k, 3.5 * k, '#0004'); g.imageSmoothingEnabled = false;
   g.drawImage(sprite(n, n.belakang, pose), xx - 10 * k, yy - 31 * k, 20 * k, 32 * k); g.imageSmoothingEnabled = true;
-  if (n.jenis === 'petugas' && /^Satpam/.test(n.nama)) { g.fillStyle = '#ffd166'; g.fillRect(xx - 3, yy - 20 * k, 6, 2); }
-  if (n.jenis === 'petugas' && !/^Satpam/.test(n.nama) && n.id !== 'tukang') { g.fillStyle = '#f4f1de'; g.fillRect(xx + 6, yy - 17 * k, 4, 6); }
+  if (n.jenis === 'pedagang') gerobakGambar(n, xx, yy, t);
+  if (n.jenis === 'petugas' && /^Satpam/.test(n.peranKerja || n.nama)) { g.fillStyle = '#ffd166'; g.fillRect(xx - 3, yy - 20 * k, 6, 2); }
+  if (n.jenis === 'petugas' && !/^Satpam/.test(n.peranKerja || n.nama) && n.id !== 'tukang') { g.fillStyle = '#f4f1de'; g.fillRect(xx + 6, yy - 17 * k, 4, 6); }
 }
 const AYUN = [38, 92], JUNGKAT = [39, 96], PUTAR = [44, 97], PEROSOT = [42, 94];
 
