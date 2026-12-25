@@ -50,7 +50,7 @@ function keretaGambar(T, t, malam) {
   });
   const S = GEDUNG.stasiun; T(S.x + S.w / 2, S.y + S.h + .3, .3, .3, () => kotaPapan(S.x + S.w / 2, S.y + S.h, 'STASIUN', 34));
   // perlintasan: papan lintas di aspal + dua palang
-  T(x0 - 1.5, AVENUE.y0, 5, 4, () => { lantai(x0 - .9, AVENUE.y0, REL.w + 1.8, 4, '#4a4a4f', .5); for (const dx of [-1.6, REL.w + .8]) for (let i = 0; i < 4; i++) lantai(x0 + dx, AVENUE.y0 + i + .2, .5, .5, '#f8f9fa', .5); });
+  T(x0 - 1.5, AVENUE.y0, 5, AVENUE.y1 - AVENUE.y0, () => { lantai(x0 - .9, AVENUE.y0, REL.w + 1.8, AVENUE.y1 - AVENUE.y0, '#4a4a4f', .5); for (const dx of [-1.6, REL.w + .8]) for (let i = 0; i < 4; i++) lantai(x0 + dx, AVENUE.y0 + i + .2, .5, .5, '#f8f9fa', .5); });
   T(K.xBarat, AVENUE.y0 - .3, .4, .4, () => keretaPalang(K.xBarat, AVENUE.y0 - .3, 1, t));
   T(K.xTimur, AVENUE.y1 + .3, .4, .4, () => keretaPalang(K.xTimur, AVENUE.y1 + .3, -1, t));
   // kereta

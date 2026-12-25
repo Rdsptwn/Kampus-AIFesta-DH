@@ -1,7 +1,7 @@
 // Lalu lintas: mobil jalan raya bergantian dengan lampu lalu lintas, saling menjaga jarak, tidak bisa saling menembus.
 // Ada pos darurat (ambulans, pemadam, polisi) yang berangkat bila terjadi kecelakaan atau kebakaran kontainer sampah.
 const LALIN = { lampu: [], mobil: [], unit: [], kejadian: null, berikut: 0, siap: false, asap: [], tunggu: new Map() };
-const AVENUE = { y0: 32, y1: 36 };   // jalan raya utama timur-barat: baris 32 sampai 35
+const AVENUE = { y0: 32, y1: 34 };   // jalan raya utama timur-barat: baris 32 dan 33, selebar jalan lain
 const LAMPU_SIKLUS = 30;
 const LALIN_LAJU = [.0040, .0033, .0044, .0036, .0041, .0031, .0038, .0034];
 
@@ -12,7 +12,7 @@ function lampuKini(ax, t) {
 function lalinSiap() {
   if (LALIN.siap) return; LALIN.siap = true;
   // persimpangan: kolom jalan yang memotong jalan raya utama, dikelompokkan berpasangan
-  const kol = []; for (let x = 0; x < W; x++) if (ASPAL_CELL.has(x + ',31') && ASPAL_CELL.has(x + ',37') && Math.abs(x + .5 - BUNDARAN.x) > BUNDARAN.luar + 1) kol.push(x);
+  const kol = []; for (let x = 0; x < W; x++) if (ASPAL_CELL.has(x + ',31') && ASPAL_CELL.has(x + ',35') && Math.abs(x + .5 - BUNDARAN.x) > BUNDARAN.luar + 1) kol.push(x);
   for (let i = 0; i < kol.length;) { let j = i; while (kol[j + 1] === kol[j] + 1) j++; LALIN.lampu.push({ c0: kol[i], c1: kol[j] }); i = j + 1; }
   // mobil jalan raya
   const dasar = MOBIL_RAYA.concat([['#ef4444', 0, 1, 0], ['#06b6d4', 0, -1, 0], ['#8b5cf6', 0, 1, 0], ['#f59e0b', 0, -1, 0]]);
@@ -135,8 +135,8 @@ function lalinKejadian(jenis) {
     }
     if (!a || !b) return false;
     b.x = a.x + arah * 2.1; a.v = b.v = 0; a.rusak = b.rusak = true;
-    const cx = Math.round(a.x + 1), baris = 35;   // kendaraan darurat parkir di lajur tepi selatan, tidak di lajur lalu lintas
-    LALIN.kejadian = { jenis, arah, mobil: [a, b], x: a.x + 2, y: a.y + .65, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx, baris], polisi: [cx - arah * 7, baris], damkar: [cx + arah * 5, baris] }, tangani: 0 };
+    const cx = Math.round(a.x + 1), baris = arah > 0 ? 32 : 33;   // unit darurat berhenti di lajur kejadian, di belakang kerucut
+    LALIN.kejadian = { jenis, arah, mobil: [a, b], x: a.x + 2, y: a.y + .65, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx - arah * 3, baris], polisi: [cx - arah * 5, baris], damkar: [cx + arah * 5, baris] }, tangani: 0 };
     sapa('🚨 Kecelakaan di Jl. Raya! Ambulans, polisi, dan pemadam berangkat.');
     for (const w of warga.filter(w => !w.dalam && !w.mobil).sort((p, q) => Math.hypot(p.px - a.x, p.py - 33) - Math.hypot(q.px - a.x, q.py - 33)).slice(0, 2)) ucap.set(w, { teks: pilihAcak(['Ada kecelakaan! Panggil ambulans!', 'Astaga, mobilnya tabrakan!']), sampai: t + 6000 });
   } else {
@@ -240,7 +240,7 @@ const RAMBU = [[100, 30.6, '20', '#dc2626'], [30, 30.6, '20', '#dc2626'], [64, 3
 function lalinGambar(T, t, malam) {
   lalinSiap();
   for (const j of LALIN.lampu) {
-    for (const [x, y, ax] of [[j.c0 - .9, 30.7, 'x'], [j.c1 + 2, 36.4, 'x'], [j.c1 + 2, 30.7, 'y'], [j.c0 - .9, 36.4, 'y']]) T(x, y, .4, .4, () => lampuGbr(x, y, ax, t));
+    for (const [x, y, ax] of [[j.c0 - .9, 30.7, 'x'], [j.c1 + 2, 34.4, 'x'], [j.c1 + 2, 30.7, 'y'], [j.c0 - .9, 34.4, 'y']]) T(x, y, .4, .4, () => lampuGbr(x, y, ax, t));
   }
   bundaranGambar(T, t);
   for (const [x, y, teks, w, bg] of RAMBU) T(x, y, .3, .3, () => rambuGbr(x, y, teks, w, bg));

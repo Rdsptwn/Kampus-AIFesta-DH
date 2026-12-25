@@ -351,3 +351,7 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 ## PR 14: Polisi, pemadam, dan rumah sakit terpisah
 - Pos Darurat Terpadu dibongkar. Kantor Polisi (Polsek), Rumah Sakit Kasih Sehat, dan Pos Pemadam Kebakaran berdiri sendiri, berjauhan, masing-masing dengan interior lengkap dan petugasnya.
 - Unit (patroli, ambulans, damkar) parkir di halaman gedungnya, lalu berangkat lewat jalan raya terdekat. Salib merah, bintang polisi, dan menara pemadam menandai gedungnya.
+
+## PR 15: Lebar jalan seragam
+- Jalan raya utama menyempit dari 4 menjadi 2 petak, sama dengan jalan lain: satu lajur per arah dengan garis tengah. Trotoar, jalan masuk rumah, perlintasan kereta, bundaran, dan lampu lalu lintas mengikuti.
+- Unit darurat berhenti di lajur kejadian di belakang kerucut.
