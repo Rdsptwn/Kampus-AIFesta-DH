@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "dika",
@@ -689,7 +689,7 @@
   "sampai": "Saat proyek digitalisasi ruang selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "anindya",
@@ -780,7 +780,7 @@
   "sampai": "Berhenti bila tidak update versi Python",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-24",
+  "dicek": "2026-12-25",
   "ulasan": [
    {
     "id": "nala",
@@ -996,5 +996,97 @@
   },
   "panduan": "data/panduan/Ravikisha__PythonCentralHub.md",
   "panduanOleh": "festi"
+ },
+ {
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "penemu": "risti",
+  "untuk": "risti",
+  "lisensi": "BSD-3-Clause",
+  "bintang": 460548,
+  "skor": 9,
+  "homepage": "https://contribute.freecodecamp.org/",
+  "kegunaan": "kurikulum gratis matematika dan pemrograman",
+  "manfaat": "pembelajaran mandiri bagi mahasiswa AIFesta",
+  "sampai": "selalu relevan",
+  "status": "disetujui",
+  "ditemukan": "2026-12-25",
+  "dicek": "2026-12-25",
+  "ulasan": [
+   {
+    "id": "risti",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Kurikulum gratis, cocok bagi mahasiswa. Susun bertahap, belajar mandiri, aman dan bermanfaat."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Kurikulum gratis, aman. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "BSD-3-Clause, bebas, risiko minimal, cocok untuk kurikulum."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Kurikulum aman, bermanfaat, lisensi terbuka, review positif, tidak ada risiko keamanan kritis",
+   "tanggal": "2026-12-25"
+  },
+  "panduan": "data/panduan/freeCodeCamp__freeCodeCamp.md",
+  "panduanOleh": "risti"
+ },
+ {
+  "repo": "beihaili/Get-Started-with-Web3",
+  "penemu": "risti",
+  "untuk": "risti",
+  "lisensi": "MIT",
+  "bintang": 614,
+  "skor": 7,
+  "homepage": "https://beihaili.github.io/Get-Started-with-Web3/",
+  "kegunaan": "pengenalan Web3 dan blockchain",
+  "manfaat": "membantu mahasiswa memahami teknologi finansial",
+  "sampai": "sampai kebutuhan materi Web3 berkurang",
+  "status": "disetujui",
+  "ditemukan": "2026-12-25",
+  "dicek": "2026-12-25",
+  "ulasan": [
+   {
+    "id": "risti",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Materi ini cocok disusun bertahap, mudah dipahami mahasiswa, cocok untuk kurikulum pendidikan."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo bagus, open-source, edukatif. Gas ngoding, aman, cocok dipakai kampus. Tidak ada kode berbahaya atau instruksi tersembunyi."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT aman, bermanfaat bagi kuliah, tetap cek update dan kontribusi."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Repo aman, edukatif, sesuai kurikulum",
+   "tanggal": "2026-12-25"
+  },
+  "panduan": "data/panduan/beihaili__Get-Started-with-Web3.md",
+  "panduanOleh": "risti"
  }
 ]
