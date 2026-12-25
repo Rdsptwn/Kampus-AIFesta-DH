@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 29,
+  "waktu": "2026-12-25T01:35:40.288Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Rektor menolak lulus karena pemeriksaan Nala menuntut bukti keamanan skrip CI/CD. Dito menyetujui update risk model namun menekankan validasi data.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua! Kita lanjutkan dari evaluasi terakhir, fokus ke proyek EAProInvesting dan AIFesta-LearnHub."
+   },
+   {
+    "id": "dito",
+    "teks": "Yup, saya cek data terbaru: EAProInvesting masih stabil, tapi perlu update risk model. Apakah ada data market terbaru?"
+   },
+   {
+    "id": "festi",
+    "teks": "Oke, saya punya update lowongan otomatis yang fresh. Kita bisa integrasi ke LearnHub untuk memberi skill matching."
+   },
+   {
+    "id": "arya",
+    "teks": "Boleh, tapi pastikan lisensi open-source terdaftar. Kalau ada risiko, kita tunda dulu."
+   },
+   {
+    "id": "risti",
+    "teks": "Kita susun modul flashcard di Obsidian untuk materi pasar saham, nanti di-share ke mahasiswa."
+   },
+   {
+    "id": "bima",
+    "teks": "Kalau ada skrip baru, saya cek keamanan. Kita pakai CI/CD supaya gak ada script mencurigakan."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana, Bima? Kalau script belum teruji, jangan deploy. Kita test di sandbox dulu."
+   },
+   {
+    "id": "anindya",
+    "teks": "Di ruang belajar, saya rencanakan denah 3D interaktif buat workshop coding, bisa pakai Home Assistant."
+   },
+   {
+    "id": "maya",
+    "teks": "Pastikan ruang belajar nyaman, lampu cukup, dan minum air terdepan. Kesehatan mahasiswa prioritas."
+   },
+   {
+    "id": "bagas",
+    "teks": "Gak lupa, menu kantin harus punya gizi seimbang. Saya cek menu hari ini, ada salad segar."
+   },
+   {
+    "id": "bella",
+    "teks": "Sebagai BEM, saya ajak mahasiswa buat sesi ngopi santai setelah rapat. Ide bagus, semua?"
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju! Kita atur di kantin, nanti beri snack gratis. Gak lupa beri QR code untuk feedback."
+   },
+   {
+    "id": "dito",
+    "teks": "Sesuai, saya koordinasi ke IT buat update QR dan sistem feedback."
+   },
+   {
+    "id": "festi",
+    "teks": "Dan saya pastikan materi Python interaktif tersedia di LearningHub, jadi mahasiswa bisa langsung praktek."
+   },
+   {
+    "id": "nala",
+    "teks": "Apakah skrip CI/CD sudah diuji di sandbox? Buktinya mana kalau belum ada test coverage?"
+   },
+   {
+    "id": "dito",
+    "teks": "Update risk model perlu data pasar terkini; pastikan validasi statistik, tidak ada bias, dan transparansi model."
+   },
+   {
+    "id": "fesa",
+    "teks": "Kita tidak lulus tanpa bukti keamanan dan validasi data. Tunda sampai test selesai."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Apakah skrip CI/CD sudah diuji di sandbox? Buktinya mana kalau belum ada test coverage?",
+    "aman": true,
+    "bermanfaat": false
+   },
+   {
+    "id": "dito",
+    "teks": "Update risk model perlu data pasar terkini; pastikan validasi statistik, tidak ada bias, dan transparansi model.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 28,
   "waktu": "2026-12-24T10:35:40.961Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",

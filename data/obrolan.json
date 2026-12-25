@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-24T10:36:06.035Z",
- "siklus": 28,
+ "waktu": "2026-12-25T01:35:40.928Z",
+ "siklus": 29,
  "pasangan": [
   {
    "a": "raka",
@@ -1303,6 +1303,64 @@
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
     {
+     "w": "a",
+     "t": "{A} udah cek Raka tentang repo MiroFish, G0DM0D3, vercel-labs/skills, lho?"
+    },
+    {
+     "w": "b",
+     "t": "{B} iya, dia bilang MiroFish dan G0DM0D3 ditolak, vercel-labs/skills lulus, harus update risk model."
+    },
+    {
+     "w": "a",
+     "t": "{A} makanya kita harus revisi CI/CD, pastikan bukti keamanan skrip terlampir."
+    },
+    {
+     "w": "b",
+     "t": "{B} setuju, plus Rektor masih menuntut validasi data, jadi deadline makin ketat."
+    },
+    {
+     "w": "a",
+     "t": "{A} kalau sudah selesai, kita present di jam 08:35, jangan lupa slide 10 slide lengkap."
+    },
+    {
+     "w": "b",
+     "t": "{B} iya, dan semoga mahasiswa baru tidak terlewat, kita review lagi."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola EAProInvesting & AIFesta-LearnHub",
+   "baris": [
+    {
+     "w": "a",
+     "t": "{A} di EAProInvesting, data daily market sync sudah live, tapi cache-bust masih ada bug."
+    },
+    {
+     "w": "b",
+     "t": "{B} aku cek, bugnya di versi asset, tinggal update di CI."
+    },
+    {
+     "w": "a",
+     "t": "{A} dan AIFesta-LearnHub terus push update lowongan otomatis, tiga kali update per hari."
+    },
+    {
+     "w": "b",
+     "t": "{B} keren, tapi perlu monitor traffic, jangan overload server."
+    },
+    {
+     "w": "a",
+     "t": "{A} juga, kalau ada feedback mahasiswa baru tentang dashboard, kita adaptasi."
+    },
+    {
+     "w": "b",
+     "t": "{B} setuju, dan jangan lupa review repo vercel-labs/skills, bisa jadi template."
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
      "w": "b",
      "t": "Iya, {B}. Semua disetujui, Raka kasih nodus buat update cost sheet."
     },
@@ -1942,61 +2000,6 @@
     {
      "w": "a",
      "t": "Karena masih di tahap pertimbangan, harus pisahin lulus, pertimbangan, dan tolak."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola dan Tugas Hari Ini",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Hari ini tugasnya update lowongan otomatis di AIFesta-LearnHub, aku udah push."
-    },
-    {
-     "w": "b",
-     "t": "Aku lagi ngecek chore(data): live di EAProInvesting, masih ada data lama."
-    },
-    {
-     "w": "a",
-     "t": "Kalau mau nambah fitur panic button di super-app-rw, aku bisa bantu struktur login."
-    },
-    {
-     "w": "b",
-     "t": "Bisa, tapi jangan lupa update CI APK biar otomatis deploy."
-    },
-    {
-     "w": "a",
-     "t": "Setuju, dan kalau mau kopi, aku bawa, ya?",
-     "tawar": true
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal Mahasiswa",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Gak, aku lihat MiroFish dan G0DM0D3 ditolak, hanya vercel-labs disetujui."
-    },
-    {
-     "w": "b",
-     "t": "Kok, Raka, kenapa yang ditolak belum masuk daftar?"
-    },
-    {
-     "w": "a",
-     "t": "Rektor minta revisi, jadi belum final."
-    },
-    {
-     "w": "b",
-     "t": "Oke, tapi bisa beri contoh apa kurangnya?"
-    },
-    {
-     "w": "a",
-     "t": "Kekurangan bukti keamanan, manfaat tidak jelas. Sementara vercel-labs aman, bernilai."
-    },
-    {
-     "w": "b",
-     "t": "Baik, kita siapkan laporan revisi."
     }
    ]
   }
