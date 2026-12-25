@@ -171,10 +171,10 @@ function alatJaga(n, t, malam) {
 function tamanUpdate(dt, t, j) {
   const rapatDekat = !!dadakan || !!QS.get('rapat') || (j >= 6 && j < 21 && (jendelaRapat(j) || jendelaRapat(j + .4))), siang = j >= 6 && j < 18, hujan = Cuaca.kini().hujan > .3;
   for (const n of NPC) {
-    n.aktif = n.jenis === 'pedagang' ? n.aktif : n.jenis === 'musisi' ? musisiAktif(j, hujan) : n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
+    n.aktif = n.jenis === 'pedagang' || n.jenis === 'pindahan' ? n.aktif : n.jenis === 'musisi' ? musisiAktif(j, hujan) : n.jenis === 'ob' ? (j >= 6.5 && j < 19.5) : n.jenis === 'hewan' ? true : n.id === 'tukang' ? (j >= 7 && j < 16 && !hujan) : n.id === 'ronda' ? (j >= 17.5 || j < 6.5) : n.jenis === 'petugas' ? (n.id === 'penjaga' || n.id === 'bersih' ? (j >= 7 && j < 20) || (n.id === 'penjaga' && !!QS.get('pakan')) : rapatDekat) : n.jenis === 'pelari' ? ((j >= 5 && j < 8.5) || (j >= 15.5 && j < 19)) && !hujan : siang && !hujan;
     if (!n.aktif) { n.hadir = false; ucap.delete(n); continue; }
     if (!n.hadir && ['tukang', 'ronda', 'bersih', 'penjaga'].includes(n.id) && !n.post) { n.hadir = true; const d = pintu(GEDUNG.outsource); n.px = d[0] + (n.no % 4) - 1; n.py = d[1]; n.rute = []; n.diam = 500; }   // mulai shift dari gedung outsourcing
-    if (n.jenis === 'ob' || n.jenis === 'hewan' || n.jenis === 'musisi' || n.jenis === 'pedagang') continue;   // diurus ob.js dan musik.js
+    if (n.jenis === 'ob' || n.jenis === 'hewan' || n.jenis === 'musisi' || n.jenis === 'pedagang' || n.jenis === 'pindahan') continue;   // diurus ob.js dan musik.js
     if (n.jenis === 'pelari') { n.f = (n.f + dt * n.kec) % 1; const s = n.f * 106, a = 32, b = 21; let x, y; if (s < a) { x = 16 + s; y = 89; n.belakang = false; } else if (s < a + b) { x = 48; y = 89 + (s - a); n.belakang = false; } else if (s < 2 * a + b) { x = 48 - (s - a - b); y = 110; n.belakang = true; } else { x = 16; y = 110 - (s - 2 * a - b); n.belakang = true; } n.px = x; n.py = y; ucapkan(n, ucapLari, t); }
     else if (n.id === 'tukang' || n.id === 'ronda') { jagaUpdate(n, dt, t); ucapkan(n, n.id === 'tukang' ? ucapTukang : ucapRonda, t); }
     else if (n.jenis === 'anak') {
@@ -352,7 +352,7 @@ function burungLangit(t, j) {
   }
 }
 function gambarNpc(n, t) {
-  if (n.jenis === 'pedagang' && n.a < 1) { const a0 = g.globalAlpha; g.globalAlpha = a0 * Math.max(0, n.a); n.a = n.a ?? 1; try { gambarNpc2(n, t); } finally { g.globalAlpha = a0; } return; }
+  if ((n.jenis === 'pedagang' || n.jenis === 'pindahan') && n.a < 1) { const a0 = g.globalAlpha; g.globalAlpha = a0 * Math.max(0, n.a); n.a = n.a ?? 1; try { gambarNpc2(n, t); } finally { g.globalAlpha = a0; } return; }
   gambarNpc2(n, t);
 }
 function gambarNpc2(n, t) {

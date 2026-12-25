@@ -18,7 +18,7 @@ const PEDAGANG_DEF = [
 ];
 let sensusSiap = false;
 function sensusRumah() {
-  const pakai = new Set(warga.filter(a => a.rumah).map(a => a.rumah.idx)), sisa = RUMAH.filter(r => !pakai.has(r.idx));
+  const pakai = new Set(warga.filter(a => a.rumah).map(a => a.rumah.idx)), sisa = RUMAH.filter(r => r.idx < 40 && !pakai.has(r.idx));
   return n => (sisa[n % Math.max(1, sisa.length)] || RUMAH[n % RUMAH.length]);
 }
 function sensusInit() {
@@ -37,9 +37,9 @@ function sensusInit() {
   SENSUS.daftar.push(...NPC.filter(n => n.jenis !== 'hewan'));
 }
 function sensusRingkas() {
-  const hit = { dosen: warga.length, mhs: mhs.length, petugas: 0, pelajar: 0, pedagang: 0 };
-  for (const n of NPC) { if (n.jenis === 'hewan') continue; if (n.jenis === 'anak') hit.pelajar++; else if (n.jenis === 'pedagang') hit.pedagang++; else hit.petugas++; }
-  return `Sensus: ${hit.dosen} dosen dan staf, ${hit.mhs} mahasiswa, ${hit.petugas} petugas, ${hit.pelajar} pelajar, ${hit.pedagang} pedagang keliling. Semua punya nama, kerja, dan rumah.`;
+  const hit = { dosen: warga.length, mhs: mhs.length, petugas: 0, pelajar: 0, pedagang: 0, baru: 0 };
+  for (const n of NPC) { if (n.jenis === 'hewan') continue; if (n.jenis === 'anak') hit.pelajar++; else if (n.jenis === 'pedagang') hit.pedagang++; else if (n.jenis === 'pindahan') hit.baru++; else hit.petugas++; }
+  return `Sensus: ${hit.dosen} dosen dan staf, ${hit.mhs} mahasiswa, ${hit.petugas} petugas, ${hit.pelajar} pelajar, ${hit.pedagang} pedagang keliling, ${hit.baru} warga baru pindahan. Semua punya nama, kerja, dan rumah.`;
 }
 // ---- pedagang keliling
 function pedagangUpdate(dt, t, j, hujan) {
@@ -73,4 +73,53 @@ function gerobakGambar(n, x, y, t) {   // gerobak kecil di samping pedagang
   g.fillStyle = d.warna; g.beginPath(); g.moveTo(gx - 11, gy - 14); g.lineTo(gx, gy - 21); g.lineTo(gx + 11, gy - 14); g.closePath(); g.fill(); g.strokeStyle = '#0004'; g.lineWidth = 1; g.stroke();
   g.fillStyle = '#5a4630'; g.fillRect(gx - .6, gy - 14, 1.2, 7);
   if (n.fase === 'jual') { g.fillStyle = '#fff'; g.font = '700 6px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(d.barang.split(' ')[0].toUpperCase(), gx, gy - 3); g.textAlign = 'left'; const u = (t / 130) % 12; g.fillStyle = '#ffffff55'; g.fillRect(gx - 3 + Math.sin(t / 250) * 1.5, gy - 12 - u * .6, 2, 2); }
+}
+
+// ---- warga baru: keluarga pindahan datang lewat stasiun, tiap dua hari satu orang, langsung menempati rumah kosong di Perumahan Tepi Sungai
+// dan bekerja di tempat yang sudah ditentukan. Jadwal murni dari tanggal, jadi tidak perlu dirawat manual.
+const TGL_MULAI_PINDAHAN = '2026-12-25', JEDA_PINDAHAN = 2;
+const PINDAHAN_DAFTAR = [
+  { nama: 'Bu Ratih', kerja: 'Perawat IGD, Rumah Sakit Kasih Sehat', tempat: 'rs', asal: 'Bandung', p: true, baju: '#2a9d8f', no: 31 },
+  { nama: 'Pak Hendra', kerja: 'Polisi lalu lintas, Polsek', tempat: 'polsek', asal: 'Semarang', baju: '#1d3557', no: 32 },
+  { nama: 'Mas Doni', kerja: 'Petugas pemadam kebakaran, Pos Damkar', tempat: 'damkar', asal: 'Surabaya', baju: '#b91c1c', no: 33 },
+  { nama: 'Bu Mega', kerja: 'Pustakawan, Perpustakaan', tempat: 'perpus', asal: 'Yogyakarta', p: true, baju: '#7c3aed', no: 34 },
+  { nama: 'Pak Fajri', kerja: 'Peneliti, Lab Data & AI', tempat: 'labdata', asal: 'Medan', baju: '#0f766e', no: 35 },
+  { nama: 'Mbak Citra', kerja: 'Koki, Kafe Kampus', tempat: 'kantin', asal: 'Malang', p: true, baju: '#ea580c', no: 36 },
+];
+const pindahanTgl = i => new Date(Date.parse(TGL_MULAI_PINDAHAN + 'T12:00:00Z') + i * JEDA_PINDAHAN * 864e5).toISOString().slice(0, 10);
+const pindahanJumlah = tgl => Math.max(0, Math.min(PINDAHAN_DAFTAR.length, Math.floor((Date.parse(tgl + 'T12:00:00Z') - Date.parse(TGL_MULAI_PINDAHAN + 'T12:00:00Z')) / 864e5 / JEDA_PINDAHAN) + 1));
+function pindahanSinkron(tgl) {
+  const ada = NPC.filter(n => n.jenis === 'pindahan').length;
+  for (let i = ada; i < pindahanJumlah(tgl); i++) {
+    const d = PINDAHAN_DAFTAR[i], r = RUMAH.find(h => h.idx === 40 + i), pintuRumah = pintu(r);
+    const n = { jenis: 'pindahan', id: 'baru' + i, nama: d.nama, no: d.no, p: !!d.p, baju: d.baju, px: pintuRumah[0], py: pintuRumah[1], rute: [], diam: 0, belakang: false, dalam: null, skala: 1, aktif: false, a: 0, slot: null,
+      datang: pindahanTgl(i), tempat: d.tempat, asal: d.asal, rumah: r, alamat: 'Rumah No. ' + (r.idx + 1), jabatan: d.kerja + ' · Rumah No. ' + (r.idx + 1) + ' · pindahan dari ' + d.asal };
+    NPC.push(n); SENSUS.daftar.push(n);
+  }
+}
+function pindahanUpdate(dt, t, j, hujan) {
+  if (!sensusSiap) return;
+  const tgl = progTgl(); pindahanSinkron(tgl);
+  const libur = progLibur(tgl) || [0, 6].includes(progHari(tgl));
+  for (const n of NPC) {
+    if (n.jenis !== 'pindahan') continue;
+    let slot = 'rumah';
+    if (tgl === n.datang) slot = j < 9 ? 'belum' : j < 11.5 ? 'tiba' : j >= 17.5 && j < 19.5 && !hujan ? 'santai' : 'rumah';
+    else if (!libur && j >= 7 && j < 8.2) slot = 'ke_kerja'; else if (!libur && j >= 8.2 && j < 16.5) slot = 'kerja'; else if (!libur && j >= 16.5 && j < 17.4) slot = 'pulang';
+    else if (j >= (libur ? 9 : 17.4) && j < 19.5 && !hujan) slot = 'santai';
+    const rumahP = () => sekitar(pintu(n.rumah)), kerjaP = () => sekitar(pintu(GEDUNG[n.tempat]));
+    if (slot !== n.slot) {
+      n.slot = slot; n.rute = []; n.tujuan = null; n.hilang = false;
+      const mulai = (dari, ke) => { n.px = dari[0]; n.py = dari[1]; n.rute = jalur([Math.round(dari[0]), Math.round(dari[1])], ke); n.hilang = !n.rute.length; };
+      if (slot === 'tiba') { mulai(sekitar(pintu(GEDUNG.stasiun)), rumahP()); ucap.set(n, { teks: `Permisi, saya ${n.nama.replace(/^(Pak|Bu|Mas|Mbak) /, '')}, warga baru pindahan dari ${n.asal}.`, sampai: t + 6000 }); }
+      else if (slot === 'ke_kerja') mulai(rumahP(), kerjaP());
+      else if (slot === 'pulang') mulai(kerjaP(), rumahP());
+      else if (slot === 'santai') { const b = BANGKU.length ? BANGKU[acak(BANGKU.length)] : [34, 84]; mulai(rumahP(), sekitar([b[0], b[1]])); n.santaiSampai = true; }
+    }
+    const jalan = ['tiba', 'ke_kerja', 'pulang', 'santai'].includes(n.slot);
+    if (jalan && n.rute.length) langkahNpc(n, dt, .0016);
+    else if (jalan && !n.rute.length && n.slot !== 'santai') n.hilang = true;   // sudah sampai tujuan: masuk gedung atau rumah
+    const target = jalan && !n.hilang ? 1 : 0;
+    n.a = Math.max(0, Math.min(1, n.a + (target ? dt : -dt) / 1500)); n.aktif = n.a > .02;
+  }
 }

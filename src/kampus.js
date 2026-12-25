@@ -359,7 +359,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); pedagangUpdate(dt, t, j, Cuaca.kini().hujan > 0); stasiunUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); pedagangUpdate(dt, t, j, Cuaca.kini().hujan > 0); pindahanUpdate(dt, t, j, Cuaca.kini().hujan > 0); stasiunUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -392,6 +392,7 @@ function gambarIsi(t) {
   const rumahTerang = new Set([...warga, ...mhs].filter(a => a.dalam === 'rumah').map(a => a.rumah));
   warga.forEach(a => T(a.rumah.x, a.rumah.y, a.rumah.w, a.rumah.h + .5, () => bangunan({ ...a.rumah, atap: a.baju }, { tembok: '#f4ead4', terang: rumahTerang.has(a.rumah) || malam })));
   garasiGambar(T, t);
+  for (const r of RUMAH) if (r.baru) { const n = NPC.find(q => q.jenis === 'pindahan' && q.rumah === r); T(r.x, r.y, r.w, r.h + .5, () => bangunan({ ...r, atap: n ? n.baju : '#8a8f9c' }, { tembok: '#f4ead4', terang: !!n && (malam || n.slot === 'rumah' && jamWIB() >= 17), mati: !n })); }   // rumah warga baru: abu-abu kosong sampai penghuninya pindah
   KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); T(k.x, k.y, k.w, k.h + .5, () => bangunan({ ...k, atap: m ? m.baju : '#8a8f9c' }, { tembok: '#f6efe0', terang: !!m && (malam || rumahTerang.has(k)), mati: !m })); });
   PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m) T(p.x, p.y, p.w, p.h + .5, () => { bangunan({ ...p, atap: m.baju }, { tembok: '#dfe6ee', terang: malam }); const [lx, ly] = P(p.x + p.w / 2 + 1.2, p.y + p.h + .9, 8); lencanaLogo(g, lx, ly, 8, logoPT(m)); }); else T(p.x, p.y, p.w, p.h, () => { lantai(p.x + .2, p.y + .2, p.w - .4, p.h - .4, '#cfc6ac'); lantai(p.x + .2, p.y + .2, p.w - .4, .15, '#b5523b'); }); });
   for (const [x, y] of POHON) T(x + .1, y + .1, .8, .8, () => pohon(x, y));
@@ -414,7 +415,7 @@ function gambarIsi(t) {
   plakat('PARKIR TAMU', ...P(PARKIR.x + 3, PARKIR.y + PARKIR.h, 0), 8);
   plakat('PERUMAHAN MAHASISWA', ...P(5, 1.2, 0), 9, '#c9f2ff'); plakat('KAWASAN PT', ...P(58.5, 1.2, 0), 9, '#ffe0a8');
   if (EKSTRA) { if (barisKost) plakat('PERUMAHAN MAHASISWA II', ...P(5, Y_EKSTRA - .8, 0), 9, '#c9f2ff'); if (barisPT) plakat('KAWASAN PT II', ...P(58.5, Y_EKSTRA - .8, 0), 9, '#ffe0a8'); }
-  plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
+  plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('PERUMAHAN TEPI SUNGAI', ...P(152, 64.6, 0), 9, '#ffe3c2'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
   if (cam.zoom >= .7) {
     for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - (Cuaca.kini().hujan > 0 ? 52 : 37), 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');
     KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); if (m && lihat(k.x, k.y)) plakat(m.nama, ...P(k.x + 1.5, k.y + 3.1, 0), 6, '#c9f2ff'); });
@@ -500,6 +501,7 @@ function klikPeta(cx, cy) {
   kena.sort((p, q) => q.d - p.d);
   const k = kena[0]; if (!k) return buka(null);
   if (k.jenis === 'gedung') return bukaRuang(k.idx);
+  if (k.jenis === 'rumah' && k.idx >= 40) { const d = NPC.find(n => n.jenis === 'pindahan' && n.rumah.idx === k.idx); return kartu({ judul: d ? `Rumah ${d.nama}` : `Rumah No. ${k.idx + 1}`, sub: d ? d.jabatan : 'Perumahan Tepi Sungai', teks: d ? `Keluarga pindahan dari ${d.asal}, tiba ${d.datang}.` : 'Rumah kosong, menunggu penghuni baru yang dijadwalkan pindah.' }); }
   if (k.jenis === 'rumah') { const d = warga[k.idx]; return kartu({ judul: `Rumah ${d.nama}`, sub: d.jabatan, teks: 'Perumahan dosen. Malam hari lampunya menyala kalau penghuninya pulang.' }); }
   if (k.jenis === 'kost') { const m = mhs.find(x => x.kost === k.idx); return m ? buka(m) : kartu({ judul: 'Kamar kost kosong', teks: 'Akan terisi kalau ada skill yang lolos pemeriksaan dan di-ACC Rektor.' }); }
   const m = mhs.find(x => x.ptIdx === k.idx);
