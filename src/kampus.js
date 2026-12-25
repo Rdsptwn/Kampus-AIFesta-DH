@@ -295,8 +295,17 @@ function lambangKampus(c, sx, sy, r) {
   const im = ambilGambar('assets/logo.svg'); if (!im) return;
   c.save(); c.imageSmoothingEnabled = false; c.drawImage(im, sx - r, sy - r, r * 2, r * 2); c.restore();
 }
+function simbolIbadah(id, cx, cy, z) {   // lambang agama kecil tepat di puncak atap, menggantikan bendera kampus
+  const [sx, sy] = P(cx, cy, z); g.save(); g.lineWidth = 2; g.lineCap = 'round';
+  if (id === 'masjid') { g.strokeStyle = g.fillStyle = '#f2c94c'; g.beginPath(); g.arc(sx, sy - 9, 5, .55, Math.PI * 2 - .55); g.stroke(); g.beginPath(); g.moveTo(sx + 1, sy - 9); g.lineTo(sx + 7, sy - 9); g.stroke(); g.fillRect(sx - 1, sy - 3, 2, 3); }
+  else if (id === 'gereja') { g.fillStyle = '#f5efe0'; g.fillRect(sx - 1.5, sy - 18, 3, 18); g.fillRect(sx - 5, sy - 14, 10, 3); g.strokeStyle = '#0003'; g.lineWidth = 1; g.strokeRect(sx - 1.5, sy - 18, 3, 18); }
+  else if (id === 'pura') { g.fillStyle = '#f2c94c'; g.beginPath(); g.moveTo(sx - 5, sy); g.lineTo(sx, sy - 14); g.lineTo(sx + 5, sy); g.fill(); g.fillStyle = '#c0392b'; g.fillRect(sx - 1, sy - 7, 2, 4); }
+  else { g.strokeStyle = '#f2c94c'; g.beginPath(); g.arc(sx, sy - 9, 6, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(sx - Math.cos(a) * 6, sy - 9 - Math.sin(a) * 6); g.lineTo(sx + Math.cos(a) * 6, sy - 9 + Math.sin(a) * 6); g.stroke(); } }
+  g.restore();
+}
 function benderaKampus(b) {
   if (b.dpr) return;
+  const ibd = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (['masjid', 'gereja', 'pura', 'vihara'].includes(ibd)) return;
   const besar = b.t > 24, cx = b.x + b.w / 2, cy = b.y + b.h / 2, z0 = b.t + (besar ? 14 : 8), tinggi = besar ? 26 : 20;
   balok(cx - .08, cy - .08, .16, .16, z0, z0 + tinggi, '#3d3d46');
   const [sx, sy] = P(cx, cy, z0 + tinggi + 10); g.fillStyle = '#e9c46a'; g.fillRect(sx - 15, sy + 12, 30, 3); lambangKampus(g, sx, sy, 15);
@@ -343,7 +352,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
@@ -367,7 +376,7 @@ function gambarIsi(t) {
     const kandidat = warga.filter(a => !a.dalam && a.celetuk && !ucap.has(a) && a !== tur?.ayu);
     if (kandidat.length) { const a = kandidat[acak(kandidat.length)], kj = kerjaOf(a); const cc = Math.random() < .4 ? Cuaca.celetuk() : null; ucap.set(a, { teks: cc || (kj && Math.random() < .6 ? 'Lagi ngerjain: ' + kj.slice(0, 60) : a.celetuk[acak(a.celetuk.length)]), sampai: t + 4200 }); }
   }
-  for (const [a, u] of ucap) if (u.sampai < t) ucap.delete(a);
+  for (const [a, u] of ucap) if (u.sampai < t || a.aktif === false || a.sembunyi) ucap.delete(a);
 
   const benda = [], T = (x, y, w, h, fn) => { if (lihat(x, y, w, h)) benda.push({ wx: x, wy: y, ww: w, wh: h, gambar: fn }); };
   for (const b of Object.values(GEDUNG)) T(b.x - .2, b.y - .2, b.w + .4, b.h + .8, () => b.pabrik ? pabrik(b, { terang: malam }) : b.dpr ? gedungRapat(b, { terang: malam }) : bangunan(b, { terang: malam }));
@@ -898,3 +907,16 @@ $('#bukaSuara').onclick = () => { const nyala = Suara.ganti(); $('#volSuara').hi
 $('#ubahBahasa').onclick = () => { const b = Bahasa.ganti(); $('#ubahBahasa').textContent = b === 'en' ? 'ID' : 'EN'; $('#bukaSuara').textContent = b === 'en' ? (Suara.nyala() ? 'Sound: on' : 'Sound') : (Suara.nyala() ? 'Suara: nyala' : 'Suara'); };
 if (Bahasa.ambil() === 'en') { Bahasa.terapkan(); $('#ubahBahasa').textContent = 'ID'; }
 for (const b of document.querySelectorAll('#menu button, #alat button')) b.addEventListener('click', () => Suara.klik());
+
+// orang yang berdiri di sel yang sama disebar melingkar supaya tidak menumpuk jadi satu
+function sebarKerumunan() {
+  const grup = new Map();
+  for (const a of [...warga, ...mhs]) { if (a.dalam || a.mobil || a.duduk || a.pergi) continue; const k = Math.round(a.px) + ',' + Math.round(a.py); (grup.get(k) || grup.set(k, []).get(k)).push(a); }
+  for (const l of grup.values()) {
+    l.sort((p, q) => (p.id > q.id) - (p.id < q.id));
+    l.forEach((a, i) => {
+      const n = l.length, r = n > 1 ? .26 + Math.min(.12, n * .02) : 0, ang = i / n * Math.PI * 2 + 1, tx = Math.cos(ang) * r, ty = Math.sin(ang) * r;
+      a.jit = a.jit || [0, 0]; a.jit[0] += (tx - a.jit[0]) * .12; a.jit[1] += (ty - a.jit[1]) * .12;
+    });
+  }
+}

@@ -29,7 +29,7 @@ function pnpBuat(x, y, fase) { return { jenis: 'penumpang', id: 'pnp' + pnpNo++,
 function penumpangUpdate(dt, t) {
   if (!SM.halte?.length || !SM.ruteBus) return;
   const tunggu = id => PENUMPANG.filter(n => n.fase === 'tunggu' && n.halte === id);
-  for (const h of SM.halte) if (tunggu(h.id).length < 3 && Math.random() < dt / 30000) { const n = pnpBuat(h.x + .1 + Math.random() * 1.2, h.y + .3 + Math.random() * .8, 'tunggu'); n.halte = h.id; PENUMPANG.push(n); }
+  for (const h of SM.halte) if (tunggu(h.id).length < 3 && Math.random() < dt / 30000) { const n = pnpBuat((h.sel ? h.sel[0] : h.x) + .1 + Math.random() * .8, (h.sel ? h.sel[1] : h.y) + .15 + Math.random() * .7, 'tunggu'); n.halte = h.id; PENUMPANG.push(n); }
   for (const b of BUSES) {
     if (!b.ok) continue;
     const sedang = b.henti > 0 && b.diHalte != null;
@@ -39,14 +39,14 @@ function penumpangUpdate(dt, t) {
       for (const n of tunggu(h.id)) { n.fase = 'naik'; n.bus = b; n.rute = [pintu]; }
       for (let i = 0, k = acak(3); i < k; i++) {   // penumpang turun
         const n = pnpBuat(pintu[0] + i * .25, pintu[1], 'turun'), tj = sekitar([Math.round(h.x + (Math.random() - .5) * 18), Math.round(h.y + (Math.random() - .5) * 18)]);
-        n.rute = [[h.x, h.y], ...jalur([Math.round(h.x), Math.round(h.y)], tj)]; PENUMPANG.push(n);
+        n.rute = [[(h.sel || [h.x, h.y])[0], (h.sel || [h.x, h.y])[1]], ...jalur([Math.round((h.sel || [h.x, h.y])[0]), Math.round((h.sel || [h.x, h.y])[1])], tj)]; PENUMPANG.push(n);
       }
     }
     if (!sedang) b.layan = false;
   }
   for (let i = PENUMPANG.length - 1; i >= 0; i--) {
     const n = PENUMPANG[i];
-    if (n.fase === 'naik' && (!n.bus.layan || n.bus.henti <= 0)) { n.fase = 'tunggu'; const h = SM.halte[n.halte]; n.rute = h ? [[h.x + .1 + Math.random() * 1.2, h.y + .3 + Math.random() * .8]] : []; }
+    if (n.fase === 'naik' && (!n.bus.layan || n.bus.henti <= 0)) { n.fase = 'tunggu'; const h = SM.halte[n.halte]; n.rute = h ? [[(h.sel ? h.sel[0] : h.x) + .1 + Math.random() * .8, (h.sel ? h.sel[1] : h.y) + .15 + Math.random() * .7]] : []; }
     if (n.rute.length) { langkahNpc(n, dt, .0016); if (!n.rute.length) { if (n.fase === 'naik') n.fase = 'masuk'; else if (n.fase === 'turun') n.fase = 'pergi'; } }
     if (n.fase === 'masuk' || n.fase === 'pergi') { n.alpha -= dt / 1200; if (n.alpha <= 0) PENUMPANG.splice(i, 1); }
   }

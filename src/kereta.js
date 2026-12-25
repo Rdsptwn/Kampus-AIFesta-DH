@@ -58,7 +58,8 @@ function keretaGambar(T, t, malam) {
   const n = 6, p = K.panjang / n;
   for (let i = 0; i < n; i++) {
     const yc = k.y + k.arah * (K.panjang / 2 - p * (i + .5)), y1 = yc - p / 2 + .15;   // i=0 lokomotif di depan
-    T(x0 - .4, y1, REL.w + .8, p, () => {
+    T(x0 + REL.w + .62, y1, .3, p, () => {   // jejak kecil di sisi timur rel agar gerbong selalu digambar setelah rel
+      balok(x0 - .1, y1 + .4, REL.w + .2, p - 1, .4, 2, '#1f2937'); balok(x0 - .2, y1 + .1, REL.w + .4, .25, 1, 14, '#9aa3b2'); if (i) balok(x0 + .5, y1 + 1, 1, p - 2, 16.5, 18, '#e5e7eb');
       balok(x0 - .15, y1, REL.w + .3, p - .3, 1.5, 15, KRT_WARNA[i]); balok(x0 - .15, y1, REL.w + .3, p - .3, 15, 16.5, i ? '#cbd5e1' : '#7f1d1d');
       if (i) { balok(x0 - .16, y1 + .3, REL.w + .32, p - .9, 8, 10, '#2563eb'); for (let j = 0; j < 4; j++) { const wy = y1 + .5 + j * (p - 1.1) / 4; balok(x0 - .17, wy, REL.w + .34, .6, 10.5, 13.5, malam ? '#fde68a' : '#bfdbfe'); } }
       else { balok(x0 - .16, y1 + (k.arah > 0 ? p - 1.5 : .3), REL.w + .32, 1, 8, 13, '#bfdbfe'); const fy = y1 + (k.arah > 0 ? p - .3 : 0); const [a, b] = P(x0 + REL.w / 2, fy + k.arah * .5, 9); g.fillStyle = '#fff7b0'; g.beginPath(); g.arc(a, b, 2, 0, 7); g.fill(); if (malam) cahaya(a, b, 28, '#fff3a088'); }

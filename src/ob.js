@@ -188,13 +188,25 @@ function kotorRuangGambar(id, R, tambah, t) {
   if (k && k.n > .05) { const jml = Math.min(spot.length, Math.ceil(k.n)); for (let i = 0; i < jml; i++) { const q = spot[(i * 3) % spot.length]; tambah(q.px, q.py, .3, .3, () => barangKotor(i, q.x, q.y, q.z)); } }
   const kafe = RUANG_KAFE.includes(id), obAda = k && k.ob > t;
   if (!kafe && !obAda) return;
-  const bersih = k && k.n > .3, fase = t / 5200, i0 = Math.floor(fase) % meja.length, i1 = (i0 + 1) % meja.length, f = fase % 1, gerak = f > .6 ? (f - .6) / .4 : 0;
-  const tp = m => [m.x + m.w / 2, m.y + m.h + .5], a = (bersih || obAda) ? tp(meja[i0]) : [4.3, 2.4], c = (bersih || obAda) ? tp(meja[i1]) : a;
-  const px = a[0] + (c[0] - a[0]) * gerak, py = a[1] + (c[1] - a[1]) * gerak, jalan = gerak > 0 && gerak < 1;
+  const bersih = k && k.n > .3, per = 10400, i0 = Math.floor(t / per) % meja.length, ph = (t % per) / per, bar = [4.3, 2.5];
+  const tp = m => [m.x + m.w / 2, m.y + m.h + .5], dest = tp(meja[i0]), tamu = !!(window.warga && warga.some(w => w.dalam === id && !w.pergi));
+  let px, py, jalan = false, bawa = 0;   // bawa: 1 = minuman/makanan diantar, 2 = piring kotor diangkat
+  if (kafe && !bersih && !tamu) { [px, py] = bar; }
+  else if (!kafe) { [px, py] = dest; jalan = ph > .8; bawa = 2; }
+  else {
+    const m = (u, v, f) => [u[0] + (v[0] - u[0]) * f, u[1] + (v[1] - u[1]) * f];
+    if (ph < .12) { [px, py] = bar; bawa = bersih ? 0 : 1; }
+    else if (ph < .42) { [px, py] = m(bar, dest, (ph - .12) / .3); jalan = true; bawa = bersih ? 0 : 1; }
+    else if (ph < .62) { [px, py] = dest; bawa = bersih ? 2 : 0; }
+    else if (ph < .92) { [px, py] = m(dest, bar, (ph - .62) / .3); jalan = true; bawa = bersih ? 2 : 0; }
+    else { [px, py] = bar; }
+  }
   tambah(px - .25, py - .25, .5, .5, () => {
     const [sx, sy] = P(px, py); lonjong(sx, sy + 2, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
-    g.drawImage(sprite({ id: kafe ? 'pelayan' + id : 'obruang', no: kafe ? 1 : 3, baju: kafe ? '#9b2c2c' : '#2d6a9f', p: kafe }, false, 0), sx - 10, sy - 30 - (jalan ? Math.abs(Math.sin(t / 130)) * 1.2 : 0));
-    const [tx, ty] = P(px + .3, py - .1, 15); g.fillStyle = '#c9ccd8'; g.fillRect(tx - 4, ty, 8, 1.2); if (bersih || obAda) { g.fillStyle = '#f4f1de'; g.fillRect(tx - 2, ty - 3, 3, 3); g.fillRect(tx + 1, ty - 2, 3, 2); }
+    g.drawImage(sprite({ id: kafe ? 'pelayan' + id : 'obruang', no: kafe ? 1 : 3, baju: kafe ? '#9b2c2c' : '#2d6a9f', p: kafe }, false, jalan ? 1 + Math.floor(t / 160) % 2 : 0), sx - 10, sy - 30 - (jalan ? Math.abs(Math.sin(t / 130)) * 1.2 : 0));
+    const [tx, ty] = P(px + .3, py - .1, 15); g.fillStyle = '#c9ccd8'; g.fillRect(tx - 4, ty, 8, 1.2);
+    if (bawa === 1) { g.fillStyle = '#fff'; g.fillRect(tx - 2, ty - 3, 3, 3); g.fillStyle = '#3a2314'; g.fillRect(tx - 2, ty - 3, 3, 1); g.fillStyle = '#e9c46a'; g.fillRect(tx + 1, ty - 2, 3, 2); }
+    if (bawa === 2) { g.fillStyle = '#f4f1de'; g.fillRect(tx - 3, ty - 2, 4, 2); g.fillStyle = '#fff'; g.fillRect(tx + 1, ty - 4, 3, 4); g.fillStyle = '#6b4226'; g.fillRect(tx + 1, ty - 4, 3, 1); }
     plakat(kafe ? 'Pelayan' : 'OB Gelas', sx, sy - 37, 5.5, '#fff', '#151327cc');
   });
 }
