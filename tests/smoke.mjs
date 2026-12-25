@@ -267,6 +267,14 @@ for (const [nama, dev, q] of skenario) {
       });
       cek(sn.siap && sn.anonim === 0 && sn.tanpaKerja === 0 && sn.dag >= 4, 'sensus: semua penduduk bernama, punya pekerjaan dan rumah, pedagang keliling ada');
       cek(sn.balai && sn.acara && sn.ring, 'Balai Warga ada, punya ruangan dan jadwal acara warga');
+      const dr = await p.evaluate(() => {
+        const ids = ['polsek', 'rs', 'damkar'], ada = ids.every(i => GEDUNG[i] && RUANG[i] && RUANG[i].figuran?.length >= 3);
+        const jarak = Math.min(...[[0, 1], [0, 2], [1, 2]].map(([a, b]) => Math.hypot(GEDUNG[ids[a]].x - GEDUNG[ids[b]].x, GEDUNG[ids[a]].y - GEDUNG[ids[b]].y)));
+        const unitOk = LALIN.unit.every(u => jalurUmum(unitGerbang(u), [32, 32]).length > 0), bukaOk = ids.every(i => { try { bukaRuang(i); return true; } catch { return false; } });
+        const tindih = ids.some(i => Object.entries(GEDUNG).some(([k, b]) => k !== i && GEDUNG[i].x < b.x + b.w && b.x < GEDUNG[i].x + GEDUNG[i].w && GEDUNG[i].y < b.y + b.h && b.y < GEDUNG[i].y + GEDUNG[i].h));
+        return { ada, jarak, unitOk, bukaOk, tindih };
+      });
+      cek(dr.ada && dr.jarak >= 35 && dr.unitOk && dr.bukaOk && !dr.tindih, 'polisi, pemadam, rumah sakit: gedung terpisah berjauhan, interior lengkap, unit bisa berangkat');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
       cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }

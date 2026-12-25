@@ -303,8 +303,15 @@ function simbolIbadah(id, cx, cy, z) {   // lambang agama kecil tepat di puncak 
   else { g.strokeStyle = '#f2c94c'; g.beginPath(); g.arc(sx, sy - 9, 6, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(sx - Math.cos(a) * 6, sy - 9 - Math.sin(a) * 6); g.lineTo(sx + Math.cos(a) * 6, sy - 9 + Math.sin(a) * 6); g.stroke(); } }
   g.restore();
 }
+function hiasDarurat(id, b) {   // ciri khas bangunan pelayanan darurat: salib merah rumah sakit, bintang polisi, menara pemadam
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  if (id === 'rs') { balok(cx - 1.6, cy - .2, 3.2, .4, b.t, b.t + 3, '#ffffff'); balok(cx - .2, cy - 1.6, .4, 3.2, b.t, b.t + 3, '#ffffff'); balok(cx - 1.3, cy - .12, 2.6, .24, b.t + 3, b.t + 3.6, '#d62839'); balok(cx - .12, cy - 1.3, .24, 2.6, b.t + 3, b.t + 3.7, '#d62839'); }
+  else if (id === 'polsek') { balok(cx - .08, cy - .08, .16, .16, b.t, b.t + 36, '#3d3d46'); const [sx, sy] = P(cx, cy, b.t + 40); g.fillStyle = '#1d3557'; g.fillRect(sx, sy - 5, 16, 10); g.fillStyle = '#f2c94c'; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 2 : 4.6, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(sx + 8 + Math.cos(a) * r, sy + Math.sin(a) * r); } g.closePath(); g.fill(); }
+  else if (id === 'damkar') { balok(b.x + b.w - 3, b.y + 1, 2, 2, 0, b.t + 22, '#b91c1c'); for (let z = 6; z < b.t + 22; z += 10) balok(b.x + b.w - 3.05, b.y + .95, 2.1, 2.1, z, z + 3, '#f8f9fa'); balok(b.x + b.w - 3.3, b.y + .7, 2.6, 2.6, b.t + 22, b.t + 25, '#7f1d1d'); balok(b.x + 1, b.y + b.h - .05, b.w - 5, .1, 4, 18, '#374151'); for (let i = 0; i < 3; i++) balok(b.x + 1.3 + i * ((b.w - 5.6) / 3), b.y + b.h - .02, (b.w - 5.6) / 3 - .3, .1, 0, 17, '#dc2626'); }
+}
 function benderaKampus(b) {
   if (b.dpr) return;
+  const dk = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (['rs', 'polsek', 'damkar'].includes(dk)) { hiasDarurat(dk, b); return; }
   const ibd = Object.keys(GEDUNG).find(k => GEDUNG[k] === b); if (['masjid', 'gereja', 'pura', 'vihara'].includes(ibd)) return;
   const besar = b.t > 24, cx = b.x + b.w / 2, cy = b.y + b.h / 2, z0 = b.t + (besar ? 14 : 8), tinggi = besar ? 26 : 20;
   balok(cx - .08, cy - .08, .16, .16, z0, z0 + tinggi, '#3d3d46');
@@ -488,13 +495,11 @@ function klikPeta(cx, cy) {
   const kena = [];
   const coba = (b, jenis, idx) => { for (let z = 0; z <= b.t + 16; z += 6) { const [gx, gy] = layarKeDunia(X, Y + z); if (gx >= b.x && gx <= b.x + b.w && gy >= b.y && gy <= b.y + b.h) { const [rx, ry] = rotasi(b.x + b.w / 2, b.y + b.h / 2); kena.push({ b, jenis, idx, d: rx + ry }); return; } } };
   jangkar();
-  coba({ ...STASIUN, t: 30 }, 'pos', 0);
   for (const [id, b] of Object.entries(GEDUNG)) coba(b, 'gedung', id);
   KOST.forEach((b, i) => coba(b, 'kost', i)); PT.forEach((b, i) => coba(b, 'pt', i)); RUMAH.forEach((b, i) => coba(b, 'rumah', i));
   kena.sort((p, q) => q.d - p.d);
   const k = kena[0]; if (!k) return buka(null);
   if (k.jenis === 'gedung') return bukaRuang(k.idx);
-  if (k.jenis === 'pos') return bukaRuang('posdarurat');
   if (k.jenis === 'rumah') { const d = warga[k.idx]; return kartu({ judul: `Rumah ${d.nama}`, sub: d.jabatan, teks: 'Perumahan dosen. Malam hari lampunya menyala kalau penghuninya pulang.' }); }
   if (k.jenis === 'kost') { const m = mhs.find(x => x.kost === k.idx); return m ? buka(m) : kartu({ judul: 'Kamar kost kosong', teks: 'Akan terisi kalau ada skill yang lolos pemeriksaan dan di-ACC Rektor.' }); }
   const m = mhs.find(x => x.ptIdx === k.idx);
