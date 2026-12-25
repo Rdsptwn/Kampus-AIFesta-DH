@@ -297,6 +297,14 @@ for (const [nama, dev, q] of skenario) {
         return { air, jem, tabrak, tak, hid, hidBentrok, maks };
       });
       cek(sg.air > 300 && sg.jem >= 20 && !sg.tabrak && sg.tak === 0, 'sungai dan danau: ada jembatan di jalan yang dilewati, tidak menimpa gedung, semua gedung tetap terjangkau');
+      const wb = await p.evaluate(() => {
+        const sebelum = NPC.filter(n => n.jenis === 'pindahan').length; pindahanSinkron('2027-02-01');
+        const baru = NPC.filter(n => n.jenis === 'pindahan'), rumah = new Set(baru.map(n => n.rumah.idx));
+        let err = null; try { for (let i = 0; i < 300; i++) pindahanUpdate(100, performance.now() + i * 100, 7.5 + (i % 40) * .25, false); } catch (e) { err = e.message; }
+        const hariIni = pindahanJumlah('2026-12-25'), hari3 = pindahanJumlah('2026-12-29');
+        return { sebelum, n: baru.length, unik: rumah.size, kerja: baru.every(n => GEDUNG[n.tempat] && n.jabatan && n.alamat), nama: baru.every(n => n.nama && !GENERIK.test(n.nama)), err, hariIni, hari3, ringkas: /warga baru/.test(sensusRingkas()), pintuOk: baru.every(n => { const d = pintu(n.rumah); return !padat.has(d[0] + ',' + d[1]); }) };
+      });
+      cek(wb.n === 6 && wb.unik === 6 && wb.kerja && wb.nama && !wb.err && wb.hariIni === 1 && wb.hari3 === 3 && wb.ringkas && wb.pintuOk, 'warga baru: pindah bertahap sesuai tanggal, tiap orang punya rumah sendiri, nama, dan tempat kerja, tercatat di sensus' + (wb.err ? ' (' + wb.err + ')' : ''));
       cek(sg.hid >= 12 && !sg.hidBentrok, 'hidran dipasang per blok jalan, tidak di atas air atau aspal');
       cek(sg.maks <= 2.6, 'bis tidak lompat: pergeseran ke tepi jalan tak pernah melebihi lebar jalan');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
