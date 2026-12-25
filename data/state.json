@@ -1,109 +1,119 @@
 {
- "siklus": 31,
- "waktu": "2026-12-25T07:43:27.608Z",
+ "siklus": 32,
+ "waktu": "2026-12-25T10:35:38.385Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "lulus",
- "ringkasan": "Proposal mengoptimalkan lowongan otomatis, traffic naik 15%. Rencana CI/CD dan event lounge dipastikan aman. Data traffic harus disertakan. Semua tugas siap dilaksanakan.",
+ "putusan": "tolak",
+ "ringkasan": "Nala menolak karena tidak ada bukti data, KPI dan SOP. Raka menyatakan aman, tapi masih kurang. Rektor menolak sampai revisi bukti lengkap.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Yuk, kita mulai dengan update proyek AIFesta-LearnHub, ada update lowongan otomatis yang sudah live, apa pendapatnya?"
+   "teks": "Selamat pagi, semua. Kita lanjut dari proposal sebelumnya, fokusnya lagi pada update lowongan otomatis dan CI/CD. Ada yang mau nambah ide?"
+  },
+  {
+   "id": "raka",
+   "teks": "Sip, pak. Kembali ke perintah terakhir, saya udah siapin draft slide 10 slide. Mira bakal convert ke PPT, jadi tinggal review dulu."
+  },
+  {
+   "id": "nala",
+   "teks": "Buktinya mana kalau slide-nya belum ada data traffic? Saya butuh statistik sebelum setuju."
+  },
+  {
+   "id": "raka",
+   "teks": "Oke, saya cek data traffic terakhir. Terdapat peningkatan 15% setelah update lowongan otomatis, detailnya di slide 4."
   },
   {
    "id": "dito",
-   "teks": "Coba dihitung, kalau update otomatis ini naik 15% traffic, berarti ROI positif. Apakah ada data lebih detail?"
+   "teks": "15% itu bagus, tapi kita harus lihat ROI. Apakah peningkatan traffic ini berkonversi ke lead?"
   },
   {
-   "id": "nala",
-   "teks": "Buktinya mana, Dito? Aku butuh laporan traffic, bukan asumsi. Kalau ada, tunjukkan dashboardnya."
+   "id": "sinta",
+   "teks": "Cuan dari konversi itu? Saya sarankan tambahkan grafik konversi di slide 5, supaya semua paham."
   },
   {
-   "id": "mira",
-   "teks": "Berikut wireframe update lowongan, user flow sudah disederhanakan. Saya sudah test UX, tidak ada masalah akses."
+   "id": "reza",
+   "teks": "Intinya, KPI harus jelas. Kita set target 5% konversi dalam 3 bulan, nanti update di slide 6."
   },
   {
-   "id": "kenzo",
-   "teks": "Frontendnya sudah dioptimasikan, loading <2 detik. Animasi ringan, saya tambahin lazy load untuk gambar."
+   "id": "dika",
+   "teks": "Ngomongin keamanan, repository vercel-labs/skills sudah ter-approve, tapi saya cek migrasi DB. Ada rencana backup rutin?"
+  },
+  {
+   "id": "kirana",
+   "teks": "Tentu, saya sudah draft jadwal backup mingguan. Tambah di timeline proyek di slide 7."
+  },
+  {
+   "id": "satria",
+   "teks": "Aman nggak? Pastikan juga struktur server mematuhi standar industri. Kita bisa cek load balancer nanti."
   },
   {
    "id": "bella",
-   "teks": "Mahasiswa baru, ada ide konten untuk kampanye lowongan? Kita butuh fresh angle supaya lebih menarik."
+   "teks": "Ayo, jangan lupa aspirasi mahasiswa. Kita butuh feedback user sebelum launch. Ide meetup di kantin?"
   },
   {
-   "id": "tirta",
-   "teks": "Pastikan materi tetap edukatif, bukan jual-jual. Risiko di sini minimal, tapi tetap perlu disclaimer."
+   "id": "nisa",
+   "teks": "Sesuai modul LearnHub, kita bisa adakan sesi pelatihan singkat di ruang kelas, plus ngopi santai."
   },
   {
-   "id": "naufal",
-   "teks": "Cek token API, pastikan tidak ada bocor. Saya sudah audit keamanan repository, semuanya bersih."
-  },
-  {
-   "id": "salsa",
-   "teks": "Kalau target pasar mahasiswa, kita harus validasi ide lebih dulu. Siapa yang mau ikut beta test?"
-  },
-  {
-   "id": "anjani",
-   "teks": "Kita bisa promosikan lewat event hospitality, bikin lounge belajar. Pastikan ambience nyaman."
-  },
-  {
-   "id": "mhs:platformio-cor",
-   "teks": "Aku mau bantu integrasi toolchain embedded untuk proyek hardware di AIFesta."
-  },
-  {
-   "id": "fesa",
-   "teks": "Bagus, jadi kita punya dua mahasiswa aktif. Kita set timeline, siapa yang pakai skill GitHub?"
-  },
-  {
-   "id": "kenzo",
-   "teks": "Aku akan push branch baru, menggunakan GitHub Actions untuk CI/CD, nanti kita review bersama."
+   "id": "adit",
+   "teks": "Kalau ada sesi kesehatan, saya siap bantu. Bisa di lapangan, ngasih info kebiasaan sehat."
   },
   {
    "id": "nala",
-   "teks": "Pastikan testing coverage minimal 80%, dan push ke repo setelah review. Saya akan cek lint."
+   "teks": "Baik, tapi semua proposal harus punya SOP dokumentasi. Saya akan review ulang sebelum final."
   },
   {
    "id": "nala",
-   "teks": "Data traffic harus diverifikasi, tidak ada klaim tanpa bukti. Aman, bermanfaat."
+   "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat."
   },
   {
-   "id": "kenzo",
-   "teks": "Frontend ringan, aksesibel, aman. Bermanfaat, tidak ada risiko."
+   "id": "raka",
+   "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP."
   },
   {
    "id": "fesa",
-   "teks": "Menerima proposal, asalkan data traffic disertakan."
+   "teks": "Tanpa bukti lengkap dan SOP, tidak bisa lulus. Revisi diperlukan."
   }
  ],
  "tugas": {
-  "mira": "Selesaikan mockup lowongan otomatis dan share ke tim",
-  "kenzo": "Implementasi CI/CD dengan GitHub Actions, push ke repo",
-  "bella": "Koordinasi event lounge belajar dan promosi kampus",
-  "salsa": "Validasi ide mahasiswa baru dan buat rencana bisnis"
+  "raka": "Revisi slide dengan data traffic dan KPI, kirim ke Mira",
+  "sinta": "Tambahkan grafik konversi di slide 5",
+  "kirana": "Selesaikan jadwal backup dan timeline",
+  "dika": "Verifikasi keamanan database, update backup",
+  "nisa": "Susun materi pelatihan untuk sesi LearnHub",
+  "adit": "Rancang agenda kesehatan di lapangan"
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi akhir"
+   "kegiatan": "diskusi akhir proyek"
   },
-  "dito": {
-   "tempat": "gedung",
-   "kegiatan": "presentasi data"
+  "raka": {
+   "tempat": "bem",
+   "kegiatan": "review slide"
+  },
+  "satria": {
+   "tempat": "taman",
+   "kegiatan": "cek struktur"
   },
   "bella": {
    "tempat": "bem",
-   "kegiatan": "organisasi event"
+   "kegiatan": "koordinasi aspirasi"
+  },
+  "adit": {
+   "tempat": "lapangan",
+   "kegiatan": "pendidikan kesehatan"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Data traffic harus diverifikasi, tidak ada klaim tanpa bukti. Aman, bermanfaat.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "kenzo",
-   "teks": "Frontend ringan, aksesibel, aman. Bermanfaat, tidak ada risiko.",
+   "id": "raka",
+   "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP.",
    "aman": true,
    "bermanfaat": true
   }
@@ -112,15 +122,16 @@
   "fesa",
   "nala",
   "bella",
-  "tirta",
-  "naufal",
-  "salsa",
-  "anjani",
+  "nisa",
+  "adit",
+  "sinta",
+  "reza",
   "dito",
-  "lestari",
-  "mira",
-  "kenzo",
-  "mhs:PythonCentralH",
-  "mhs:platformio-cor"
+  "dika",
+  "kirana",
+  "satria",
+  "raka",
+  "mhs:skills",
+  "mhs:adk-python"
  ]
 }

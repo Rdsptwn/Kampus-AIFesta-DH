@@ -1,7 +1,103 @@
 {
- "waktu": "2026-12-25T07:43:51.041Z",
- "siklus": 31,
+ "waktu": "2026-12-25T10:35:58.571Z",
+ "siklus": 32,
  "pasangan": [
+  {
+   "a": "kirana",
+   "b": "nala",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka, nih, proposal masih belum ada data bukti KPI, jadi Nala menolak."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Raka, Rektor juga menolak sampai kita kasih bukti lengkap, jadi harus revisi cepat."
+    },
+    {
+     "w": "a",
+     "t": "Gue udah cek repo G0DM0D3, MiroFish, dan vercel-labs/skills. Hanya vercel-labs/skills disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Oke, jadi yang ditolak harus dipisahin section lulus dan tolak. Kita bikin mockup dashboard dulu."
+    },
+    {
+     "w": "a",
+     "t": "Buat presentasi lowongan kerja, Nala, Raka sudah finish draft markdown, Mira siap jadi slide."
+    },
+    {
+     "w": "b",
+     "t": "Mira, semangat, jangan lupa sisipin link ke LPK dan freelance. Dan, kopi?",
+     "tawar": true
+    }
+   ]
+  },
+  {
+   "a": "adit",
+   "b": "sinta",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka, gue lihat draft slide lo tentang lowongan, masih butuh contoh URL nih"
+    },
+    {
+     "w": "b",
+     "t": "Oke, gue udah add 3 contoh, tinggal nambah fitur pencarian auto. Gua kasih kopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi dulu. By the way, repo vercel-labs/skills disetujui, jadi bisa masuk ke dashboard mahasiswa"
+    },
+    {
+     "w": "b",
+     "t": "Gue juga update dashboard, ada section lulus, proses, tolak. Biar mahasiswa tau statusnya"
+    },
+    {
+     "w": "a",
+     "t": "Keren, tapi Nala menolak proposal EAProInvesting karena KPI nggak jelas. Kita perlu data lebih lengkap"
+    },
+    {
+     "w": "b",
+     "t": "Gue cek data sync 24 jam, mungkin cukup. Boleh bantu draft KPI?"
+    }
+   ]
+  },
+  {
+   "a": "dika",
+   "b": "fajar",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Nala bilang proposalnya gak lengkap, KPI belum ada, Reka menolak sampai revisi bukti lengkap."
+    },
+    {
+     "w": "b",
+     "t": "Raka: ya, kita harus update data, tapi saya sudah siap bikin slide lowongan kerja di Indonesia."
+    },
+    {
+     "w": "a",
+     "t": "Dika: Data di mana? Aku verifikasi keamanan DB, update backup, tapi masih ada rate limit."
+    },
+    {
+     "w": "b",
+     "t": "Fajar: Kalau dana, kita butuh nota dan rencana anggaran jelas. Gak mau ada korupsi."
+    },
+    {
+     "w": "a",
+     "t": "Raka: Ada tiga repo, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui. Sinta udah selesai mockup."
+    },
+    {
+     "w": "b",
+     "t": "Dika: Boleh kopi? Aku butuh energi buat verifikasi data. ☕",
+     "tawar": true
+    }
+   ]
+  },
   {
    "a": "bella",
    "b": "lestari",
@@ -1240,109 +1336,75 @@
      "t": "Oke, setelah kopi, saya cek repo vercel-labs/skills, dan update dashboard dashboard. Biar mahasiswa baru ngerti progresnya."
     }
    ]
-  },
-  {
-   "a": "dika",
-   "b": "bima",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Mau cek repo MiroFish dulu, katanya kurang bukti keamanan, gimana?"
-    },
-    {
-     "w": "b",
-     "t": "Aku cek, memang gak ada audit, jadi tolak. Biar aman, kita kasih masukan."
-    },
-    {
-     "w": "a",
-     "t": "Setuju, vercel-labs/skills lulus, tinggal integrasi ke EAProInvesting. Punya kopi?",
-     "tawar": true
-    },
-    {
-     "w": "b",
-     "t": "Mau kopi? Biar semangat ngoding. Tapi jangan lupa backup data audit dulu, ya."
-    },
-    {
-     "w": "a",
-     "t": "Backup udah siap, dbmate dipakai. Kalo ada bug, langsung laporkan ke repo."
-    },
-    {
-     "w": "b",
-     "t": "Oke, terus validasi log keamanan repo, pastikan semua log disimpan di Firestore."
-    },
-    {
-     "w": "a",
-     "t": "Gak masalah, Firestore udah diatur. Kita kirim laporan ke Rektor, minta revisi audit."
-    }
-   ]
-  },
-  {
-   "a": "laras",
-   "b": "mira",
-   "topik": "Evaluasi Proposal Mahasiswa & Rencana Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, Nala bilang proposal MiroFish ditolak karena bukti keamanan kurang, Raka setuju otomatisasi di vercel-labs/skills"
-    },
-    {
-     "w": "b",
-     "t": "Iya, jadi kita pisahin lulus, pertimbangan, dan tolak di mockup UI, Mira udah bikin section tadi sih"
-    },
-    {
-     "w": "a",
-     "t": "Gak lupa, rektor minta revisi audit keamanan, jadi saya harus terjemahkan dokumen audit ke Inggris"
-    },
-    {
-     "w": "b",
-     "t": "Santai, bisa saya bantu cek wording keamanan. Ngomong-ngomong, kopi apa?",
-     "tawar": true
-    },
-    {
-     "w": "a",
-     "t": "Sini, kopi hitam, jangan susu, ya. Biar fokus revisi audit dan update lowongan otomatis di AIFesta-LearnHub"
-    },
-    {
-     "w": "b",
-     "t": "Sip, kopi siap, lalu kita cek update lowongan tiga kali di repo AIFesta. Udah siapin dashboard?"
-    }
-   ]
-  },
-  {
-   "a": "wulan",
-   "b": "gilang",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Wulan, aku udah cek repo MiroFish dan G0DM0D3, keduanya ditolak karena bukti keamanan belum lengkap."
-    },
-    {
-     "w": "b",
-     "t": "Gilang, iya, vercel-labs/skills lolos. Kamu mau aku kirimkan summarynya lewat chat?"
-    },
-    {
-     "w": "a",
-     "t": "Mau, tapi sebelum itu, ada kopi? Aku lagi ngelihat SOP audit yang harus disiapkan.",
-     "tawar": true
-    },
-    {
-     "w": "b",
-     "t": "Sip, kopi deh, sambil ngebahas timeline proyek AIFesta-LearnHub yang update lowongan otomatis."
-    },
-    {
-     "w": "a",
-     "t": "Wulan, aku setuju buat pisahin section mahasiswa lulus, pertimbangan, tolak. Biar jelas di dashboard."
-    },
-    {
-     "w": "b",
-     "t": "Gilang, nanti aku share mockup UI yang kamu buat, biar mahasiswa baru tau statusnya dengan jelas."
-    }
-   ]
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Wah, Nala menolak proposal karena gak ada bukti data, KPI, SOP."
+    },
+    {
+     "w": "b",
+     "t": "Iya, Raka bilang aman tapi masih kurang, rektor menolak sampai revisi lengkap."
+    },
+    {
+     "w": "a",
+     "t": "Mira sudah siap revisi, tapi Raka masih harus bikin slide lowongan kerja di Indonesia."
+    },
+    {
+     "w": "b",
+     "t": "Sesuai perintah, dia sudah selesai draft Markdown, Mira bakal pakai 10 slide."
+    },
+    {
+     "w": "a",
+     "t": "Tapi Raka juga cek tiga repo mahasiswa, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Maka Raka tinggal kirimkan keputusan ke tim, dan tim revisi sudah siap mockup dashboard."
+    },
+    {
+     "w": "a",
+     "t": "Buat presentasi dan revisi repo, semua tugas terpenuhi, tinggal tunggu rektor."
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelolaan & Mahasiswa Aktif",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Kamu lihat EAProInvesting, mereka baru sync data 24 jam, cocok buat update portfolio."
+    },
+    {
+     "w": "b",
+     "t": "Iya, sementara AIFesta-LearnHub terus update lowongan otomatis, ga ada jeda."
+    },
+    {
+     "w": "a",
+     "t": "Porto_AIFesta_Digitalhub udah rapihin paket, tambahin kartu web custom, seru."
+    },
+    {
+     "w": "b",
+     "t": "Sementara super-app-rw lagi bikin kerangka login dan panic button, penting."
+    },
+    {
+     "w": "a",
+     "t": "Mahasiswa aktif kayak st3v3nmw/obsidian-spaced-repetition lagi bikin flashcard otomatis."
+    },
+    {
+     "w": "b",
+     "t": "Amacneil/dbmate juga ngembangin migrasi DB ringan, cocok buat backend."
+    },
+    {
+     "w": "a",
+     "t": "Tortoise/aerich bantu migrasi database, dan vercel-labs/skills jadi CLI skill agent."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
@@ -1986,60 +2048,6 @@
     {
      "w": "b",
      "t": "{B} Sip, nanti update di repo, kasih tahu kalau ada perubahan."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola AIFesta",
-   "baris": [
-    {
-     "w": "a",
-     "t": "{A} Gimana progres AIFesta-LearnHub? Lowongan otomatis udah diupdate tiga kali."
-    },
-    {
-     "w": "b",
-     "t": "{B} Iya, sekarang tombol lowongan bisa auto sync ke LinkedIn."
-    },
-    {
-     "w": "a",
-     "t": "{A} Keren! Boleh coba test di staging? Ada error di form?"
-    },
-    {
-     "w": "b",
-     "t": "{B} Ga ada, semua valid. Coba beri feedback, mungkin perlu tweak UI."
-    },
-    {
-     "w": "a",
-     "t": "{A} Oke, nanti kirimkan screenshot. Btw, kopi? tawar:true"
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal Mahasiswa",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, Raka, lihat review 3 repo tadi, MiroFish dan G0DM0D3 ditolak karena kurang bukti keamanan."
-    },
-    {
-     "w": "b",
-     "t": "Bener, tapi vercel-labs/skills disetujui. Kita bagi section lulus, pertimbangan, tolak."
-    },
-    {
-     "w": "a",
-     "t": "Setuju, Fesa sudah bikin mockup UI untuk memisahkan mahasiswa."
-    },
-    {
-     "w": "b",
-     "t": "Bisa, tapi saya masih nanya kenapa tidak langsung masuk daftar mahasiswa?"
-    },
-    {
-     "w": "a",
-     "t": "Karena proses review lengkap, jadi belum final."
-    },
-    {
-     "w": "b",
-     "t": "Oke, nanti kirimkan update ke tim revisi repo."
     }
    ]
   }

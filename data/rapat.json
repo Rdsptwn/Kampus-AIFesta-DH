@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 32,
+  "waktu": "2026-12-25T10:35:38.385Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "tolak",
+  "ringkasan": "Nala menolak karena tidak ada bukti data, KPI dan SOP. Raka menyatakan aman, tapi masih kurang. Rektor menolak sampai revisi bukti lengkap.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua. Kita lanjut dari proposal sebelumnya, fokusnya lagi pada update lowongan otomatis dan CI/CD. Ada yang mau nambah ide?"
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, pak. Kembali ke perintah terakhir, saya udah siapin draft slide 10 slide. Mira bakal convert ke PPT, jadi tinggal review dulu."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana kalau slide-nya belum ada data traffic? Saya butuh statistik sebelum setuju."
+   },
+   {
+    "id": "raka",
+    "teks": "Oke, saya cek data traffic terakhir. Terdapat peningkatan 15% setelah update lowongan otomatis, detailnya di slide 4."
+   },
+   {
+    "id": "dito",
+    "teks": "15% itu bagus, tapi kita harus lihat ROI. Apakah peningkatan traffic ini berkonversi ke lead?"
+   },
+   {
+    "id": "sinta",
+    "teks": "Cuan dari konversi itu? Saya sarankan tambahkan grafik konversi di slide 5, supaya semua paham."
+   },
+   {
+    "id": "reza",
+    "teks": "Intinya, KPI harus jelas. Kita set target 5% konversi dalam 3 bulan, nanti update di slide 6."
+   },
+   {
+    "id": "dika",
+    "teks": "Ngomongin keamanan, repository vercel-labs/skills sudah ter-approve, tapi saya cek migrasi DB. Ada rencana backup rutin?"
+   },
+   {
+    "id": "kirana",
+    "teks": "Tentu, saya sudah draft jadwal backup mingguan. Tambah di timeline proyek di slide 7."
+   },
+   {
+    "id": "satria",
+    "teks": "Aman nggak? Pastikan juga struktur server mematuhi standar industri. Kita bisa cek load balancer nanti."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, jangan lupa aspirasi mahasiswa. Kita butuh feedback user sebelum launch. Ide meetup di kantin?"
+   },
+   {
+    "id": "nisa",
+    "teks": "Sesuai modul LearnHub, kita bisa adakan sesi pelatihan singkat di ruang kelas, plus ngopi santai."
+   },
+   {
+    "id": "adit",
+    "teks": "Kalau ada sesi kesehatan, saya siap bantu. Bisa di lapangan, ngasih info kebiasaan sehat."
+   },
+   {
+    "id": "nala",
+    "teks": "Baik, tapi semua proposal harus punya SOP dokumentasi. Saya akan review ulang sebelum final."
+   },
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat."
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP."
+   },
+   {
+    "id": "fesa",
+    "teks": "Tanpa bukti lengkap dan SOP, tidak bisa lulus. Revisi diperlukan."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "raka",
+    "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 31,
   "waktu": "2026-12-25T07:43:27.608Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
