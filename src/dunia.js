@@ -89,7 +89,7 @@ const PARKIR_EKSTRA = [[22, 23], [24, 23], [39, 23], [41, 23], ...[22, 24, 26, 2
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
 const ASPAL = [[0, 32, W, 4], [0, 50, WJ, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
 const BATU = [[19, 7, 2, 5], [19, 16, 2, 5], [12, 13, 6, 2], [22, 13, 6, 2], [6, 17, 28, 2], [6, 16, 2, 1], [32, 16, 2, 1], [6, 19, 2, 1], [32, 19, 2, 1], [17, 11, 6, 1], [17, 16, 6, 1], [17, 11, 1, 6], [22, 11, 1, 6]]
-  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, WJ - 2, 1], [0, 31, W, 1], [0, 36, W, 1],
+  .map(([x, y, w, h]) => [x + OX, y + OY, w, h]).concat([[12, 19, 6, 2], [46, 19, 6, 2], [4, 2, 2, 30], [58, 2, 1, 28], [1, 41, 58, 1], [0, 31, W, 1], [0, 36, W, 1],
     [66, 2, 1, 29], [66, 11, 28, 2], [78, 13, 2, 15], [66, 29, 28, 2], [70, 9, 2, 2], [72, 20, 2, 3], [79, 3, 3, 1],
     [13, 8, 14, 2], [24, 3, 3, 5], [26, 8, 6, 2], [0, 49, WJ, 1], [0, 52, WJ, 2], [12, 53, 1, 1]]);
 ASPAL.push([0, 63, WJ, 2]);
@@ -171,6 +171,7 @@ for (const [x, y] of [[122, 41], [122, 43], [135, 41], [135, 43], [127, 37], [13
 for (const [x, y] of [[121, 38], [136, 38], [121, 48], [136, 48], [128, 45], [121, 31], [136, 31], [121, 77], [136, 77], [128, 54], [128, 84], [121, 99], [136, 99], [122, 104], [134, 104], [122, 115], [134, 115], [139, 10], [139, 60], [139, 90]]) LAMPU.push([x, y]);
 for (const [x, y] of [[123, 38], [124, 38], [133, 38], [134, 38], [123, 45], [133, 45], [125, 49], [132, 49], [127, 105], [129, 105]]) BUNGA.push([x, y]);
 for (let x = 118; x <= 138; x++) for (let y = 83; y <= 98; y++) if (hash(x * 53 + y * 97 + 11) % 5 === 0 && !dalamJalan(x, y)) POHON.push([x, y]);   // hutan kota
+for (let i = POHON.length - 1; i >= 0; i--) { const [x, y] = POHON[i]; if (x >= 12 && x <= 56 && y >= 78 && y <= 86) POHON.splice(i, 1); }   // halaman depan Gedung Rapat Utama dibiarkan lapang, tanpa pohon acak
 for (let x = 118; x <= 138; x++) for (let y = 3; y <= 19; y++) if (hash(x * 59 + y * 89 + 13) % 7 === 0 && !dalamJalan(x, y) && !bebasTimur(x, y)) POHON.push([x, y]);
 // beringin besar di tengah kuadran taman tenggara, dengan tikar piknik di bawah rindangnya
 const BERINGIN = { x: 38, y: 103 }, TIKAR = [[34.6, 105.4, '#ef476f'], [41, 105.6, '#118ab2'], [37.4, 107, '#ffd166'], [41.4, 102, '#06d6a0']];
@@ -201,15 +202,24 @@ for (const [px, py] of [[38, 92], [42, 94], [39, 96], [44, 97]]) isi(px, py, 2, 
 MEJA_TERAS.forEach(([x, y]) => isi(x, y, 1, 1));
 const bebas = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !padat.has(x + ',' + y);
 
-function jalur(a, b) { // BFS, supaya tidak menembus bangunan
+let ZEBRA = null;   // petak aspal yang bertanda zebra cross (trotoar melintasi jalan)
+function biayaLangkah(key) {
+  if (!ZEBRA) { ZEBRA = new Set(); for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) if (ASPAL_CELL.has(i + ',' + j)) ZEBRA.add(i + ',' + j); }
+  return ASPAL_CELL.has(key) && !ZEBRA.has(key) ? 14 : 1;   // menyeberang di luar zebra cross sangat mahal, jadi pejalan memilih penyeberangan
+}
+function jalur(a, b) { // pencarian jalur termurah: tidak menembus bangunan dan lebih suka lewat trotoar dan zebra cross
   if (!bebas(...b)) return [];
-  const k = p => p[0] + ',' + p[1], asal = new Map([[k(a), null]]), antre = [a];
-  for (let n = 0; n < antre.length; n++) {
-    const p = antre[n];
-    if (p[0] === b[0] && p[1] === b[1]) { const hasil = []; for (let q = p; asal.get(k(q)); q = asal.get(k(q))) hasil.unshift(q); return hasil; }
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const q = [p[0] + dx, p[1] + dy];
-      if (bebas(...q) && !asal.has(k(q))) { asal.set(k(q), p); antre.push(q); }
+  const k = p => p[0] + ',' + p[1], asal = new Map([[k(a), null]]), jarak = new Map([[k(a), 0]]), ember = [[a]];
+  for (let d = 0; d < ember.length; d++) {
+    const lst = ember[d]; if (!lst) continue;
+    for (let n = 0; n < lst.length; n++) {
+      const p = lst[n]; if (jarak.get(k(p)) !== d) continue;
+      if (p[0] === b[0] && p[1] === b[1]) { const hasil = []; for (let q = p; asal.get(k(q)); q = asal.get(k(q))) hasil.unshift(q); return hasil; }
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const q = [p[0] + dx, p[1] + dy]; if (!bebas(...q)) continue;
+        const nd = d + biayaLangkah(k(q)), lama = jarak.get(k(q));
+        if (lama === undefined || nd < lama) { jarak.set(k(q), nd); asal.set(k(q), p); (ember[nd] || (ember[nd] = [])).push(q); }
+      }
     }
   }
   return [];

@@ -90,6 +90,11 @@ function smRuteBus() {
   BUSES.forEach((b, i) => { const k = Math.floor(w.length * i / BUSES.length); b.k = (k + 1) % w.length; b.x = w[k].c[0]; b.y = w[k].c[1]; b.ok = true; b.henti = 2500; b.diHalte = w[k].h ?? null; });
   return w;
 }
+function smJalanRect(x, y, ax) {   // petak jalan raya yang sedang dilalui bis, untuk menentukan lajur dan tepi jalan
+  const cx = Math.floor(x), cy = Math.floor(y); let cad = null;
+  for (const r of [...ASPAL, ...ASPAL_ATAS]) if (cx >= r[0] && cx < r[0] + r[2] && cy >= r[1] && cy < r[1] + r[3]) { if ((ax === 'x') === (r[2] > r[3])) return r; cad = cad || r; }
+  return cad;
+}
 function smBusUpdate(dt) {
   if (!SM.halte.length) return;
   const w = smRuteBus(); if (!w.length) return;
@@ -99,7 +104,10 @@ function smBusUpdate(dt) {
     if (lalinTunggu(b, b.x + (b.ox || 0), b.y + (b.oy || 0), b.ax, b.sg, 1.7, dt)) continue;
     const tj = w[b.k].c, dx = tj[0] - b.x, dy = tj[1] - b.y, d = Math.hypot(dx, dy), s = BUS_LAJU * dt;
     if (d > .01) { if (Math.abs(dx) > Math.abs(dy) * 1.4) { b.ax = 'x'; b.sg = dx > 0 ? 1 : -1; } else if (Math.abs(dy) > Math.abs(dx) * 1.4) { b.ax = 'y'; b.sg = dy > 0 ? 1 : -1; } b.arah = b.sg; }
-    const tx = b.ax === 'y' ? (b.sg > 0 ? .55 : -.55) : 0, ty = b.ax === 'x' ? (b.y >= 32 && b.y < 36 ? (b.sg > 0 ? 32.3 : 33.9) - b.y : b.sg > 0 ? -.55 : .55) : 0;   // jalan di lajur kiri seperti mobil lain
+    const r = smJalanRect(b.x, b.y, b.ax), pinggir = b.diHalte != null && b.henti > 0, hl = pinggir ? SM.halte[b.diHalte] : null;
+    let tx = 0, ty = 0;
+    if (r && b.ax === 'y') { const kanan = pinggir && hl && hl.sel ? hl.sel[0] + .5 > r.x + r[2] / 2 : b.sg > 0; tx = (kanan ? r[0] + r[2] - .6 : r[0] + .6) - b.x; if (!pinggir) tx = (b.sg > 0 ? r[0] + r[2] * .75 : r[0] + r[2] * .25) - b.x; }
+    else if (r && b.ax === 'x') { if (b.y >= 32 && b.y < 36) ty = (b.sg > 0 ? 32.3 : 33.9) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
     b.ox = (b.ox || 0) + (tx - (b.ox || 0)) * Math.min(1, dt * .004); b.oy = (b.oy || 0) + (ty - (b.oy || 0)) * Math.min(1, dt * .004);
     if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }
     else { b.x += dx / d * s; b.y += dy / d * s; }

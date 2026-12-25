@@ -43,7 +43,7 @@ function ibadahGambar(T, t, malam) {
       const gl = g.createRadialGradient(x, y - 30, 4, x, y - 30, 120 + denyut * 20); gl.addColorStop(0, warna + (malam ? 'aa' : '66')); gl.addColorStop(1, warna + '00'); g.fillStyle = gl; g.beginPath(); g.arc(x, y - 30, 140, 0, 7); g.fill();
       isi(x, y, cx, cy, b);
       // lencana melayang
-      const naik = Math.sin(t / 650 + b.x) * 3, [lx, ly] = P(cx, cy, b.t + 120);
+      const naik = Math.sin(t / 650 + b.x) * 3, [lx, ly] = P(cx, cy, b.t + 58);
       g.fillStyle = '#fff'; g.beginPath(); g.arc(lx, ly + naik, 13, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = warna; g.stroke();
       g.font = '15px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(lencana, lx, ly + naik + 5.5); g.textAlign = 'left';
     });

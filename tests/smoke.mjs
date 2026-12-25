@@ -254,7 +254,7 @@ for (const [nama, dev, q] of skenario) {
       });
       cek(kd.semuaHalte && kd.rute, 'bis dan unit darurat: halte di tepi jalan umum, rute hanya lewat jalan raya');
       const kf = await p.evaluate(() => {
-        KOTOR.kafetaman = { n: 5, ob: 0 }; KOTOR.rnd = { n: 5, ob: 0 }; let ok = true;
+        for (const id in KOTOR) KOTOR[id].n = 0; KOTOR.kafetaman = { n: 5, ob: 0 }; KOTOR.rnd = { n: 9, ob: 0 }; let ok = true;
         try { for (const id of ['kafetaman', 'kantin', 'rnd']) { bukaRuang(id); } } catch { ok = false; }
         const n0 = KOTOR.kafetaman.n; kotorUpdate(30000, performance.now());
         return { ok, bersih: KOTOR.kafetaman.n < n0, ruang: ruangKotor(0, 0) === 'rnd' };

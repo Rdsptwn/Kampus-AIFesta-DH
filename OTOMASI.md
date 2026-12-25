@@ -335,3 +335,9 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 ## PR 11: Barista, pelayan, dan piring kotor
 - Kafe Kampus dan Kafe Taman punya barista di balik bar; kafe juga punya pelayan yang berkeliling mengangkat gelas dan piring.
 - Gelas dan piring kotor muncul di meja ruangan sesuai jumlah orang di dalam, lalu dibersihkan pelayan (kafe) atau OB gelas (ruangan lain). Tidak ada lagi gelas statis di meja yang tampak seperti sisa.
+
+## PR 12: Perbaikan bug dari laporan warga
+- Kerumunan disebar melingkar; kalimat anak yang sudah pulang dihapus; pelayan kafe mengantar minuman dan mengangkat piring; barista berpindah ke sisi bar yang terbuka; tangga lantai 2 lebih besar dan berpapan.
+- Pemusik di panggung memakai sprite yang sama dengan warga lain.
+- Jalur pejalan kaki memilih zebra cross, tidak menyeberang sembarang. Penumpang menunggu di halte, bukan di jalan; bis memakai lajur absolut dan menepi di halte.
+- Jalur batu sepanjang y=41 dibatasi di kampus barat; pohon acak di depan Gedung Rapat Utama dihapus; tempat sampah di samping bangku; kereta digambar setelah rel; lencana rumah ibadah lebih dekat ke atap.

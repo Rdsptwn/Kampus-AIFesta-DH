@@ -131,8 +131,8 @@ const PERABOT = {
   },
   panggung(x, y) {   // panggung band: lantai kayu, drum, gitar, keyboard, mikrofon, dan tiga pemusik yang menghentak mengikuti irama
     const t = performance.now(), b = Math.sin(t / 230), orang = (px, py, z, baju, rambut, tangan) => {
-      const [a, c] = P(px, py, z + 6 + b * (tangan ? 1.2 : .6)); g.fillStyle = '#e8c39a'; g.fillRect(a - 3, c - 6, 6, 6); g.fillStyle = rambut; g.fillRect(a - 3, c - 7, 6, 2.5);
-      g.fillStyle = baju; g.fillRect(a - 3.5, c, 7, 9); g.fillRect(a - 5.5, c + 1 + (tangan ? Math.sin(t / 115) * 2 : 0), 2, 6); g.fillRect(a + 3.5, c + 1 - (tangan ? Math.sin(t / 115) * 2 : 0), 2, 6);
+      const [a, c] = P(px, py, z); g.imageSmoothingEnabled = false;
+      const kode = Math.round(px * 7 + py * 3); g.drawImage(sprite({ id: 'band' + kode, no: 40 + kode % 3, baju, p: kode % 2 === 1 }, false, tangan && Math.sin(t / 150) > 0 ? 1 : 0), a - 10, c - 29 + b * 1.2);
     };
     balok(x, y, 5, 2, 0, 5, '#7a5230'); balok(x + .1, y + .1, 4.8, 1.8, 5, 6, '#c08a56');
     orang(x + 1, y + .9, 6, '#d1495b', '#3a2a20', true);   // penabuh drum
@@ -170,7 +170,7 @@ const PERABOT = {
   ringBasket(x, y) { balok(x + .4, y + .4, .2, .2, 0, 60, '#6b7280'); kiri(x + .1, y + .35, .8, .1, 56, 78, '#f7f7ff'); const [a, b] = P(x + .5, y + .55, 62); g.strokeStyle = '#e4572e'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(a, b + 2, 5, 2.4, 0, 0, 7); g.stroke(); g.strokeStyle = '#ffffff99'; g.lineWidth = .6; for (let i = -3; i <= 3; i += 2) { g.beginPath(); g.moveTo(a + i, b + 3); g.lineTo(a + i * .5, b + 9); g.stroke(); } },
   lokerStaf(x, y) { balok(x, y, 3, .7, 0, 50, '#6b7a8a'); for (let i = 0; i < 6; i++) { kiri(x + .06 + i * .49, y, .43, .7, 4, 46, i % 2 ? '#8497aa' : '#7a8ca0'); kiri(x + .38 + i * .49, y, .06, .7, 24, 28, '#e9c46a'); } },
   trolley(x, y) { balok(x + .15, y + .2, .7, .6, 4, 8, '#4a4f5c'); balok(x + .2, y + .25, .6, .5, 8, 20, '#2d6a9f'); balok(x + .75, y + .2, .08, .08, 20, 38, '#9aa0a6'); balok(x + .2, y + .3, .12, .12, 20, 30, '#e9c46a'); },
-  tangga(x, y) { for (let i = 0; i < 5; i++) balok(x + .05, y + .05 + i * .38, .9, .38, 0, 3 + i * 3, i % 2 ? '#b98a5c' : '#c99a6b'); balok(x, y, .08, 2, 0, 20, '#6b4226'); },
+  tangga(x, y) { for (let i = 0; i < 8; i++) balok(x + .05, y + .05 + i * .24, 1.0, .24, 0, 4 + i * 5, i % 2 ? '#b98a5c' : '#c99a6b'); balok(x, y, .07, 2, 0, 24, '#6b4226'); balok(x + 1.0, y, .07, 2, 0, 24, '#6b4226'); for (let i = 0; i < 4; i++) balok(x, y + .1 + i * .5, .07, .07, 24 + i * 2, 44 + i * 4, '#5a3820'); balok(x + 1.0, y + 1.7, .07, .07, 24, 56, '#5a3820'); const [sx, sy] = P(x + .5, y + 1.0, 62); plakat('↑↓ Lantai', sx, sy, 5.5, '#fff', '#8c5a3ccc'); },
   rakBaca(x, y) {
     balok(x, y, 2, .7, 0, 30, '#8c5a3c'); balok(x + .05, y + .05, 1.9, .6, 4, 28, '#5b3a22');
     for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) kiri(x + .1 + i * .3, y + .02, .22, .6, 6 + r * 8, 12 + r * 8, ['#e76f51', '#2a9d8f', '#e9c46a', '#4ea8de', '#9b5de5', '#f4a261'][(i + r) % 6]);
@@ -283,8 +283,8 @@ function gambarRuang(ctx, id, penghuni, t, malam, bicara) {
   }
   for (const s of slot) if (s.kursi) tambah(s.x - .3, s.y - .3 + (s.belakang ? .2 : 0), .6, .6, () => kursi(s.x, s.y, s.belakang));
   const barista = id === 'kantin' ? penghuni.find(a => a.id === 'juno') : null;
-  if ((id === 'kantin' && !barista) || id === 'kafetaman') tambah(6.5, .1, .8, .8, () => { // barista tetap di balik meja, meracik kopi
-    const [sx, sy] = P(6.9, .5), seduh = Math.sin(t / 420), nm = id === 'kantin' ? 'Barista' : 'Barista Lia'; lonjong(sx, sy, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
+  if ((id === 'kantin' && !barista) || id === 'kafetaman') tambah(4.3, 1.2, .6, .6, () => { // barista tetap di balik meja, meracik kopi
+    const [sx, sy] = P(4.6, 1.5), seduh = Math.sin(t / 420), nm = id === 'kantin' ? 'Barista' : 'Barista Lia'; lonjong(sx, sy, 8, 3.5, '#0004'); g.imageSmoothingEnabled = false;
     g.drawImage(sprite({ id: 'barista' + id, no: id === 'kantin' ? 2 : 3, baju: id === 'kantin' ? '#2b2d42' : '#7a3b52', p: id !== 'kantin' }, false, 0), sx - 10, sy - 33 - Math.max(0, seduh) * .8); plakat(nm, sx, sy - 40, 5.5, '#fff', '#151327cc');
     const [uy, ux] = [P(5.4, .5, 22)[1], P(5.4, .5, 22)[0]]; g.fillStyle = '#ffffff66'; for (let i = 0; i < 3; i++) g.fillRect(ux + Math.sin(t / 300 + i * 2) * 1.2, uy - 3 - ((t / 90 + i * 5) % 12), 1.4, 2);   // uap mesin kopi
   });
