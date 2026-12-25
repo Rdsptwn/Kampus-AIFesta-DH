@@ -275,6 +275,30 @@ for (const [nama, dev, q] of skenario) {
         return { ada, jarak, unitOk, bukaOk, tindih };
       });
       cek(dr.ada && dr.jarak >= 35 && dr.unitOk && dr.bukaOk && !dr.tindih, 'polisi, pemadam, rumah sakit: gedung terpisah berjauhan, interior lengkap, unit bisa berangkat');
+      const kp = await p.evaluate(() => {
+        const dekatSekumpulan = ['polsek', 'lapas', 'rs', 'damkar'].every(i => GEDUNG[i] && GEDUNG[i].y >= 120);   // semua di kawasan selatan
+        const lt2 = (() => { try { bukaRuang('rs'); bukaRuang('rs2'); bukaRuang('lapas'); return !!RUANG.rs2 && RUANG.rs2.isi.some(x => x.startsWith('tangga')) && RUANG.rs.isi.some(x => x.startsWith('tangga')); } catch { return false; } })();
+        const lahanKosong = (id) => { const b = GEDUNG[id]; return !(b.x < LAP.x + LAP.w && LAP.x < b.x + b.w && b.y < LAP.y + LAP.h && LAP.y < b.y + b.h); };
+        const ukuran = GEDUNG.rs.w * GEDUNG.rs.h >= 300 && GEDUNG.rs.t >= 50 && GEDUNG.damkar.w >= 20 && GEDUNG.polsek.w >= 20;
+        const lots = ['PARKIR DINAS POLISI', 'PARKIR PENGUNJUNG', 'PARKIR UMUM RUMAH SAKIT', 'PARKIR AMBULAN (IGD)', 'APRON DAN GARASI DAMKAR'].every(n => LOT_DRT.some(l => l.nama === n));
+        const fasilitas = TRACK.w > 20 && TENIS.length >= 2 && !!MENARA_LATIH;
+        const trotoarBalai = (() => { const b = GEDUNG.balai, d = pintu(b); return BATU.some(r => d[0] >= r[0] && d[0] < r[0] + r[2] && b.y + b.h >= r[1] - 1 && b.y + b.h <= r[1] + r[3]); })();
+        const unitSlot = LALIN.unit.map(u => ({ j: u.jenis, g: unitGerbang(u), x: u.x, y: u.y })).every(u => Math.hypot(u.g[0] + .5 - u.x, u.g[1] + .5 - u.y) < 20);
+        return { dekatSekumpulan, lt2, lahan: ['polsek', 'rs', 'damkar'].every(lahanKosong), ukuran, lots, fasilitas, trotoarBalai, unitSlot };
+      });
+      cek(kp.dekatSekumpulan && kp.lt2 && kp.lahan && kp.ukuran && kp.lots && kp.fasilitas, 'kompleks darurat: polsek+lapas, RS 2 lantai (ada tangga), damkar + lapangan latihan, parkir terpisah, semua di lahan kosong');
+      cek(kp.trotoarBalai && kp.unitSlot, 'balai warga punya trotoar, kendaraan darurat parkir dekat gerbang jalan umum');
+      const sg = await p.evaluate(() => {
+        const air = AIR_SUNGAI.size, jem = JEMBATAN.size, tabrak = [...AIR_SUNGAI].some(k => { const [x, y] = k.split(',').map(Number); return semuaBangunan().some(b => x >= b.x - 1 && x <= b.x + b.w && y >= b.y - 1 && y <= b.y + b.h + 3); });
+        const seen = new Set(['32,20']), q = [[32, 20]]; for (let i = 0; i < q.length; i++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = q[i][0] + dx, y = q[i][1] + dy, k = x + ',' + y; if (x < 0 || y < 0 || x >= W || y >= H || seen.has(k) || padat.has(k)) continue; seen.add(k); q.push([x, y]); }
+        const tak = Object.values(GEDUNG).filter(b => { const d = pintu(b); return !seen.has(d[0] + ',' + d[1]); }).length;
+        const hid = HIDRAN.length, hidBentrok = HIDRAN.some(h => AIR_SUNGAI.has(h.x + ',' + h.y) || ASPAL_CELL.has(h.x + ',' + h.y));
+        for (const b of BUSES) { b.ox = 0; b.oy = 0; } let maks = 0; for (let i = 0; i < 4000; i++) { smBusUpdate(50); for (const b of BUSES) maks = Math.max(maks, Math.abs(b.ox || 0), Math.abs(b.oy || 0)); }
+        return { air, jem, tabrak, tak, hid, hidBentrok, maks };
+      });
+      cek(sg.air > 300 && sg.jem >= 20 && !sg.tabrak && sg.tak === 0, 'sungai dan danau: ada jembatan di jalan yang dilewati, tidak menimpa gedung, semua gedung tetap terjangkau');
+      cek(sg.hid >= 12 && !sg.hidBentrok, 'hidran dipasang per blok jalan, tidak di atas air atau aspal');
+      cek(sg.maks <= 2.6, 'bis tidak lompat: pergeseran ke tepi jalan tak pernah melebihi lebar jalan');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');
       cek(it.dpr, 'Gedung Rapat Utama: bisa dijelajahi dan punya pintu keluar'); cek(it.tabrak, 'tabrakan: pemain tertahan mobil di jalan raya');
     }

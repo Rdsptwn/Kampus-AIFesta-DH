@@ -141,7 +141,7 @@ function tpsKerja(n, t) {   // dipanggil dari obUpdate saat petugas TPS sedang t
 }
 function patroli(n, t) {
   if ((n.diam -= 16) > 0) return;
-  const ids = Object.keys(GEDUNG).filter(k => k !== 'dpr'), b = GEDUNG[ids[acak(ids.length)]], c = pintu(b), r = jalur([Math.round(n.px), Math.round(n.py)], c);
+  const ids = Object.keys(GEDUNG).filter(k => k !== 'dpr' && k !== 'lapas'), b = GEDUNG[ids[acak(ids.length)]], c = pintu(b), r = jalur([Math.round(n.px), Math.round(n.py)], c);
   if (r.length) { n.rute = r; n.fase = 'patroli'; if (!ucap.has(n) && Math.random() < .3) ucap.set(n, { teks: pilihAcak(['Patroli siang, semua aman.', 'Pintu dan parkiran dicek dulu.', 'Selamat siang, ada yang bisa dibantu?']), sampai: t + 3200 }); }
   n.diam = 4000 + acak(6000);
 }
