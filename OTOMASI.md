@@ -372,3 +372,5 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Perumahan tepi sungai dan rumah blok y66 digeser ke y68 dan y84; jalan tembus x47 antara rumah dosen diganti lorong pejalan; parkir ambulans, damkar, polsek dikecilkan dan diberi akses ke jalan raya; parkir dinas polisi disambung ke jalan; GOR digeser dekat parkir timur dan halte GOR dihapus; Lab RnD digeser 1 petak ke kanan; bis di lajur sisi jalan 4 petak; trotoar di tengah persimpangan, baris ganda, dan serpihan dibuang.
 
 - Rapikan-4: pelebaran jalan menjembatani aspal yang sudah ada (avenue dan jalan y50/y63 kini 4 petak), trotoar paralel dalam jalur dihapus, GOR disesuaikan dengan sisa lahan (x100 w18 h10).
+
+- Mobil dekoratif di slot parkir tamu x39/x41 (menempel Lab RnD) dihapus; tes jadwal kuliah tidak lagi gagal di hari libur.

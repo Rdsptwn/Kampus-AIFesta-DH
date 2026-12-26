@@ -96,7 +96,7 @@ const SLOT_PARKIR = [
   ...Array.from({ length: 32 }, (_, k) => [LOT.x + 2 * (k % 8), [52, 54, 58, 60][k >> 3], false])
 ];
 // parkir tamu diperluas: dua deret tambahan, slot dekoratif berisi mobil yang sudah parkir
-const PARKIR_EKSTRA = [[22, 23], [24, 23], [39, 23], [41, 23], ...[22, 24, 26, 28, 30, 32, 34, 39, 41].map(x => [x, 28])];
+const PARKIR_EKSTRA = [[22, 23], [24, 23], ...[22, 24, 26, 28, 30, 32, 34].map(x => [x, 28])];
 
 const dlm = (x, y, r, m = 0) => x >= r.x - m && x < r.x + r.w + m && y >= r.y - m && y < r.y + r.h + m;
 const ASPAL = [[0, 32, W, 2], [0, 50, WJ, 2], [10, 2, 2, 30], [52, 2, 2, 30], [64, 2, 2, 30], [37, 28, 2, 4]];
