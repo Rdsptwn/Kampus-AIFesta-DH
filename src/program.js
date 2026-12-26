@@ -149,6 +149,8 @@ function programRencana(a, j) {
     if (v.besar.agama.includes(agamaDari(a)) && j >= 7 && j < 10) return set(RUMAH_IBADAH[agamaDari(a)], 'merayakan ' + v.besar.nama);
     if (j >= 16 && j < 18.5 && progH('rayakan' + a.id + tgl) % 100 < 65) return set('lapangan', 'perayaan bersama ' + v.besar.nama);
   }
+  const eDalam = typeof acaraAktif === 'function' ? acaraAktif(j) : null;
+  if (eDalam?.dalam) return set(eDalam.dalam, 'upacara wisuda');
   if (v.musim.id === 'wisuda' && j >= 9 && j < 11.5) return set('auditorium', 'upacara wisuda');
   if (v.musim.id === 'kreatif' && j >= 15 && j < 18 && progH('pameran' + a.id + tgl) % 100 < 50) return set('lapangan', 'menikmati pameran karya');
   // perjalanan kereta

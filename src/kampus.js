@@ -359,7 +359,7 @@ function gambarIsi(t) {
   const j = jamWIB(), malam = gelap(j), now = t;
   jangkar(); majuMobilTamu(dt); aturRapat(j); sosial(t); kendaliTamu();
   for (const a of semua()) langkah(a, dt, j);
-  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); pedagangUpdate(dt, t, j, Cuaca.kini().hujan > 0); pindahanUpdate(dt, t, j, Cuaca.kini().hujan > 0); stasiunUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
+  tamanUpdate(dt, t, j); obUpdate(dt, t, j); simsUpdate(dt, t, j); lalinUpdate(dt, t); keretaUpdate(dt, t); penumpangUpdate(dt, t); sebarKerumunan(); pedagangUpdate(dt, t, j, Cuaca.kini().hujan > 0); pindahanUpdate(dt, t, j, Cuaca.kini().hujan > 0); dinasUpdate(dt, t, j, Cuaca.kini().hujan > 0); stasiunUpdate(dt, t); dadakanUpdate(dt, t, j); acaraUpdate(dt, t, j); misiUpdate(t);
   ubahTur(t, now);
   // kamera
   if (cam.tx != null) { cam.wx += (cam.tx - cam.wx) * .06; cam.wy += (cam.ty - cam.wy) * .06; }
