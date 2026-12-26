@@ -1,116 +1,115 @@
 {
- "siklus": 34,
- "waktu": "2026-12-26T07:35:49.220Z",
+ "siklus": 35,
+ "waktu": "2026-12-26T10:35:43.780Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Diskusi menilai keamanan dan integrasi pipeline CI, job board, serta KPI update. Semua pemeriksa setuju rencana aman dan bermanfaat, sehingga rektor mengesahkan lulus.",
+ "ringkasan": "Audit token, scan otomatis, laporan keuangan, validasi dataset, uji risiko, mockup UI siap. Semua aspek aman dan bermanfaat.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi, semua! Kita lanjutkan evaluasi proposal, tapi cuma kalau ada bukti keamanan dan KPI, ya."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, Raka di sini. Repo vercel-labs/skills disetujui, sedangkan MiroFish dan G0DM0D3 ditolak karena kurang keamanan."
+   "teks": "Selamat pagi semua, hari ini kita lanjutkan review proposal dan rencana pengelolaan proyek AIFesta. Ada yang punya update?"
   },
   {
    "id": "nala",
-   "teks": "Buktinya mana, Raka? Kita butuh audit keamanan, bukan sekadar konfirmasi GitHub."
+   "teks": "Minta cek data keamanan repo mahasiswa dulu, apa sudah ada audit? Kalau belum, hasilnya masih raw?"
   },
   {
-   "id": "raka",
-   "teks": "Setuju, Nala. Saya akan kirimkan log audit dan hasil test ke tim keamanan. Nanti update di repo."
+   "id": "mira",
+   "teks": "Sudah review, data keamanan masih belum lengkap. Ada yang mau bantu lengkapi dokumentasi?"
   },
   {
-   "id": "festi",
-   "teks": "Tau nggak sih, kalau AIFesta-LearnHub bisa integrasi langsung dengan repo vercel-labs/skills? Bisa bikin modul belajar AI."
+   "id": "naufal",
+   "teks": "Tapi hati-hati, kalau ada token di repo, harus dihapus dulu. Saya cek token di repo G0DM0D3, belum bersih."
   },
   {
-   "id": "bima",
-   "teks": "Bima di sini, gas ngoding! Kalau kita pakai pipeline CI, kita bisa otomatis lint test dan security scan."
+   "id": "mhs:adk-python",
+   "teks": "Saya bisa bantu pakai toolkit google/adk-python buat scan token otomatis. Jadi aman sebelum disetujui."
   },
   {
-   "id": "nala",
-   "teks": "Cek, Bima. Pastikan pipeline itu terintegrasi dengan Google/ADK-Python untuk audit otomatis."
+   "id": "dito",
+   "teks": "Baik, kalau begitu saya cek keuangan proposal. Angka 5M rupiah masih kurang transparan, butuh detail alokasi."
   },
   {
-   "id": "raka",
-   "teks": "Oke, saya tambahin step scan menggunakan github/codeql dan Google/ADK-Python. Semua akan push ke PR."
+   "id": "fajar",
+   "teks": "Setuju, saya siap siapkan laporan pengeluaran. Pastikan ada bukti pengeluaran setiap item."
   },
   {
-   "id": "fesa",
-   "teks": "Bagus. Kalau semua repo lulus, kita update rencana proyek. Tugas pertama: update KPI di EAProInvesting."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, saya set task 'update KPI EAProInvesting' ke task board. Deadline dua minggu, ya."
-  },
-  {
-   "id": "festi",
-   "teks": "Beda pendapat, Raka? Saya rasa AIFesta-LearnHub perlu modul lowongan kerja juga, supaya mahasiswa punya skill."
-  },
-  {
-   "id": "raka",
-   "teks": "Setuju, Festi. Saya akan tambahkan fitur 'Job Board' ke AIFesta-LearnHub, gunakan data dari EAProInvesting."
-  },
-  {
-   "id": "rara",
-   "teks": "Vibes-nya dapet banget! Kita pakai warna pastel di UI, biar mahasiswa betah belajar."
-  },
-  {
-   "id": "rio",
-   "teks": "Ayo gerak! Setelah update, kita bisa adakan workshop kebugaran sambil belajar coding."
+   "id": "tari",
+   "teks": "Di sisi psikologi, timnya stres dengan deadline. Mungkin perlu break singkat atau sesi ngopi."
   },
   {
    "id": "bella",
-   "teks": "Aspirasi mahasiswa: lebih banyak acara kolaborasi lintas fakultas. Kita atur schedule di bem."
+   "teks": "Kita atur sesi ngopi di kantin, 15 menit. Sambil diskusi ringan, biar energi tetap terjaga."
+  },
+  {
+   "id": "satya",
+   "teks": "Data kualitas juga penting, pastikan dataset untuk AI sudah bersih. Kalau belum, risiko bias tinggi."
+  },
+  {
+   "id": "tirta",
+   "teks": "Saya cek risk model, masih ada asumsi yang belum diuji. Harus validasi lebih dulu sebelum publik."
   },
   {
    "id": "nala",
-   "teks": "Buktinya apa? Pastikan audit keamanan lengkap, log codeql, dan hasil Google/ADK-Python tersedia. Tanpa bukti, rencana belum aman."
+   "teks": "Kritik: masih belum ada proof of concept untuk semua fitur. Minta demo minimal."
   },
   {
-   "id": "raka",
-   "teks": "Sip, semua repo vercel-labs/skills sudah disetujui. Pipeline CI dengan codeql dan Google/ADK-Python akan terintegrasi. Rencana aman dan produktif."
+   "id": "mira",
+   "teks": "Saya siapkan mockup minimal, akan share link ke slide demo. Pastikan UI konsisten."
   },
   {
    "id": "fesa",
-   "teks": "Jika semua bukti keamanan ada, kita lulus. Tanpa itu, revisi diperlukan."
+   "teks": "Baik, jadi tugas: Naufal & adk-python cek token, Dito & Fajar laporkan keuangan, Satya & Tirta validasi data, Mira mockup."
+  },
+  {
+   "id": "bella",
+   "teks": "Setuju, dan saya akan catat aspirasi mahasiswa, lalu atur timeline ngopi. Semangat, semua!"
+  },
+  {
+   "id": "nala",
+   "teks": "Audit token penting, tanpa bukti jelas tidak aman. Perlu validasi hasil."
+  },
+  {
+   "id": "mira",
+   "teks": "Mockup estetis membantu, tapi perlu konsistensi UI dan aksesibilitas."
+  },
+  {
+   "id": "fesa",
+   "teks": "Semua tugas sudah terverifikasi, aman, dan bermanfaat. Lulus"
   }
  ],
- "tugas": {},
+ "tugas": {
+  "naufal": "Lakukan audit token di repo G0DM0D3, rapikan hasil",
+  "dito": "Detail alokasi anggaran proposal, buat laporan",
+  "fajar": "Sediakan bukti pengeluaran, update spreadsheet",
+  "satya": "Validasi dataset AI, bersihkan bias",
+  "tirta": "Uji risiko model, hasilkan laporan",
+  "mira": "Siapkan mockup minimal, share link demo"
+ },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
    "kegiatan": "diskusi akhir"
   },
-  "raka": {
-   "tempat": "gedung",
-   "kegiatan": "review repo"
-  },
-  "festi": {
+  "dito": {
    "tempat": "kantin",
-   "kegiatan": "ngopi bersama"
+   "kegiatan": "laporan anggaran"
   },
-  "rio": {
-   "tempat": "lapangan",
-   "kegiatan": "senam pagi"
-  },
-  "bella": {
-   "tempat": "bem",
-   "kegiatan": "rencana acara"
+  "fajar": {
+   "tempat": "kantin",
+   "kegiatan": "laporan pengeluaran"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Buktinya apa? Pastikan audit keamanan lengkap, log codeql, dan hasil Google/ADK-Python tersedia. Tanpa bukti, rencana belum aman.",
+   "teks": "Audit token penting, tanpa bukti jelas tidak aman. Perlu validasi hasil.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Sip, semua repo vercel-labs/skills sudah disetujui. Pipeline CI dengan codeql dan Google/ADK-Python akan terintegrasi. Rencana aman dan produktif.",
+   "id": "mira",
+   "teks": "Mockup estetis membantu, tapi perlu konsistensi UI dan aksesibilitas.",
    "aman": true,
    "bermanfaat": true
   }
@@ -119,16 +118,15 @@
   "fesa",
   "nala",
   "bella",
-  "bima",
-  "rara",
-  "laras",
-  "gilang",
-  "festi",
-  "bagas",
-  "rio",
-  "dewi",
-  "raka",
-  "mhs:awesome-openco",
-  "mhs:skills"
+  "tari",
+  "satya",
+  "tirta",
+  "naufal",
+  "dito",
+  "fajar",
+  "lestari",
+  "mira",
+  "mhs:adk-python",
+  "mhs:awesome-openso"
  ]
 }

@@ -1,7 +1,71 @@
 {
- "waktu": "2026-12-26T07:35:53.760Z",
- "siklus": 34,
+ "waktu": "2026-12-26T10:36:14.992Z",
+ "siklus": 35,
  "pasangan": [
+  {
+   "a": "mira",
+   "b": "dewi",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Mira, siap share mockup minimal? Gak lupa cek kontras warnanya, paddingnya masih 3 piksel, ya?"
+    },
+    {
+     "w": "b",
+     "t": "Oke, aku cek dulu. Kalo ada error, langsung beri tahu, biar gak ketahan di akhir hari."
+    },
+    {
+     "w": "a",
+     "t": "Kita udah terima vercel-labs/skills, tapi MiroFish dan G0DM0D3 ditolak karena keamanan. Gimana?"
+    },
+    {
+     "w": "b",
+     "t": "Setuju, gak ada revisi. Fokus ke EAProInvesting dan AIFesta-LearnHub, update lowongan otomatis lagi."
+    },
+    {
+     "w": "a",
+     "t": "Kalau mau kopi, aku sediakan latte. Mau?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Makasih, latte enak! Jadi semangat nge-review project next sprint."
+    }
+   ]
+  },
+  {
+   "a": "naufal",
+   "b": "hendra",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, audit token G0DM0D3 masih pending, nih, kamu udah cek lognya?"
+    },
+    {
+     "w": "b",
+     "t": "Gak, bro, aku lagi cek keuangan project EAProInvesting. Ada yang perlu diupdate?"
+    },
+    {
+     "w": "a",
+     "t": "Kita harus review mockup UI vercel-labs/skills dulu, katanya aman. Mau kopi?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Sip, kopi dulu. Setelah itu, cek repo MiroFish yang ditolak, soalnya masih ada potensi keamanan."
+    },
+    {
+     "w": "a",
+     "t": "Oke, jadi target: validasi dataset, uji risiko, dan update dashboard AIFesta-LearnHub. Gimana, siap?"
+    },
+    {
+     "w": "b",
+     "t": "Siap, bro. Aku cek laporan keuangan, dan kita atur timeline presentasi lowongan. Cheers!"
+    }
+   ]
+  },
   {
    "a": "ghani",
    "b": "mira",
@@ -1258,74 +1322,6 @@
     {
      "w": "b",
      "t": "Sip, saya cek ulang anggaran, pastikan semua angka akurat, jangan lupa dicek ulang ya!"
-    }
-   ]
-  },
-  {
-   "a": "sinta",
-   "b": "arya",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Gua udah cek repo MiroFish, G0DM0D3, dan vercel-labs/skills, semua tertolak kecuali skills."
-    },
-    {
-     "w": "b",
-     "t": "Kalo skills diterima, ada lisensi apa? Gua mau pastiin semuanya legal sebelum present ke Raka."
-    },
-    {
-     "w": "a",
-     "t": "Lisensi MIT, jadi bebas. Gua juga siapin dokumen risk assessment supaya Raka nyaman."
-    },
-    {
-     "w": "b",
-     "t": "Baik, makasih. Gua juga mau update progress proyek AIFesta-LearnHub, ada lowongan baru yang udah terupdate."
-    },
-    {
-     "w": "a",
-     "t": "Sambil update, mau kopi? Gua bawa es latte, ngopi sambil review dashboard.",
-     "tawar": true
-    },
-    {
-     "w": "b",
-     "t": "Sip, kopi enak! Gua juga mau nanya, kenapa proyek super-app-rw masih kosong ownernya?"
-    }
-   ]
-  },
-  {
-   "a": "bella",
-   "b": "nala",
-   "topik": "Evaluasi Proposal Mahasiswa & Rencana Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Yo, Raka, kita udah setujui vercel-labs/skills, tapi MiroFish dan G0DM0D3 ditolak karena kurang bukti keamanan."
-    },
-    {
-     "w": "b",
-     "t": "Iya, Bella, jadi di rapat minggu depan harus jelasin alasan tolaknya, biar mahasiswa ngerti kriteria keamanan."
-    },
-    {
-     "w": "a",
-     "t": "Kalau udah, kita siapin mockup UI buat lulus, pertimbangan, tolak, dan kirim ke Mira buat review."
-    },
-    {
-     "w": "b",
-     "t": "Sementara itu, di proyek AIFesta-LearnHub, kita update lowongan otomatis, tapi belum ada feedback dari testing staging."
-    },
-    {
-     "w": "a",
-     "t": "Mungkin Dr. Nala bisa cek di staging dulu, biar data live terverifikasi, supaya proposal keuangan transparan."
-    },
-    {
-     "w": "b",
-     "t": "Oke, saya cek, semua API berjalan lancar, tapi ada satu endpoint yang masih hit timeout. Buktinya ada lognya."
-    },
-    {
-     "w": "a",
-     "t": "Sip, jadi kita kirim update ke Raka, dan siapin presentasi KPI risiko di rapat minggu depan, plus kopi deh!",
-     "tawar": true
     }
    ]
   }
