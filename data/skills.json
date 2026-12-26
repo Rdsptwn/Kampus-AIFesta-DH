@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "dika",
@@ -689,7 +689,7 @@
   "sampai": "Saat proyek digitalisasi ruang selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "anindya",
@@ -780,7 +780,7 @@
   "sampai": "Berhenti bila tidak update versi Python",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-25",
+  "dicek": "2026-12-26",
   "ulasan": [
    {
     "id": "nala",
@@ -1088,5 +1088,95 @@
   },
   "panduan": "data/panduan/beihaili__Get-Started-with-Web3.md",
   "panduanOleh": "risti"
+ },
+ {
+  "repo": "awesome-opencode/awesome-opencode",
+  "penemu": "nadia",
+  "untuk": "nadia",
+  "lisensi": "CC0-1.0",
+  "bintang": 11440,
+  "skor": 9,
+  "homepage": "",
+  "kegunaan": "Daftar plugin, tema, dan proyek AI",
+  "manfaat": "Mudah menemukan sumber daya AI untuk web & desain",
+  "sampai": "Selalu relevan, update terus",
+  "status": "disetujui",
+  "ditemukan": "2026-12-26",
+  "dicek": "2026-12-26",
+  "ulasan": [
+   {
+    "id": "nadia",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ini sangat potensial untuk memperkaya sumber daya AI web & desain, bintang tinggi menunjukkan komunitas aktif. Cocok untuk kampus!"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ini cuma daftar plugin, tema, proyek AI. Gak ada skrip berbahaya, jadi aman untuk dipakai. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Bisa dipakai, CC0 aman, risiko rendah, catatan: cek konten bila ada data pribadi."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Repo aman dan bermanfaat, sesuai standar, tidak ada indikasi risiko tinggi",
+   "tanggal": "2026-12-26"
+  },
+  "panduan": "data/panduan/awesome-opencode__awesome-opencode.md",
+  "panduanOleh": "nadia"
+ },
+ {
+  "repo": "tonyzedginidze/awesome-opensource-ai",
+  "penemu": "nadia",
+  "untuk": "nadia",
+  "lisensi": "CC0-1.0",
+  "bintang": 5156,
+  "skor": 8,
+  "homepage": "https://awesomeosai.com/",
+  "kegunaan": "Sumber AI open-source terbaik",
+  "manfaat": "Referensi cepat untuk riset dan edukasi AI",
+  "sampai": "Berhenti jika tidak terupdate",
+  "status": "disetujui",
+  "ditemukan": "2026-12-26",
+  "dicek": "2026-12-26",
+  "ulasan": [
+   {
+    "id": "nadia",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Potensial banget! Sumber AI open‑source terbaik, referensi cepat, update harian—bagus untuk riset dan edukasi di kampus."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gas ngoding, repo aman, ngebangun referensi AI open-source, nggak ada kode berbahaya."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Lisensi CC0-1.0 aman, tidak ada risiko hukum. Gunakan hanya untuk referensi, tidak salin kode."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua peninjau menyatakan aman dan bermanfaat; skan rendah, tidak ada kode berbahaya, lisensi jelas. Repos layak disetujui untuk referensi akademik.",
+   "tanggal": "2026-12-26"
+  },
+  "panduan": "data/panduan/tonyzedginidze__awesome-opensource-ai.md",
+  "panduanOleh": "nadia"
  }
 ]
