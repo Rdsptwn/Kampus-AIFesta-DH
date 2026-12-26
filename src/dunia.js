@@ -55,7 +55,7 @@ const GEDUNG = {
   kesmas: { x: 99, y: 55, w: 10, h: 7, nama: 'KESEHATAN MASYARAKAT', t: 34, atap: '#0f9d8a', tembok: '#dff3ef' },
   outsource: { x: 39, y: 3, w: 5, h: 4, nama: 'OUTSOURCING & FASILITAS', t: 30, atap: '#e07b39', tembok: '#fbe5d0' },
   hening: { x: 112, y: 41, w: 7, h: 6, nama: 'RUANG HENING', t: 30, atap: '#8b7fc7', tembok: '#efe9f7' },
-  gor: { x: 102, y: 66, w: 16, h: 9, nama: 'GOR KAMPUS', t: 38, atap: '#e4572e', tembok: '#f3e1d6' },
+  gor: { x: 100, y: 66, w: 18, h: 10, nama: 'GOR KAMPUS', t: 38, atap: '#e4572e', tembok: '#f3e1d6' },
   kafetaman: { x: 67, y: 103, w: 9, h: 4, nama: 'KAFE TAMAN', t: 30, atap: '#ff8fb1', tembok: '#fff1d6' },
   museum: { x: 102, y: 85, w: 12, h: 8, nama: 'MUSEUM AIFESTA', t: 40, atap: '#9a6b2f', tembok: '#efe2cd' },
   pabrikporto: { x: 74, y: 54, w: 16, h: 8, nama: 'PABRIK PORTOFOLIO', t: 34, atap: '#52525b', pabrik: true, tembok: '#d6cce6' }
@@ -261,7 +261,7 @@ const LEBAR_JALAN = [];
   const kunci = (x, y) => x + ',' + y, aspal = new Set();
   for (const [x, y, w, h] of [...ASPAL, ...ASPAL_ATAS]) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) aspal.add(kunci(i, j));
   const tebal = new Set();
-  for (const [x, y, w, h] of BATU) if (Math.min(w, h) > 1) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) tebal.add(kunci(i, j));
+  for (const [x, y, w, h] of BATU) if (Math.min(w, h) > 1 && !(Math.min(w, h) === 2 && Math.max(w, h) >= 12)) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) tebal.add(kunci(i, j));   // trotoar ganda panjang bukan plaza
   const luar = (i, j) => i < 0 || j < 0 || i >= W || j >= H;
   const baru = new Map();   // petak jalan baru -> arah jalan
   for (const [x, y, w, h, tetap] of JALAN_UTAMA) {
@@ -273,14 +273,21 @@ const LEBAR_JALAN = [];
       baru.set(kk, mendatar);
     }
   }
+  const ekstraJalan = [];   // petak jalan masuk rumah yang berada di dalam jalur pelebaran
   // buang potongan pelebaran yang terlalu pendek (terhalang bangunan di sekitarnya), supaya tidak ada tonjolan aspal yang ganjil
-  { const lari = new Map(); for (const [kk, m] of baru) { const [i, j] = kk.split(',').map(Number), g0 = m ? 'H' + j : 'V' + i; (lari.get(g0) || lari.set(g0, []).get(g0)).push([m ? i : j, kk]); }
-    for (const arr of lari.values()) { arr.sort((p, q) => p[0] - q[0]); let a0 = 0; for (let n = 1; n <= arr.length; n++) if (n === arr.length || arr[n][0] !== arr[n - 1][0] + 1) { if (n - a0 < 6) for (let q = a0; q < n; q++) baru.delete(arr[q][1]); a0 = n; } } }
+  { const lari = new Map();   // petak jalan baru dikelompokkan per baris/kolom; petak aspal yang sudah ada (jalan masuk rumah) ikut menyambung potongan
+    for (const [kk, m] of baru) { const [i, j] = kk.split(',').map(Number), g0 = m ? 'H' + j : 'V' + i; (lari.get(g0) || lari.set(g0, new Map()).get(g0)).set(m ? i : j, kk); }
+    for (const [g0, peta] of lari) { const mendatar = g0[0] === 'H', tetap = +g0.slice(1), pos = [...peta.keys()].sort((p, q) => p - q), ada = c => peta.has(c) || aspal.has(mendatar ? kunci(c, tetap) : kunci(tetap, c));
+      const awal = pos[0], akhir = pos[pos.length - 1]; let a0 = null;
+      for (let c = awal; c <= akhir + 1; c++) { if (c <= akhir && ada(c)) { if (a0 === null) a0 = c; continue; } if (a0 !== null) { if (c - a0 < 6) { for (let q = a0; q < c; q++) baru.delete(peta.get(q)); } else for (let q = a0; q < c; q++) if (!peta.has(q)) ekstraJalan.push([mendatar ? kunci(q, tetap) : kunci(tetap, q), mendatar]); a0 = null; } } } }
   // petak aspal jalan utama menurut arahnya (asli dan hasil pelebaran), untuk mengenali persimpangan
   const jalanH = new Set(), jalanV = new Set();
   for (const [kk, m] of baru) (m ? jalanH : jalanV).add(kk);
   for (const [x, y, w, h] of JALAN_UTAMA) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) (w > h ? jalanH : jalanV).add(kunci(i, j));
-  const lurus = r => r[3] === 1 && r[2] > 1 ? 'H' : r[2] === 1 && r[3] > 1 ? 'V' : r[2] === 1 && r[3] === 1 ? 'HV' : 'T';
+  for (const [kk, m] of ekstraJalan) (m ? jalanH : jalanV).add(kk);
+  const lotSet = new Set();
+  for (const [x, y, w, h] of ASPAL_ATAS) if (Math.min(w, h) >= 3) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lotSet.add(kunci(i, j));
+  const lurus = r => r[3] === 1 && r[2] > 1 ? 'H' : r[2] === 1 && r[3] > 1 ? 'V' : r[2] === 1 && r[3] === 1 ? 'HV' : Math.min(r[2], r[3]) === 2 && Math.max(r[2], r[3]) >= 12 ? (r[2] > r[3] ? 'H' : 'V') : 'T';
   const buang = new Set();
   for (const r of BATU) { const o = lurus(r); if (o === 'T') continue;
     for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) { const m = baru.get(kunci(i, j)); if (m !== undefined && o.includes(m ? 'H' : 'V')) buang.add(kunci(i, j)); } }
@@ -297,15 +304,16 @@ const LEBAR_JALAN = [];
   }
   const batuAda = new Set(); for (const [x, y, w, h] of sisaBatu) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) batuAda.add(kunci(i, j));
   // trotoar di kedua sisi tiap jalan utama: petak pertama di luar aspal. Menyeberangi jalan lain = zebra cross.
+  const ekstraSet = new Set(ekstraJalan.map(q => q[0]));
   const tambah = [[], []], rintangan = [];
   for (const [x, y, w, h] of JALAN_UTAMA) {
     const mendatar = w > h;
     for (let k = 0; k < (mendatar ? w : h); k++) for (const sisi of [-1, 1]) {
       let i = mendatar ? x + k : sisi < 0 ? x - 1 : x + w, j = mendatar ? (sisi < 0 ? y - 1 : y + h) : y + k;
-      for (let n = 0; n < 2; n++) { if (baru.has(kunci(i, j))) { if (mendatar) j += sisi; else i += sisi; } }
+      for (let n = 0; n < 2; n++) { if (baru.has(kunci(i, j)) || ekstraSet.has(kunci(i, j))) { if (mendatar) j += sisi; else i += sisi; } }
       const kk = kunci(i, j);
       if (luar(i, j) || batuAda.has(kk) || padat.has(kk) || tebal.has(kk) || BUNDARAN_SEL.has(kk) || baru.has(kk)) continue;
-      if (aspal.has(kk) && !(mendatar ? jalanV : jalanH).has(kk)) continue;   // aspal lain (parkir, jalan rumah) tidak ditimpa; hanya menyeberang jalan utama tegak lurus
+      if (aspal.has(kk) && !(mendatar ? jalanV : jalanH).has(kk) && lotSet.has(kk)) continue;   // aspal lain (parkir, jalan rumah) tidak ditimpa; hanya menyeberang jalan utama tegak lurus
       batuAda.add(kk); tambah[mendatar ? 0 : 1].push([i, j]); rintangan.push(kk);
     }
   }
@@ -316,10 +324,10 @@ const LEBAR_JALAN = [];
     const tipis = new Map(), tebalR = [];
     for (const r of BATU) { const o = lurus(r); if (o === 'T') { tebalR.push(r); continue; } for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) tipis.set(kunci(i, j), o); }
     const ada = new Set(tipis.keys()); for (const [x, y, w, h] of tebalR) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) ada.add(kunci(i, j));
-    const hapus = new Set(), lotSet = new Set();
-    for (const [x, y, w, h] of ASPAL_ATAS) if (Math.min(w, h) >= 3) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) lotSet.add(kunci(i, j));
+    const hapus = new Set();
     for (const [kk, o] of tipis) { const [i, j] = kk.split(',').map(Number);
       if (jalanH.has(kk) && jalanV.has(kk)) { hapus.add(kk); continue; }
+      if ((o === 'H' && jalanH.has(kk) && !jalanV.has(kk)) || (o === 'V' && jalanV.has(kk) && !jalanH.has(kk))) { hapus.add(kk); continue; }   // trotoar sejajar di dalam badan jalan
       if (lotSet.has(kk) && !jalanH.has(kk) && !jalanV.has(kk)) { hapus.add(kk); continue; }   // trotoar tidak melintasi area parkir
       if (aspalSemua(kk) || menempel(i, j) || o === 'HV') continue;
       const tetangga = o === 'H' ? [[i, j - 1], [i, j + 1]] : [[i - 1, j], [i + 1, j]];
