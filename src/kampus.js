@@ -376,7 +376,7 @@ function gambarIsi(t) {
     const i = (pesanObrolan.i + 1) % state.obrolan.length, o = state.obrolan[i], a = cariAktor(o.id);
     pesanObrolan = { i, sampai: t + Math.max(4000, o.teks.length * 75) };
     const sebelum = state.obrolan[(i + state.obrolan.length - 1) % state.obrolan.length], lawan = sebelum && sebelum.id !== o.id ? cariAktor(sebelum.id) : null;
-    if (a && !(a === tur?.ayu)) ucap.set(a, { teks: o.teks, sampai: pesanObrolan.sampai, rapat: true, ke: i > 0 && lawan && !lawan.dalam ? lawan : null });
+    if (a && !a.mobil && !(a === tur?.ayu)) ucap.set(a, { teks: o.teks, sampai: pesanObrolan.sampai, rapat: true, ke: i > 0 && lawan && !lawan.dalam && !lawan.mobil ? lawan : null });
   }
   if (t > celetukSampai) {
     celetukSampai = t + 3500 + Math.random() * 4000;
@@ -785,7 +785,7 @@ setInterval(() => { if (!$('#komando').hidden) muatPerintah(); }, 12000);
 let sosialSampai = 0;
 function sosial(t) {
   if (t < sosialSampai || acaraNow?.id === 'upacara') return; sosialSampai = t + 1500;
-  const calon = warga.concat(mhs).filter(a => !a.dalam && !a.kendali && !a.rapat && !a.ngobrol && (a.ngobrolLagi || 0) <= t);
+  const calon = warga.concat(mhs).filter(a => !a.dalam && !a.mobil && !a.kendali && !a.rapat && !a.ngobrol && (a.ngobrolLagi || 0) <= t);
   for (const a of calon) {
     if (a.ngobrol) continue;
     const b = calon.filter(x => x !== a && !x.ngobrol && Math.hypot(x.px - a.px, x.py - a.py) <= 2.6 && (a.duduk ? x.duduk && x.duduk.meja === a.duduk.meja : !x.duduk)).sort((p, q) => (a.tipe === 'tamu' || q.tipe === 'mhs' ? 0 : tingkat(a, q)) - (p.tipe === 'mhs' ? 0 : tingkat(a, p)))[0];
