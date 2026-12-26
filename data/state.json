@@ -1,119 +1,117 @@
 {
- "siklus": 32,
- "waktu": "2026-12-25T10:35:38.385Z",
+ "siklus": 33,
+ "waktu": "2026-12-26T01:35:53.729Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "tolak",
- "ringkasan": "Nala menolak karena tidak ada bukti data, KPI dan SOP. Raka menyatakan aman, tapi masih kurang. Rektor menolak sampai revisi bukti lengkap.",
+ "putusan": "revisi",
+ "ringkasan": "Rencana memerlukan verifikasi data, KPI, dan uji keamanan. Festi mendukung integrasi belajar, Nala menuntut bukti lengkap. Rektor menolak lulus tanpa revisi bukti keamanan dan KPI.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi, semua. Kita lanjut dari proposal sebelumnya, fokusnya lagi pada update lowongan otomatis dan CI/CD. Ada yang mau nambah ide?"
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, pak. Kembali ke perintah terakhir, saya udah siapin draft slide 10 slide. Mira bakal convert ke PPT, jadi tinggal review dulu."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya mana kalau slide-nya belum ada data traffic? Saya butuh statistik sebelum setuju."
-  },
-  {
-   "id": "raka",
-   "teks": "Oke, saya cek data traffic terakhir. Terdapat peningkatan 15% setelah update lowongan otomatis, detailnya di slide 4."
+   "teks": "Selamat pagi semua, kita lanjutkan review proposal, tapi pastikan data lengkap sebelum ACC."
   },
   {
    "id": "dito",
-   "teks": "15% itu bagus, tapi kita harus lihat ROI. Apakah peningkatan traffic ini berkonversi ke lead?"
+   "teks": "Setuju, Raka, kita hitung ROI dulu, tanpa angka jelas, sulit memutuskan."
   },
   {
-   "id": "sinta",
-   "teks": "Cuan dari konversi itu? Saya sarankan tambahkan grafik konversi di slide 5, supaya semua paham."
+   "id": "festi",
+   "teks": "Biar semangat, saya punya contoh Python interaktif yang bisa bantu analisa data proposal."
   },
   {
-   "id": "reza",
-   "teks": "Intinya, KPI harus jelas. Kita set target 5% konversi dalam 3 bulan, nanti update di slide 6."
+   "id": "nala",
+   "teks": "Terima kasih, tapi bukti keamanan dan KPI tetap harus ada. Tanpa itu, tidak bisa diterima."
   },
   {
-   "id": "dika",
-   "teks": "Ngomongin keamanan, repository vercel-labs/skills sudah ter-approve, tapi saya cek migrasi DB. Ada rencana backup rutin?"
+   "id": "arya",
+   "teks": "Boleh, Dr. Nala, kalau lisensi open-source sudah jelas, itu bisa jadi jaminan."
   },
   {
-   "id": "kirana",
-   "teks": "Tentu, saya sudah draft jadwal backup mingguan. Tambah di timeline proyek di slide 7."
+   "id": "hendra",
+   "teks": "Anggaran juga harus rinci. Kalau ada variabel tak terduga, kita harus punya cadangan."
   },
   {
-   "id": "satria",
-   "teks": "Aman nggak? Pastikan juga struktur server mematuhi standar industri. Kita bisa cek load balancer nanti."
+   "id": "wulan",
+   "teks": "Saya siap menyediakan template SOP dan jadwal review, supaya semua pihak paham."
+  },
+  {
+   "id": "risti",
+   "teks": "Kalau ada modul belajar, saya bisa integrasikan flashcard otomatis via Obsidian."
+  },
+  {
+   "id": "ghani",
+   "teks": "Sementara itu, saya cek prototipe aplikasi emergency app, pastikan keamanan data."
+  },
+  {
+   "id": "anindya",
+   "teks": "Desain antarmuka harus user-friendly, saya akan cek layout di halaman login."
+  },
+  {
+   "id": "maya",
+   "teks": "Pastikan juga aplikasi ini aman bagi kesehatan, tidak mengganggu pola tidur pengguna."
   },
   {
    "id": "bella",
-   "teks": "Ayo, jangan lupa aspirasi mahasiswa. Kita butuh feedback user sebelum launch. Ide meetup di kantin?"
-  },
-  {
-   "id": "nisa",
-   "teks": "Sesuai modul LearnHub, kita bisa adakan sesi pelatihan singkat di ruang kelas, plus ngopi santai."
-  },
-  {
-   "id": "adit",
-   "teks": "Kalau ada sesi kesehatan, saya siap bantu. Bisa di lapangan, ngasih info kebiasaan sehat."
-  },
-  {
-   "id": "nala",
-   "teks": "Baik, tapi semua proposal harus punya SOP dokumentasi. Saya akan review ulang sebelum final."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP."
+   "teks": "Ayo, semua, kalau ada yang mau ngopi sambil review, saya ajak di kantin."
   },
   {
    "id": "fesa",
-   "teks": "Tanpa bukti lengkap dan SOP, tidak bisa lulus. Revisi diperlukan."
+   "teks": "Setuju, Bella. Setelah ngopi, kita rapat ulang untuk final keputusan."
+  },
+  {
+   "id": "festi",
+   "teks": "Gak lupa, kalau ada integrasi dengan LearnHub, bisa tambahkan modul latihan data."
+  },
+  {
+   "id": "nala",
+   "teks": "Bukti keamanan dan KPI wajib, uji coba lengkap. Tanpa data valid, rencana tidak aman."
+  },
+  {
+   "id": "festi",
+   "teks": "Sangat antusias, integrasi Python interaktif menambah nilai belajar. Penerapan aman, bermanfaat bagi peserta."
+  },
+  {
+   "id": "fesa",
+   "teks": "Menerima rencana dengan catatan lengkap bukti dan prototipe aman."
   }
  ],
  "tugas": {
-  "raka": "Revisi slide dengan data traffic dan KPI, kirim ke Mira",
-  "sinta": "Tambahkan grafik konversi di slide 5",
-  "kirana": "Selesaikan jadwal backup dan timeline",
-  "dika": "Verifikasi keamanan database, update backup",
-  "nisa": "Susun materi pelatihan untuk sesi LearnHub",
-  "adit": "Rancang agenda kesehatan di lapangan"
+  "fesa": "Verifikasi data lengkap dan bukti KPI",
+  "dito": "Hitung ROI dan buat laporan keuangan",
+  "nala": "Uji keamanan dan validasi bukti",
+  "wulan": "Sediakan template SOP dan jadwal review",
+  "risti": "Implement flashcard otomatis di Obsidian",
+  "ghani": "Cek prototipe aplikasi emergency app",
+  "anindya": "Review desain UI/UX login",
+  "maya": "Audit kesehatan dan ergonomi aplikasi"
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi akhir proyek"
+   "kegiatan": "ngopi sore"
   },
-  "raka": {
+  "festi": {
    "tempat": "bem",
-   "kegiatan": "review slide"
+   "kegiatan": "presentasi proposal"
   },
-  "satria": {
-   "tempat": "taman",
-   "kegiatan": "cek struktur"
+  "wulan": {
+   "tempat": "kantin",
+   "kegiatan": "diskusi SOP"
   },
-  "bella": {
-   "tempat": "bem",
-   "kegiatan": "koordinasi aspirasi"
-  },
-  "adit": {
-   "tempat": "lapangan",
-   "kegiatan": "pendidikan kesehatan"
+  "risti": {
+   "tempat": "gedung",
+   "kegiatan": "flashcard demo"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Buktinya mana? Data traffic belum lengkap, KPI belum teruji, SOP belum ada. Tidak aman dan tidak bermanfaat.",
+   "teks": "Bukti keamanan dan KPI wajib, uji coba lengkap. Tanpa data valid, rencana tidak aman.",
    "aman": false,
    "bermanfaat": false
   },
   {
-   "id": "raka",
-   "teks": "Sip, sudah update slide dan backup. Aman, bermanfaat, cukup bukti data dan backup. Namun masih perlu SOP.",
+   "id": "festi",
+   "teks": "Sangat antusias, integrasi Python interaktif menambah nilai belajar. Penerapan aman, bermanfaat bagi peserta.",
    "aman": true,
    "bermanfaat": true
   }
@@ -122,16 +120,16 @@
   "fesa",
   "nala",
   "bella",
-  "nisa",
-  "adit",
-  "sinta",
-  "reza",
+  "hendra",
+  "wulan",
+  "arya",
+  "risti",
   "dito",
-  "dika",
-  "kirana",
-  "satria",
-  "raka",
-  "mhs:skills",
+  "festi",
+  "ghani",
+  "anindya",
+  "maya",
+  "mhs:awesome-gamede",
   "mhs:adk-python"
  ]
 }

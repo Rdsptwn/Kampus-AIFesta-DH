@@ -1,5 +1,96 @@
 [
  {
+  "siklus": 33,
+  "waktu": "2026-12-26T01:35:53.729Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "revisi",
+  "ringkasan": "Rencana memerlukan verifikasi data, KPI, dan uji keamanan. Festi mendukung integrasi belajar, Nala menuntut bukti lengkap. Rektor menolak lulus tanpa revisi bukti keamanan dan KPI.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi semua, kita lanjutkan review proposal, tapi pastikan data lengkap sebelum ACC."
+   },
+   {
+    "id": "dito",
+    "teks": "Setuju, Raka, kita hitung ROI dulu, tanpa angka jelas, sulit memutuskan."
+   },
+   {
+    "id": "festi",
+    "teks": "Biar semangat, saya punya contoh Python interaktif yang bisa bantu analisa data proposal."
+   },
+   {
+    "id": "nala",
+    "teks": "Terima kasih, tapi bukti keamanan dan KPI tetap harus ada. Tanpa itu, tidak bisa diterima."
+   },
+   {
+    "id": "arya",
+    "teks": "Boleh, Dr. Nala, kalau lisensi open-source sudah jelas, itu bisa jadi jaminan."
+   },
+   {
+    "id": "hendra",
+    "teks": "Anggaran juga harus rinci. Kalau ada variabel tak terduga, kita harus punya cadangan."
+   },
+   {
+    "id": "wulan",
+    "teks": "Saya siap menyediakan template SOP dan jadwal review, supaya semua pihak paham."
+   },
+   {
+    "id": "risti",
+    "teks": "Kalau ada modul belajar, saya bisa integrasikan flashcard otomatis via Obsidian."
+   },
+   {
+    "id": "ghani",
+    "teks": "Sementara itu, saya cek prototipe aplikasi emergency app, pastikan keamanan data."
+   },
+   {
+    "id": "anindya",
+    "teks": "Desain antarmuka harus user-friendly, saya akan cek layout di halaman login."
+   },
+   {
+    "id": "maya",
+    "teks": "Pastikan juga aplikasi ini aman bagi kesehatan, tidak mengganggu pola tidur pengguna."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, semua, kalau ada yang mau ngopi sambil review, saya ajak di kantin."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, Bella. Setelah ngopi, kita rapat ulang untuk final keputusan."
+   },
+   {
+    "id": "festi",
+    "teks": "Gak lupa, kalau ada integrasi dengan LearnHub, bisa tambahkan modul latihan data."
+   },
+   {
+    "id": "nala",
+    "teks": "Bukti keamanan dan KPI wajib, uji coba lengkap. Tanpa data valid, rencana tidak aman."
+   },
+   {
+    "id": "festi",
+    "teks": "Sangat antusias, integrasi Python interaktif menambah nilai belajar. Penerapan aman, bermanfaat bagi peserta."
+   },
+   {
+    "id": "fesa",
+    "teks": "Menerima rencana dengan catatan lengkap bukti dan prototipe aman."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Bukti keamanan dan KPI wajib, uji coba lengkap. Tanpa data valid, rencana tidak aman.",
+    "aman": false,
+    "bermanfaat": false
+   },
+   {
+    "id": "festi",
+    "teks": "Sangat antusias, integrasi Python interaktif menambah nilai belajar. Penerapan aman, bermanfaat bagi peserta.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 32,
   "waktu": "2026-12-25T10:35:38.385Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
