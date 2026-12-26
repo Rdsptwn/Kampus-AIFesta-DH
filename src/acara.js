@@ -93,7 +93,7 @@ function hariBesar() {
 const EVENTS = [
   { id: 'upacara', nama: 'Upacara Bendera', ikon: '🚩', hari: 1, mulai: 7.0, selesai: 7.6, teks: 'Seluruh warga kampus berbaris di lapangan.' },
   { id: 'lomba', nama: 'Lomba Antar Divisi', ikon: '🏆', hari: 5, mulai: 15.0, selesai: 15.9, teks: 'Tarik tambang antar divisi di lapangan, semua boleh menonton.' },
-  { id: 'wisuda', nama: 'Wisuda Mahasiswa', ikon: '🎓', hari: 6, mulai: 10.0, selesai: 11.2, teks: 'Mahasiswa yang lulus memakai toga dan diwisuda Rektor.' },
+  { id: 'wisuda', dalam: 'auditorium', nama: 'Wisuda Mahasiswa', ikon: '🎓', hari: 6, mulai: 10.0, selesai: 11.2, teks: 'Mahasiswa yang lulus memakai toga dan diwisuda Rektor di Auditorium.' },
 ];
 function acaraAktif(j) {
   const o = QS.get('acara'); if (o) return EVENTS.find(e => e.id === o) || null;
@@ -122,14 +122,15 @@ function slotAcara(a, ev) {
   if (ev.id === 'lomba') { const k = i >> 1; return sekitar([Math.round(LAP.x + 1 + (i % 2) * 10 + k % 3 * 1.2), Math.round(LAP.y + 4 + Math.floor(k / 3) * 1.3)]); }
   return sekitar([Math.round(LAP.x + 2 + (i % 8) * 1.4), Math.round(LAP.y + 5 + Math.floor(i / 8) * 1.5)]);
 }
-let acaraNow = null;
+let acaraNow = null, acaraInfoId = null;
 function acaraUpdate(dt, t, j) {
-  const ev = acaraAktif(j), id = ev?.id || null;
-  if (id !== (acaraNow?.id || null)) {
+  const ev0 = acaraAktif(j), ev = ev0?.dalam ? null : ev0, id = ev?.id || null;   // acara 'dalam' (wisuda) berlangsung di dalam gedung, bukan di lapangan
+  if (id !== (acaraNow?.id || null) || (ev0?.id || null) !== acaraInfoId) {
+    acaraInfoId = ev0?.id || null; const lamaId = acaraNow?.id || null;
     acaraNow = ev;
     for (const a of semuaWarga()) if (!a.kendali && !a.rapat && !a.dadakan && !a.komut && a !== tur?.ayu) { a.rute = []; a.diam = 0; a.dalam = null; a.duduk = null; if (!ev) a.diam = acak(5000); }
     const bar = $('#acaraInfo');
-    if (ev) { bar.textContent = ev.ikon + ' ' + ev.nama + ' sedang berlangsung di lapangan kampus'; bar.hidden = false; } else bar.hidden = true;
+    if (ev0) { bar.textContent = ev0.ikon + ' ' + ev0.nama + ' sedang berlangsung di ' + (ev0.dalam ? 'Auditorium' : 'lapangan kampus'); bar.hidden = false; } else bar.hidden = true;
   }
 }
 

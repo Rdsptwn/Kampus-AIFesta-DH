@@ -361,3 +361,8 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - **Sungai dan danau** di timur dengan jembatan di tiap jalan yang dilewati; **hidran** per blok jalan.
 - **Warga baru**: 10 keluarga pindahan, satu tiap 2 hari mulai 2026-12-25 (jadwal dari tanggal), masing-masing punya rumah di Perumahan Tepi Sungai, tempat kerja, dan tercatat di sensus. Menambah warga: tambah entri di `PINDAHAN_DAFTAR` (src/sensus.js) dan rumah kosong di dunia.js.
 - Mobil berhenti bila ada orang menyeberang di aspal.
+
+- Jalur jalan raya: tiap arah 1 baris (y 32 dan 33), mobil lebar 0,96 sehingga tidak tumpang tindih; bis di y 32,5/33,5.
+- Halte baru: Stasiun Kota, Polsek dan Lapas, Rumah Sakit, Pos Damkar.
+- Petugas darurat memakai sprite ukuran normal; 9 petugas dinas bergantian jaga di kantor (di dalam) dan bertugas di lapangan (patroli, latihan, cek hidran, taman RS).
+- Interior polsek (tanpa jeruji), damkar, RS lt1/lt2, balai, auditorium diperbesar. Wisuda berlangsung di Auditorium (event `dalam`), bukan di lapangan.

@@ -127,3 +127,51 @@ function pindahanUpdate(dt, t, j, hujan) {
     n.a = Math.max(0, Math.min(1, n.a + (target ? dt : -dt) / 1500)); n.aktif = n.a > .02;
   }
 }
+
+// ---- petugas dinas (polisi, medis, pemadam): tiap gedung punya pekerja di kantor (di dalam ruangan) dan pekerja lapangan yang keluar
+// bergantian tiap 30 menit: patroli ke halte dan taman, latihan lari di lintasan damkar, mengecek hidran, atau jalan-jalan di taman rumah sakit.
+const DINAS_DAFTAR = [
+  { nama: 'Briptu Sandi', kerja: 'Polisi patroli, Polsek', gd: 'polsek', baju: '#1d3557', helm: '#0f172a', no: 41, tugas: 'patroli' },
+  { nama: 'Brigadir Yuli', kerja: 'Polisi patroli, Polsek', gd: 'polsek', baju: '#1d3557', helm: '#0f172a', no: 42, p: true, tugas: 'patroli' },
+  { nama: 'Bripda Fikri', kerja: 'Polisi latihan fisik, Polsek', gd: 'polsek', baju: '#1d3557', helm: '#0f172a', no: 43, tugas: 'latihan' },
+  { nama: 'Danru Hasan', kerja: 'Komandan regu, Pos Damkar', gd: 'damkar', baju: '#b91c1c', helm: '#facc15', no: 44, tugas: 'latihan' },
+  { nama: 'Pemadam Bayu', kerja: 'Petugas pemadam, Pos Damkar', gd: 'damkar', baju: '#b91c1c', helm: '#facc15', no: 45, tugas: 'hidran' },
+  { nama: 'Pemadam Lina', kerja: 'Petugas pemadam, Pos Damkar', gd: 'damkar', baju: '#b91c1c', helm: '#facc15', no: 46, p: true, tugas: 'latihan' },
+  { nama: 'Ners Sari', kerja: 'Perawat jaga, Rumah Sakit', gd: 'rs', baju: '#14b8a6', helm: null, no: 47, p: true, tugas: 'taman' },
+  { nama: 'Paramedis Andi', kerja: 'Paramedis ambulans, Rumah Sakit', gd: 'rs', baju: '#16a34a', helm: '#f8fafc', no: 48, tugas: 'halte' },
+  { nama: 'Paramedis Wati', kerja: 'Paramedis ambulans, Rumah Sakit', gd: 'rs', baju: '#16a34a', helm: '#f8fafc', no: 49, p: true, tugas: 'taman' },
+];
+function dinasInit() {
+  for (const d of DINAS_DAFTAR) {
+    const b = GEDUNG[d.gd], pt = sekitar(pintu(b));
+    const n = { jenis: 'dinas', id: 'dinas-' + d.nama, nama: d.nama, no: d.no, p: !!d.p, baju: d.baju, helm: d.helm, px: pt[0], py: pt[1], rute: [], diam: 0, belakang: false, dalam: null, skala: 1, aktif: false, a: 0, slot: null, gd: d.gd, tugas: d.tugas, jabatan: d.kerja };
+    NPC.push(n); SENSUS.daftar.push(n);
+  }
+}
+function dinasTujuan(n) {
+  const acakDari = a => a[acak(a.length)];
+  if (n.tugas === 'patroli') { const h = acakDari(SM.halte); return sekitar([h.sel[0], h.sel[1] + 1]); }
+  if (n.tugas === 'hidran') { const h = acakDari(HIDRAN); return sekitar([h.x, h.y]); }
+  if (n.tugas === 'halte') { const h = SM.halte.find(q => /Rumah Sakit/.test(q.nama)); return sekitar([h.sel[0], h.sel[1] + 1]); }
+  if (n.tugas === 'taman') return sekitar([112 + acak(14), 166 + acak(2)]);   // taman penyembuhan di belakang rumah sakit
+  const T0 = TRACK; return sekitar([[T0.x + 1, T0.y + 1], [T0.x + T0.w - 2, T0.y + 1], [T0.x + T0.w - 2, T0.y + T0.h - 2], [T0.x + 1, T0.y + T0.h - 2]][acak(4)]);
+}
+function dinasUpdate(dt, t, j, hujan) {
+  if (!sensusSiap) return;
+  if (!NPC.some(n => n.jenis === 'dinas')) dinasInit();
+  const blok = Math.floor(j * 2);
+  for (const n of NPC) {
+    if (n.jenis !== 'dinas') continue;
+    const sif = j >= 6 && j < 21;   // di luar jam dinas semua di dalam gedung
+    const keluar = sif && !(hujan && n.tugas !== 'latihan' && false) && hash(hashStr(n.id) + blok * 7) % 100 < 55;
+    if (keluar !== n.keluar) {
+      n.keluar = keluar; n.rute = [];
+      if (keluar) { const pt = sekitar(pintu(GEDUNG[n.gd])); n.px = pt[0]; n.py = pt[1]; n.dituju = 0; n.rute = jalur([Math.round(n.px), Math.round(n.py)], dinasTujuan(n)); }
+    }
+    if (n.keluar) {
+      if (n.rute.length) langkahNpc(n, dt, n.tugas === 'latihan' ? .0027 : .0016);
+      else { n.diam = (n.diam || 0) + dt; if (n.diam > 9000) { n.diam = 0; n.rute = jalur([Math.round(n.px), Math.round(n.py)], dinasTujuan(n)); } }
+    }
+    n.a = Math.max(0, Math.min(1, n.a + (n.keluar ? dt : -dt) / 1200)); n.aktif = n.a > .02;
+  }
+}

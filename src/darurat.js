@@ -56,14 +56,12 @@ function penumpangUpdate(dt, t) {
 function penumpangGambar(T, t) { for (const n of PENUMPANG) T(n.px + .3, n.py + .3, .4, .4, () => { const a = g.globalAlpha; g.globalAlpha = a * Math.max(0, n.alpha); if (n.peron) { g.save(); g.translate(0, -3); gambarNpc(n, t); g.restore(); } else gambarNpc(n, t); g.globalAlpha = a; }); }
 
 // ---- adegan lokasi kejadian
-function petugasGbr(x, y, baju, helm, o = {}) {
-  const [a, b] = P(x, y, 0); lonjong(a, b, 5, 2, '#0004');
-  const tinggi = o.jongkok ? 5 : 8;
-  g.fillStyle = baju; g.fillRect(a - 2.5, b - 3 - tinggi, 5, tinggi); if (!o.jongkok) { g.fillStyle = '#1f2937'; g.fillRect(a - 2.5, b - 4, 5, 3); }
-  if (o.rompi) { g.fillStyle = '#f59e0b'; g.fillRect(a - 2.5, b - 9 + (o.jongkok ? 3 : 0), 5, 2); }
-  g.fillStyle = '#f1c9a5'; g.beginPath(); g.arc(a, b - 5 - tinggi, 2.2, 0, 7); g.fill();
-  g.fillStyle = helm; g.fillRect(a - 2.6, b - 8 - tinggi, 5.2, 2.4);
-  if (o.lengan) { g.strokeStyle = baju; g.lineWidth = 1.7; g.beginPath(); g.moveTo(a + 2.4, b - 8); g.lineTo(a + 2.4 + o.lengan[0], b - 8 + o.lengan[1]); g.stroke(); }
+function petugasGbr(x, y, baju, helm, o = {}) {   // sama besar dengan warga lain (sprite 20x32), hanya seragam dan helmnya yang beda
+  const [a, b] = P(x, y, 0); lonjong(a, b, 8, 3.5, '#0004');
+  const pose = o.jongkok ? 3 : o.lengan ? 1 + Math.floor(performance.now() / 220) % 2 : 0, im = sprite({ id: 'tkp' + baju + helm, no: 40 + (baju.charCodeAt(2) || 0) % 4, baju, p: false }, false, pose);
+  g.imageSmoothingEnabled = false; g.drawImage(im, a - 10, b - 31, 20, 32); g.imageSmoothingEnabled = true;
+  g.fillStyle = helm; g.fillRect(a - 5, b - 31, 10, 3.5);
+  if (o.rompi) { g.fillStyle = '#f59e0b'; g.fillRect(a - 5, b - 17, 10, 2.5); }
 }
 function kerucutGbr(x, y) { balok(x - .12, y - .12, .24, .24, 0, 6, '#f97316'); balok(x - .12, y - .12, .24, .24, 2.6, 3.8, '#f8f9fa'); }
 function pitaGbr(x1, y1, x2, y2) { const [a, b] = P(x1, y1, 5), [c, d] = P(x2, y2, 5); g.strokeStyle = '#facc15'; g.lineWidth = 1.6; g.setLineDash([3, 2]); g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); g.setLineDash([]); g.strokeStyle = '#111827'; g.lineWidth = .6; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); }
@@ -72,7 +70,7 @@ function daruratGambar(T, t, malam) {
   const kj = LALIN.kejadian; if (!kj) return;
   const unit = j => LALIN.unit.find(u => u.jenis === j && u.fase === 'tugas');
   if (kj.jenis === 'tabrakan') {
-    const arah = kj.arah, laneY = arah > 0 ? 32.3 : 33.9, kx = kj.x - arah * 5, pol = unit('polisi'), amb = unit('ambulans'), dam = unit('damkar');
+    const arah = kj.arah, laneY = arah > 0 ? 32.02 : 33.02, kx = kj.x - arah * 5, pol = unit('polisi'), amb = unit('ambulans'), dam = unit('damkar');
     if (pol) {   // jalur ditutup: kerucut melintang dan pita, polisi mengatur dan satu petugas mengukur TKP
       for (const [dx, dy] of [[0, -.7], [0, 0], [0, .7], [-arah * 1.2, -1.2], [-arah * 2.4, -1.7]]) T(kx + dx - .2, laneY + dy - .2, .4, .4, () => kerucutGbr(kx + dx, laneY + dy));
       T(kj.x - .5, kj.y - .5, 1, 1, () => { pitaGbr(kx, laneY - .7, kj.x - arah * 1.6, laneY - .8); pitaGbr(kx, laneY + .7, kj.x - arah * 1.6, laneY + .9); });

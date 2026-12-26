@@ -123,7 +123,7 @@ for (const [nama, dev, q] of skenario) {
       cek(ay.tema && ay.k.includes(ay.tema) && /Peserta:/.test(ay.k) && /Naufal|Nala/.test(ay.k), 'Ayu: konteks memuat notulen dan dosen terkait');
       cek(/Rapat terakhir/.test(ay.r) && /Yang ikut/.test(ay.r), 'Ayu: jawaban rapat santai dan lengkap');
       // halte, bus, jadwal kuliah
-      const bs = await p.evaluate(async () => { const y0 = BUS.y; let y1 = y0; for (let i = 0; i < 40 && y1 === y0; i++) { await new Promise(r => setTimeout(r, 500)); y1 = BUS.y; } return { y0, y1, h: typeof halteGambar === 'function', jk: jamKuliah(9) && !jamKuliah(12), kul: warga.filter(a => a.kuliah).length >= 0 }; });
+      const bs = await p.evaluate(async () => { const y0 = BUS.x + BUS.y; let y1 = y0; for (let i = 0; i < 40 && y1 === y0; i++) { await new Promise(r => setTimeout(r, 500)); y1 = BUS.x + BUS.y; } return { y0, y1, h: typeof halteGambar === 'function', jk: jamKuliah(9) && !jamKuliah(12), kul: warga.filter(a => a.kuliah).length >= 0 }; });
       cek(bs.h && bs.y0 !== bs.y1, 'bus bergerak dan halte tergambar');
       cek(bs.jk, 'jadwal kuliah: pagi dan siang, istirahat tengah hari');
       // gedung outsourcing, TPS, truk sampah

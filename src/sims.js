@@ -2,7 +2,7 @@
 // serta HP untuk menelepon atau WA warga kampus dan mengundang mereka datang.
 const SM = { halte: [], naik: null, pIkan: 0, pBurung: 0, pel: 0, sig: '', cek: 0, siap: false };
 const MODEL_LABEL = { city: 'City car', suv: 'SUV', sport: 'Mobil sport', matic: 'Mobil matic (MPV)', pickup: 'Pickup' };
-const HALTE_ANCHOR = [['Depan Kampus', 32, 29], ['Belakang Kampus', 41, 9], ['Taman Kota', 30, 94], ['Kafe Taman', 71, 102], ['Gedung Rapat Utama', 34, 80], ['Kawasan Industri Barat', 14, 63], ['Kawasan Industri Tengah', 48, 63], ['Kawasan Industri Timur', 82, 63], ['Kawasan PT', 60, 16], ['Perumahan', 10, 41], ['GOR', 107, 77], ['Auditorium', 107, 15], ['Parkir Timur 1', 137, 31], ['Taman Timur', 128, 49], ['Parkir Timur 2', 128, 78], ['Hutan Kota', 128, 99], ['Plaza Tenggara', 128, 103], ['Sentra Ibadah Barat', 156, 29], ['Sentra Ibadah Timur', 182, 37]];
+const HALTE_ANCHOR = [['Depan Kampus', 32, 29], ['Belakang Kampus', 41, 9], ['Taman Kota', 30, 94], ['Kafe Taman', 71, 102], ['Gedung Rapat Utama', 34, 80], ['Kawasan Industri Barat', 14, 63], ['Kawasan Industri Tengah', 48, 63], ['Kawasan Industri Timur', 82, 63], ['Kawasan PT', 60, 16], ['Perumahan', 10, 41], ['GOR', 107, 77], ['Auditorium', 107, 15], ['Parkir Timur 1', 137, 31], ['Taman Timur', 128, 49], ['Parkir Timur 2', 128, 78], ['Hutan Kota', 128, 99], ['Plaza Tenggara', 128, 103], ['Sentra Ibadah Barat', 156, 29], ['Sentra Ibadah Timur', 182, 37], ['Stasiun Kota', 198, 70], ['Kantor Polisi dan Lapas', 83, 146], ['Rumah Sakit', 138, 134], ['Pos Damkar', 143, 133]];
 const smPusat = c => [c[0] + .5, c[1] + .5];
 const smJarakRect = (px, py, r) => Math.hypot(Math.max(r.x - px, 0, px - (r.x + r.w)), Math.max(r.y - py, 0, py - (r.y + r.h)));
 
@@ -107,7 +107,7 @@ function smBusUpdate(dt) {
     const r = smJalanRect(b.x, b.y, b.ax), pinggir = b.diHalte != null && b.henti > 0, hl = pinggir ? SM.halte[b.diHalte] : null;
     let tx = 0, ty = 0; const aj = r ? (r[2] > r[3] ? 'x' : 'y') : b.ax;   // lajur mengikuti arah jalan yang diinjak, bukan arah gerak sesaat (di tikungan halte arah gerak bisa miring)
     if (r && aj === 'y') { const kanan = pinggir && hl && hl.sel ? hl.sel[0] + .5 > r.x + r[2] / 2 : b.sg > 0; tx = (kanan ? r[0] + r[2] - .6 : r[0] + .6) - b.x; if (!pinggir) tx = (b.sg > 0 ? r[0] + r[2] * .75 : r[0] + r[2] * .25) - b.x; }
-    else if (r && aj === 'x') { if (b.y >= 32 && b.y < 34) ty = (b.sg > 0 ? 32.3 : 33.9) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
+    else if (r && aj === 'x') { if (b.y >= 32 && b.y < 34) ty = (b.sg > 0 ? 32.5 : 33.5) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
     tx = Math.max(-2.5, Math.min(2.5, tx)); ty = Math.max(-2.5, Math.min(2.5, ty));   // pergeseran ke tepi jalan tidak pernah lebih dari lebar jalan
     b.ox = (b.ox || 0) + (tx - (b.ox || 0)) * Math.min(1, dt * .004); b.oy = (b.oy || 0) + (ty - (b.oy || 0)) * Math.min(1, dt * .004);
     if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }
