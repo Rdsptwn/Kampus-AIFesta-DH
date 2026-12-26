@@ -374,3 +374,5 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Rapikan-4: pelebaran jalan menjembatani aspal yang sudah ada (avenue dan jalan y50/y63 kini 4 petak), trotoar paralel dalam jalur dihapus, GOR disesuaikan dengan sisa lahan (x100 w18 h10).
 
 - Mobil dekoratif di slot parkir tamu x39/x41 (menempel Lab RnD) dihapus; tes jadwal kuliah tidak lagi gagal di hari libur.
+
+- Rapikan-5: Kawasan PT satu lajur memanjang (PT_DASAR 5, lajur x54, pitch 5, maks 11 baris tambahan); rute mobil dosen lurus sepanjang jalan (biaya tikungan); mobil dosen tidak ngobrol/bicara saat menyetir; mobil komuter parkir di aspal tujuan lalu pulang ke garasi (tidak hilang); pulau trotoar di tengah jalan dibuang; gedung yang menempel aspal ditipiskan satu petak.

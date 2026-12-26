@@ -1,11 +1,11 @@
 // Tata letak dunia: kampus di tengah, kost di barat, kawasan PT dan kampus cabang di timur, jalan raya dan perumahan dosen di selatan.
 // Peta melebar ke selatan sendiri: kalau mahasiswa lulus atau PT melebihi kapasitas dasar (14 kost, 8 PT), baris lahan baru dibangun
 // (index.html membaca data skill dulu dan mengisi window.KAPASITAS sebelum berkas ini dimuat).
-const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 8;
+const KAP = window.KAPASITAS || {}, KOST_DASAR = 14, PT_DASAR = 5;
 // lahan kosong langsung tampil: minimal 4 baris kost dan 3 baris PT tambahan sudah disiapkan, lalu bertambah sesuai kebutuhan
-const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(10, Math.max(3, KAP.pt > PT_DASAR ? Math.ceil((KAP.pt - PT_DASAR) / 2) + 1 : 0));
+const barisKost = Math.min(30, Math.max(4, KAP.kost > KOST_DASAR ? Math.ceil((KAP.kost - KOST_DASAR) / 2) + 1 : 0)), barisPT = Math.min(11, Math.max(5, KAP.pt > PT_DASAR ? KAP.pt - PT_DASAR + 1 : 0));
 const EKSTRA = barisKost > 0 || barisPT > 0, Y_EKSTRA = 66;
-const H_DASAR = 124, W = 224, WJ = 202, H_LAMA = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 6 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING_LAMA = H_LAMA - 4;
+const H_DASAR = 124, W = 224, WJ = 202, H_LAMA = Math.max(H_DASAR, EKSTRA ? Y_EKSTRA + Math.max(4 * barisKost, 5 * barisPT) + 3 : 0), OX = 12, OY = 2, ATAS = 96, RING_LAMA = H_LAMA - 4;
 // kawasan layanan darurat (polsek + lapas, rumah sakit, pos damkar) dibangun di selatan, di balik jalan lingkar lama: peta bertambah 62 petak ke selatan
 const EXT_S = 62, H = H_LAMA + EXT_S, RING = H - 4;
 V.W = W; V.H = H;
@@ -72,9 +72,9 @@ const TAMAN = kt(14, 9, 12, 10), AIR = kt(18, 12, 4, 4), PARKIR = kt(14, 21, 12,
 const SLOT = [15, 17, 19, 21, 23].map(x => x + OX);
 const KOST = [], PT = [], RUMAH = [];
 for (let k = 0; k < 7; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: 3 + 4 * k, w: 3, h: 3, t: 20, idx: k * 2 + c });
-for (let r = 0; r < 4; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: 3 + 6 * r, w: 4, h: 4, t: 30, idx: r * 2 + c });
+for (let r = 0; r < PT_DASAR; r++) PT.push({ x: 54, y: 3 + 5 * r, w: 4, h: 4, t: 30, idx: r });   // kawasan PT: satu lajur memanjang
 for (let k = 0; k < barisKost; k++) for (const [c, x] of [[0, 1], [1, 6]]) KOST.push({ x, y: Y_EKSTRA + 4 * k, w: 3, h: 3, t: 20, idx: KOST_DASAR + k * 2 + c });
-for (let r = 0; r < barisPT; r++) for (const [c, x] of [[0, 54], [1, 59]]) PT.push({ x, y: Y_EKSTRA + 6 * r, w: 4, h: 4, t: 30, idx: PT_DASAR + r * 2 + c });
+for (let r = 0; r < barisPT; r++) PT.push({ x: 54, y: Y_EKSTRA + 5 * r, w: 4, h: 4, t: 30, idx: PT_DASAR + r });
 // perumahan dosen ala KPR: dua deret rumah, tiap rumah punya garasi dan jalan masuk beraspal langsung ke jalan raya
 // deret utara menghadap jalan raya utara (y32-35), deret selatan menghadap jalan raya selatan (y50-51)
 for (let i = 0; i < 36; i++) {
@@ -109,7 +109,7 @@ BATU.push([PLAZA.x, PLAZA.y, PLAZA.w, PLAZA.h], [29, 84, 2, 4], [15, 88, 34, 2],
 if (EKSTRA) { // jalan dan trotoar kawasan baru di selatan
   const tinggi = RING_LAMA + 2 - Y_EKSTRA;
   if (barisKost) ASPAL.push([10, Y_EKSTRA, 2, tinggi]), BATU.push([4, Y_EKSTRA, 2, tinggi]);
-  if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi], [64, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
+  if (barisPT) ASPAL.push([52, Y_EKSTRA, 2, tinggi]), BATU.push([58, Y_EKSTRA, 1, tinggi]);
 }
 // aspal yang digambar di atas trotoar: jalan masuk rumah, garasi, lorong barat, dan lahan parkir
 const ASPAL_ATAS = [[0, 34, 2, 17], [LOT.x, LOT.y, LOT.w, LOT.h], [LOT2.x, LOT2.y, LOT2.w, LOT2.h], [22, 23, 20, 8]];
@@ -304,6 +304,17 @@ const LEBAR_JALAN = [];
   }
   const batuAda = new Set(); for (const [x, y, w, h] of sisaBatu) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) batuAda.add(kunci(i, j));
   // trotoar di kedua sisi tiap jalan utama: petak pertama di luar aspal. Menyeberangi jalan lain = zebra cross.
+  // gedung yang dinding luarnya langsung menempel aspal ditipiskan satu petak di sisi itu, supaya ada lahan untuk trotoar dan tidak memakan jalan
+  const halangPintu = [];
+  { const kecuali = new Set(['dpr', 'gor', 'stasiun', 'auditorium', 'balai']), asp = k => aspal.has(k) || baru.has(k);
+    for (const [id, g] of Object.entries(GEDUNG)) { if (kecuali.has(id) || g.dpr) continue; const w0 = g.w, h0 = g.h;
+      const sisi = n => n === 'atas' ? Array.from({ length: g.w }, (_, i) => [g.x + i, g.y - 1]) : n === 'bawah' ? Array.from({ length: g.w }, (_, i) => [g.x + i, g.y + g.h]) : n === 'kiri' ? Array.from({ length: g.h }, (_, j) => [g.x - 1, g.y + j]) : Array.from({ length: g.h }, (_, j) => [g.x + g.w, g.y + j]);
+      for (const n of ['atas', 'bawah', 'kiri', 'kanan']) { const c = sisi(n); if (c.filter(([i, j]) => asp(kunci(i, j))).length < c.length / 2) continue;
+        if ((n === 'atas' || n === 'bawah') ? g.h <= 4 : g.w <= 5) continue;
+        const lepas = n === 'atas' ? Array.from({ length: g.w }, (_, i) => [g.x + i, g.y]) : n === 'bawah' ? Array.from({ length: g.w }, (_, i) => [g.x + i, g.y + g.h - 1]) : n === 'kiri' ? Array.from({ length: g.h }, (_, j) => [g.x, g.y + j]) : Array.from({ length: g.h }, (_, j) => [g.x + g.w - 1, g.y + j]);
+        for (const [i, j] of lepas) padat.delete(kunci(i, j));
+        if (n === 'atas') { g.y++; g.h--; } else if (n === 'bawah') g.h--; else if (n === 'kiri') { g.x++; g.w--; } else g.w--; }
+      if (g.w !== w0 || g.h !== h0) halangPintu.push(g); } }
   const ekstraSet = new Set(ekstraJalan.map(q => q[0]));
   const tambah = [[], []], rintangan = [];
   for (const [x, y, w, h] of JALAN_UTAMA) {
@@ -338,8 +349,22 @@ const LEBAR_JALAN = [];
       if (komp.length < 4 && komp.every(k2 => tipis.has(k2) && !aspalSemua(k2))) for (const k2 of komp) hapus.add(k2); }
     const H2 = [], V2 = []; for (const [kk, o] of tipis) { if (hapus.has(kk)) continue; const c = kk.split(',').map(Number); (o === 'V' ? V2 : H2).push(c); }
     BATU.length = 0; BATU.push(...tebalR, ...gabung(H2, true), ...gabung(V2, false)); }
+  // pulau trotoar yang hampir seluruh sisinya dikelilingi aspal (di tengah jalan) dibuang
+  { const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]], aspalSemua = k => aspal.has(k) || baru.has(k), ada = new Set();
+    for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) if (!aspalSemua(kunci(i, j))) ada.add(kunci(i, j));
+    const lihat = new Set(), pulau = new Set();
+    for (const kk of ada) { if (lihat.has(kk)) continue; const komp = [kk], st = [kk]; lihat.add(kk);
+      while (st.length) { const [i, j] = st.pop().split(',').map(Number); for (const [a1, b1] of nb) { const k2 = kunci(i + a1, j + b1); if (ada.has(k2) && !lihat.has(k2)) { lihat.add(k2); komp.push(k2); st.push(k2); } } }
+      if (komp.length > 40) continue; const cs = new Set(komp); let tot = 0, as = 0;
+      for (const q of komp) { const [i, j] = q.split(',').map(Number); for (const [a1, b1] of nb) { const k2 = kunci(i + a1, j + b1); if (!cs.has(k2)) { tot++; if (aspalSemua(k2)) as++; } } }
+      if (as >= tot * .8) for (const q of komp) pulau.add(q); }
+    if (pulau.size) { const baruB = [];
+      for (const r of BATU) { const sel = []; let kena = false; for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) { if (pulau.has(kunci(i, j))) kena = true; else sel.push([i, j]); }
+        if (!kena) baruB.push(r); else baruB.push(...gabung(sel, r[2] >= r[3])); }
+      BATU.length = 0; BATU.push(...baruB); } }
   // bersihkan perabot di atas aspal baru dan trotoar
   const kosong = new Set([...baru.keys(), ...rintangan]);
+  for (const g of halangPintu) for (let i = (g.x + (g.w >> 1)) - 2; i <= (g.x + (g.w >> 1)) + 2; i++) for (let j = g.y + g.h - 1; j <= g.y + g.h + 3; j++) kosong.add(kunci(i, j));   // area depan pintu bebas perabot
   for (const arr of [POHON, LAMPU, BANGKU, BUNGA]) for (let n = arr.length - 1; n >= 0; n--) if (kosong.has(kunci(arr[n][0], arr[n][1]))) arr.splice(n, 1);
   const h = [], v = []; for (const [kk, m] of baru) { const [i, j] = kk.split(',').map(Number); (m ? h : v).push([i, j]); }
   for (const r of [...gabung(h, true), ...gabung(v, false)]) { ASPAL_ATAS.push(r); LEBAR_JALAN.push(r); }
@@ -379,14 +404,22 @@ function jalur(a, b) { // pencarian jalur termurah: tidak menembus bangunan dan 
 const ASPAL_CELL = new Set();
 for (const [x, y, w, h] of [...ASPAL, ...ASPAL_ATAS]) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) ASPAL_CELL.add(i + ',' + j);
 for (const k of BUNDARAN_PULAU) ASPAL_CELL.delete(k);   // pulau tengah bundaran bukan jalan
-function jalurMobil(a, b) {
+function jalurMobil(a, b) {   // mobil memilih rute lurus sepanjang jalan: tikungan diberi biaya supaya tidak memotong petak bergerigi
   const k = p => p[0] + ',' + p[1];
   if (!ASPAL_CELL.has(k(b))) return [];
-  const asal = new Map([[k(a), null]]), antre = [a];
-  for (let n = 0; n < antre.length; n++) {
-    const p = antre[n];
-    if (p[0] === b[0] && p[1] === b[1]) { const hasil = []; for (let q = p; asal.get(k(q)); q = asal.get(k(q))) hasil.unshift(q); return hasil; }
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = [p[0] + dx, p[1] + dy]; if (ASPAL_CELL.has(k(q)) && !asal.has(k(q))) { asal.set(k(q), p); antre.push(q); } }
+  const D = [[1, 0], [-1, 0], [0, 1], [0, -1]], KT = (p, d) => p[0] + ',' + p[1] + ',' + d;
+  const jarak = new Map(), asal = new Map(), ember = [[]];
+  for (let d = 0; d < 4; d++) { jarak.set(KT(a, d), 0); ember[0].push([a, d]); }
+  for (let c = 0; c < ember.length; c++) {
+    for (const [p, d] of ember[c] || []) {
+      if (jarak.get(KT(p, d)) !== c) continue;
+      if (p[0] === b[0] && p[1] === b[1]) { const hasil = []; let st = KT(p, d); while (asal.has(st)) { const [q, dq] = asal.get(st), ps = st.split(','); hasil.unshift([+ps[0], +ps[1]]); st = KT(q, dq); } return hasil; }
+      for (let e = 0; e < 4; e++) {
+        const q = [p[0] + D[e][0], p[1] + D[e][1]]; if (!ASPAL_CELL.has(k(q))) continue;
+        const nd = c + 1 + (e === d ? 0 : 7), kk = KT(q, e), lama = jarak.get(kk);
+        if (lama === undefined || nd < lama) { jarak.set(kk, nd); asal.set(kk, [p, d]); (ember[nd] || (ember[nd] = [])).push([q, e]); }
+      }
+    }
   }
   return [];
 }
@@ -430,7 +463,7 @@ function tanahStatik(ctx) {
   for (let x = 0; x < W; x += 2) lantai(x + .3, 32.95, 1, .1, '#f4d06f');   // garis tengah jalan raya (4 baris: y 31 sampai 34)
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
   for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f');
-  if (EKSTRA) { for (let y = Y_EKSTRA; y < RING_LAMA; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
+  if (EKSTRA) { for (let y = Y_EKSTRA; y < RING_LAMA; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) lantai(52.95, y, .1, 1, '#f4d06f'); } }
   for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 31.1, .14, 3.8, '#e8e8f0');
   for (const [x, y, w, h] of JALAN_BARU) {
     const mendatar = w > h;
