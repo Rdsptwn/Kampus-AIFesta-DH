@@ -13,7 +13,7 @@ function lalinSiap() {
   if (LALIN.siap) return; LALIN.siap = true;
   // persimpangan: kolom jalan yang memotong jalan raya utama, dikelompokkan berpasangan
   const kol = []; for (let x = 0; x < W; x++) if (ASPAL_CELL.has(x + ',31') && ASPAL_CELL.has(x + ',35') && Math.abs(x + .5 - BUNDARAN.x) > BUNDARAN.luar + 1) kol.push(x);
-  for (let i = 0; i < kol.length;) { let j = i; while (kol[j + 1] === kol[j] + 1) j++; LALIN.lampu.push({ c0: kol[i], c1: kol[j] }); i = j + 1; }
+  for (let i = 0; i < kol.length;) { let j = i; while (kol[j + 1] === kol[j] + 1) j++; if (JALAN_UTAMA.some(r => r[3] > r[2] && r[1] <= 35 && r[1] + r[3] > 35 && r[0] <= kol[j] && r[0] + r[2] > kol[i] - 1)) LALIN.lampu.push({ c0: kol[i], c1: kol[j] }); i = j + 1; }   // lampu lalu lintas hanya di persimpangan jalan utama, bukan di tiap jalan masuk rumah
   // mobil jalan raya
   const dasar = MOBIL_RAYA.concat([['#ef4444', 0, 1, 0], ['#06b6d4', 0, -1, 0], ['#8b5cf6', 0, 1, 0], ['#f59e0b', 0, -1, 0]]);
   const arah = [1, -1], per = {};
