@@ -107,7 +107,7 @@ function smBusUpdate(dt) {
     const r = smJalanRect(b.x, b.y, b.ax), pinggir = b.diHalte != null && b.henti > 0, hl = pinggir ? SM.halte[b.diHalte] : null;
     let tx = 0, ty = 0; const aj = r ? (r[2] > r[3] ? 'x' : 'y') : b.ax;   // lajur mengikuti arah jalan yang diinjak, bukan arah gerak sesaat (di tikungan halte arah gerak bisa miring)
     if (r && aj === 'y') { const kanan = pinggir && hl && hl.sel ? hl.sel[0] + .5 > r.x + r[2] / 2 : b.sg > 0; tx = (kanan ? r[0] + r[2] - .6 : r[0] + .6) - b.x; if (!pinggir) tx = (b.sg > 0 ? r[0] + r[2] * .75 : r[0] + r[2] * .25) - b.x; }
-    else if (r && aj === 'x') { if (b.y >= 32 && b.y < 34) ty = (b.sg > 0 ? 32.5 : 33.5) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
+    else if (r && aj === 'x') { if (b.y >= 31 && b.y < 35) ty = (b.sg > 0 ? 32 : 34) - b.y; else { const bawah = pinggir && hl && hl.sel ? hl.sel[1] + .5 > r[1] + r[3] / 2 : b.sg < 0; ty = (pinggir ? (bawah ? r[1] + r[3] - .6 : r[1] + .6) : (b.sg > 0 ? r[1] + r[3] * .25 : r[1] + r[3] * .75)) - b.y; } }
     tx = Math.max(-2.5, Math.min(2.5, tx)); ty = Math.max(-2.5, Math.min(2.5, ty));   // pergeseran ke tepi jalan tidak pernah lebih dari lebar jalan
     b.ox = (b.ox || 0) + (tx - (b.ox || 0)) * Math.min(1, dt * .004); b.oy = (b.oy || 0) + (ty - (b.oy || 0)) * Math.min(1, dt * .004);
     if (d <= s) { b.x = tj[0]; b.y = tj[1]; if (w[b.k].h !== undefined) { b.henti = BUS_HENTI; b.diHalte = w[b.k].h; } b.k = (b.k + 1) % w.length; }

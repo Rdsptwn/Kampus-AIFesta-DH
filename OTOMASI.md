@@ -366,3 +366,4 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Halte baru: Stasiun Kota, Polsek dan Lapas, Rumah Sakit, Pos Damkar.
 - Petugas darurat memakai sprite ukuran normal; 9 petugas dinas bergantian jaga di kantor (di dalam) dan bertugas di lapangan (patroli, latihan, cek hidran, taman RS).
 - Interior polsek (tanpa jeruji), damkar, RS lt1/lt2, balai, auditorium diperbesar. Wisuda berlangsung di Auditorium (event `dalam`), bukan di lapangan.
+- Semua jalan raya diperlebar dari 2 ke 4 petak (fungsi lebarkanJalan di dunia.js): trotoar sejajar digeser ke luar, petak yang terhalang bangunan tidak dilebarkan. Jalan raya utama y 31 sampai 34, lajur mobil di y 32 dan 34.
