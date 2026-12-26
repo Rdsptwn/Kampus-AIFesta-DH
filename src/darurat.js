@@ -24,6 +24,7 @@ function jalurUmum(a, b) {
 
 // ---- penumpang bus: menunggu di halte, naik saat bus berhenti, dan turun lalu berjalan pergi
 const PENUMPANG = []; let pnpNo = 0;
+const PENUMPANG_TAMPIL = false;   // orang tanpa label di halte dan peron dihilangkan: yang tampil hanya warga dengan nama dan peran
 const PNP_NAMA = ['Pak Yusuf', 'Bu Dewi', 'Mas Arya', 'Mbak Lina', 'Pak Hadi', 'Bu Endang', 'Dik Rizky', 'Mbak Tania', 'Pak Agus', 'Bu Sari', 'Mas Fikri', 'Mbak Wulan', 'Pak Rudi', 'Bu Tuti', 'Mas Bayu', 'Mbak Citra', 'Pak Nanang', 'Bu Mirna'];
 const PNP_KERJA = ['Pedagang pasar', 'Guru honorer', 'Karyawan bank', 'Perawat', 'Teknisi', 'Mahasiswa pascasarjana', 'Pegawai kelurahan', 'Wirausaha online', 'Penulis lepas'];
 const PNP_BAJU = ['#e11d48', '#2563eb', '#16a34a', '#f59e0b', '#8b5cf6', '#0d9488', '#ec4899', '#64748b'];
@@ -31,7 +32,7 @@ function pnpBuat(x, y, fase) { const no = pnpNo, nm = PNP_NAMA[no * 7 % PNP_NAMA
 function penumpangUpdate(dt, t) {
   if (!SM.halte?.length || !SM.ruteBus) return;
   const tunggu = id => PENUMPANG.filter(n => n.fase === 'tunggu' && n.halte === id);
-  for (const h of SM.halte) if (tunggu(h.id).length < 3 && Math.random() < dt / 30000) { const n = pnpBuat((h.sel ? h.sel[0] : h.x) + .1 + Math.random() * .8, (h.sel ? h.sel[1] : h.y) + .15 + Math.random() * .7, 'tunggu'); n.halte = h.id; PENUMPANG.push(n); }
+  for (const h of SM.halte) if (PENUMPANG_TAMPIL && tunggu(h.id).length < 3 && Math.random() < dt / 30000) { const n = pnpBuat((h.sel ? h.sel[0] : h.x) + .1 + Math.random() * .8, (h.sel ? h.sel[1] : h.y) + .15 + Math.random() * .7, 'tunggu'); n.halte = h.id; PENUMPANG.push(n); }
   for (const b of BUSES) {
     if (!b.ok) continue;
     const sedang = b.henti > 0 && b.diHalte != null;
@@ -111,7 +112,7 @@ let stasiunTerakhir = null;
 function stasiunUpdate(dt, t) {
   const K = KRT, j = jamWIB(), pintuBawah = [REL.x - .6, K.yStn];
   const tunggu = PENUMPANG.filter(n => n.fase === 'peron');
-  if (j >= 5 && j < 21.5 && tunggu.length < 4 && Math.random() < dt / 16000) {
+  if (PENUMPANG_TAMPIL && j >= 5 && j < 21.5 && tunggu.length < 4 && Math.random() < dt / 16000) {
     const n = pnpBuat(PERON.x + .5 + Math.random() * 1.6, K.yStn - 7 + Math.random() * 14, 'peron'); n.fase = 'peron'; n.peron = true; n.alamat = 'Kota sekitar'; PENUMPANG.push(n);
   }
   const k = K.k, henti = k && k.fase === 'henti';

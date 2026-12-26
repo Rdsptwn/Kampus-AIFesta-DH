@@ -368,3 +368,4 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Interior polsek (tanpa jeruji), damkar, RS lt1/lt2, balai, auditorium diperbesar. Wisuda berlangsung di Auditorium (event `dalam`), bukan di lapangan.
 - Semua jalan raya diperlebar dari 2 ke 4 petak (fungsi lebarkanJalan di dunia.js): trotoar sejajar digeser ke luar, petak yang terhalang bangunan tidak dilebarkan. Jalan raya utama y 31 sampai 34, lajur mobil di y 32 dan 34.
 - Lampu lalu lintas hanya di 5 persimpangan jalan utama. Semua jalan utama punya trotoar di kedua sisi (menyeberang jalan tegak lurus = zebra). Perabot (pohon, bangku, lampu taman) yang menghalangi jalan atau trotoar dibuang.
+- Perumahan Dosen: deret utara digeser ke y39 dan semua rumah digeser agar ada ruang trotoar; jembatan ikut selebar jalan; tong sampah minimal 8 petak dari bangku; penumpang tanpa label di halte dan peron dihilangkan; semua orang di jalan diberi label nama dan peran.
