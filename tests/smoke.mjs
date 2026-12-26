@@ -304,7 +304,7 @@ for (const [nama, dev, q] of skenario) {
         const hariIni = pindahanJumlah('2026-12-25'), hari3 = pindahanJumlah('2026-12-29');
         return { sebelum, n: baru.length, unik: rumah.size, kerja: baru.every(n => GEDUNG[n.tempat] && n.jabatan && n.alamat), nama: baru.every(n => n.nama && !GENERIK.test(n.nama)), err, hariIni, hari3, ringkas: /warga baru/.test(sensusRingkas()), pintuOk: baru.every(n => { const d = pintu(n.rumah); return !padat.has(d[0] + ',' + d[1]); }) };
       });
-      cek(wb.n === 6 && wb.unik === 6 && wb.kerja && wb.nama && !wb.err && wb.hariIni === 1 && wb.hari3 === 3 && wb.ringkas && wb.pintuOk, 'warga baru: pindah bertahap sesuai tanggal, tiap orang punya rumah sendiri, nama, dan tempat kerja, tercatat di sensus' + (wb.err ? ' (' + wb.err + ')' : ''));
+      cek(wb.n === 10 && wb.unik === 10 && wb.kerja && wb.nama && !wb.err && wb.hariIni === 1 && wb.hari3 === 3 && wb.hariIni === 1 && wb.ringkas && wb.pintuOk, 'warga baru: pindah bertahap sesuai tanggal, tiap orang punya rumah sendiri, nama, dan tempat kerja, tercatat di sensus' + (wb.err ? ' (' + wb.err + ')' : ''));
       cek(sg.hid >= 12 && !sg.hidBentrok, 'hidran dipasang per blok jalan, tidak di atas air atau aspal');
       cek(sg.maks <= 2.6, 'bis tidak lompat: pergeseran ke tepi jalan tak pernah melebihi lebar jalan');
       cek(kd.tabrakan && kd.api, 'adegan TKP tabrakan dan kebakaran tergambar tanpa error');

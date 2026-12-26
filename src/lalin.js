@@ -38,6 +38,17 @@ function lalinDaftar() {
   for (const u of LALIN.unit) if (u.fase !== 'parkir') d.push({ ref: u, x: u.x, y: u.y, ax: u.ax, sg: u.sg, half: 1.5 });
   return d;
 }
+// orang yang sedang berjalan di depan kendaraan (menyeberang): mobil dan bis berhenti dulu, tidak menembus
+function lalinPejalan(cx, cy, ax, sg) {
+  const orang = [...warga, ...mhs, ...NPC, ...(typeof tamu !== 'undefined' && tamu ? [tamu] : []), ...(typeof PENUMPANG !== 'undefined' ? PENUMPANG : [])];
+  for (const o of orang) {
+    if (o.dalam || o.aktif === false || o.sembunyi || o.jenis === 'hewan' || o.px === undefined) continue;
+    if (!ASPAL_CELL.has(Math.floor(o.px + .5) + ',' + Math.floor(o.py + .5))) continue;   // hanya yang benar-benar sedang di aspal
+    const ox = o.px + .5, oy = o.py + .5, dx = ox - cx, dy = oy - cy, depan = (ax === 'x' ? dx : dy) * sg, sisi = ax === 'x' ? Math.abs(dy) : Math.abs(dx);
+    if (depan > -.4 && depan < 2.6 && sisi < 1.3) return true;
+  }
+  return false;
+}
 function lalinHalang(ref, cx, cy, ax, sg, half) {
   for (const o of lalinDaftar()) {
     if (o.ref === ref) continue;
@@ -94,6 +105,7 @@ function lalinMobilUpdate(dt, t) {
       }
       if (lalinTahan(c.x + 1, c.y + .65, 'x', dir, 1, t)) target = 0;
       else if (lalinHalang(c, c.x + 1, c.y + .65, 'x', dir, 1)) target = 0;
+      if (lalinPejalan(c.x + 1, c.y + .65, 'x', dir)) target = 0;
       const langkah = (target < c.v ? .00016 : .00004) * dt;
       c.v += Math.max(-langkah, Math.min(langkah, target - c.v));
       c.x += dir * c.v * dt; c.y = lalinYRaya(c);

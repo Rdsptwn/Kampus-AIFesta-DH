@@ -85,6 +85,8 @@ for (let i = 0; i < 36; i++) {
 for (let i = 36; i < 40; i++) { const x = 67 + 5 * (i - 36), y = 66, gx = x + 3; RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris: 0, sel: [gx, y + 1] }); }
 // perumahan tepi sungai (idx 40-45) untuk warga baru yang pindah: tiga rumah di barat dan tiga di timur sungai, menghadap jalan raya y63-64
 for (let i = 40; i < 46; i++) { const k = i - 40, x = k < 3 ? 144 + 6 * k : 180 + 6 * (k - 3), y = 66, gx = x + 3; RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris: 0, sel: [gx, y + 1], baru: true }); }
+// deret kedua perumahan tepi sungai (idx 46-49), menghadap jalan raya y79-80 dari sisi selatan
+for (let i = 46; i < 50; i++) { const x = [144, 150, 186, 192][i - 46], y = 82, gx = x + 3; RUMAH.push({ x, y, w: 3, h: 3, t: 20, idx: i, gx, gy: y, baris: 0, sel: [gx, y + 1], baru: true }); }
 // lahan parkir besar untuk Gedung Rapat Utama: 4 deret x 8 petak (32 mobil), lorong keluar di timur
 const LOT = { x: 22, y: 52, w: 18, h: 11 };
 // lahan parkir barat (dekat plaza gedung): 2 kolom x 6 petak, mobil menghadap samping
@@ -179,7 +181,7 @@ for (const L of LOT_DRT) if (L.isi === 'umum') for (const by of L.baris) for (le
   const hh = hash(L.x * 31 + by * 17 + i * 13 + 5); if (hh % 10 < 4) continue;
   MOBIL_PARKIR.push({ x: L.x + i * 2 + .35, y: by + .1, warna: ['#e11d48', '#2563c9', '#f4b400', '#10b981', '#8b5cf6', '#f97316', '#e5e7eb', '#1f2937', '#06b6d4'][hh % 9], model: ['city', 'suv', 'sport', 'matic', 'pickup'][(hh >> 4) % 5] });
 }
-const ZONA_KOMPLEKS = [[26, 123, 56, 36], [98, 123, 42, 42], [142, 123, 58, 58], [143, 64, 20, 9], [179, 64, 20, 9]];
+const ZONA_KOMPLEKS = [[26, 123, 56, 36], [98, 123, 42, 42], [142, 123, 58, 58], [143, 64, 20, 9], [179, 64, 20, 9], [143, 80, 13, 6], [185, 80, 14, 6]];
 const POHON = [], LAMPU = [], BANGKU = [], BUNGA = [];
 for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
   if (hash(x * 73 + y * 151 + 7) % 13) continue;
