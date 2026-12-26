@@ -418,6 +418,11 @@ function gambarIsi(t) {
   plakat('PERUMAHAN DOSEN', ...P(44, 37.6, 0), 9, '#ffd6e5'); plakat('PERUMAHAN TEPI SUNGAI', ...P(152, 64.6, 0), 9, '#ffe3c2'); plakat('KAMPUS CABANG', ...P(81, 1.2, 0), 9, '#c9f2d0'); plakat('LAPANGAN OLAHRAGA', ...P(LAP.x + 7, LAP.y - .6, 0), 8, '#d8f5e4'); plakat('JL. CABANG', ...P(65, 17, 0), 7, '#d8dae6'); plakat('KAWASAN INDUSTRI', ...P(48, 52.4, 0), 9, '#e0e3ea'); plakat('TERAS KAFE', ...P(20, 9.9, 0), 6.5, '#ffe9bf'); plakat('JL. RAYA', ...P(32, 34, 0), 8, '#d8dae6');
   if (cam.zoom >= .7) {
     for (const a of semua()) if (!a.dalam && lihat(a.px, a.py)) plakat(a.nama, a.sx, a.sy - (Cuaca.kini().hujan > 0 ? 52 : 37), 6.5, a === pilih ? '#151327' : a === tamu ? '#06281c' : '#fff', a === pilih ? '#f7d774' : a === tamu ? '#5ef0a0' : '#151327b3');
+    for (const n of NPC) {   // semua orang di jalan diberi nama dan peran; hewan tidak diberi label
+      if (n.jenis === 'hewan' || n.dalam || n.aktif === false || n.sx == null || (n.a ?? 1) < .4 || !lihat(n.px, n.py)) continue;
+      const peran = n.jabatan || (n.jenis === 'pedagang' ? 'Pedagang' : n.jenis === 'anak' ? 'Anak taman' : n.jenis === 'pelari' ? 'Pelari pagi' : n.jenis === 'musisi' ? 'Pemusik' : n.peranKerja || (/^OB|^Petugas|^Satpam/.test(n.nama) ? '' : n.jenis === 'ob' ? 'Petugas kebersihan' : n.jenis === 'petugas' ? 'Petugas kampus' : ''));
+      plakat(peran && !n.nama.includes(peran) ? n.nama + ' · ' + peran.split(',')[0] : n.nama, n.sx, n.sy - 37, 6, '#fff', '#334155cc');
+    }
     KOST.forEach((k, i) => { const m = mhs.find(x => x.kost === i); if (m && lihat(k.x, k.y)) plakat(m.nama, ...P(k.x + 1.5, k.y + 3.1, 0), 6, '#c9f2ff'); });
     PT.forEach((p, i) => { const m = mhs.find(x => x.ptIdx === i); if (m && lihat(p.x, p.y)) plakat('PT ' + m.nama, ...P(p.x + 2, p.y + 4.2, 0), 6.5, '#ffe0a8'); });
   }
