@@ -22,7 +22,7 @@ function lalinSiap() {
     LALIN.mobil.push({ warna: m[0], sg, ax: 'x', x: sg > 0 ? -4 + (n - 1) * 22 : W + 4 - (n - 1) * 22, y: sg > 0 ? 31.52 : 33.52, v: 0, vmax: LALIN_LAJU[i % LALIN_LAJU.length], model: ['city', 'suv', 'matic', 'sport', 'pickup'][i % 5], rusak: false });
   });
   // unit darurat di pos timur laut
-  const slot = [[137.6, 158.4, 'ambulans', 1], [64.5, 153.5, 'polisi', 1], [153, 141.2, 'damkar', 1]];   // tiap unit parkir di halaman gedungnya sendiri
+  const slot = [[131, 158.4, 'ambulans', 1], [64.5, 153.5, 'polisi', 1], [153, 141.2, 'damkar', 1]];   // tiap unit parkir di halaman gedungnya sendiri
   for (const [x, y, jenis, sg] of slot) LALIN.unit.push({ jenis, x, y, rumah: [x, y], ax: 'y', sg, rute: [], fase: 'parkir', t: 0, sasaran: null });
   LALIN.berikut = performance.now() + (QS.get('darurat') ? 6000 : 150000 + Math.random() * 120000);
 }
