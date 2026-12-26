@@ -1,7 +1,7 @@
 // Lalu lintas: mobil jalan raya bergantian dengan lampu lalu lintas, saling menjaga jarak, tidak bisa saling menembus.
 // Ada pos darurat (ambulans, pemadam, polisi) yang berangkat bila terjadi kecelakaan atau kebakaran kontainer sampah.
 const LALIN = { lampu: [], mobil: [], unit: [], kejadian: null, berikut: 0, siap: false, asap: [], tunggu: new Map() };
-const AVENUE = { y0: 32, y1: 34 };   // jalan raya utama timur-barat: baris 32 dan 33, selebar jalan lain
+const AVENUE = { y0: 31, y1: 35 };   // jalan raya utama timur-barat: 4 baris (31 sampai 34), dua lajur per arah
 const LAMPU_SIKLUS = 30;
 const LALIN_LAJU = [.0040, .0033, .0044, .0036, .0041, .0031, .0038, .0034];
 
@@ -19,7 +19,7 @@ function lalinSiap() {
   const arah = [1, -1], per = {};
   dasar.forEach((m, i) => {
     const sg = m[2] > 0 ? 1 : -1, n = per[sg] = (per[sg] || 0) + 1;
-    LALIN.mobil.push({ warna: m[0], sg, ax: 'x', x: sg > 0 ? -4 + (n - 1) * 22 : W + 4 - (n - 1) * 22, y: sg > 0 ? 32.02 : 33.02, v: 0, vmax: LALIN_LAJU[i % LALIN_LAJU.length], model: ['city', 'suv', 'matic', 'sport', 'pickup'][i % 5], rusak: false });
+    LALIN.mobil.push({ warna: m[0], sg, ax: 'x', x: sg > 0 ? -4 + (n - 1) * 22 : W + 4 - (n - 1) * 22, y: sg > 0 ? 31.52 : 33.52, v: 0, vmax: LALIN_LAJU[i % LALIN_LAJU.length], model: ['city', 'suv', 'matic', 'sport', 'pickup'][i % 5], rusak: false });
   });
   // unit darurat di pos timur laut
   const slot = [[137.6, 158.4, 'ambulans', 1], [64.5, 153.5, 'polisi', 1], [153, 141.2, 'damkar', 1]];   // tiap unit parkir di halaman gedungnya sendiri
@@ -88,7 +88,7 @@ function lalinTunggu(ref, cx, cy, ax, sg, half, dt) {
 
 // lajur mobil membelok mengelilingi pulau bundaran (searah jarum jam, jalan kiri)
 function lalinYRaya(c) {
-  const dasar = c.sg > 0 ? 32.02 : 33.02, dx = c.x + 1 - BUNDARAN.x, R = (BUNDARAN.pulau + BUNDARAN.luar) / 2;
+  const dasar = c.sg > 0 ? 31.52 : 33.52, dx = c.x + 1 - BUNDARAN.x, R = (BUNDARAN.pulau + BUNDARAN.luar) / 2;
   if (Math.abs(dx) >= R - .05) return dasar;
   const busur = c.sg > 0 ? BUNDARAN.y - Math.sqrt(R * R - dx * dx) : BUNDARAN.y + Math.sqrt(R * R - dx * dx), lc = dasar + .48;
   return (c.sg > 0 ? Math.min(busur, lc) : Math.max(busur, lc)) - .48;
@@ -148,7 +148,7 @@ function lalinKejadian(jenis) {
     }
     if (!a || !b) return false;
     b.x = a.x + arah * 2.1; a.v = b.v = 0; a.rusak = b.rusak = true;
-    const cx = Math.round(a.x + 1), baris = arah > 0 ? 32.5 : 33.5;   // unit darurat berhenti di lajur kejadian, di belakang kerucut
+    const cx = Math.round(a.x + 1), baris = arah > 0 ? 32 : 34;   // unit darurat berhenti di lajur kejadian, di belakang kerucut
     LALIN.kejadian = { jenis, arah, mobil: [a, b], x: a.x + 2, y: a.y + .48, mulai: t, fase: 'dipanggil', sasaran: { ambulans: [cx - arah * 3, baris], polisi: [cx - arah * 5, baris], damkar: [cx + arah * 5, baris] }, tangani: 0 };
     sapa('🚨 Kecelakaan di Jl. Raya! Ambulans, polisi, dan pemadam berangkat.');
     for (const w of warga.filter(w => !w.dalam && !w.mobil).sort((p, q) => Math.hypot(p.px - a.x, p.py - 33) - Math.hypot(q.px - a.x, q.py - 33)).slice(0, 2)) ucap.set(w, { teks: pilihAcak(['Ada kecelakaan! Panggil ambulans!', 'Astaga, mobilnya tabrakan!']), sampai: t + 6000 });

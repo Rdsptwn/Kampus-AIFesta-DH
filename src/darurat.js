@@ -70,7 +70,7 @@ function daruratGambar(T, t, malam) {
   const kj = LALIN.kejadian; if (!kj) return;
   const unit = j => LALIN.unit.find(u => u.jenis === j && u.fase === 'tugas');
   if (kj.jenis === 'tabrakan') {
-    const arah = kj.arah, laneY = arah > 0 ? 32.02 : 33.02, kx = kj.x - arah * 5, pol = unit('polisi'), amb = unit('ambulans'), dam = unit('damkar');
+    const arah = kj.arah, laneY = arah > 0 ? 31.52 : 33.52, kx = kj.x - arah * 5, pol = unit('polisi'), amb = unit('ambulans'), dam = unit('damkar');
     if (pol) {   // jalur ditutup: kerucut melintang dan pita, polisi mengatur dan satu petugas mengukur TKP
       for (const [dx, dy] of [[0, -.7], [0, 0], [0, .7], [-arah * 1.2, -1.2], [-arah * 2.4, -1.7]]) T(kx + dx - .2, laneY + dy - .2, .4, .4, () => kerucutGbr(kx + dx, laneY + dy));
       T(kj.x - .5, kj.y - .5, 1, 1, () => { pitaGbr(kx, laneY - .7, kj.x - arah * 1.6, laneY - .8); pitaGbr(kx, laneY + .7, kj.x - arah * 1.6, laneY + .9); });

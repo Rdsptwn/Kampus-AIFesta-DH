@@ -281,6 +281,48 @@ function jalur(a, b) { // pencarian jalur termurah: tidak menembus bangunan dan 
   }
   return [];
 }
+// ---- pelebaran jalan: semua jalan raya (lebar 2) diperlebar jadi 4 petak. Trotoar sejajar yang tertimpa digeser ke luar (kalau ada ruang);
+// petak yang terhalang bangunan, objek, atau plaza tidak dilebarkan, jadi bangunan tidak ikut bergeser.
+const LEBAR_JALAN = [];
+(function lebarkanJalan() {
+  const kunci = (x, y) => x + ',' + y, aspal = new Set();
+  const semua = [...ASPAL, ...ASPAL_ATAS];
+  for (const [x, y, w, h] of semua) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) aspal.add(kunci(i, j));
+  const tebal = new Set(), batuAda = new Set();
+  for (const [x, y, w, h] of BATU) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) { batuAda.add(kunci(i, j)); if (Math.min(w, h) > 1) tebal.add(kunci(i, j)); }
+  const baru = new Map();   // petak -> {mendatar, sisi}
+  for (const [x, y, w, h] of semua) {
+    if (Math.min(w, h) !== 2 || Math.max(w, h) < 10) continue;
+    const mendatar = w > h;
+    for (let k = 0; k < (mendatar ? w : h); k++) for (const sisi of [-1, 1]) {
+      const i = mendatar ? x + k : sisi < 0 ? x - 1 : x + w, j = mendatar ? (sisi < 0 ? y - 1 : y + h) : y + k, kk = kunci(i, j);
+      if (i < 0 || j < 0 || i >= W || j >= H || aspal.has(kk) || padat.has(kk) || tebal.has(kk) || baru.has(kk) || BUNDARAN_SEL.has(kk)) continue;
+      baru.set(kk, { mendatar, sisi, i, j });
+    }
+  }
+  const lurus = r => r[3] === 1 && r[2] > 1 ? 'H' : r[2] === 1 && r[3] > 1 ? 'V' : r[2] === 1 && r[3] === 1 ? 'HV' : 'T';
+  const buang = new Set(), geser = [];
+  for (const r of BATU) { const o = lurus(r); if (o === 'T') continue;
+    for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) { const b = baru.get(kunci(i, j)); if (b && o.includes(b.mendatar ? 'H' : 'V')) { buang.add(kunci(i, j)); geser.push(b); } } }
+  const gabung = (sel, mendatar) => { // petak -> persegi panjang berurutan
+    const grup = new Map(); for (const [i, j] of sel) { const g0 = mendatar ? j : i; (grup.get(g0) || grup.set(g0, []).get(g0)).push(mendatar ? i : j); }
+    const out = []; for (const [g0, arr] of grup) { arr.sort((p, q) => p - q); let a = arr[0], b = a; for (let n = 1; n <= arr.length; n++) { if (n < arr.length && arr[n] === b + 1) { b = arr[n]; continue; } out.push(mendatar ? [a, g0, b - a + 1, 1] : [g0, a, 1, b - a + 1]); a = arr[n]; b = a; } }
+    return out;
+  };
+  const sisaBatu = [];
+  for (const r of BATU) {
+    const o = lurus(r); if (o === 'T') { sisaBatu.push(r); continue; }
+    const mendatar = o !== 'V', sel = [];
+    for (let i = r[0]; i < r[0] + r[2]; i++) for (let j = r[1]; j < r[1] + r[3]; j++) if (!buang.has(kunci(i, j))) sel.push([i, j]);
+    if (sel.length === r[2] * r[3]) sisaBatu.push(r); else sisaBatu.push(...gabung(sel, mendatar));
+  }
+  const luarBaru = [];
+  for (const b of geser) { const i = b.mendatar ? b.i : b.i + b.sisi, j = b.mendatar ? b.j + b.sisi : b.j, kk = kunci(i, j);
+    if (i < 0 || j < 0 || i >= W || j >= H || aspal.has(kk) || baru.has(kk) || padat.has(kk) || batuAda.has(kk) || tebal.has(kk)) continue; batuAda.add(kk); luarBaru.push([i, j, b.mendatar]); }
+  BATU.length = 0; BATU.push(...sisaBatu, ...gabung(luarBaru.filter(q => q[2]), true), ...gabung(luarBaru.filter(q => !q[2]), false));
+  const h = [], v = []; for (const b of baru.values()) (b.mendatar ? h : v).push([b.i, b.j]);
+  for (const r of [...gabung(h, true), ...gabung(v, false)]) { ASPAL_ATAS.push(r); LEBAR_JALAN.push(r); }
+})();
 // jaringan jalan khusus mobil: hanya petak beraspal
 const ASPAL_CELL = new Set();
 for (const [x, y, w, h] of [...ASPAL, ...ASPAL_ATAS]) for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) ASPAL_CELL.add(i + ',' + j);
@@ -333,11 +375,11 @@ function tanahStatik(ctx) {
   for (const y of [52, 56, 58, 62]) lantai(LOT.x, y - .02, 16, .06, '#f4d06f');
   for (let y = LOT.y; y < LOT.y + LOT.h; y += 2) lantai(38.95, y + .2, .1, 1, '#f4d06f');
   for (const r of RUMAH) lantai(r.gx + .9, r.baris ? r.gy : r.gy + 2.5, .2, .5, '#00000033');
-  for (let x = 0; x < W; x += 2) lantai(x + .3, 32.95, 1, .1, '#f4d06f');
+  for (let x = 0; x < W; x += 2) lantai(x + .3, 32.95, 1, .1, '#f4d06f');   // garis tengah jalan raya (4 baris: y 31 sampai 34)
   for (let y = 3; y < 31; y += 2) { lantai(10.95, y, .1, 1, '#f4d06f'); lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); }
   for (let x = 0; x < W; x += 2) lantai(x + .3, 63.95, 1, .1, '#f4d06f');
   if (EKSTRA) { for (let y = Y_EKSTRA; y < RING_LAMA; y += 2) { if (barisKost) lantai(10.95, y, .1, 1, '#f4d06f'); if (barisPT) { lantai(52.95, y, .1, 1, '#f4d06f'); lantai(64.95, y, .1, 1, '#f4d06f'); } } }
-  for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 32.1, .14, 3.8, '#e8e8f0');
+  for (const x of [4, 37, 70]) for (let k = 0; k < 8; k++) lantai(x + .1 + k * .24, 31.1, .14, 3.8, '#e8e8f0');
   for (const [x, y, w, h] of JALAN_BARU) {
     const mendatar = w > h;
     for (let k = mendatar ? x : y; k < (mendatar ? x + w : y + h); k += 2) {
