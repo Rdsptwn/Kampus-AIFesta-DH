@@ -355,3 +355,9 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 ## PR 15: Lebar jalan seragam
 - Jalan raya utama menyempit dari 4 menjadi 2 petak, sama dengan jalan lain: satu lajur per arah dengan garis tengah. Trotoar, jalan masuk rumah, perlintasan kereta, bundaran, dan lampu lalu lintas mengikuti.
 - Unit darurat berhenti di lajur kejadian di belakang kerucut.
+
+## Pembaruan terbaru (otomatis, tanpa perawatan manual)
+- **Kawasan layanan darurat** (selatan peta): Polsek + Lapas, Rumah Sakit 2 lantai, Pos Damkar + lintasan lari/tenis/area latihan.
+- **Sungai dan danau** di timur dengan jembatan di tiap jalan yang dilewati; **hidran** per blok jalan.
+- **Warga baru**: 10 keluarga pindahan, satu tiap 2 hari mulai 2026-12-25 (jadwal dari tanggal), masing-masing punya rumah di Perumahan Tepi Sungai, tempat kerja, dan tercatat di sensus. Menambah warga: tambah entri di `PINDAHAN_DAFTAR` (src/sensus.js) dan rumah kosong di dunia.js.
+- Mobil berhenti bila ada orang menyeberang di aspal.

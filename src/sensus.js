@@ -85,6 +85,10 @@ const PINDAHAN_DAFTAR = [
   { nama: 'Bu Mega', kerja: 'Pustakawan, Perpustakaan', tempat: 'perpus', asal: 'Yogyakarta', p: true, baju: '#7c3aed', no: 34 },
   { nama: 'Pak Fajri', kerja: 'Peneliti, Lab Data & AI', tempat: 'labdata', asal: 'Medan', baju: '#0f766e', no: 35 },
   { nama: 'Mbak Citra', kerja: 'Koki, Kafe Kampus', tempat: 'kantin', asal: 'Malang', p: true, baju: '#ea580c', no: 36 },
+  { nama: 'Pak Rudi', kerja: 'Teknisi jaringan, Pusat Keamanan Siber', tempat: 'siber', asal: 'Pontianak', baju: '#0369a1', no: 37 },
+  { nama: 'Bu Nirmala', kerja: 'Staf administrasi, Rektorat', tempat: 'rektorat', asal: 'Makassar', p: true, baju: '#be185d', no: 38 },
+  { nama: 'Pak Teguh', kerja: 'Resepsionis, Hotel Kampus', tempat: 'hotel', asal: 'Solo', baju: '#854d0e', no: 39 },
+  { nama: 'Mbak Rina', kerja: 'Dokter jaga, Rumah Sakit Kasih Sehat', tempat: 'rs', asal: 'Padang', p: true, baju: '#0d9488', no: 40 },
 ];
 const pindahanTgl = i => new Date(Date.parse(TGL_MULAI_PINDAHAN + 'T12:00:00Z') + i * JEDA_PINDAHAN * 864e5).toISOString().slice(0, 10);
 const pindahanJumlah = tgl => Math.max(0, Math.min(PINDAHAN_DAFTAR.length, Math.floor((Date.parse(tgl + 'T12:00:00Z') - Date.parse(TGL_MULAI_PINDAHAN + 'T12:00:00Z')) / 864e5 / JEDA_PINDAHAN) + 1));
