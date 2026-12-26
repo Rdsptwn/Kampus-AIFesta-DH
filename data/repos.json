@@ -10,7 +10,7 @@
   "commit": [
    "chore(data): candles",
    "chore(data): live",
-   "chore: cache-bust asset version"
+   "chore(data): live"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
