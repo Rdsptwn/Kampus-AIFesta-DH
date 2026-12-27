@@ -8,9 +8,9 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-27",
   "commit": [
-   "chore(data): candles",
    "chore(data): live",
-   "chore: cache-bust asset version"
+   "chore: cache-bust asset version",
+   "chore(data): sync 24 jam"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
@@ -22,7 +22,7 @@
   "bahasa": "JavaScript",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
-  "diperbarui": "2026-12-26",
+  "diperbarui": "2026-12-27",
   "commit": [
    "Perbarui lowongan otomatis",
    "Perbarui lowongan otomatis",
@@ -38,11 +38,11 @@
   "bahasa": "HTML",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2026-12-17",
+  "diperbarui": "2026-12-27",
   "commit": [
-   "Harga: hapus tabel pembanding",
-   "Harga: maskot jadi tambahan berbayar, kartu Web Custom dirapikan, isi paket dan aturan jad",
-   "Kontak: semua tombol seragam seperti WhatsApp, berlabel Email/Instagram/LinkedIn, teks kot"
+   "Docs: perbaiki daftar karya",
+   "Docs: perbarui status porto (template perjanjian selesai)",
+   "Fesa tidak menyebut kota; docs: status dan kekurangan porto"
   ],
   "pemilikAgen": "fesa",
   "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
