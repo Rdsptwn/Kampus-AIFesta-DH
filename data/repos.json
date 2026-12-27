@@ -8,12 +8,28 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-27",
   "commit": [
+   "chore(data): candles",
    "chore(data): live",
-   "chore: cache-bust asset version",
-   "chore(data): sync 24 jam"
+   "chore: cache-bust asset version"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2026-12-27",
+  "commit": [
+   "Perbaiki teks Fesa usang, target sentuh brand.html; laporan bug dan upgrade",
+   "Aplikasi PPDB sekolah (paket, layanan) dan entri UMKM + PPDB di otak Fesa",
+   "Tentang: ringkasan identitas brand; layanan aplikasi UMKM (kasir toko dan kafe, aplikasi d"
+  ],
+  "pemilikAgen": "fesa",
+  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "AIFesta-LearnHub",
@@ -30,22 +46,6 @@
   ],
   "pemilikAgen": "festi",
   "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
- },
- {
-  "nama": "porto_AIFesta_Digitalhub",
-  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
-  "deskripsi": "Porto,compro AIFESTA Digital Hub",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2026-12-27",
-  "commit": [
-   "Docs: perbaiki daftar karya",
-   "Docs: perbarui status porto (template perjanjian selesai)",
-   "Fesa tidak menyebut kota; docs: status dan kekurangan porto"
-  ],
-  "pemilikAgen": "fesa",
-  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "super-app-rw",
