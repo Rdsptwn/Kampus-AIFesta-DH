@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "dika",
@@ -689,7 +689,7 @@
   "sampai": "Saat proyek digitalisasi ruang selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "anindya",
@@ -780,7 +780,7 @@
   "sampai": "Berhenti bila tidak update versi Python",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-28",
   "ulasan": [
    {
     "id": "nala",
@@ -1209,5 +1209,35 @@
   "status": "diusulkan",
   "ditemukan": "2026-12-27",
   "dicek": "2026-12-27"
+ },
+ {
+  "repo": "google/OpenSK",
+  "penemu": "ghani",
+  "untuk": "ghani",
+  "lisensi": "Apache-2.0",
+  "bintang": 3517,
+  "skor": 8,
+  "homepage": "",
+  "kegunaan": "implementasi kunci keamanan FIDO di Rust",
+  "manfaat": "menjamin autentikasi IoT aman",
+  "sampai": "2028",
+  "status": "diusulkan",
+  "ditemukan": "2026-12-28",
+  "dicek": "2026-12-28"
+ },
+ {
+  "repo": "InfiniTimeOrg/InfiniTime",
+  "penemu": "ghani",
+  "untuk": "ghani",
+  "lisensi": "GPL-3.0",
+  "bintang": 3477,
+  "skor": 7,
+  "homepage": "",
+  "kegunaan": "firmware smartwatch berbasis FreeRTOS",
+  "manfaat": "membuat prototipe wearable",
+  "sampai": "2029",
+  "status": "diusulkan",
+  "ditemukan": "2026-12-28",
+  "dicek": "2026-12-28"
  }
 ]
