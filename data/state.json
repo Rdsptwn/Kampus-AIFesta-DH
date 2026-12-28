@@ -1,105 +1,120 @@
 {
- "siklus": 38,
- "waktu": "2026-12-28T10:35:37.592Z",
+ "siklus": 39,
+ "waktu": "2026-12-28T20:51:57.271Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "lulus",
- "ringkasan": "Proposal AIFesta-LearnHub lolos, semua bukti audit, test unit, lisensi MIT, CI/CD aktif, keamanan API ter-review. Rencana kerja lengkap siap dilaksanakan.",
+ "putusan": "revisi",
+ "ringkasan": "Kedua pemeriksa menilai: Nala menolak karena kurang bukti keamanan, Fajar meminta bukti anggaran. Rektor memutuskan revisi.",
  "obrolan": [
   {
-   "id": "fesa",
-   "teks": "Baik, mari kita lanjutkan review proposal AIFesta-LearnHub, pastikan semua bukti audit ada."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, saya sudah update slide presentasi, termasuk link ke repo vercel-labs/skills yang disetujui."
-  },
-  {
    "id": "festi",
-   "teks": "Tau nggak sih, repo vercel-labs/skills punya modul Python yang bisa dipakai buat modul latihan coding?"
+   "teks": "Siap, Pak! Saya punya fakta unik: AIFesta-LearnHub lolos lulus, semua audit udah terverifikasi."
+  },
+  {
+   "id": "laras",
+   "teks": "Gak lupa, kalau ada materi bahasa, saya siap bantu terjemahkan presentasi Raka."
+  },
+  {
+   "id": "gilang",
+   "teks": "Biar pesan nempel, saya akan bikin narasi singkat tentang proyek AIFesta-LearnHub."
   },
   {
    "id": "nala",
-   "teks": "Buktinya mana, Raka? Ada test unit? Tanpa itu, saya masih skeptis."
+   "teks": "Tapi, bukti keamanan API? Saya butuh data testing lebih detail."
   },
   {
-   "id": "raka",
-   "teks": "Ada test di branch main, saya sudah kirimkan link ke GitHub Actions yang berjalan otomatis."
+   "id": "tari",
+   "teks": "Sesuai, kalau tim mentalnya ngerasa stres, kita siapkan sesi debrief."
   },
   {
-   "id": "bima",
-   "teks": "Gas ngoding, tapi jangan lupa review keamanan API yang diintegrasi, kalau ada skrip aneh."
+   "id": "fajar",
+   "teks": "Anggaran: kita perlu alokasikan Rp10 juta buat workshop. Buktikan rencana pengeluaran."
   },
   {
-   "id": "arya",
-   "teks": "Bentar, lisensinya apa sih? Pastikan semua paket Python itu open-source."
+   "id": "satya",
+   "teks": "Data: saya cek dataset lowongan di AIFesta-LearnHub, sudah dibersihkan 80%."
+  },
+  {
+   "id": "lestari",
+   "teks": "Saya sudah katalog repo mahasiswa di perpustakaan digital. Semua terupdate."
+  },
+  {
+   "id": "mhs:awesome-openso",
+   "teks": "Repo open-source AI saya bisa dipakai buat rekomendasi lowongan berbasis AI."
   },
   {
    "id": "fesa",
-   "teks": "Tentu, semua paket di repo memiliki lisensi MIT, sudah terdaftar di README."
+   "teks": "Baik, kita terapkan skill aktif di repo PythonCentralHub, lalu review hasilnya."
+  },
+  {
+   "id": "fajar",
+   "teks": "Tunggu, dulu pastikan laporan keuangan lengkap. Saya cek spreadsheet."
+  },
+  {
+   "id": "bella",
+   "teks": "Setelah rapat, kita siapin acara BEM di gedung, plus mini workshop coding."
   },
   {
    "id": "nala",
-   "teks": "Oke, kalau begitu saya setujui. Tapi kita tambahkan checklist audit ke dokumen akhir."
+   "teks": "Buktinya mana? Verifikasi API harus lengkap, audit keamanan, data testing. Tanpa bukti, rencana tidak aman."
   },
   {
-   "id": "raka",
-   "teks": "Sudah, saya tambahkan checklist audit di slide terakhir, plus link ke laporan audit."
-  },
-  {
-   "id": "festi",
-   "teks": "Keren, nanti kita demo di workshop minggu depan, biar mahasiswa bisa langsung coba."
-  },
-  {
-   "id": "nala",
-   "teks": "Bukti unit test ada, lisensi MIT, audit terverifikasi. Aman dan bermanfaat."
-  },
-  {
-   "id": "raka",
-   "teks": "Repo terotomasi, CI/CD berjalan, tidak ada skrip berbahaya. Aman dan bermanfaat."
+   "id": "fajar",
+   "teks": "Anggaran Rp10 juta harus dilaporkan. Pastikan laporan keuangan lengkap, transparan. Jika ada, aman dan bermanfaat."
   },
   {
    "id": "fesa",
-   "teks": "Proposal memenuhi semua kriteria, aman, teruji, dan bermanfaat. ACC diberikan."
+   "teks": "Revisi: verifikasi keamanan API belum ada, anggaran belum terlaporkan. Perbaiki dulu."
   }
  ],
  "tugas": {
-  "raka": "Kirim presentasi final ke BEM sebelum 12/30.",
-  "festi": "Koordinasi workshop demo coding 10/05.",
-  "nala": "Verifikasi audit dan KPI pada dokumen akhir.",
-  "bima": "Review keamanan API dan skrip terintegrasi."
+  "fesa": "Tinjau ulang dokumen keputusan akhir dan distribusikan ke semua pihak.",
+  "festi": "Update presentasi Raka dan koordinasi slide ke repo GitHub.",
+  "laras": "Terjemahkan materi presentasi ke bahasa lokal dan Inggris.",
+  "gilang": "Buat narasi singkat untuk kampanye AIFesta-LearnHub.",
+  "nala": "Verifikasi keamanan API dan laporkan temuan.",
+  "tari": "Rancang sesi debrief mental untuk tim.",
+  "dewi": "Atur jadwal mini-turnamen basket di lapangan.",
+  "bella": "Koordinasi acara BEM di gedung + workshop coding.",
+  "fajar": "Sediakan bukti pengeluaran dan alokasi anggaran.",
+  "satya": "Cek kebersihan dataset lowongan.",
+  "lestari": "Katalogkan repo mahasiswa di perpustakaan digital."
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi rapat akhir"
-  },
-  "raka": {
-   "tempat": "bem",
-   "kegiatan": "ngopi dan review"
+   "kegiatan": "ngopi santai"
   },
   "festi": {
    "tempat": "bem",
-   "kegiatan": "persiapan workshop"
+   "kegiatan": "update slide"
   },
-  "nala": {
-   "tempat": "bem",
-   "kegiatan": "membaca audit"
+  "laras": {
+   "tempat": "kantin",
+   "kegiatan": "terjemahkan materi"
   },
-  "bima": {
+  "gilang": {
+   "tempat": "gedung",
+   "kegiatan": "narasi kampanye"
+  },
+  "dewi": {
+   "tempat": "lapangan",
+   "kegiatan": "turnamen basket"
+  },
+  "bella": {
    "tempat": "bem",
-   "kegiatan": "cek keamanan"
+   "kegiatan": "acara BEM"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Bukti unit test ada, lisensi MIT, audit terverifikasi. Aman dan bermanfaat.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Buktinya mana? Verifikasi API harus lengkap, audit keamanan, data testing. Tanpa bukti, rencana tidak aman.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "raka",
-   "teks": "Repo terotomasi, CI/CD berjalan, tidak ada skrip berbahaya. Aman dan bermanfaat.",
+   "id": "fajar",
+   "teks": "Anggaran Rp10 juta harus dilaporkan. Pastikan laporan keuangan lengkap, transparan. Jika ada, aman dan bermanfaat.",
    "aman": true,
    "bermanfaat": true
   }
@@ -108,17 +123,15 @@
   "fesa",
   "nala",
   "bella",
-  "arya",
-  "risti",
-  "bima",
-  "rara",
-  "dito",
+  "laras",
+  "gilang",
+  "tari",
+  "satya",
   "festi",
-  "maya",
-  "bagas",
-  "rio",
-  "raka",
-  "mhs:adk-python",
-  "mhs:Embedded-Engin"
+  "dewi",
+  "fajar",
+  "lestari",
+  "mhs:awesome-openso",
+  "mhs:PythonCentralH"
  ]
 }
