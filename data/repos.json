@@ -8,12 +8,28 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-28",
   "commit": [
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync",
+   "chore(data): live",
+   "chore(data): live",
    "chore(data): live"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "AIFesta-LearnHub",
+  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
+  "deskripsi": "Situs pembelajaran interaktif",
+  "bahasa": "JavaScript",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
+  "diperbarui": "2026-12-28",
+  "commit": [
+   "Loker: portal karier Sari Roti",
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis"
+  ],
+  "pemilikAgen": "festi",
+  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
  },
  {
   "nama": "porto_AIFesta_Digitalhub",
@@ -30,22 +46,6 @@
   ],
   "pemilikAgen": "fesa",
   "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
- },
- {
-  "nama": "AIFesta-LearnHub",
-  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
-  "deskripsi": "Situs pembelajaran interaktif",
-  "bahasa": "JavaScript",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
-  "diperbarui": "2026-12-27",
-  "commit": [
-   "Perbarui lowongan otomatis",
-   "Perbarui lowongan otomatis",
-   "Perbarui lowongan otomatis"
-  ],
-  "pemilikAgen": "festi",
-  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
  },
  {
   "nama": "super-app-rw",
