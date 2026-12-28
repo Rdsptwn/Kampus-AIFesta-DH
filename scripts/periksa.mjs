@@ -5,7 +5,7 @@ import { teks, tidur, urlAman } from './aturan.mjs';
 import { tanya, persona } from './groq.mjs';
 
 const token = process.env.GITHUB_TOKEN;
-export const KAPASITAS = 14;
+export const KAPASITAS = 74;   // sama dengan batas Perumahan Mahasiswa II di peta (14 dasar + 60 petak tambahan)
 export const gh = (path, accept = 'application/vnd.github+json') => fetch('https://api.github.com' + path, {
   headers: { accept, 'user-agent': 'kampus-aifesta', ...(token && { authorization: `Bearer ${token}` }) }, signal: AbortSignal.timeout(30000)
 });

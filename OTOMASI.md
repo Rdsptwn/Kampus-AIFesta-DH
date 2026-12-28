@@ -378,3 +378,5 @@ Semua kegiatan di `src/program.js` dihitung otomatis dari tanggal dan data yang 
 - Rapikan-5: Kawasan PT satu lajur memanjang (PT_DASAR 5, lajur x54, pitch 5, maks 11 baris tambahan); rute mobil dosen lurus sepanjang jalan (biaya tikungan); mobil dosen tidak ngobrol/bicara saat menyetir; mobil komuter parkir di aspal tujuan lalu pulang ke garasi (tidak hilang); pulau trotoar di tengah jalan dibuang; gedung yang menempel aspal ditipiskan satu petak.
 
 - Rapikan-6: PT dikecilkan jadi 3x3 di lajur x55 (tidak menutupi jalan), PT II selalu 11 baris, Kawasan PT III (8 lahan, deret memanjang di selatan jalan lingkar y125); ambulans parkir tidak tumpang tindih (slot unit 131.9, dekor tengah dihapus); trotoar/zebra di inti persimpangan dan trotoar terapit aspal dibuang.
+
+- Kapasitas pemeriksaan skill dinaikkan dari 14 ke 74 (batas Perumahan Mahasiswa II di peta); catatan "Kost penuh" lama dihapus dari skills.json.
