@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-26T16:28:54.173Z",
- "siklus": 36,
+ "waktu": "2026-12-28T07:35:39.406Z",
+ "siklus": 37,
  "pasangan": [
   {
    "a": "nisa",
@@ -1329,6 +1329,56 @@
    "baris": [
     {
      "w": "a",
+     "t": "Eh, AIFesta-LearnHub lulus, tinggal lampirkan bukti audit dan KPI, kan?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, Mira udah ngasih draft slide, nanti aku bikin 10 slide lengkap."
+    },
+    {
+     "w": "a",
+     "t": "Kalau repo mahasiswa, G0DM0D3 dan MiroFish ditolak, vercel-labs/skills disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Bener, jadi kita fokus ke vercel-labs/skills, ga perlu revisi."
+    },
+    {
+     "w": "a",
+     "t": "Sambil ngerjain, mau kopi? tawar:true"
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola dan Tugas Harian",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, EAProInvesting lagi live, saya cek data update, semua OK."
+    },
+    {
+     "w": "b",
+     "t": "Kalau AIFesta-LearnHub, portal karier Sari Roti sudah terupdate otomatis."
+    },
+    {
+     "w": "a",
+     "t": "Gak lupa, super-app-rw masih login & panic button, tinggal CI."
+    },
+    {
+     "w": "b",
+     "t": "Oke, aku akan push ke repo. By the way, mau makan siang?"
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi dulu, tawar:true"
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
      "t": "Gimana, B, sudah cek update lowongan otomatis di AIFesta-LearnHub?"
     },
     {
@@ -1963,80 +2013,6 @@
     {
      "w": "a",
      "t": "Tawar: kopi deh, ngebantu ngebuat mood kerja."
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, tadi Raka finish draft slide tentang lowongan kerja, siap present?"
-    },
-    {
-     "w": "b",
-     "t": "Iya, Mira udah ganti jadi 10 slide, link ke job portals di slide 5."
-    },
-    {
-     "w": "a",
-     "t": "Gak lupa update repo vercel-labs/skills di slide 7, udah disetujui."
-    },
-    {
-     "w": "b",
-     "t": "Bisa di-share ke semua, nanti Rektor kasih ACC."
-    },
-    {
-     "w": "a",
-     "t": "Kalau ada mahasiswa baru, kasih tau yang diterima dan ditolak."
-    },
-    {
-     "w": "b",
-     "t": "Oke, 666ghj/MiroFish ditolak, elder-plinius/G0DM0D3 juga."
-    },
-    {
-     "w": "a",
-     "t": "Tapi 666ghj/skills di-approve, bisa langsung masuk daftar."
-    },
-    {
-     "w": "b",
-     "t": "Makasih, nanti kirimkan email ke semua."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola & Kegiatan Harian",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, tadi lihat update EAProInvesting, masih ada cache-bust asset?"
-    },
-    {
-     "w": "b",
-     "t": "Iya, di commit terbaru, versi asset di-bust, jadi fresh."
-    },
-    {
-     "w": "a",
-     "t": "Buat reminder buat sync market data daily, jangan lupa."
-    },
-    {
-     "w": "b",
-     "t": "Sudah di-setup cron, jadi otomatis tiap jam 6 pagi."
-    },
-    {
-     "w": "a",
-     "t": "AIFesta-LearnHub juga update lowongan otomatis, kan?"
-    },
-    {
-     "w": "b",
-     "t": "Ya, tiga kali update, semua lowongan terbaru sudah terpasang."
-    },
-    {
-     "w": "a",
-     "t": "Paket harga di porto_AIFesta_Digitalhub udah dihapus tabelnya, tinggal test."
-    },
-    {
-     "w": "b",
-     "t": "Oke, nanti deploy ke staging, pastikan link WhatsApp aktif."
     }
    ]
   }
