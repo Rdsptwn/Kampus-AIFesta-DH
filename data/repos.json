@@ -1,5 +1,37 @@
 [
  {
+  "nama": "EAProInvesting",
+  "url": "https://github.com/Rdsptwn/EAProInvesting",
+  "deskripsi": "Your Financial Advice",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/EAProInvesting/",
+  "diperbarui": "2026-12-29",
+  "commit": [
+   "chore(data): live",
+   "chore(data): live",
+   "chore(data): live"
+  ],
+  "pemilikAgen": "dito",
+  "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "AIFesta-LearnHub",
+  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
+  "deskripsi": "Situs pembelajaran interaktif",
+  "bahasa": "JavaScript",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
+  "diperbarui": "2026-12-29",
+  "commit": [
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis",
+   "CPNS: tiga paket bonus TIU, TKP, TWK (120 soal orisinal dari jenis soal ebook terbaru)"
+  ],
+  "pemilikAgen": "festi",
+  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
+ },
+ {
   "nama": "porto_AIFesta_Digitalhub",
   "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
   "deskripsi": "Porto,compro AIFESTA Digital Hub",
@@ -14,38 +46,6 @@
   ],
   "pemilikAgen": "fesa",
   "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
- },
- {
-  "nama": "EAProInvesting",
-  "url": "https://github.com/Rdsptwn/EAProInvesting",
-  "deskripsi": "Your Financial Advice",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/EAProInvesting/",
-  "diperbarui": "2026-12-29",
-  "commit": [
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync",
-   "chore(data): live"
-  ],
-  "pemilikAgen": "dito",
-  "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
- },
- {
-  "nama": "AIFesta-LearnHub",
-  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
-  "deskripsi": "Situs pembelajaran interaktif",
-  "bahasa": "JavaScript",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
-  "diperbarui": "2026-12-28",
-  "commit": [
-   "Perbarui lowongan otomatis",
-   "CPNS: tiga paket bonus TIU, TKP, TWK (120 soal orisinal dari jenis soal ebook terbaru)",
-   "Perbarui lowongan otomatis"
-  ],
-  "pemilikAgen": "festi",
-  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
  },
  {
   "nama": "super-app-rw",
