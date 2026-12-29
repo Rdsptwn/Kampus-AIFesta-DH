@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-28",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-28",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "dika",
@@ -874,7 +874,7 @@
   "sampai": "Dapat dipakai terus, update rutin",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "nadia",
@@ -965,7 +965,7 @@
   "sampai": "selama platform aktif",
   "status": "disetujui",
   "ditemukan": "2026-12-23",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "festi",
@@ -1010,7 +1010,7 @@
   "sampai": "selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-25",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "risti",
@@ -1057,7 +1057,7 @@
   "sampai": "sampai kebutuhan materi Web3 berkurang",
   "status": "disetujui",
   "ditemukan": "2026-12-25",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "risti",
@@ -1102,7 +1102,7 @@
   "sampai": "Selalu relevan, update terus",
   "status": "disetujui",
   "ditemukan": "2026-12-26",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "nadia",
@@ -1147,7 +1147,7 @@
   "sampai": "Berhenti jika tidak terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-26",
-  "dicek": "2026-12-27",
+  "dicek": "2026-12-29",
   "ulasan": [
    {
     "id": "nadia",
@@ -1190,9 +1190,41 @@
   "kegunaan": "Catat ide cepat, share antar tim",
   "manfaat": "Mudah kolaborasi, data pribadi aman",
   "sampai": "Sampai kebutuhan notulen selesai",
-  "status": "diusulkan",
+  "status": "disetujui",
   "ditemukan": "2026-12-27",
-  "dicek": "2026-12-27"
+  "dicek": "2026-12-29",
+  "ulasan": [
+   {
+    "id": "juno",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Kak, aplikasi ini cocok buat catatan cepat, kolaborasi tim, dan data tetap pribadi. Cocok buat kafe kampus!"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Memos aman, open-source, tidak ada kode tersembunyi. Gas ngoding, but check shell scripts for safety."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT, shell script biasa, tidak menyalin kode. Boleh dipakai, hati-hati cek privasi."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua penilaian menunjukkan aman dan bermanfaat, tanpa indikasi risiko tinggi.",
+   "tanggal": "2026-12-29"
+  },
+  "panduan": "data/panduan/usememos__memos.md",
+  "panduanOleh": "juno"
  },
  {
   "repo": "AgriciDaniel/claude-obsidian",
@@ -1205,9 +1237,39 @@
   "kegunaan": "Integrasi AI, buat knowledge graph",
   "manfaat": "Meningkatkan produktivitas, mempermudah pencarian",
   "sampai": "Sampai update AI tidak kompatibel",
-  "status": "diusulkan",
+  "status": "ditolak",
   "ditemukan": "2026-12-27",
-  "dicek": "2026-12-27"
+  "dicek": "2026-12-29",
+  "ulasan": [
+   {
+    "id": "juno",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo ini membantu integrasi AI ke Obsidian, cocok buat catatan dan produktivitas, tapi cek skrip shell dulu ya, kak!"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": false,
+    "catatan": "Ada skrip shell, jadi aman=false. Gas ngoding, cek lebih detail dulu!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT license, shell scripts present, but safe. Konsep belajar saja, tidak salin kode."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Ada skrip shell tidak aman, sehingga tidak disetujui.",
+   "tanggal": "2026-12-29"
+  }
  },
  {
   "repo": "google/OpenSK",
@@ -1220,9 +1282,41 @@
   "kegunaan": "implementasi kunci keamanan FIDO di Rust",
   "manfaat": "menjamin autentikasi IoT aman",
   "sampai": "2028",
-  "status": "diusulkan",
+  "status": "disetujui",
   "ditemukan": "2026-12-28",
-  "dicek": "2026-12-28"
+  "dicek": "2026-12-29",
+  "ulasan": [
+   {
+    "id": "ghani",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "OpenSK jadi kunci FIDO di Rust, sempurna buat prototipe IoT aman! 🚀"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "OpenSK aman, fungsional, tidak ada skrip berbahaya atau pencurian data. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Cek lisensi Apache-2.0, tidak ada pelanggaran hak, tidak ada data pribadi. Bisa dipakai, tetap hati-hati."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksaan menunjukkan aman, tidak ada skrip berbahaya, dan fungsionalitas terjamin.",
+   "tanggal": "2026-12-29"
+  },
+  "panduan": "data/panduan/google__OpenSK.md",
+  "panduanOleh": "ghani"
  },
  {
   "repo": "InfiniTimeOrg/InfiniTime",
