@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-28T20:52:17.838Z",
- "siklus": 39,
+ "waktu": "2026-12-29T01:35:55.300Z",
+ "siklus": 40,
  "pasangan": [
   {
    "a": "nala",
@@ -1325,6 +1325,56 @@
    "baris": [
     {
      "w": "a",
+     "t": "Kita liat Raka udah bikin slide tentang lowongan kerja, tapi masih ada gap soal keamanan di proyek ini."
+    },
+    {
+     "w": "b",
+     "t": "Iya, tapi audit keamanan belum lengkap, apalagi repo G0DM0D3 ditolak, harus diulang."
+    },
+    {
+     "w": "a",
+     "t": "Buat slide tambahan tentang audit, biar rektor paham bahwa CI/CD aman tapi masih perlu review."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, sambil kirim kopi virtual ke Raka, supaya dia bisa kerja sambil ngopi."
+    },
+    {
+     "w": "a",
+     "t": "Tawar: kopi virtual disajikan, semangat!"
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelolaan AIFesta-LearnHub",
+   "baris": [
+    {
+     "w": "a",
+     "t": "AIFesta-LearnHub update lowongan otomatis, tapi belum ada feedback soal CPNS paket bonus."
+    },
+    {
+     "w": "b",
+     "t": "Kalau pakai fitur 120 soal orisinal, bisa jadi nilai tambah, tapi harus cek kualitasnya."
+    },
+    {
+     "w": "a",
+     "t": "Mira sudah buat mockup dashboard, jadi kita tinggal review UI/UX."
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi jangan lupa test pada smartphone, nanti ada bug kalau tidak responsive."
+    },
+    {
+     "w": "a",
+     "t": "Tawar: minuman energi, biar review cepat!"
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
      "t": "Eh, Nala bilang proposal kurang bukti keamanan, Fajar nanya anggaran."
     },
     {
@@ -1939,72 +1989,6 @@
     {
      "w": "b",
      "t": "Sip, {B}, kopi lagi, biar tetap semangat!"
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Gue sih ngebahas proposal EAProInvesting, semua live updatenya sudah stabil, bro."
-    },
-    {
-     "w": "b",
-     "t": "Wah, itu keren! Gimana sih tentang lowongan otomatis via GitHub Actions?"
-    },
-    {
-     "w": "a",
-     "t": "Gue setuju, otomatisasi di AIFesta-LearnHub udah nyebar, jadi lowongan terupdate tiap jam."
-    },
-    {
-     "w": "b",
-     "t": "Tapi, ada repo MiroFish yang ditolak, kenapa?"
-    },
-    {
-     "w": "a",
-     "t": "Karena kurang bukti keamanan, jadi Raka putuskan tidak disetujui. Tapi vercel-labs/skills lolos."
-    },
-    {
-     "w": "b",
-     "t": "Sip, jadi kita fokus ke repo yang aman. Gak lupa sih, mini game edukasi juga ada."
-    },
-    {
-     "w": "a",
-     "t": "Betul, semua aspek diuji aman, jadi rektor juga setuju lulus!"
-    }
-   ]
-  },
-  {
-   "topik": "Perintah Raka & Mahasiswa Baru",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Raka baru aja kirimkan draft Markdown untuk presentasi lowongan kerja di Indonesia."
-    },
-    {
-     "w": "b",
-     "t": "Oke, Mira bakal ubah jadi slide 10, lengkap dengan URL dan fitur utama."
-    },
-    {
-     "w": "a",
-     "t": "Mira juga bikin dashboard mockup, API, dan SOP pelaporan untuk mahasiswa."
-    },
-    {
-     "w": "b",
-     "t": "Gue lihat repo vercel-labs/skills disetujui, jadi mahasiswa bisa langsung pakai."
-    },
-    {
-     "w": "a",
-     "t": "Ya, sementara MiroFish dan G0DM0D3 ditolak karena kurang keamanan."
-    },
-    {
-     "w": "b",
-     "t": "Kalau begitu, fokus ke repo yang lulus, jangan lupa update SOP di dashboard."
-    },
-    {
-     "w": "a",
-     "t": "Setuju, biar semua mahasiswa punya panduan teknis yang jelas."
     }
    ]
   }
