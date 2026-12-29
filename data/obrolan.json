@@ -1,7 +1,74 @@
 {
- "waktu": "2026-12-29T04:35:49.239Z",
- "siklus": 41,
+ "waktu": "2026-12-29T07:35:53.782Z",
+ "siklus": 42,
  "pasangan": [
+  {
+   "a": "risti",
+   "b": "arya",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh Risti, Nala bilang proposal kita kurang aman, Raka mau integrasi, rektor tolak, loh"
+    },
+    {
+     "w": "b",
+     "t": "Bentar, Arya, apa bukti keamanan yang masih kurang? Ada checklist?"
+    },
+    {
+     "w": "a",
+     "t": "Nya, Risti, kita harus verifikasi lisensi dan uji coba, Raka sudah finish slide lowongan, loh"
+    },
+    {
+     "w": "b",
+     "t": "Kopi? Tawar, Arya, saya lagi cek repo, MiroFish dan G0DM0D3 ditolak, vercel-labs disetujui",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Oke, Risti, mari revisi proposal, tambahkan dependensi aman, lalu presentasi lagi, kapan?"
+    },
+    {
+     "w": "b",
+     "t": "Kita siapkan presentasi 10 slide, link URL, fitur, dan pastikan semua lisensi tercatat, loh"
+    }
+   ]
+  },
+  {
+   "a": "festi",
+   "b": "fajar",
+   "topik": "Rapat Evaluasi Proposal",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Raka, rektor tolak proposal Nala karena keamanan belum terverifikasi, ya?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, jadi kita harus cek lisensi dan uji coba detail dulu sebelum revisi."
+    },
+    {
+     "w": "a",
+     "t": "Ngomong-ngomong, kamu udah cek repo MiroFish, G0DM0D3, dan vercel-labs/skills?"
+    },
+    {
+     "w": "b",
+     "t": "Udah, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui karena aman dan bernilai."
+    },
+    {
+     "w": "a",
+     "t": "Mantap, jadi kita fokus pada vercel-labs/skills buat update dashboard mahasiswa, kan?"
+    },
+    {
+     "w": "b",
+     "t": "Betul, dan kita juga perlu integrasi GitHub Actions ke AIFesta, tugas hari ini saya harus siapin workflow."
+    },
+    {
+     "w": "a",
+     "t": "Sip, kalau sudah, kirimkan draft presentasi lowongan kerja ke Mira, jangan lupa contoh URL."
+    }
+   ]
+  },
   {
    "a": "sinta",
    "b": "wulan",
@@ -1252,69 +1319,6 @@
     {
      "w": "a",
      "t": "Kalau ada masalah repo, kita pakai dashboard mockup yang sudah selesai, siap pakai."
-    }
-   ]
-  },
-  {
-   "a": "fesa",
-   "b": "dito",
-   "topik": "Rapat evaluasi proposal dan tugas Raka",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Kopi dulu, baru keputusan besar, Fesa, kamu udah cek repo vercel-labs/skills?"
-    },
-    {
-     "w": "b",
-     "t": "Udah, disetujui, tapi MiroFish dan G0DM0D3 ditolak karena keamanan. Gimana mau lanjut?"
-    },
-    {
-     "w": "a",
-     "t": "Kita bagi tugas, Dito bantu hitung biaya revisi, dan saya koordinasi dengan rektor, nanti rapat ulang jam 10."
-    },
-    {
-     "w": "b",
-     "t": "Sip, saya cek data coverage tinggi, pastikan proposal lowongan kerja aman. Jangan lupa update mockup UI."
-    },
-    {
-     "w": "a",
-     "t": "Oke, saya update slide presentasi 10 slide, sisipkan URL dan fitur utama. Nanti kita review sebelum rapat."
-    }
-   ]
-  },
-  {
-   "a": "ghani",
-   "b": "dito",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Ghani, lo liat update Raka soal repo? MiroFish dan G0DM0D3 ditolak, tapi vercel-labs disetujui."
-    },
-    {
-     "w": "b",
-     "t": "Iya, Dito, dan saya cek. Jadi, kita fokus pada vercel-labs dan bikin dashboard revisi mahasiswa?"
-    },
-    {
-     "w": "a",
-     "t": "Tapi dr. Nala masih minta bukti coverage 80%. Ada data coverage baru?"
-    },
-    {
-     "w": "b",
-     "t": "Kita kirim laporan coverage bulan lalu, plus update keamanan. Gimana kalau kopi?",
-     "tawar": true
-    },
-    {
-     "w": "a",
-     "t": "Sip, kopi dulu. Setelah itu, presentasi lowongan kerja di Indonesia harus diupdate juga."
-    },
-    {
-     "w": "b",
-     "t": "Ya, Raka udah siapkan draft markdown, Mira tinggal bikin slide 10. Kapan deadline?"
-    },
-    {
-     "w": "a",
-     "t": "Sampai jam 4 sore, kalau belum, kita atur meeting virtual. Gimana, setuju?"
     }
    ]
   }
