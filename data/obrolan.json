@@ -1,7 +1,74 @@
 {
- "waktu": "2026-12-30T07:36:39.509Z",
- "siklus": 45,
+ "waktu": "2026-12-30T17:43:54.832Z",
+ "siklus": 46,
  "pasangan": [
+  {
+   "a": "ghani",
+   "b": "kirana",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, tadi rapat evaluasi proposal selesai, semua link udah diverifikasi, audit log siap."
+    },
+    {
+     "w": "b",
+     "t": "Gak nyesel, ya? Gimana nih Raka, presentasi lowongan pekerjaan udah siap?"
+    },
+    {
+     "w": "a",
+     "t": "Iya, draft Markdown udah dibuat, Mira mau bikin slide 10 slide lengkap."
+    },
+    {
+     "w": "b",
+     "t": "Oke, tapi ada repo mahasiswa yang ditolak, kenapa nggak langsung masuk?"
+    },
+    {
+     "w": "a",
+     "t": "Karena MiroFish dan G0DM0D3 belum bukti keamanan, cuma vercel-labs/skills lulus."
+    },
+    {
+     "w": "b",
+     "t": "Buat dashboard mockup sudah selesai, kan? Jadi kita bisa langsung update lowongan otomatis."
+    },
+    {
+     "w": "a",
+     "t": "Iya, prototipe IoT siap demo, siapin juga laporan anggaran 15% maintenance, santai aja."
+    }
+   ]
+  },
+  {
+   "a": "sinta",
+   "b": "bima",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Gua udah cek semua link, audit log udah lengkap, prototipe IoT siap dipresentasi."
+    },
+    {
+     "w": "b",
+     "t": "Keren, Bima. Gimana kabarnya proyek AIFesta-LearnHub? Lowongan otomatis masih update terus?"
+    },
+    {
+     "w": "a",
+     "t": "Iya, masih push update lowongan otomatis. Udah nambah fitur pencarian lowongan LPK dan freelance buat slide."
+    },
+    {
+     "w": "b",
+     "t": "Sip, nambah kopi? ☕",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Thanks, kopi deh, siap ngoding! Gak sabar liat slide vercel-labs/skills yang disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, tapi Gua tetap review repo G0DM0D3, biar aman. Kalo mahasiswa baru, siapin SOP pelaporan repo."
+    }
+   ]
+  },
   {
    "a": "dika",
    "b": "raka",
@@ -1252,69 +1319,6 @@
     {
      "w": "a",
      "t": "Iya, aku cek repo mahasiswa, 666ghj/MiroFish dan elder-plinius/G0DM0D3 sudah ditolak, tinggal update dashboard"
-    }
-   ]
-  },
-  {
-   "a": "bima",
-   "b": "festi",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Gue baru liat evaluasi proposal, semua setuju kecuali tiga repo, udah dikeluarkan"
-    },
-    {
-     "w": "b",
-     "t": "Gak nyesel, Raka udah siap presentasi lowongan, ada kopi?",
-     "tawar": true
-    },
-    {
-     "w": "a",
-     "t": "Sip, kopi dulu, tapi jangan lupa tanya soal vercel-labs/skills di LearnHub"
-    },
-    {
-     "w": "b",
-     "t": "Tentu, integrasi udah hampir selesai, cuma nunggu feedback dari Raka"
-    },
-    {
-     "w": "a",
-     "t": "Gue audit skrip keamanan, jangan sampe bug jadi fitur, ya"
-    },
-    {
-     "w": "b",
-     "t": "Bisa, tapi aku juga cek update lowongan otomatis di AIFesta, semua ok"
-    }
-   ]
-  },
-  {
-   "a": "rio",
-   "b": "anindya",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Wah, proposal rencana aman, semua setuju, jadi siap lulus, rektor udah setuju kalau dokumentasi lengkap."
-    },
-    {
-     "w": "b",
-     "t": "Bener, tapi Raka masih harus cek tiga repo, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
-    },
-    {
-     "w": "a",
-     "t": "Iya, dan Mira, Kenzo, Dika, Bima, Sinta udah siapin mockup, dashboard, API, SOP, semuanya rapih."
-    },
-    {
-     "w": "b",
-     "t": "Selesai, sekarang fokus ke proyek EAProInvesting dan AIFesta-LearnHub, update lowongan otomatis terus, ga ada bug."
-    },
-    {
-     "w": "a",
-     "t": "Kalau gimana sama mahasiswa baru? Belum ada, jadi kita tanya Raka kenapa repo gak masuk langsung daftar."
-    },
-    {
-     "w": "b",
-     "t": "Raka bilang, harus ada bukti keamanan, jadi beberapa repo ditolak, yang disetujui tinggal di-review lebih lanjut."
     }
    ]
   }

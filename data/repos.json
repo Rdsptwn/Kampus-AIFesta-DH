@@ -1,21 +1,5 @@
 [
  {
-  "nama": "EAProInvesting",
-  "url": "https://github.com/Rdsptwn/EAProInvesting",
-  "deskripsi": "Your Financial Advice",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/EAProInvesting/",
-  "diperbarui": "2026-12-30",
-  "commit": [
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync",
-   "chore(data): live"
-  ],
-  "pemilikAgen": "dito",
-  "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
- },
- {
   "nama": "AIFesta-LearnHub",
   "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
   "deskripsi": "Situs pembelajaran interaktif",
@@ -30,6 +14,22 @@
   ],
   "pemilikAgen": "festi",
   "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
+ },
+ {
+  "nama": "EAProInvesting",
+  "url": "https://github.com/Rdsptwn/EAProInvesting",
+  "deskripsi": "Your Financial Advice",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/EAProInvesting/",
+  "diperbarui": "2026-12-30",
+  "commit": [
+   "chore(data): live",
+   "chore(data): live",
+   "chore(data): live"
+  ],
+  "pemilikAgen": "dito",
+  "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
  },
  {
   "nama": "porto_AIFesta_Digitalhub",
