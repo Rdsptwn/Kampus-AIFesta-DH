@@ -6,11 +6,11 @@
   "bahasa": "HTML",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
-  "diperbarui": "2026-12-29",
+  "diperbarui": "2026-12-30",
   "commit": [
-   "chore(data): live",
    "chore: cache-bust asset version",
-   "chore(data): daily market sync"
+   "chore(data): daily market sync",
+   "chore: cache-bust asset version"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
