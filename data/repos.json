@@ -1,5 +1,21 @@
 [
  {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2026-12-31",
+  "commit": [
+   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
+   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo",
+   "Tombol kontak: Chat WhatsApp dengan pesan terisi, Kirim email dengan subjek; perbandingan "
+  ],
+  "pemilikAgen": "fesa",
+  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
+ },
+ {
   "nama": "EAProInvesting",
   "url": "https://github.com/Rdsptwn/EAProInvesting",
   "deskripsi": "Your Financial Advice",
@@ -8,8 +24,8 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-31",
   "commit": [
-   "chore(data): live",
-   "chore(data): live",
+   "chore: cache-bust asset version",
+   "chore(data): daily market sync",
    "chore(data): live"
   ],
   "pemilikAgen": "dito",
@@ -19,11 +35,14 @@
   "nama": "Kasir-demo",
   "url": "https://github.com/Rdsptwn/Kasir-demo",
   "deskripsi": "sistem kasir",
-  "bahasa": "",
+  "bahasa": "JavaScript",
   "topik": [],
   "halaman": "",
   "diperbarui": "2026-12-31",
-  "commit": [],
+  "commit": [
+   "feat: demo kasir (tema, foto produk, QRIS, laporan Excel/PDF, struk)",
+   "docs: rencana demo kasir dan mockup"
+  ],
   "pemilikAgen": "",
   "logo": ""
  },
@@ -57,22 +76,6 @@
   ],
   "pemilikAgen": "",
   "logo": ""
- },
- {
-  "nama": "porto_AIFesta_Digitalhub",
-  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
-  "deskripsi": "Porto,compro AIFESTA Digital Hub",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2026-12-29",
-  "commit": [
-   "Tombol kontak: Chat WhatsApp dengan pesan terisi, Kirim email dengan subjek; perbandingan ",
-   "Foto CV HD (lebar 2085 px, kualitas 90), thumbnail strip 900 px; kosongkan kota; sitemap l",
-   "Perbaiki teks Fesa usang, target sentuh brand.html; laporan bug dan upgrade"
-  ],
-  "pemilikAgen": "fesa",
-  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "super-app-rw",

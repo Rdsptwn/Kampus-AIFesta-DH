@@ -1,6 +1,6 @@
 {
- "waktu": "2026-12-31T07:36:05.083Z",
- "siklus": 48,
+ "waktu": "2026-12-31T10:35:54.077Z",
+ "siklus": 49,
  "pasangan": [
   {
    "a": "festi",
@@ -1333,6 +1333,64 @@
    "baris": [
     {
      "w": "a",
+     "t": "Wih, Raka udah ACC proposal keamanan, token vault, AI Google, kan?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, semua kriteria terpenuhi, 4 minggu rencana aman, potensi ekonomi tinggi."
+    },
+    {
+     "w": "a",
+     "t": "Kita harus presentasi di jam 18:00, siapin slide 10 slide, ya?"
+    },
+    {
+     "w": "b",
+     "t": "Mira akan ngubah markdown jadi slide, saya bantu cek contoh URL."
+    },
+    {
+     "w": "a",
+     "t": "Kalau ada mahasiswa baru, cek repo: MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
+    },
+    {
+     "w": "b",
+     "t": "Jadi tugas revise repo sudah selesai, semua sesuai deskripsi. Siap present!"
+    }
+   ]
+  },
+  {
+   "topik": "Proyek Pengelola – Demo Kasir dan PPDB",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Fesa update demo kasir, ada QRIS dan laporan Excel, gaes!"
+    },
+    {
+     "w": "b",
+     "t": "Gak ketinggalan, ppdb-demo juga ready, form, pembayaran, tes CBT."
+    },
+    {
+     "w": "a",
+     "t": "Kita gabungin demo kasir ke porto_AIFesta_Digitalhub, biar lebih komprehensif."
+    },
+    {
+     "w": "b",
+     "t": "Setuju, tambah tombol kontak WhatsApp, email, biar interaksi lebih lancar."
+    },
+    {
+     "w": "a",
+     "t": "Kalau mau demo, kopi? Waktunya 18:45, siapin laptop."
+    },
+    {
+     "w": "b",
+     "t": "Sip, kopi disediakan, tapi saya ngambil kopi hitam. Tawar: true"
+    }
+   ]
+  },
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
      "t": "Wah, Rektor lulus proposal, jadi kita bisa langsung launch workshop Python!"
     },
     {
@@ -1940,72 +1998,6 @@
     {
      "w": "a",
      "t": "Oke, semoga Rektor berubah pikiran setelah revisi."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola & Mahasiswa Aktif",
-   "baris": [
-    {
-     "w": "a",
-     "t": "{A} Lagi update EAProInvesting, data live sekarang?"
-    },
-    {
-     "w": "b",
-     "t": "{B} Ya, chore(data): live udah jalan, sync 24 jam juga."
-    },
-    {
-     "w": "a",
-     "t": "{A} Bagaimana AIFesta-LearnHub, lowongan otomatis sudah refresh?"
-    },
-    {
-     "w": "b",
-     "t": "{B} Sudah tiga kali update, semua lowongan terbaru."
-    },
-    {
-     "w": "a",
-     "t": "{A} Mahasiswa baru, ada yang mau kontribusi ke vercel-labs/skills?"
-    },
-    {
-     "w": "b",
-     "t": "{B} St3v3nmw/obsidian-spaced-repetition bisa bantu buat flashcard di docs."
-    },
-    {
-     "w": "a",
-     "t": "{A} Oke, nanti koordinasi lewat Slack, jangan lupa backup repos."
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Wah, Nala menolak proposal karena gak ada bukti data, KPI, SOP."
-    },
-    {
-     "w": "b",
-     "t": "Iya, Raka bilang aman tapi masih kurang, rektor menolak sampai revisi lengkap."
-    },
-    {
-     "w": "a",
-     "t": "Mira sudah siap revisi, tapi Raka masih harus bikin slide lowongan kerja di Indonesia."
-    },
-    {
-     "w": "b",
-     "t": "Sesuai perintah, dia sudah selesai draft Markdown, Mira bakal pakai 10 slide."
-    },
-    {
-     "w": "a",
-     "t": "Tapi Raka juga cek tiga repo mahasiswa, MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui."
-    },
-    {
-     "w": "b",
-     "t": "Maka Raka tinggal kirimkan keputusan ke tim, dan tim revisi sudah siap mockup dashboard."
-    },
-    {
-     "w": "a",
-     "t": "Buat presentasi dan revisi repo, semua tugas terpenuhi, tinggal tunggu rektor."
     }
    ]
   }
