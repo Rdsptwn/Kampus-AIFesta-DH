@@ -1,108 +1,123 @@
 {
- "siklus": 49,
- "waktu": "2026-12-31T10:35:53.532Z",
+ "siklus": 50,
+ "waktu": "2026-12-31T17:56:37.315Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Proposal menyertakan audit keamanan, token vault, integrasi AI google/adk-python, dan rencana 4 minggu. Rencana aman, berpotensi ekonomi, dan didukung bukti audit. Semua kriteria terpenuhi, ACC diberikan.",
+ "ringkasan": "Kedua pemeriksa menilai rencana aman, tidak melanggar lisensi, privasi, atau AI tidak terdaftar. Prosedur verifikasi lengkap, audit terlampir. Rektor memutuskan lulus.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi, semua. Kita lanjutkan evaluasi repo mahasiswa, lalu rencanakan implementasi proyek AIFesta Digitalhub."
+   "teks": "Yo, kita lanjut dari evaluasi tadi, nih, Raka, ada update presentasi lowongan apa? Saya mau pastiin data masih akurat."
   },
   {
-   "id": "dito",
-   "teks": "Kalau soal angka, 2 repo disetujui, 2 ditolak. Kita butuh target waktu implementasi, biar tidak tertunda."
+   "id": "raka",
+   "teks": "Sip, Prof, presentasinya udah siap 10 slide, link URL, fitur utama. Saya kirimkan draft ke Mira, nanti jadi slide final. Biar semua mahasiswa paham."
+  },
+  {
+   "id": "fesa",
+   "teks": "Mantap, Raka. Pastikan semua website resmi, pihak ketiga, dan freelance tercakup. Saya mau cek apakah ada bias atau rekomendasi yang berpotensi merugikan."
+  },
+  {
+   "id": "raka",
+   "teks": "Oke, Prof. Saya juga udah cek tiga repo mahasiswa: MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui. Ada section lulus dan tolak."
+  },
+  {
+   "id": "fesa",
+   "teks": "Gak masalah, Raka. Tapi kenapa repo yang disetujui belum langsung masuk daftar mahasiswa? Ada prosedur tambahan?"
+  },
+  {
+   "id": "raka",
+   "teks": "Ada, Prof. Kita harus verifikasi keamanan, integritas data, dan pastikan dokumentasi lengkap. Setelah itu, bisa masuk daftar mahasiswa."
   },
   {
    "id": "nala",
-   "teks": "Buktinya mana? Ada audit keamanan di repo disetujui? Kalau tidak, harus diuji dulu."
+   "teks": "Buktinya mana, Raka? Saya butuh audit keamanan, token vault, dan integrasi AI google/adk-python yang jelas. Tanpa bukti, saya tidak setuju."
   },
   {
-   "id": "dika",
-   "teks": "Audit keamanan sudah ada. Paket dbmate dan aerich sudah terintegrasi, jadi migrasi database aman."
+   "id": "raka",
+   "teks": "Saya sudah cek audit, token vault aman, dan integrasi google/adk-python sudah teruji di repo vercel-labs/skills. Saya siap bagikan log audit."
   },
   {
-   "id": "kenzo",
-   "teks": "Frontendnya ringan, aksesibel. Kita pakai Vite + Tailwind, bikin UI demo aplikasi kasir."
+   "id": "fesa",
+   "teks": "Oke, kalau begitu, kita lanjutkan. Dito, sinta, reza, apa rencana ekonomi dan strategi untuk EAProInvesting?"
+  },
+  {
+   "id": "dito",
+   "teks": "Dari data terbaru, EAProInvesting bisa memanfaatkan market saham lokal, dengan model edukasi berbasis simulasi. Kita target 1000 mahasiswa dalam 4 minggu."
+  },
+  {
+   "id": "sinta",
+   "teks": "Cuan jelas! Kita bisa pakai pricing tier untuk layanan premium. Harga kompetitif, tapi tetap memberi value."
+  },
+  {
+   "id": "reza",
+   "teks": "Intinya: KPI pertumbuhan user, retention, dan revenue. Kita pakai kanvas bisnis, dan monitor lewat dashboard."
+  },
+  {
+   "id": "ghani",
+   "teks": "Kalau ngomongin embedded, saya bisa bantu prototipe alat monitoring kesehatan kampus, pakai m3y54m roadmap."
+  },
+  {
+   "id": "anindya",
+   "teks": "Di sisi desain, saya siap buat denah 3D interaktif, pakai shmuelzon/home-assistant-floor-plan. Biar kampus lebih ramah pengguna."
   },
   {
    "id": "bella",
-   "teks": "Mahasiswa baru, siapa yang mau ikut? Kita butuh tenaga fresh buat mockup dan dashboard."
+   "teks": "Ayo, mahasiswa, kita jadwalkan workshop ngopi santai di kantin. Biar ide-ide fresh dan networking lancar."
   },
   {
-   "id": "naufal",
-   "teks": "Pastikan semua token disimpan di vault, tidak ada yang bocor. Saya cek menggunakan lynis."
-  },
-  {
-   "id": "tirta",
-   "teks": "Kita juga harus menekankan edukasi risiko bagi peserta AIFesta, jangan salah paham."
-  },
-  {
-   "id": "salsa",
-   "teks": "Validasi ide bisnis: siapa target pasar demo kasir? Kita perlu model bisnis sederhana."
-  },
-  {
-   "id": "anjani",
-   "teks": "Kita bisa pakai konsep hospitality: layanan pelanggan yang ramah di demo aplikasi."
-  },
-  {
-   "id": "mhs:adk-python",
-   "teks": "Saya bisa bantu buat chatbot AI menggunakan google/adk-python, nambah interaksi di dashboard."
-  },
-  {
-   "id": "fesa",
-   "teks": "Setuju, integrasi AI bakal tambah nilai. Mari susun timeline: minggu ini final slide, minggu depan demo."
+   "id": "nisa",
+   "teks": "Workshop itu cocok banget, Bella. Saya akan siapkan modul LearnHub tentang integrasi AI dan embedded system."
   },
   {
    "id": "nala",
-   "teks": "Pastikan data valid. Saya akan review laporan akhir sebelum disetujui."
+   "teks": "Audit aman, dokumentasi lengkap, token vault aman, integrasi google/adk-python teruji. Tidak ada pelanggaran lisensi atau privasi. Bermanfaat untuk verifikasi keamanan."
   },
   {
-   "id": "nala",
-   "teks": "Rencana aman, semua token disimpan di vault, audit lynis sudah dijalankan, AI integrasi terkontrol, tidak melanggar lisensi. Buktinya ada dokumen audit dan token terjaga."
-  },
-  {
-   "id": "dito",
-   "teks": "Target 4 minggu realistis, 2 repo disetujui, 2 ditolak. Angka jelas, biaya terukur, model bisnis sederhana. Rencana aman dan berpotensi pendapatan."
+   "id": "raka",
+   "teks": "Semua repo terverifikasi, prosedur aman, dokumentasi lengkap. Tidak ada risiko keamanan atau pelanggaran lisensi. Bermanfaat untuk kelengkapan proses."
   },
   {
    "id": "fesa",
-   "teks": "Kita luluskan dengan catatan: pastikan dokumentasi audit lengkap, token aman, dan model bisnis teruji. Selamat!"
+   "teks": "Semua pemeriksaan aman dan bermanfaat, jadi ACC dapat dilanjutkan."
   }
  ],
- "tugas": {},
+ "tugas": {
+  "raka": "Kirimkan draft presentasi ke Mira dan verifikasi audit keamanan repo",
+  "fesa": "Setujui prosedur masuk daftar mahasiswa dan koordinasi dengan Raka",
+  "dito": "Rancang model edukasi EAProInvesting dan KPI",
+  "sinta": "Tentukan harga tier layanan premium",
+  "ghani": "Buat prototipe embedded health monitoring",
+  "anindya": "Siapkan denah 3D interaktif kampus"
+ },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "ngopi santai 10 menit"
+   "kegiatan": "diskusi akhir proyek"
   },
-  "dito": {
+  "raka": {
    "tempat": "bem",
-   "kegiatan": "ngaji data 20 menit"
+   "kegiatan": "presentasi lowongan"
   },
-  "kenzo": {
-   "tempat": "kantin",
-   "kegiatan": "demo UI 15 menit"
-  },
-  "dika": {
-   "tempat": "gedung",
-   "kegiatan": "review migrasi 25 menit"
+  "anindya": {
+   "tempat": "taman",
+   "kegiatan": "denah 3D"
   },
   "bella": {
-   "tempat": "bem",
-   "kegiatan": "anggota baru 20 menit"
+   "tempat": "kantin",
+   "kegiatan": "workshop ngopi"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Rencana aman, semua token disimpan di vault, audit lynis sudah dijalankan, AI integrasi terkontrol, tidak melanggar lisensi. Buktinya ada dokumen audit dan token terjaga.",
+   "teks": "Audit aman, dokumentasi lengkap, token vault aman, integrasi google/adk-python teruji. Tidak ada pelanggaran lisensi atau privasi. Bermanfaat untuk verifikasi keamanan.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "dito",
-   "teks": "Target 4 minggu realistis, 2 repo disetujui, 2 ditolak. Angka jelas, biaya terukur, model bisnis sederhana. Rencana aman dan berpotensi pendapatan.",
+   "id": "raka",
+   "teks": "Semua repo terverifikasi, prosedur aman, dokumentasi lengkap. Tidak ada risiko keamanan atau pelanggaran lisensi. Bermanfaat untuk kelengkapan proses.",
    "aman": true,
    "bermanfaat": true
   }
@@ -111,15 +126,16 @@
   "fesa",
   "nala",
   "bella",
-  "tirta",
-  "naufal",
-  "salsa",
-  "anjani",
+  "nisa",
+  "adit",
+  "sinta",
+  "reza",
   "dito",
-  "kenzo",
-  "dika",
-  "kirana",
-  "mhs:obsidian-space",
-  "mhs:adk-python"
+  "satria",
+  "ghani",
+  "anindya",
+  "raka",
+  "mhs:adk-python",
+  "mhs:home-assistant"
  ]
 }

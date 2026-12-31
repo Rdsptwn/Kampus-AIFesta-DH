@@ -1,21 +1,5 @@
 [
  {
-  "nama": "porto_AIFesta_Digitalhub",
-  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
-  "deskripsi": "Porto,compro AIFESTA Digital Hub",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2026-12-31",
-  "commit": [
-   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
-   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo",
-   "Tombol kontak: Chat WhatsApp dengan pesan terisi, Kirim email dengan subjek; perbandingan "
-  ],
-  "pemilikAgen": "fesa",
-  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
- },
- {
   "nama": "EAProInvesting",
   "url": "https://github.com/Rdsptwn/EAProInvesting",
   "deskripsi": "Your Financial Advice",
@@ -24,8 +8,8 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2026-12-31",
   "commit": [
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync",
+   "chore(data): live",
+   "chore(data): live",
    "chore(data): live"
   ],
   "pemilikAgen": "dito",
@@ -40,8 +24,9 @@
   "halaman": "",
   "diperbarui": "2026-12-31",
   "commit": [
-   "feat: demo kasir (tema, foto produk, QRIS, laporan Excel/PDF, struk)",
-   "docs: rencana demo kasir dan mockup"
+   "feat: mode pelanggan untuk tablet di meja kasir",
+   "feat: menu Tampilan (template sendiri, susunan menu, template usaha) dan gambar produk",
+   "feat: demo kasir (tema, foto produk, QRIS, laporan Excel/PDF, struk)"
   ],
   "pemilikAgen": "",
   "logo": ""
@@ -61,6 +46,22 @@
   ],
   "pemilikAgen": "festi",
   "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
+ },
+ {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2026-12-31",
+  "commit": [
+   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
+   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo",
+   "Tombol kontak: Chat WhatsApp dengan pesan terisi, Kirim email dengan subjek; perbandingan "
+  ],
+  "pemilikAgen": "fesa",
+  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "ppdb-demo",
