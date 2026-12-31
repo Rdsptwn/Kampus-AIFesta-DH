@@ -10,10 +10,24 @@
   "commit": [
    "chore(data): live",
    "chore(data): live",
-   "chore: cache-bust asset version"
+   "chore(data): live"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "ppdb-demo",
+  "url": "https://github.com/Rdsptwn/ppdb-demo",
+  "deskripsi": "untuk PPDB sekolahan",
+  "bahasa": "JavaScript",
+  "topik": [],
+  "halaman": "",
+  "diperbarui": "2026-12-31",
+  "commit": [
+   "Demo PPDB/SPMB PG-SMA/SMK: formulir, pembayaran, tes CBT, panel panitia, Worker + D1"
+  ],
+  "pemilikAgen": "",
+  "logo": ""
  },
  {
   "nama": "AIFesta-LearnHub",
