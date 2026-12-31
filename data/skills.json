@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "dika",
@@ -689,7 +689,7 @@
   "sampai": "Saat proyek digitalisasi ruang selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-19",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "anindya",
@@ -780,7 +780,7 @@
   "sampai": "Berhenti bila tidak update versi Python",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-30",
+  "dicek": "2026-12-31",
   "ulasan": [
    {
     "id": "nala",
@@ -1364,5 +1364,98 @@
   },
   "panduan": "data/panduan/InfiniTimeOrg__InfiniTime.md",
   "panduanOleh": "ghani"
+ },
+ {
+  "repo": "CISOfy/lynis",
+  "penemu": "naufal",
+  "untuk": "naufal",
+  "lisensi": "GPL-3.0",
+  "bintang": 17080,
+  "skor": 8,
+  "homepage": "https://cisofy.com/lynis/",
+  "kegunaan": "Audit keamanan sistem dan hardening",
+  "manfaat": "Meningkatkan compliance dan keamanan server AIFesta",
+  "sampai": "Selalu digunakan",
+  "status": "disetujui",
+  "ditemukan": "2026-12-31",
+  "dicek": "2026-12-31",
+  "ulasan": [
+   {
+    "id": "naufal",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo baik, aman, cocok audit sistem. Checklist: lintas OS, hardening, compliance. Tidak ada token bocor."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gas ngoding! Tool legit, pakai untuk audit keamanan, ga ada skrip rahasia."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Cek lisensi GPL-3.0, aman digunakan untuk audit, tidak ada risiko privasi."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksa menilai aman dan bermanfaat. Tidak ada indikasi risiko keamanan. Repos layak disetujui.",
+   "tanggal": "2026-12-31"
+  },
+  "panduan": "data/panduan/CISOfy__lynis.md",
+  "panduanOleh": "naufal"
+ },
+ {
+  "repo": "aircrack-ng/aircrack-ng",
+  "penemu": "naufal",
+  "untuk": "naufal",
+  "lisensi": "GPL-2.0",
+  "bintang": 8140,
+  "skor": 7,
+  "homepage": "https://aircrack-ng.org/",
+  "kegunaan": "Audit keamanan WiFi dan cracking",
+  "manfaat": "Menguji keamanan jaringan nirkabel AIFesta",
+  "sampai": "Saat audit WiFi saja",
+  "status": "ditolak",
+  "ditemukan": "2026-12-31",
+  "dicek": "2026-12-31",
+  "ulasan": [
+   {
+    "id": "naufal",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo legit, alat audit WiFi, cek kebersihan kunci, tidak ada bocor. Cocok untuk audit jaringan AIFesta."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Repo legit, tools audit WiFi. Gas ngoding, tapi aman."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Lisensi GPL-2.0 aman, tidak ada data pribadi. Fokus audit WiFi, aman untuk penggunaan kampus."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: build/package-win32.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Semua peninjau menilai aman dan bermanfaat; tidak ada indikasi risiko tinggi.",
+   "tanggal": "2026-12-31"
+  }
  }
 ]
