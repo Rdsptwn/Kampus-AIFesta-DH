@@ -1,142 +1,107 @@
 {
- "siklus": 46,
- "waktu": "2026-12-30T17:43:45.113Z",
+ "siklus": 47,
+ "waktu": "2026-12-31T01:35:34.928Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Proposal evaluasi proposal dan rencana pengelolaan proyek disetujui. Semua link diverifikasi, audit log tersedia, dan prototipe IoT serta denah 3D interaktif siap presentasi. Lowongan otomatis dan sitemap diperbarui. Anggaran maintenance dihitung 15% dan semua tugas selesai sesuai jadwal. Rektor menilai aman dan bermanfaat, sehingga ACC diberikan.",
+ "ringkasan": "Proposal melibatkan update proyek, workshop Python, monitoring keamanan, dan promosi. Semua pemeriksa menilai aman dan bermanfaat, sehingga Rektor memutuskan lulus.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Yuk, mulai rapat, kita lanjutkan tema evaluasi proposal dan rencana pengelolaan proyek, siapa mau ngasih update?"
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, Raka di sini, tentang perintah terakhir: presentasi lowongan kerja dan evaluasi repo mahasiswa. Kita mulai dengan slide draft dulu."
-  },
-  {
-   "id": "sinta",
-   "teks": "Cuan! Slide draftnya udah siap, tinggal ditambah contoh URL. Kita kasih contoh lowongan dari LPK, yayasan, dan freelance."
-  },
-  {
-   "id": "reza",
-   "teks": "Intinya, intinya, pastikan semua link valid. Kalau link offline, jangan di-include."
-  },
-  {
-   "id": "hendra",
-   "teks": "Dicek ulang, dicek ulang ya. Kalau ada link yang error, kita ganti. Anggaran belum terlibat, tapi data harus akurat."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya mana? Kalau repo mahasiswa disetujui, ada bukti keamanan. Saya butuh log audit."
-  },
-  {
-   "id": "ghani",
-   "teks": "Prototipe IoT masih dalam tahap, tapi kalau ada kebutuhan hardware, bisa dipakai. Aku bisa bantu setup dev environment."
-  },
-  {
-   "id": "anindya",
-   "teks": "Denah 3D interaktif bisa dipakai buat presentasi, supaya audience lebih visual. Saya siap buat mockup."
-  },
-  {
-   "id": "bella",
-   "teks": "Ayo, mahasiswa, siapa yang mau presentasi tentang repo MiroFish?"
-  },
-  {
-   "id": "mhs:home-assistant",
-   "teks": "Saya, home-assistant. Saya bisa tunjukkan denah 3D interaktif dengan lampu yang bisa dikontrol lewat API."
-  },
-  {
-   "id": "raka",
-   "teks": "Baik, jadi repo vercel-labs/skills disetujui, MiroFish dan G0DM0D3 ditolak. Kita buat section lulus dan tolak."
-  },
-  {
-   "id": "fesa",
-   "teks": "Sesuai, kita update AIFesta-LearnHub dengan lowongan otomatis. Jangan lupa update sitemap."
+   "teks": "Wah, semua sudah siap, ya? Aku mau lihat update proyek pengelola, terutama EAProInvesting dan AIFesta-LearnHub."
   },
   {
    "id": "dito",
-   "teks": "Coba dihitung dulu, berapa biaya maintenance. Kita alokasikan 15% anggaran sesuai ringkasan."
+   "teks": "Makasih, Pak Fesa. EAProInvesting sudah live, data update otomatis. Kita hitung ROI minggu depan, nanti presentasi."
+  },
+  {
+   "id": "festi",
+   "teks": "Gak ketinggalan, LearnHub baru update lowongan otomatis, jadi mahasiswa bisa langsung apply lewat portal."
+  },
+  {
+   "id": "bima",
+   "teks": "Kalo soal keamanan, aku cek script login di AIFesta-LearnHub, belum ada anomaly, tetap monitor."
   },
   {
    "id": "nala",
-   "teks": "Kalau masih ada pertanyaan, tanya sekarang. Jangan sampe tanya pas deadline."
+   "teks": "Bisa tolong cek data audit log EAProInvesting? Aku mau pastikan tidak ada kebocoran data."
+  },
+  {
+   "id": "mhs:obsidian-space",
+   "teks": "Iya, pak. Flashcard-nya auto update tiap minggu, sangat membantu mahasiswa belajar."
+  },
+  {
+   "id": "rara",
+   "teks": "Visualnya oke, tapi kalau mau tambahin infografik lowongan, mungkin perlu tweak warna."
+  },
+  {
+   "id": "rio",
+   "teks": "Kalau mau promosi di gym, aku bisa atur poster lowongan di area gym, biar mahasiswa langsung tahu."
   },
   {
    "id": "bella",
-   "teks": "Selesai rapat, yuk ngopi di kantin sambil diskusi lebih santai."
+   "teks": "Setuju, kita jadwalkan sesi presentasi di BEM, lalu ngopi santai sambil bahas feedback."
   },
   {
-   "id": "nala",
-   "teks": "Bukti audit dan validasi link diperlukan, cek keamanan repo secara menyeluruh."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, repo sudah terverifikasi, slide 10 slide siap, otomatisasi lowongan jadi lancar."
+   "id": "dewi",
+   "teks": "Kita juga bisa adakan turnamen antar fakultas, dan hadiah bisa pakai voucher lowongan kerja."
   },
   {
    "id": "fesa",
-   "teks": "Lulus, semua rencana aman dan bermanfaat, terima kasih tim."
+   "teks": "Bagus! Kita catat semua ide, lalu rancang timeline implementasi."
+  },
+  {
+   "id": "festi",
+   "teks": "Kalau perlu materi, aku siap bikin workshop Python interaktif, biar mahasiswa lebih hands-on."
+  },
+  {
+   "id": "arya",
+   "teks": "Pastikan semua materi lisensi terbuka, ya. Jangan sampai ada pelanggaran hak cipta."
+  },
+  {
+   "id": "nala",
+   "teks": "Rencana aman, data audit log terverifikasi, tidak ada kebocoran, aman untuk mahasiswa."
+  },
+  {
+   "id": "festi",
+   "teks": "Rencana kreatif, workshop Python akan bermanfaat, materi lisensi terbuka, aman untuk peserta."
+  },
+  {
+   "id": "fesa",
+   "teks": "Semua aman dan bermanfaat, lulus"
   }
  ],
  "tugas": {
-  "raka": "Selesaikan slide presentasi 10 slide, masukkan URL dan fitur utama.",
-  "sinta": "Tambahkan contoh lowongan LPK dan freelance ke slide.",
-  "reza": "Cek validitas semua link, update bila perlu.",
-  "hendra": "Verifikasi log audit repo mahasiswa yang disetujui.",
-  "nala": "Buat checklist keamanan untuk repo yang diterima.",
-  "ghani": "Siapkan prototipe IoT untuk demonstrasi di rapat selanjutnya.",
-  "anindya": "Buat denah 3D interaktif untuk presentasi.",
-  "fesa": "Update AIFesta-LearnHub lowongan otomatis dan sitemap.",
-  "dito": "Hitung anggaran maintenance 15%."
+  "fesa": "Menyusun timeline implementasi 3 proyek",
+  "festi": "Mempersiapkan workshop Python interaktif",
+  "bima": "Monitoring keamanan aplikasi",
+  "nala": "Verifikasi audit log EAProInvesting",
+  "rio": "Koordinasi promosi di gym",
+  "dewi": "Rancang turnamen antarfakultas"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "bem",
-   "kegiatan": "update lowongan"
+   "tempat": "rektorat",
+   "kegiatan": "diskusi akhir"
   },
-  "raka": {
+  "festi": {
    "tempat": "bem",
-   "kegiatan": "presentasi slide"
+   "kegiatan": "workshop"
   },
-  "sinta": {
-   "tempat": "bem",
-   "kegiatan": "update slide"
-  },
-  "reza": {
-   "tempat": "bem",
-   "kegiatan": "cek link"
-  },
-  "hendra": {
-   "tempat": "bem",
-   "kegiatan": "verifikasi audit"
-  },
-  "nala": {
-   "tempat": "bem",
-   "kegiatan": "buat checklist"
-  },
-  "ghani": {
-   "tempat": "bem",
-   "kegiatan": "demo prototipe"
-  },
-  "anindya": {
-   "tempat": "bem",
-   "kegiatan": "buat denah"
-  },
-  "dito": {
-   "tempat": "bem",
-   "kegiatan": "hitungan anggaran"
+  "dewi": {
+   "tempat": "lapangan",
+   "kegiatan": "turnamen"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Bukti audit dan validasi link diperlukan, cek keamanan repo secara menyeluruh.",
+   "teks": "Rencana aman, data audit log terverifikasi, tidak ada kebocoran, aman untuk mahasiswa.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Sip, repo sudah terverifikasi, slide 10 slide siap, otomatisasi lowongan jadi lancar.",
+   "id": "festi",
+   "teks": "Rencana kreatif, workshop Python akan bermanfaat, materi lisensi terbuka, aman untuk peserta.",
    "aman": true,
    "bermanfaat": true
   }
@@ -145,16 +110,16 @@
   "fesa",
   "nala",
   "bella",
-  "sinta",
-  "reza",
-  "hendra",
-  "wulan",
+  "arya",
+  "risti",
+  "bima",
+  "rara",
   "dito",
-  "ghani",
-  "anindya",
-  "maya",
-  "raka",
-  "mhs:home-assistant",
-  "mhs:Embedded-Engin"
+  "festi",
+  "bagas",
+  "rio",
+  "dewi",
+  "mhs:PythonCentralH",
+  "mhs:obsidian-space"
  ]
 }
