@@ -1,107 +1,118 @@
 {
- "siklus": 47,
- "waktu": "2026-12-31T01:35:34.928Z",
+ "siklus": 48,
+ "waktu": "2026-12-31T07:35:39.537Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Proposal melibatkan update proyek, workshop Python, monitoring keamanan, dan promosi. Semua pemeriksa menilai aman dan bermanfaat, sehingga Rektor memutuskan lulus.",
+ "ringkasan": "Tiga repo mahasiswa dibagi lulus, proses, tolak. Audit API dan update slide aman. Semua pemeriksa setuju. Rektor mengesahkan lulus.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Wah, semua sudah siap, ya? Aku mau lihat update proyek pengelola, terutama EAProInvesting dan AIFesta-LearnHub."
+   "teks": "Selamat pagi semua, kita lanjutkan review proposal dan rencana pengelolaan proyek, nih."
   },
   {
-   "id": "dito",
-   "teks": "Makasih, Pak Fesa. EAProInvesting sudah live, data update otomatis. Kita hitung ROI minggu depan, nanti presentasi."
+   "id": "raka",
+   "teks": "Sip, jadi ada perintah terakhir Raka buat presentasi lowongan kerja. Kita perlu update slide, ya?"
   },
   {
    "id": "festi",
-   "teks": "Gak ketinggalan, LearnHub baru update lowongan otomatis, jadi mahasiswa bisa langsung apply lewat portal."
+   "teks": "Tau nggak sih, ada lagi proposal mahasiswa? Gimana statusnya, Raka?"
   },
   {
-   "id": "bima",
-   "teks": "Kalo soal keamanan, aku cek script login di AIFesta-LearnHub, belum ada anomaly, tetap monitor."
+   "id": "raka",
+   "teks": "Ada tiga repo, dua ditolak karena kurang bukti keamanan, satu disetujui. Kita pisahkan lulus, proses, tolak."
   },
   {
    "id": "nala",
-   "teks": "Bisa tolong cek data audit log EAProInvesting? Aku mau pastikan tidak ada kebocoran data."
+   "teks": "Buktinya mana? Pastikan vercel-labs/skills aman, jangan sampe kelewat compliance."
   },
   {
-   "id": "mhs:obsidian-space",
-   "teks": "Iya, pak. Flashcard-nya auto update tiap minggu, sangat membantu mahasiswa belajar."
-  },
-  {
-   "id": "rara",
-   "teks": "Visualnya oke, tapi kalau mau tambahin infografik lowongan, mungkin perlu tweak warna."
-  },
-  {
-   "id": "rio",
-   "teks": "Kalau mau promosi di gym, aku bisa atur poster lowongan di area gym, biar mahasiswa langsung tahu."
-  },
-  {
-   "id": "bella",
-   "teks": "Setuju, kita jadwalkan sesi presentasi di BEM, lalu ngopi santai sambil bahas feedback."
-  },
-  {
-   "id": "dewi",
-   "teks": "Kita juga bisa adakan turnamen antar fakultas, dan hadiah bisa pakai voucher lowongan kerja."
+   "id": "raka",
+   "teks": "Oke, saya sudah catat, vercel-labs/skills disetujui, sisanya ditolak."
   },
   {
    "id": "fesa",
-   "teks": "Bagus! Kita catat semua ide, lalu rancang timeline implementasi."
+   "teks": "Baik, kalau begitu mari kita fokus ke EAProInvesting, AIFesta-LearnHub, dan PPDB-demo."
+  },
+  {
+   "id": "fajar",
+   "teks": "Anggaran untuk AIFesta-LearnHub cukup, tapi saya butuh laporan biaya update otomatis."
   },
   {
    "id": "festi",
-   "teks": "Kalau perlu materi, aku siap bikin workshop Python interaktif, biar mahasiswa lebih hands-on."
+   "teks": "Kita bisa pakai PythonCentralHub untuk script monitoring. Saya bisa bantu modulnya."
   },
   {
-   "id": "arya",
-   "teks": "Pastikan semua materi lisensi terbuka, ya. Jangan sampai ada pelanggaran hak cipta."
+   "id": "mira",
+   "teks": "Untuk UI, pastikan dashboard tetap konsisten. Kita cek wireframe update otomatis."
+  },
+  {
+   "id": "tari",
+   "teks": "Pastikan user tidak kelelahan saat update data, pertimbangkan notifikasi ringan."
+  },
+  {
+   "id": "gilang",
+   "teks": "Ceritanya harus nempel, jadi kita bikin kampanye update data dengan storytelling visual."
   },
   {
    "id": "nala",
-   "teks": "Rencana aman, data audit log terverifikasi, tidak ada kebocoran, aman untuk mahasiswa."
-  },
-  {
-   "id": "festi",
-   "teks": "Rencana kreatif, workshop Python akan bermanfaat, materi lisensi terbuka, aman untuk peserta."
+   "teks": "Saya akan cek keamanan API yang digunakan untuk update otomatis, jangan lupa audit."
   },
   {
    "id": "fesa",
-   "teks": "Semua aman dan bermanfaat, lulus"
+   "teks": "Setuju. Rencana selanjutnya: finalisasi presentasi, verifikasi repo, dan update dashboard. Ayo ngopi bareng nanti."
+  },
+  {
+   "id": "nala",
+   "teks": "Bukti keamanan API perlu audit. Verifikasi kode, sertifikat TLS, dan log akses. Pastikan tidak ada data pribadi yang bocor."
+  },
+  {
+   "id": "raka",
+   "teks": "Repo mahasiswa sudah di-review. Dua disetujui, satu ditolak. Update slide sesuai status. Otomasi CI/CD untuk deploy aman."
+  },
+  {
+   "id": "fesa",
+   "teks": "Semua pemeriksa menyetujui keamanan dan manfaat. Proposal siap lulus. Lanjutkan implementasi."
   }
  ],
  "tugas": {
-  "fesa": "Menyusun timeline implementasi 3 proyek",
-  "festi": "Mempersiapkan workshop Python interaktif",
-  "bima": "Monitoring keamanan aplikasi",
-  "nala": "Verifikasi audit log EAProInvesting",
-  "rio": "Koordinasi promosi di gym",
-  "dewi": "Rancang turnamen antarfakultas"
+  "fesa": "Koordinasi finalisasi presentasi lowongan kerja",
+  "raka": "Revisi repo mahasiswa, pisahkan status",
+  "festi": "Sediakan modul Python untuk monitoring update",
+  "mira": "Review dan tweak UI dashboard update otomatis",
+  "nala": "Audit keamanan API update otomatis"
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi akhir"
+   "kegiatan": "ngopi santai"
+  },
+  "raka": {
+   "tempat": "bem",
+   "kegiatan": "review repo"
   },
   "festi": {
    "tempat": "bem",
-   "kegiatan": "workshop"
+   "kegiatan": "koding modul"
   },
-  "dewi": {
-   "tempat": "lapangan",
-   "kegiatan": "turnamen"
+  "mira": {
+   "tempat": "bem",
+   "kegiatan": "wireframe tweak"
+  },
+  "nala": {
+   "tempat": "bem",
+   "kegiatan": "audit API"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Rencana aman, data audit log terverifikasi, tidak ada kebocoran, aman untuk mahasiswa.",
+   "teks": "Bukti keamanan API perlu audit. Verifikasi kode, sertifikat TLS, dan log akses. Pastikan tidak ada data pribadi yang bocor.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "festi",
-   "teks": "Rencana kreatif, workshop Python akan bermanfaat, materi lisensi terbuka, aman untuk peserta.",
+   "id": "raka",
+   "teks": "Repo mahasiswa sudah di-review. Dua disetujui, satu ditolak. Update slide sesuai status. Otomasi CI/CD untuk deploy aman.",
    "aman": true,
    "bermanfaat": true
   }
@@ -110,16 +121,16 @@
   "fesa",
   "nala",
   "bella",
-  "arya",
-  "risti",
-  "bima",
-  "rara",
-  "dito",
+  "laras",
+  "gilang",
+  "tari",
+  "satya",
   "festi",
-  "bagas",
-  "rio",
-  "dewi",
-  "mhs:PythonCentralH",
-  "mhs:obsidian-space"
+  "fajar",
+  "lestari",
+  "mira",
+  "raka",
+  "mhs:Embedded-Engin",
+  "mhs:PythonCentralH"
  ]
 }
