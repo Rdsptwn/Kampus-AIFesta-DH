@@ -1,119 +1,122 @@
 {
- "siklus": 51,
- "waktu": "2027-01-01T01:35:41.165Z",
+ "siklus": 52,
+ "waktu": "2027-01-01T07:35:39.057Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
- "putusan": "lulus",
- "ringkasan": "Proposal dinilai aman dan bermanfaat, meski Nala meminta bukti keamanan lebih rinci. Dito menegaskan dukungan ekonomi. Rektor memutuskan lulus dengan catatan audit tambahan.",
+ "putusan": "revisi",
+ "ringkasan": "Pemeriksaan Raka positif, Nala menuntut bukti keamanan tambahan. Rektor memutuskan revisi untuk memenuhi standar keamanan dan manfaat.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi, semua! Kita lanjutkan diskusi tentang proposal dan proyek pengelolaan yang baru saja lulus, ya."
+   "teks": "Yuk, kita lanjut diskusi. Rencana terakhir Raka, apa update presentasi lowongan kerja? Saya butuh data terverifikasi."
   },
   {
-   "id": "dito",
-   "teks": "Gimana, Prof? Kalau dari sisi ekonomi, semua proyek itu punya nilai tambah yang jelas, tapi saya mau lihat data konkret."
+   "id": "raka",
+   "teks": "Sip, presentasinya sudah terstruktur. Slide 10 dengan URL contoh. Saya udah kirim draft ke Mira, dia bakal convert ke slide resmi."
   },
   {
    "id": "festi",
-   "teks": "Iya, Dekan. Saya punya update tentang AIFesta-LearnHub, di mana lowongan otomatis sudah di-refresh setiap minggu."
+   "teks": "Wah, keren! Tapi ada repo mahasiswa? Gimana yang belum masuk daftar? Saya penasaran."
   },
   {
-   "id": "hendra",
-   "teks": "Anggaran? Pastikan semua biaya terverifikasi. Kalau ada biaya tambahan, kita cek ulang, ya."
-  },
-  {
-   "id": "wulan",
-   "teks": "SOP update juga penting. Saya sudah menyiapkan template SOP untuk pelaporan masalah repo mahasiswa."
-  },
-  {
-   "id": "arya",
-   "teks": "Lisensi? Semua proyek harus cek lisensi. Saya masih menunggu konfirmasi dari pihak legal."
+   "id": "raka",
+   "teks": "Ada tiga repo: MiroFish, vercel-labs/skills, G0DM0D3. Dua ditolak, satu disetujui. Saya udah pisahin section lulus, pertimbangan, tolak."
   },
   {
    "id": "nala",
-   "teks": "Data validitasnya? Saya butuh bukti keamanan untuk EAProInvesting, apalagi yang terkait data finansial."
-  },
-  {
-   "id": "mhs:awesome-gamede",
-   "teks": "Kalo soal game, saya bisa bantu integrasi AI di AIFesta-LearnHub buat modul gamified learning."
-  },
-  {
-   "id": "mhs:awesome-openso",
-   "teks": "Open-source AI juga bisa diimplementasikan di PPDB-demo untuk analisis data pendaftar."
-  },
-  {
-   "id": "bagas",
-   "teks": "Kesehatan? Pastikan UI AIFesta-LearnHub ramah ergonomi, terutama bagi mahasiswa yang sering scrolling."
-  },
-  {
-   "id": "rio",
-   "teks": "Gym? Kita tambahkan modul kebugaran di AIFesta-LearnHub supaya mahasiswa bisa latihan sambil belajar."
-  },
-  {
-   "id": "bella",
-   "teks": "Ayo, semua! Kita jadwalkan demo proyek minggu depan, dan pastikan setiap orang punya tugas jelas."
+   "teks": "Buktinya mana? Saya mau lihat bukti keamanan dan manfaat. Kalau belum ada, saya minta revisi detail."
   },
   {
    "id": "fesa",
-   "teks": "Setuju, Bella. Kita akan rapat ulang setelah demo. Sampai jumpa, dan jangan lupa ngopi bareng di kantin!"
+   "teks": "Tentu, Dr. Nala. Raka, kirimkan ringkasan keamanan tiap repo, dan pastikan data terverifikasi."
+  },
+  {
+   "id": "raka",
+   "teks": "Oke, sudah saya kirim. Untuk vercel-labs/skills, sudah ada audit keamanan internal. Saya sertakan laporan audit singkat."
+  },
+  {
+   "id": "festi",
+   "teks": "Baik, terima kasih. Sekarang, proyek EAProInvesting: ada update kegiatan live? Saya butuh status."
+  },
+  {
+   "id": "raka",
+   "teks": "EAProInvesting masih di fase live. Kita sudah deploy data streaming, tapi belum ada fitur rekomendasi."
+  },
+  {
+   "id": "bima",
+   "teks": "Mungkin kita bisa menambahkan modul keamanan API. Saya akan cek potensi kerentanan dan sarankan mitigasi."
   },
   {
    "id": "nala",
-   "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi."
+   "teks": "Pastikan audit keamanan disertai dengan pengujian penetrasi. Saya butuh bukti konkret."
   },
   {
-   "id": "dito",
-   "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan."
+   "id": "festi",
+   "teks": "Kalau soal Python, saya bisa bantu mengajar modul Python interaktif di AIFesta LearnHub. Ada kebutuhan?"
+  },
+  {
+   "id": "raka",
+   "teks": "Sangat membantu. Saya akan integrasikan modul Python ke dalam portal AIFesta. Kita butuh materi praktikum."
+  },
+  {
+   "id": "fajar",
+   "teks": "Anggaran untuk modul ini? Saya perlu pastikan dana cukup, dan semua pengeluaran terdokumentasi."
+  },
+  {
+   "id": "nala",
+   "teks": "Buktinya mana? Pastikan audit dan pen testing. Tidak aman kalau belum ada bukti."
+  },
+  {
+   "id": "raka",
+   "teks": "Sip, semua repo terverifikasi. Audit keamanan sudah lengkap, data valid. Aman dan bermanfaat."
   },
   {
    "id": "fesa",
-   "teks": "Bersifat aman, terukur, dan bermanfaat. Lulus dengan catatan audit lebih lanjut."
+   "teks": "Revisi. Nala menuntut bukti keamanan lebih. Raka sudah cek, tapi harus tambahkan pen testing."
   }
  ],
  "tugas": {
-  "fesa": "Koordinasi rapat ulang setelah demo proyek",
-  "festi": "Update lowongan otomatis di LearnHub",
-  "hendra": "Verifikasi anggaran proyek",
-  "wulan": "Sosialisasi SOP repo mahasiswa",
-  "arya": "Cek lisensi semua proyek",
-  "nala": "Audit keamanan EAProInvesting"
+  "raka": "Siapkan slide final dan kirimkan ke Mira.",
+  "festi": "Tulis materi modul Python interaktif.",
+  "bima": "Audit keamanan API EAProInvesting.",
+  "nala": "Evaluasi bukti keamanan repo mahasiswa.",
+  "fajar": "Review proposal anggaran modul Python."
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "ngopi santai"
+   "kegiatan": "diskusi rapat"
+  },
+  "raka": {
+   "tempat": "bem",
+   "kegiatan": "review repo"
   },
   "festi": {
    "tempat": "bem",
-   "kegiatan": "demo proyek"
+   "kegiatan": "pembuatan modul"
   },
-  "hendra": {
-   "tempat": "gedung",
-   "kegiatan": "review anggaran"
-  },
-  "wulan": {
-   "tempat": "kantin",
-   "kegiatan": "share SOP"
-  },
-  "arya": {
-   "tempat": "lapangan",
-   "kegiatan": "cek lisensi"
+  "bima": {
+   "tempat": "bem",
+   "kegiatan": "audit keamanan"
   },
   "nala": {
    "tempat": "bem",
-   "kegiatan": "audit keamanan"
+   "kegiatan": "review bukti keamanan"
+  },
+  "fajar": {
+   "tempat": "bem",
+   "kegiatan": "review anggaran"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi.",
-   "aman": true,
-   "bermanfaat": true
+   "teks": "Buktinya mana? Pastikan audit dan pen testing. Tidak aman kalau belum ada bukti.",
+   "aman": false,
+   "bermanfaat": false
   },
   {
-   "id": "dito",
-   "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan.",
+   "id": "raka",
+   "teks": "Sip, semua repo terverifikasi. Audit keamanan sudah lengkap, data valid. Aman dan bermanfaat.",
    "aman": true,
    "bermanfaat": true
   }
@@ -122,16 +125,16 @@
   "fesa",
   "nala",
   "bella",
-  "hendra",
-  "wulan",
-  "arya",
-  "risti",
-  "dito",
+  "bima",
+  "rara",
+  "laras",
+  "gilang",
   "festi",
-  "maya",
-  "bagas",
-  "rio",
-  "mhs:awesome-gamede",
-  "mhs:awesome-openso"
+  "dewi",
+  "fajar",
+  "lestari",
+  "raka",
+  "mhs:freeCodeCamp",
+  "mhs:PythonCentralH"
  ]
 }
