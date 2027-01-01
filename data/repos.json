@@ -8,12 +8,28 @@
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
   "diperbarui": "2027-01-01",
   "commit": [
-   "chore: cache-bust asset version",
-   "chore(data): daily market sync",
+   "chore(data): live",
+   "chore(data): live",
    "chore(data): live"
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2027-01-01",
+  "commit": [
+   "PPDB jadi SPMB, catatan izin karya di footer, entri Fesa izin karya",
+   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
+   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo"
+  ],
+  "pemilikAgen": "fesa",
+  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "AIFesta-LearnHub",
@@ -46,22 +62,6 @@
   ],
   "pemilikAgen": "",
   "logo": ""
- },
- {
-  "nama": "porto_AIFesta_Digitalhub",
-  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
-  "deskripsi": "Porto,compro AIFESTA Digital Hub",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2026-12-31",
-  "commit": [
-   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
-   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo",
-   "Tombol kontak: Chat WhatsApp dengan pesan terisi, Kirim email dengan subjek; perbandingan "
-  ],
-  "pemilikAgen": "fesa",
-  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "ppdb-demo",
