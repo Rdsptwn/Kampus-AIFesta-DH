@@ -1,5 +1,92 @@
 [
  {
+  "siklus": 51,
+  "waktu": "2027-01-01T01:35:41.165Z",
+  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+  "putusan": "lulus",
+  "ringkasan": "Proposal dinilai aman dan bermanfaat, meski Nala meminta bukti keamanan lebih rinci. Dito menegaskan dukungan ekonomi. Rektor memutuskan lulus dengan catatan audit tambahan.",
+  "obrolan": [
+   {
+    "id": "fesa",
+    "teks": "Selamat pagi, semua! Kita lanjutkan diskusi tentang proposal dan proyek pengelolaan yang baru saja lulus, ya."
+   },
+   {
+    "id": "dito",
+    "teks": "Gimana, Prof? Kalau dari sisi ekonomi, semua proyek itu punya nilai tambah yang jelas, tapi saya mau lihat data konkret."
+   },
+   {
+    "id": "festi",
+    "teks": "Iya, Dekan. Saya punya update tentang AIFesta-LearnHub, di mana lowongan otomatis sudah di-refresh setiap minggu."
+   },
+   {
+    "id": "hendra",
+    "teks": "Anggaran? Pastikan semua biaya terverifikasi. Kalau ada biaya tambahan, kita cek ulang, ya."
+   },
+   {
+    "id": "wulan",
+    "teks": "SOP update juga penting. Saya sudah menyiapkan template SOP untuk pelaporan masalah repo mahasiswa."
+   },
+   {
+    "id": "arya",
+    "teks": "Lisensi? Semua proyek harus cek lisensi. Saya masih menunggu konfirmasi dari pihak legal."
+   },
+   {
+    "id": "nala",
+    "teks": "Data validitasnya? Saya butuh bukti keamanan untuk EAProInvesting, apalagi yang terkait data finansial."
+   },
+   {
+    "id": "mhs:awesome-gamede",
+    "teks": "Kalo soal game, saya bisa bantu integrasi AI di AIFesta-LearnHub buat modul gamified learning."
+   },
+   {
+    "id": "mhs:awesome-openso",
+    "teks": "Open-source AI juga bisa diimplementasikan di PPDB-demo untuk analisis data pendaftar."
+   },
+   {
+    "id": "bagas",
+    "teks": "Kesehatan? Pastikan UI AIFesta-LearnHub ramah ergonomi, terutama bagi mahasiswa yang sering scrolling."
+   },
+   {
+    "id": "rio",
+    "teks": "Gym? Kita tambahkan modul kebugaran di AIFesta-LearnHub supaya mahasiswa bisa latihan sambil belajar."
+   },
+   {
+    "id": "bella",
+    "teks": "Ayo, semua! Kita jadwalkan demo proyek minggu depan, dan pastikan setiap orang punya tugas jelas."
+   },
+   {
+    "id": "fesa",
+    "teks": "Setuju, Bella. Kita akan rapat ulang setelah demo. Sampai jumpa, dan jangan lupa ngopi bareng di kantin!"
+   },
+   {
+    "id": "nala",
+    "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi."
+   },
+   {
+    "id": "dito",
+    "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan."
+   },
+   {
+    "id": "fesa",
+    "teks": "Bersifat aman, terukur, dan bermanfaat. Lulus dengan catatan audit lebih lanjut."
+   }
+  ],
+  "pemeriksaan": [
+   {
+    "id": "nala",
+    "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi.",
+    "aman": true,
+    "bermanfaat": true
+   },
+   {
+    "id": "dito",
+    "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan.",
+    "aman": true,
+    "bermanfaat": true
+   }
+  ]
+ },
+ {
   "siklus": 50,
   "waktu": "2026-12-31T17:56:37.315Z",
   "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",

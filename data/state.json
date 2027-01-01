@@ -1,123 +1,119 @@
 {
- "siklus": 50,
- "waktu": "2026-12-31T17:56:37.315Z",
+ "siklus": 51,
+ "waktu": "2027-01-01T01:35:41.165Z",
  "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
  "putusan": "lulus",
- "ringkasan": "Kedua pemeriksa menilai rencana aman, tidak melanggar lisensi, privasi, atau AI tidak terdaftar. Prosedur verifikasi lengkap, audit terlampir. Rektor memutuskan lulus.",
+ "ringkasan": "Proposal dinilai aman dan bermanfaat, meski Nala meminta bukti keamanan lebih rinci. Dito menegaskan dukungan ekonomi. Rektor memutuskan lulus dengan catatan audit tambahan.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Yo, kita lanjut dari evaluasi tadi, nih, Raka, ada update presentasi lowongan apa? Saya mau pastiin data masih akurat."
-  },
-  {
-   "id": "raka",
-   "teks": "Sip, Prof, presentasinya udah siap 10 slide, link URL, fitur utama. Saya kirimkan draft ke Mira, nanti jadi slide final. Biar semua mahasiswa paham."
-  },
-  {
-   "id": "fesa",
-   "teks": "Mantap, Raka. Pastikan semua website resmi, pihak ketiga, dan freelance tercakup. Saya mau cek apakah ada bias atau rekomendasi yang berpotensi merugikan."
-  },
-  {
-   "id": "raka",
-   "teks": "Oke, Prof. Saya juga udah cek tiga repo mahasiswa: MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui. Ada section lulus dan tolak."
-  },
-  {
-   "id": "fesa",
-   "teks": "Gak masalah, Raka. Tapi kenapa repo yang disetujui belum langsung masuk daftar mahasiswa? Ada prosedur tambahan?"
-  },
-  {
-   "id": "raka",
-   "teks": "Ada, Prof. Kita harus verifikasi keamanan, integritas data, dan pastikan dokumentasi lengkap. Setelah itu, bisa masuk daftar mahasiswa."
-  },
-  {
-   "id": "nala",
-   "teks": "Buktinya mana, Raka? Saya butuh audit keamanan, token vault, dan integrasi AI google/adk-python yang jelas. Tanpa bukti, saya tidak setuju."
-  },
-  {
-   "id": "raka",
-   "teks": "Saya sudah cek audit, token vault aman, dan integrasi google/adk-python sudah teruji di repo vercel-labs/skills. Saya siap bagikan log audit."
-  },
-  {
-   "id": "fesa",
-   "teks": "Oke, kalau begitu, kita lanjutkan. Dito, sinta, reza, apa rencana ekonomi dan strategi untuk EAProInvesting?"
+   "teks": "Selamat pagi, semua! Kita lanjutkan diskusi tentang proposal dan proyek pengelolaan yang baru saja lulus, ya."
   },
   {
    "id": "dito",
-   "teks": "Dari data terbaru, EAProInvesting bisa memanfaatkan market saham lokal, dengan model edukasi berbasis simulasi. Kita target 1000 mahasiswa dalam 4 minggu."
+   "teks": "Gimana, Prof? Kalau dari sisi ekonomi, semua proyek itu punya nilai tambah yang jelas, tapi saya mau lihat data konkret."
   },
   {
-   "id": "sinta",
-   "teks": "Cuan jelas! Kita bisa pakai pricing tier untuk layanan premium. Harga kompetitif, tapi tetap memberi value."
+   "id": "festi",
+   "teks": "Iya, Dekan. Saya punya update tentang AIFesta-LearnHub, di mana lowongan otomatis sudah di-refresh setiap minggu."
   },
   {
-   "id": "reza",
-   "teks": "Intinya: KPI pertumbuhan user, retention, dan revenue. Kita pakai kanvas bisnis, dan monitor lewat dashboard."
+   "id": "hendra",
+   "teks": "Anggaran? Pastikan semua biaya terverifikasi. Kalau ada biaya tambahan, kita cek ulang, ya."
   },
   {
-   "id": "ghani",
-   "teks": "Kalau ngomongin embedded, saya bisa bantu prototipe alat monitoring kesehatan kampus, pakai m3y54m roadmap."
+   "id": "wulan",
+   "teks": "SOP update juga penting. Saya sudah menyiapkan template SOP untuk pelaporan masalah repo mahasiswa."
   },
   {
-   "id": "anindya",
-   "teks": "Di sisi desain, saya siap buat denah 3D interaktif, pakai shmuelzon/home-assistant-floor-plan. Biar kampus lebih ramah pengguna."
-  },
-  {
-   "id": "bella",
-   "teks": "Ayo, mahasiswa, kita jadwalkan workshop ngopi santai di kantin. Biar ide-ide fresh dan networking lancar."
-  },
-  {
-   "id": "nisa",
-   "teks": "Workshop itu cocok banget, Bella. Saya akan siapkan modul LearnHub tentang integrasi AI dan embedded system."
+   "id": "arya",
+   "teks": "Lisensi? Semua proyek harus cek lisensi. Saya masih menunggu konfirmasi dari pihak legal."
   },
   {
    "id": "nala",
-   "teks": "Audit aman, dokumentasi lengkap, token vault aman, integrasi google/adk-python teruji. Tidak ada pelanggaran lisensi atau privasi. Bermanfaat untuk verifikasi keamanan."
+   "teks": "Data validitasnya? Saya butuh bukti keamanan untuk EAProInvesting, apalagi yang terkait data finansial."
   },
   {
-   "id": "raka",
-   "teks": "Semua repo terverifikasi, prosedur aman, dokumentasi lengkap. Tidak ada risiko keamanan atau pelanggaran lisensi. Bermanfaat untuk kelengkapan proses."
+   "id": "mhs:awesome-gamede",
+   "teks": "Kalo soal game, saya bisa bantu integrasi AI di AIFesta-LearnHub buat modul gamified learning."
+  },
+  {
+   "id": "mhs:awesome-openso",
+   "teks": "Open-source AI juga bisa diimplementasikan di PPDB-demo untuk analisis data pendaftar."
+  },
+  {
+   "id": "bagas",
+   "teks": "Kesehatan? Pastikan UI AIFesta-LearnHub ramah ergonomi, terutama bagi mahasiswa yang sering scrolling."
+  },
+  {
+   "id": "rio",
+   "teks": "Gym? Kita tambahkan modul kebugaran di AIFesta-LearnHub supaya mahasiswa bisa latihan sambil belajar."
+  },
+  {
+   "id": "bella",
+   "teks": "Ayo, semua! Kita jadwalkan demo proyek minggu depan, dan pastikan setiap orang punya tugas jelas."
   },
   {
    "id": "fesa",
-   "teks": "Semua pemeriksaan aman dan bermanfaat, jadi ACC dapat dilanjutkan."
+   "teks": "Setuju, Bella. Kita akan rapat ulang setelah demo. Sampai jumpa, dan jangan lupa ngopi bareng di kantin!"
+  },
+  {
+   "id": "nala",
+   "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi."
+  },
+  {
+   "id": "dito",
+   "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan."
+  },
+  {
+   "id": "fesa",
+   "teks": "Bersifat aman, terukur, dan bermanfaat. Lulus dengan catatan audit lebih lanjut."
   }
  ],
  "tugas": {
-  "raka": "Kirimkan draft presentasi ke Mira dan verifikasi audit keamanan repo",
-  "fesa": "Setujui prosedur masuk daftar mahasiswa dan koordinasi dengan Raka",
-  "dito": "Rancang model edukasi EAProInvesting dan KPI",
-  "sinta": "Tentukan harga tier layanan premium",
-  "ghani": "Buat prototipe embedded health monitoring",
-  "anindya": "Siapkan denah 3D interaktif kampus"
+  "fesa": "Koordinasi rapat ulang setelah demo proyek",
+  "festi": "Update lowongan otomatis di LearnHub",
+  "hendra": "Verifikasi anggaran proyek",
+  "wulan": "Sosialisasi SOP repo mahasiswa",
+  "arya": "Cek lisensi semua proyek",
+  "nala": "Audit keamanan EAProInvesting"
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi akhir proyek"
+   "kegiatan": "ngopi santai"
   },
-  "raka": {
+  "festi": {
    "tempat": "bem",
-   "kegiatan": "presentasi lowongan"
+   "kegiatan": "demo proyek"
   },
-  "anindya": {
-   "tempat": "taman",
-   "kegiatan": "denah 3D"
+  "hendra": {
+   "tempat": "gedung",
+   "kegiatan": "review anggaran"
   },
-  "bella": {
+  "wulan": {
    "tempat": "kantin",
-   "kegiatan": "workshop ngopi"
+   "kegiatan": "share SOP"
+  },
+  "arya": {
+   "tempat": "lapangan",
+   "kegiatan": "cek lisensi"
+  },
+  "nala": {
+   "tempat": "bem",
+   "kegiatan": "audit keamanan"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Audit aman, dokumentasi lengkap, token vault aman, integrasi google/adk-python teruji. Tidak ada pelanggaran lisensi atau privasi. Bermanfaat untuk verifikasi keamanan.",
+   "teks": "Bisa, tapi butuh audit bukti keamanan data dan test penetrasi.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "raka",
-   "teks": "Semua repo terverifikasi, prosedur aman, dokumentasi lengkap. Tidak ada risiko keamanan atau pelanggaran lisensi. Bermanfaat untuk kelengkapan proses.",
+   "id": "dito",
+   "teks": "Ekonomi terjaga, anggaran terverifikasi. Cukup aman dan menguntungkan.",
    "aman": true,
    "bermanfaat": true
   }
@@ -126,16 +122,16 @@
   "fesa",
   "nala",
   "bella",
-  "nisa",
-  "adit",
-  "sinta",
-  "reza",
+  "hendra",
+  "wulan",
+  "arya",
+  "risti",
   "dito",
-  "satria",
-  "ghani",
-  "anindya",
-  "raka",
-  "mhs:adk-python",
-  "mhs:home-assistant"
+  "festi",
+  "maya",
+  "bagas",
+  "rio",
+  "mhs:awesome-gamede",
+  "mhs:awesome-openso"
  ]
 }
