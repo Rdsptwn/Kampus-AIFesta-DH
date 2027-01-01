@@ -1,7 +1,71 @@
 {
- "waktu": "2027-01-01T08:30:49.427Z",
- "siklus": 53,
+ "waktu": "2027-01-01T10:35:41.337Z",
+ "siklus": 54,
  "pasangan": [
+  {
+   "a": "salsa",
+   "b": "rara",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka udah finish draft proposal, siap ke slide, gaes, mau kopi?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Kopi enak, terus update di EAProInvesting, ada update market sync?"
+    },
+    {
+     "w": "a",
+     "t": "Ya, market sync selesai, tinggal test di kasir-demo, mau bantu?"
+    },
+    {
+     "w": "b",
+     "t": "Bisa, tapi fokus dulu ke vercel-labs/skills, lulus, siap deploy?"
+    },
+    {
+     "w": "a",
+     "t": "Udah, deploy ke staging, nanti review keamanan, kalau oke kita push!"
+    },
+    {
+     "w": "b",
+     "t": "Oke, tinggal cek repo MiroFish, G0DM0D3, setuju tidak?"
+    },
+    {
+     "w": "a",
+     "t": "Dua ditolak, satu disetujui, semua diupdate ke board Kanban. Bye!"
+    }
+   ]
+  },
+  {
+   "a": "adit",
+   "b": "hendra",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Kita udah review semua repo, G0DM0D3 dan MiroFish ditolak, skills disetujui, nih."
+    },
+    {
+     "w": "b",
+     "t": "Iya, dan Raka udah nyiapin slide tentang lowongan kerja, tapi masih ada bagian yang perlu update URL."
+    },
+    {
+     "w": "a",
+     "t": "Buatkan juga section rekap mahasiswa, pisahin lulus dan tolak, biar rapat nanti lancar."
+    },
+    {
+     "w": "b",
+     "t": "Tapi mau ngasih kopi dulu? Tenang, saya ambil kopi susu, biar fokus ngurus anggaran.",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi siap! Biar sesi edukasi kesehatan juga lancar, jangan lupa cuci tangan, ya!"
+    }
+   ]
+  },
   {
    "a": "bella",
    "b": "festi",
@@ -1252,73 +1316,43 @@
      "t": "Siap, bro. Aku cek laporan keuangan, dan kita atur timeline presentasi lowongan. Cheers!"
     }
    ]
-  },
+  }
+ ],
+ "umum": [
   {
-   "a": "ghani",
-   "b": "mira",
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
     {
      "w": "a",
-     "t": "Kita udah review repo, vercel-labs disetujui, dua lainnya ditolak karena keamanan."
+     "t": "Gak nyangka semua rencana lulus, rektor setuju, audit keamanan udah terjadwal."
     },
     {
      "w": "b",
-     "t": "Maka tugas kita sekarang update KPI dan bukti keamanan di EAProInvesting, jangan lupa sync 24 jam."
+     "t": "Iya, gue udah cek laporan, anggaran oke, prototipe lancar, tinggal presentasi."
     },
     {
      "w": "a",
-     "t": "Oke, saya cek live data, tapi prototipe emergency app masih belum terintegrasi ke Firestore."
-    },
-    {
-     "w": "b",
-     "t": "Biar cepat, aku bikin mockup UI, padang 3 piksel, jangan dosa, nanti kontras warnanya juga."
-    },
-    {
-     "w": "a",
-     "t": "Kalau mau kopi, aku bareng, tapi nanti kalau deadline close, kita harus push final presentasi.",
+     "t": "Kalau mau ngasih kopi? Aku udah sediakan latte, mau?",
      "tawar": true
     },
     {
      "w": "b",
-     "t": "Sip, kopi dulu, nanti revisi data, verifikasi KPI, dan pastikan semua dokumentasi terupdate di repo."
+     "t": "Makasih, kopi enak! Boleh nanya soal proposal mahasiswa? Gak ada repo mahasiswa yang masuk?"
+    },
+    {
+     "w": "a",
+     "t": "Mira udah bagi section lulus, proses, tolak. Gak ada yang belum terdaftar."
+    },
+    {
+     "w": "b",
+     "t": "Baik, jadi fokus ke vercel-labs/skills yang disetujui, dan update dashboard tim."
+    },
+    {
+     "w": "a",
+     "t": "Betul, kita update dashboard dengan mockup baru, API draft, dan SOP pelaporan."
     }
    ]
   },
-  {
-   "a": "wulan",
-   "b": "bima",
-   "topik": "Rapat Evaluasi Proposal & Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Wulan: Jadi, Rektor menolak lulus tanpa revisi keamanan, ya?"
-    },
-    {
-     "w": "b",
-     "t": "Bima: Gak masalah, gue siap cek repo lagi, tapi santai dulu, kopi?",
-     "tawar": true
-    },
-    {
-     "w": "a",
-     "t": "Wulan: Udah, kopi disedap, nanti gue kirim template SOP biar rapih."
-    },
-    {
-     "w": "b",
-     "t": "Bima: Sip, gue cek vercel-labs/skills dulu, itu lulus, tinggal update dokumentasi."
-    },
-    {
-     "w": "a",
-     "t": "Wulan: Bener, tapi MiroFish dan G0DM0D3 ditolak, kita harus menambah bukti keamanan."
-    },
-    {
-     "w": "b",
-     "t": "Bima: Oke, gue siap buat mockup dashboard, biar mahasiswa tau prosedur revisi."
-    }
-   ]
-  }
- ],
- "umum": [
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
@@ -1968,27 +2002,6 @@
     {
      "w": "a",
      "t": "Selesai, kita ajukan ke tim pengelola, target release bulan depan."
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "A: Bro, AIFesta-LearnHub lolos, semua audit, test unit, MIT, CI/CD, API aman, siap jalan."
-    },
-    {
-     "w": "b",
-     "t": "B: Keren! Raka sudah nyiapin slide 10 slide, URL contoh, fitur utama, tinggal Mira tweak."
-    },
-    {
-     "w": "a",
-     "t": "A: Iya, tapi MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui, ga ada repo mahasiswa."
-    },
-    {
-     "w": "b",
-     "t": "B: Gimana sih, Mira, Kenzo, Dika, Bima, Sinta udah siap dashboard & SOP laporan?"
     }
    ]
   }
