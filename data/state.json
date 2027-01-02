@@ -1,129 +1,126 @@
 {
- "siklus": 55,
- "waktu": "2027-01-02T01:36:00.456Z",
- "tema": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+ "siklus": 56,
+ "waktu": "2027-01-02T04:35:35.644Z",
+ "tema": "Rapat Perencanaan AIFesta 2027",
  "putusan": "lulus",
- "ringkasan": "Kedua pemeriksa menyatakan aman dan bermanfaat. Rektor memutuskan ACC lulus karena tidak ada pelanggaran lisensi, privasi, atau risiko berbahaya.",
+ "ringkasan": "Diskusi menitikberatkan keamanan API, audit kode, lisensi open source, dan otomasi presentasi. Semua pemeriksa menilai rencana aman dan bermanfaat. Rektor memutuskan lulus tanpa revisi.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi semua, ayo kita teruskan pembahasan proposal sebelumnya, fokus ke proyek EAProInvesting dan AIFesta-LearnHub."
+   "teks": "Selamat pagi, semua! Kita lanjut dari evaluasi proposal, sekarang fokus ke rencana pengelolaan proyek dan mahasiswa baru."
   },
   {
-   "id": "dito",
-   "teks": "Terima kasih, Pak Fesa. Dari sisi ekonomi, kita butuh analisis ROI untuk EAProInvesting, agar tetap kompetitif di pasar."
+   "id": "raka",
+   "teks": "Sip, Pak Fesa. Perintah terakhir Raka sudah diupdate, ada presentasi lowongan kerja dan evaluasi repo mahasiswa."
   },
   {
-   "id": "sinta",
-   "teks": "Cuan itu penting, tapi jangan lupa nilai tambah edukasi di AIFesta-LearnHub, bisa jadi nilai jual unik."
+   "id": "festi",
+   "teks": "Keren, Raka. Untuk AIFesta LearnHub, update lowongan otomatis sudah selesai. Kita perlu integrasi dengan portal lowongan resmi."
   },
   {
-   "id": "reza",
-   "teks": "Intinya, kita pakai kanvas bisnis untuk tiap proyek, pastikan KPI jelas dan terukur."
-  },
-  {
-   "id": "hendra",
-   "teks": "Anggaran harus cek ulang, pak Dito. Data sebelumnya belum lengkap, kita perlu audit internal dulu."
-  },
-  {
-   "id": "wulan",
-   "teks": "SOP pengelolaan proyek harus diupdate, saya siap bikin template jadwal dan arsip digital."
+   "id": "bima",
+   "teks": "Buat integrasi, saya bisa bantu cek API keamanan. Pastikan tokennya aman, ga ada skrip yang mencurigakan."
   },
   {
    "id": "nala",
-   "teks": "Sebelum kita setuju, saya mau uji coba alat AI Google/ADK-Python untuk validasi data keuangan."
+   "teks": "Buktinya mana, Bima? Saya butuh audit kode dan review logikanya, jangan asal-aso."
   },
   {
-   "id": "anindya",
-   "teks": "Saya juga punya denah 3D interaktif menggunakan home-assistant-floor-plan, bisa bantu visualisasi ruang kerja proyek."
+   "id": "bima",
+   "teks": "Oke, saya akan kirimkan log audit di repo. Kode sudah terpisah modul, mudah dicek."
   },
   {
-   "id": "maya",
-   "teks": "Jangan lupa, kesehatan tim penting. Sediakan ruang relaksasi dan jadwal istirahat yang teratur."
+   "id": "rara",
+   "teks": "Vibes-nya dapet banget! Kita pakai template minimalis, warna biru laut, font Montserrat."
   },
   {
-   "id": "bagas",
-   "teks": "Kantin harus gizi, saya siap audit menu dan rekomendasi gizi mahasiswa."
+   "id": "rio",
+   "teks": "Kalau ada modul latihan kebugaran, jangan lupa sertakan pemanasan. Saya siap nambah skrip yoga singkat."
   },
   {
-   "id": "bella",
-   "teks": "Mahasiswa baru, kalian siap? Ayo sumbang ide dan skill kalian, terutama di bidang web dan desain."
+   "id": "dewi",
+   "teks": "Turnamen antar fakultas? Kita bisa pakai sistem pendaftaran online lewat AIFesta DigitalHub."
   },
   {
-   "id": "mhs:obsidian-space",
-   "teks": "Saya bisa bantu buat flashcard otomatis di Obsidian untuk materi belajar proyek."
+   "id": "fajar",
+   "teks": "Anggaran untuk turnamen, saya sudah siapkan draft 100 juta. Harus transparan, semua bukti terlampir."
   },
   {
-   "id": "mhs:dbmate",
-   "teks": "Saya akan migrasi database proyek ke dbmate, bikin versi ringan dan mudah dikelola."
+   "id": "arya",
+   "teks": "Bentar, lisensinya apa? Pastikan semua modul open source sesuai GPL."
   },
   {
    "id": "fesa",
-   "teks": "Bagus, semua sudah siap. Mari kita tetapkan tugas dan timeline, serta rencana evaluasi bulanan."
+   "teks": "Setuju, Arya. Kita cek lisensi semua repo sebelum deploy. Raka, update status repo."
+  },
+  {
+   "id": "raka",
+   "teks": "MiroFish dan G0DM0D3 ditolak, vercel-labs/skills disetujui. Saya sudah pisahkan section lulus dan tolak."
+  },
+  {
+   "id": "festi",
+   "teks": "Baik, kita jadwalkan review lanjutan di ruang BEM. Ngopi santai di kantin sambil diskusi."
   },
   {
    "id": "nala",
-   "teks": "AI validasi data keuangan aman, bermanfaat jika diuji, tidak melanggar lisensi."
+   "teks": "Audit API aman, token terlindung, tidak ada skrip mencurigakan. Kode terpisah modul, mudah diuji. Perlu verifikasi log audit lengkap."
   },
   {
-   "id": "dito",
-   "teks": "Analisis ROI aman, bermanfaat, data transparan, tidak ada risiko hukum."
+   "id": "raka",
+   "teks": "Otomasi presentasi lowongan siap, repo terpisah lulus/tolak. Integrasi portal lowongan sudah direncanakan. Proses GitHub Actions berjalan lancar."
   },
   {
    "id": "fesa",
-   "teks": "Semua aman dan bermanfaat, ACC lulus."
+   "teks": "Rencana aman, bermanfaat, semua modul teraudit. Lulus."
   }
  ],
  "tugas": {
-  "fesa": "Tentukan KPI dan milestone proyek EAProInvesting.",
-  "dito": "Lakukan analisis ROI dan presentasi ke dewan.",
-  "sinta": "Kembangkan modul edukasi baru di AIFesta-LearnHub.",
-  "nala": "Uji coba AI Google/ADK-Python pada data keuangan.",
-  "anindya": "Sediakan denah 3D interaktif proyek.",
-  "maya": "Buat jadwal kesehatan tim.",
-  "bagas": "Audit menu kantin dan rekomendasi gizi.",
-  "bella": "Koordinasi aspirasi mahasiswa."
+  "raka": "Siapkan slide presentasi lowongan dan update repo",
+  "bima": "Audit keamanan API lowongan",
+  "nala": "Review kode integrasi",
+  "fajar": "Finalisasi anggaran turnamen",
+  "fesa": "Setujui lisensi dan koordinasi rapat BEM"
  },
  "aktivitas": {
   "fesa": {
-   "tempat": "rektorat",
-   "kegiatan": "ngopi santai"
-  },
-  "dito": {
-   "tempat": "gedung",
-   "kegiatan": "presentasi ROI"
-  },
-  "sinta": {
    "tempat": "bem",
-   "kegiatan": "diskusi peluang"
+   "kegiatan": "review rapat dan ngopi"
   },
-  "reza": {
-   "tempat": "kantin",
-   "kegiatan": "review kanvas"
-  },
-  "hendra": {
-   "tempat": "lapangan",
-   "kegiatan": "audit anggaran"
-  },
-  "bagas": {
-   "tempat": "kantin",
-   "kegiatan": "audit gizi"
-  },
-  "bella": {
+  "raka": {
    "tempat": "bem",
-   "kegiatan": "koordinasi mahasiswa"
+   "kegiatan": "presentasi slide"
+  },
+  "festi": {
+   "tempat": "bem",
+   "kegiatan": "diskusi visual"
+  },
+  "bima": {
+   "tempat": "bem",
+   "kegiatan": "audit kode"
+  },
+  "nala": {
+   "tempat": "bem",
+   "kegiatan": "review kode"
+  },
+  "fajar": {
+   "tempat": "bem",
+   "kegiatan": "anggaran"
+  },
+  "arya": {
+   "tempat": "bem",
+   "kegiatan": "cek lisensi"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "AI validasi data keuangan aman, bermanfaat jika diuji, tidak melanggar lisensi.",
+   "teks": "Audit API aman, token terlindung, tidak ada skrip mencurigakan. Kode terpisah modul, mudah diuji. Perlu verifikasi log audit lengkap.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "dito",
-   "teks": "Analisis ROI aman, bermanfaat, data transparan, tidak ada risiko hukum.",
+   "id": "raka",
+   "teks": "Otomasi presentasi lowongan siap, repo terpisah lulus/tolak. Integrasi portal lowongan sudah direncanakan. Proses GitHub Actions berjalan lancar.",
    "aman": true,
    "bermanfaat": true
   }
@@ -132,15 +129,17 @@
   "fesa",
   "nala",
   "bella",
-  "sinta",
-  "reza",
-  "hendra",
-  "wulan",
+  "arya",
+  "risti",
+  "bima",
+  "rara",
   "dito",
-  "anindya",
-  "maya",
-  "bagas",
-  "mhs:obsidian-space",
-  "mhs:dbmate"
+  "festi",
+  "rio",
+  "dewi",
+  "fajar",
+  "raka",
+  "mhs:platformio-cor",
+  "mhs:memos"
  ]
 }
