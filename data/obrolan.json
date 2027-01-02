@@ -1,7 +1,75 @@
 {
- "waktu": "2027-01-01T10:35:41.337Z",
- "siklus": 54,
+ "waktu": "2027-01-02T01:36:20.761Z",
+ "siklus": 55,
  "pasangan": [
+  {
+   "a": "bella",
+   "b": "ayu",
+   "topik": "Rapat Evaluasi Proposal & Proyek Pengelolaan",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Eh, Raka udah ACC proposal, nih?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, semua aman, nggak ada pelanggaran lisensi. Gak usah khawatir!"
+    },
+    {
+     "w": "a",
+     "t": "Oke, jadi tugas hari ini kita fokus update proyek AIFesta-LearnHub, kan?"
+    },
+    {
+     "w": "b",
+     "t": "Betul, update lowongan otomatis. Btw, mau ngopi?",
+     "tawar": true
+    },
+    {
+     "w": "a",
+     "t": "Sip, kopi deh, supaya brainstorming lebih oke. Gimana status repo vercel-labs/skills?"
+    },
+    {
+     "w": "b",
+     "t": "Disetujui, aman, jadi kita bisa langsung deploy. Kalo repo lain?"
+    },
+    {
+     "w": "a",
+     "t": "MiroFish dan G0DM0D3 ditolak, jadi kita fokus ke fitur baru. Siap!"
+    }
+   ]
+  },
+  {
+   "a": "sinta",
+   "b": "hendra",
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Kita cek lagi repo vercel-labs/skills, udah aman kan?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, aman, tapi cek biaya lisensi dulu, jangan lupa budget!"
+    },
+    {
+     "w": "a",
+     "t": "Oke, gue bikin presentasi lowongan kerja, ada kopi?",
+     "tawar": true
+    },
+    {
+     "w": "b",
+     "t": "Makasih, kopi deh, sambil ngebahas EAProInvesting update cache-bust."
+    },
+    {
+     "w": "a",
+     "t": "Btw, AIFesta-LearnHub lagi update lowongan otomatis, lu tau?"
+    },
+    {
+     "w": "b",
+     "t": "Iya, semua job posting fresh, tinggal integrasi dashboard, udah siap deploy!"
+    }
+   ]
+  },
   {
    "a": "salsa",
    "b": "rara",
@@ -1252,73 +1320,63 @@
      "tawar": true
     }
    ]
-  },
-  {
-   "a": "mira",
-   "b": "dewi",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Mira, siap share mockup minimal? Gak lupa cek kontras warnanya, paddingnya masih 3 piksel, ya?"
-    },
-    {
-     "w": "b",
-     "t": "Oke, aku cek dulu. Kalo ada error, langsung beri tahu, biar gak ketahan di akhir hari."
-    },
-    {
-     "w": "a",
-     "t": "Kita udah terima vercel-labs/skills, tapi MiroFish dan G0DM0D3 ditolak karena keamanan. Gimana?"
-    },
-    {
-     "w": "b",
-     "t": "Setuju, gak ada revisi. Fokus ke EAProInvesting dan AIFesta-LearnHub, update lowongan otomatis lagi."
-    },
-    {
-     "w": "a",
-     "t": "Kalau mau kopi, aku sediakan latte. Mau?",
-     "tawar": true
-    },
-    {
-     "w": "b",
-     "t": "Makasih, latte enak! Jadi semangat nge-review project next sprint."
-    }
-   ]
-  },
-  {
-   "a": "naufal",
-   "b": "hendra",
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, audit token G0DM0D3 masih pending, nih, kamu udah cek lognya?"
-    },
-    {
-     "w": "b",
-     "t": "Gak, bro, aku lagi cek keuangan project EAProInvesting. Ada yang perlu diupdate?"
-    },
-    {
-     "w": "a",
-     "t": "Kita harus review mockup UI vercel-labs/skills dulu, katanya aman. Mau kopi?",
-     "tawar": true
-    },
-    {
-     "w": "b",
-     "t": "Sip, kopi dulu. Setelah itu, cek repo MiroFish yang ditolak, soalnya masih ada potensi keamanan."
-    },
-    {
-     "w": "a",
-     "t": "Oke, jadi target: validasi dataset, uji risiko, dan update dashboard AIFesta-LearnHub. Gimana, siap?"
-    },
-    {
-     "w": "b",
-     "t": "Siap, bro. Aku cek laporan keuangan, dan kita atur timeline presentasi lowongan. Cheers!"
-    }
-   ]
   }
  ],
  "umum": [
+  {
+   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka: Aku cek repo, MiroFish dan G0DM0D3 ditolak karena keamanan kurang, vercel-labs disetujui."
+    },
+    {
+     "w": "b",
+     "t": "B: Keren, jadi kita fokus upgrade EAProInvesting, cache-bust dan sync 24 jam jadi prioritas."
+    },
+    {
+     "w": "a",
+     "t": "Raka: Setuju, dan jangan lupa update hero di porto_AIFesta, tampil HP LearnHub harus smooth."
+    },
+    {
+     "w": "b",
+     "t": "B: Oke, nanti kirim mockup dashboard, API, dan SOP pelaporan masalah, supaya mahasiswa lancar."
+    },
+    {
+     "w": "a",
+     "t": "Raka: Sip, pastikan semua tugas terpenuhi, dan beri catatan disetujui/ditolak pada repo."
+    }
+   ]
+  },
+  {
+   "topik": "Perintah Raka & Mahasiswa Baru",
+   "baris": [
+    {
+     "w": "a",
+     "t": "Raka: Saya udah siapin presentasi lowongan, slide 10 dengan URL utama, kayak JobStreet, LinkedIn."
+    },
+    {
+     "w": "b",
+     "t": "B: Boleh, nanti Mira ubah ke slide PPT, tambah fitur pencarian dan filter."
+    },
+    {
+     "w": "a",
+     "t": "Raka: Terima kasih, tapi soal mahasiswa, kenapa tidak langsung masuk daftar??"
+    },
+    {
+     "w": "b",
+     "t": "B: Karena masih review, vercel-labs disetujui, sisanya ditolak, jadi belum final."
+    },
+    {
+     "w": "a",
+     "t": "Raka: Oke, saya update SOP pelaporan, dan pastikan semua repo terdaftar di GitHub."
+    },
+    {
+     "w": "b",
+     "t": "B: Baik, saya bantu cek repo 666ghj/MiroFish, elder-plinius/G0DM0D3, dan vercel-labs."
+    }
+   ]
+  },
   {
    "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
    "baris": [
@@ -1936,72 +1994,6 @@
     {
      "w": "a",
      "t": "Tawar: minuman energi, biar review cepat!"
-    }
-   ]
-  },
-  {
-   "topik": "Evaluasi Proposal & Rencana Pengelolaan Proyek",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, Nala bilang proposal kurang bukti keamanan, Fajar nanya anggaran."
-    },
-    {
-     "w": "b",
-     "t": "Bener, Rektor bilang revisi harus ditambah data keamanan dan rincian anggaran."
-    },
-    {
-     "w": "a",
-     "t": "Kita harus update slide Raka, masukkan poin keamanan dan anggaran."
-    },
-    {
-     "w": "b",
-     "t": "Bisa, tapi Raka sudah finish draft Markdown, tinggal Mira bikin slide 10."
-    },
-    {
-     "w": "a",
-     "t": "Setuju, tapi jangan lupa tambahin referensi repo vercel-labs/skills yang disetujui."
-    },
-    {
-     "w": "b",
-     "t": "Oke, dan cek repo lain, MiroFish dan G0DM0D3 ditolak, masuk ke section tolak."
-    },
-    {
-     "w": "a",
-     "t": "Mantap, jadi presentasi lengkap, siap present ke Rektor."
-    }
-   ]
-  },
-  {
-   "topik": "Proyek Pengelola AIFesta-LearnHub",
-   "baris": [
-    {
-     "w": "a",
-     "t": "Eh, AIFesta-LearnHub update lowongan otomatis, ada paket bonus CPNS?"
-    },
-    {
-     "w": "b",
-     "t": "Iya, tiga paket TIU, TKP, TWK, 120 soal orisinal."
-    },
-    {
-     "w": "a",
-     "t": "Keren, kita cek data live, ada chore(data) live di EAProInvesting juga."
-    },
-    {
-     "w": "b",
-     "t": "True, tapi EAProInvesting fokus live data, beda domain."
-    },
-    {
-     "w": "a",
-     "t": "Bisa gabung? Kita integrasi fitur live data ke AIFesta-LearnHub."
-    },
-    {
-     "w": "b",
-     "t": "Tergantung resource, tapi bisa, justru nambah nilai."
-    },
-    {
-     "w": "a",
-     "t": "Selesai, kita ajukan ke tim pengelola, target release bulan depan."
     }
    ]
   }

@@ -6,10 +6,10 @@
   "bahasa": "HTML",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/EAProInvesting/",
-  "diperbarui": "2027-01-01",
+  "diperbarui": "2027-01-02",
   "commit": [
-   "chore(data): live",
-   "chore(data): live",
+   "chore: cache-bust asset version",
+   "chore(data): sync 24 jam",
    "chore(data): live"
   ],
   "pemilikAgen": "dito",
@@ -22,11 +22,11 @@
   "bahasa": "HTML",
   "topik": [],
   "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2027-01-01",
+  "diperbarui": "2027-01-02",
   "commit": [
-   "PPDB jadi SPMB, catatan izin karya di footer, entri Fesa izin karya",
-   "Tambah karya Demo aplikasi kasir; Fesa tahu tautan demo",
-   "Tambah karya Demo aplikasi PPDB sekolah; Fesa tahu tautan demo"
+   "Hero: tampilan HP LearnHub",
+   "Hero: layar HP terisi tampilan mobile demo kasir dan SPMB",
+   "Gambar demo kasir dan SPMB: tampilan desktop dan HP, dirapikan"
   ],
   "pemilikAgen": "fesa",
   "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
