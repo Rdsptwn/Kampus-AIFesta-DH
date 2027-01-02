@@ -1,5 +1,21 @@
 [
  {
+  "nama": "porto_AIFesta_Digitalhub",
+  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
+  "deskripsi": "Porto,compro AIFESTA Digital Hub",
+  "bahasa": "HTML",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
+  "diperbarui": "2027-01-02",
+  "commit": [
+   "Cache-bust studi.json supaya HP tidak memakai data lama (gambar rusak), v=70",
+   "Karya Serra dan Santai: pecah jadi per elemen (11 dan 21 halaman), batasi lebar gambar kec",
+   "Serra Studio dan Santai Coffee dipecah per panel (9 dan 11 halaman) dengan keterangan tiap"
+  ],
+  "pemilikAgen": "fesa",
+  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
+ },
+ {
   "nama": "EAProInvesting",
   "url": "https://github.com/Rdsptwn/EAProInvesting",
   "deskripsi": "Your Financial Advice",
@@ -30,22 +46,6 @@
   ],
   "pemilikAgen": "festi",
   "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
- },
- {
-  "nama": "porto_AIFesta_Digitalhub",
-  "url": "https://github.com/Rdsptwn/porto_AIFesta_Digitalhub",
-  "deskripsi": "Porto,compro AIFESTA Digital Hub",
-  "bahasa": "HTML",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/",
-  "diperbarui": "2027-01-02",
-  "commit": [
-   "Hero: tampilan HP LearnHub",
-   "Hero: layar HP terisi tampilan mobile demo kasir dan SPMB",
-   "Gambar demo kasir dan SPMB: tampilan desktop dan HP, dirapikan"
-  ],
-  "pemilikAgen": "fesa",
-  "logo": "https://rdsptwn.github.io/porto_AIFesta_Digitalhub/favicon.svg"
  },
  {
   "nama": "Kasir-demo",

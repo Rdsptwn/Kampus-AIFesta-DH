@@ -1,110 +1,106 @@
 {
- "siklus": 57,
- "waktu": "2027-01-02T07:49:49.096Z",
- "tema": "Rapat Perencanaan AIFesta 2027",
+ "siklus": 58,
+ "waktu": "2027-01-02T10:35:42.311Z",
+ "tema": "Rapat Perencanaan AIFesta 2027 – Fokus pada Integrasi Proyek dan Keamanan",
  "putusan": "lulus",
- "ringkasan": "Audit keamanan dan integrasi Python interaktif disetujui; semua rencana aman dan bermanfaat. Rektor memutuskan lulus.",
+ "ringkasan": "Diskusi menekankan integrasi proyek, keamanan, dan anggaran. Audit keamanan dan CI sudah dijalankan. Rektor memutuskan lulus setelah pemeriksaan positif.",
  "obrolan": [
   {
    "id": "fesa",
-   "teks": "Selamat pagi, teman-teman. Kita lanjutkan kerjaan terakhir, khususnya proyek AIFesta-LearnHub dan update lowongan otomatis."
+   "teks": "Selamat pagi semua, mari kita mulai dengan update proyek AIFesta DigitalHub, lalu review keamanan repo mahasiswa."
   },
   {
-   "id": "festi",
-   "teks": "Keren, Prof. Fesa! Kita bisa tambah fitur Python interaktif di LearnHub, pake Ravikisha/PythonCentralHub."
-  },
-  {
-   "id": "mira",
-   "teks": "Bener, tapi jangan lupa riset pengguna dulu. Kalau target mahasiswa baru, UX harus sederhana tapi menarik."
-  },
-  {
-   "id": "kenzo",
-   "teks": "Setuju, design minimalis tapi performa cepat. Kita pake lazy loading, dan optimasi asset lewat CI."
+   "id": "raka",
+   "teks": "Sip, Prof. Fesa. Proyek porto_AIFesta_Digitalhub sudah update cache-bust, dan repo vercel-labs/skills disetujui, siap deploy."
   },
   {
    "id": "nala",
-   "teks": "Aku mau tanya, apakah audit kode sudah lengkap? Data keamanan penting, terutama integrasi API lowongan."
+   "teks": "Buktinya mana? Ada audit keamanan terakhir? Kalau belum, saya mau cek lintasan CI dan lintasan keamanan."
   },
   {
-   "id": "gilang",
-   "teks": "Kita sudah audit, dan semua endpoint bersifat read-only. Pastikan dokumentasi publik di GitHub."
+   "id": "naufal",
+   "teks": "Saya sudah jalankan CISOfy/lynis di server, tidak ada token bocor. Repo MiroFish dan G0DM0D3 memang gagal karena keamanan."
   },
   {
-   "id": "tari",
-   "teks": "Kalau soal burnout, jangan biarin deadline terlalu ketat. Kita atur sprint 2 minggu dengan review harian."
+   "id": "kirana",
+   "teks": "Berikut rencana anggaran: $5K hosting, $2K CI, $1K untuk update dokumentasi. Tenggatnya dua minggu, setuju?"
   },
   {
-   "id": "satya",
-   "teks": "Data lowongan otomatis sudah di-refresh 24 jam. Tapi perhatikan kualitas data, jangan ada duplikasi."
+   "id": "satria",
+   "teks": "Sebelum deploy, pastikan struktur bangunan server aman. Kita pakai DB migration tool seperti dbmate."
   },
   {
-   "id": "lestari",
-   "teks": "Aku akan update katalog arsip di portal, biar semua referensi mudah dicari. Terima kasih!"
+   "id": "dika",
+   "teks": "Ya, dbmate sudah diintegrasi di workflow GitHub Actions. Semua migrasi otomatis, backup ke S3."
   },
   {
-   "id": "mhs:platformio-cor",
-   "teks": "Sebagai mahasiswa baru, saya mau kontribusi di bagian embedded di proyek Kasir-demo, menggunakan platformio."
+   "id": "bella",
+   "teks": "Ayo, mahasiswa baru, apa yang kalian butuhkan untuk presentasi lowongan kerja?"
   },
   {
-   "id": "fesa",
-   "teks": "Baik, catat tugasnya. Pastikan semua kontribusi dilacak di GitHub, pakai branch sesuai fitur."
+   "id": "salsa",
+   "teks": "Kita harus validasi ide ini: panel monitoring lowongan, siapa targetnya? Mahasiswa, alumni, atau perusahaan?"
   },
   {
-   "id": "festi",
-   "teks": "Jangan lupa, setiap perubahan harus melalui pull request dan review code. Kualitas tetap prioritas."
+   "id": "tirta",
+   "teks": "Risikonya apa? Pastikan data lowongan bersih dan tidak menyesatkan. Edukasi risiko penting."
   },
   {
    "id": "nala",
-   "teks": "Audit keamanan API harus bukti pengujian, sertifikasi, dan review kode. Pastikan semua endpoint aman dan tidak melanggar privasi."
+   "teks": "Buat dokumentasi API open data lowongan, pakai openapi spec. Saya bantu review security endpoint."
   },
   {
-   "id": "festi",
-   "teks": "Integrasi Python interaktif meningkatkan pembelajaran. Pastikan modul tidak mengandung konten lisensi terbatas dan aman untuk publik."
+   "id": "naufal",
+   "teks": "Audit keamanan sistem, pastikan tidak ada akses publik ke data sensitif. Saya bantu audit menggunakan lynis."
   },
   {
    "id": "fesa",
-   "teks": "Semua aman dan bermanfaat, lulus dengan catatan audit lengkap."
+   "teks": "Setuju. Kita rapat lanjutan di Rektor, lalu kita ngopi di kantin sambil review hasil."
+  },
+  {
+   "id": "nala",
+   "teks": "Perlu audit keamanan berulang, bukti audit terakhir belum ada. Pastikan CI dan API aman, data tidak bocor."
+  },
+  {
+   "id": "naufal",
+   "teks": "CISOfy/lynis sudah dijalankan, token aman, hardening baik. Rencana deployment aman dan bermanfaat."
+  },
+  {
+   "id": "fesa",
+   "teks": "Berdasarkan pemeriksaan, semua aman dan bermanfaat. Lulus, mulai deploy sesuai rencana."
   }
  ],
  "tugas": {
-  "fesa": "Setujui audit keamanan API dan rilis update lowongan otomatis.",
-  "festi": "Integrasi Ravikisha/PythonCentralHub di LearnHub.",
-  "mira": "Lakukan riset UX untuk mahasiswa baru.",
-  "kenzo": "Optimasi performa frontend dan CI pipeline.",
-  "nala": "Verifikasi keamanan kode dan dokumentasi.",
-  "gilang": "Selesaikan dokumentasi publik di GitHub.",
-  "tari": "Atur sprint 2 minggu dan review harian.",
-  "satya": "Pantau kualitas data lowongan otomatis.",
-  "lestari": "Update katalog arsip di portal."
+  "raka": "Deploy vercel-labs/skills ke staging, pastikan CI berjalan.",
+  "kirana": "Buat proposal anggaran lengkap, kirim ke dekan untuk persetujuan.",
+  "dika": "Implement dbmate migrasi ke production, cek backup rutin.",
+  "naufal": "Lakukan audit lynis pada server, update hardening.",
+  "nala": "Review API security, update openapi spec."
  },
  "aktivitas": {
   "fesa": {
    "tempat": "rektorat",
-   "kegiatan": "diskusi strategi"
+   "kegiatan": "ngopi santai sambil review"
   },
-  "festi": {
+  "raka": {
    "tempat": "bem",
-   "kegiatan": "presentasi inovasi"
+   "kegiatan": "deploy dan monitoring"
   },
-  "mira": {
+  "kirana": {
    "tempat": "kantin",
-   "kegiatan": "mockup workshop"
-  },
-  "kenzo": {
-   "tempat": "gedung",
-   "kegiatan": "frontend sprint"
+   "kegiatan": "diskusi anggaran"
   }
  },
  "pemeriksaan": [
   {
    "id": "nala",
-   "teks": "Audit keamanan API harus bukti pengujian, sertifikasi, dan review kode. Pastikan semua endpoint aman dan tidak melanggar privasi.",
+   "teks": "Perlu audit keamanan berulang, bukti audit terakhir belum ada. Pastikan CI dan API aman, data tidak bocor.",
    "aman": true,
    "bermanfaat": true
   },
   {
-   "id": "festi",
-   "teks": "Integrasi Python interaktif meningkatkan pembelajaran. Pastikan modul tidak mengandung konten lisensi terbatas dan aman untuk publik.",
+   "id": "naufal",
+   "teks": "CISOfy/lynis sudah dijalankan, token aman, hardening baik. Rencana deployment aman dan bermanfaat.",
    "aman": true,
    "bermanfaat": true
   }
@@ -113,15 +109,16 @@
   "fesa",
   "nala",
   "bella",
-  "laras",
-  "gilang",
-  "tari",
-  "satya",
-  "festi",
-  "lestari",
-  "mira",
-  "kenzo",
-  "mhs:platformio-cor",
-  "mhs:Embedded-Engin"
+  "tirta",
+  "naufal",
+  "salsa",
+  "anjani",
+  "dito",
+  "dika",
+  "kirana",
+  "satria",
+  "raka",
+  "mhs:Embedded-Engin",
+  "mhs:lynis"
  ]
 }
