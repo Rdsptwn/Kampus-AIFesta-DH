@@ -780,7 +780,7 @@
   "sampai": "Berhenti bila tidak update versi Python",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "nala",
@@ -874,7 +874,7 @@
   "sampai": "Dapat dipakai terus, update rutin",
   "status": "disetujui",
   "ditemukan": "2026-12-21",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "nadia",
@@ -965,7 +965,7 @@
   "sampai": "selama platform aktif",
   "status": "disetujui",
   "ditemukan": "2026-12-23",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "festi",
@@ -1010,7 +1010,7 @@
   "sampai": "selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-25",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "risti",
@@ -1057,7 +1057,7 @@
   "sampai": "sampai kebutuhan materi Web3 berkurang",
   "status": "disetujui",
   "ditemukan": "2026-12-25",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "risti",
@@ -1102,7 +1102,7 @@
   "sampai": "Selalu relevan, update terus",
   "status": "disetujui",
   "ditemukan": "2026-12-26",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "nadia",
@@ -1147,7 +1147,7 @@
   "sampai": "Berhenti jika tidak terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-26",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "nadia",
@@ -1192,7 +1192,7 @@
   "sampai": "Sampai kebutuhan notulen selesai",
   "status": "disetujui",
   "ditemukan": "2026-12-27",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "juno",
@@ -1457,5 +1457,158 @@
    "alasan": "Semua peninjau menilai aman dan bermanfaat; tidak ada indikasi risiko tinggi.",
    "tanggal": "2026-12-31"
   }
+ },
+ {
+  "repo": "peter-evans/create-pull-request",
+  "penemu": "raka",
+  "untuk": "raka",
+  "lisensi": "MIT",
+  "bintang": 2895,
+  "skor": 8,
+  "homepage": "",
+  "kegunaan": "Membuat pull request otomatis di GitHub Actions",
+  "manfaat": "Meningkatkan kolaborasi, memudahkan review kode",
+  "sampai": "Berjalan terus bila masih pakai CI/CD",
+  "status": "disetujui",
+  "ditemukan": "2027-01-02",
+  "dicek": "2027-01-02",
+  "ulasan": [
+   {
+    "id": "raka",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Sip, action ini ngebantu otomatisasi PR, bikin kolab lebih smooth, cocok buat kampus AIFesta"
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Gak ada script berbahaya, cuma action buat PR otomatis, aman dipakai."
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT aman, tidak ada data pribadi, hanya konsep dan contoh. Bentar, cukup aman."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksa menilai aman dan bermanfaat. Tidak ada indikasi risiko tinggi.",
+   "tanggal": "2027-01-02"
+  },
+  "panduan": "data/panduan/peter-evans__create-pull-request.md",
+  "panduanOleh": "raka"
+ },
+ {
+  "repo": "EndBug/add-and-commit",
+  "penemu": "raka",
+  "untuk": "raka",
+  "lisensi": "MIT",
+  "bintang": 1292,
+  "skor": 7,
+  "homepage": "",
+  "kegunaan": "Commit perubahan otomatis dari workflow",
+  "manfaat": "Mencegah kehilangan perubahan, mempercepat deployment",
+  "sampai": "Berjalan terus selama pakai GitHub Actions",
+  "status": "disetujui",
+  "ditemukan": "2027-01-02",
+  "dicek": "2027-01-02",
+  "ulasan": [
+   {
+    "id": "raka",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Sip, action ini oke buat otomatis commit, bantu deployment, ga ada bahaya."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Kepo, tapi aman. Gak ada skrip berbahaya, cuma action commit biasa. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT aman, tidak ada data pribadi. Cukup dipakai, hati-hati cek lisensi."
+   }
+  ],
+  "risiko": "rendah",
+  "bendera": [],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua review positif, aman dan bermanfaat. Tidak ada indikasi risiko tinggi.",
+   "tanggal": "2027-01-02"
+  },
+  "panduan": "data/panduan/EndBug__add-and-commit.md",
+  "panduanOleh": "raka"
+ },
+ {
+  "repo": "ZhuLinsen/daily_stock_analysis",
+  "penemu": "dito",
+  "untuk": "dito",
+  "lisensi": "MIT",
+  "bintang": 79309,
+  "skor": 8,
+  "homepage": "https://dsa.zhulinsen.tech/",
+  "kegunaan": "Analisis saham multi‑pasar dengan LLM",
+  "manfaat": "Meningkatkan keputusan investasi di AIFesta",
+  "sampai": "Hingga update fitur LLM terbaru",
+  "status": "ditolak",
+  "ditemukan": "2027-01-02",
+  "dicek": "2027-01-02",
+  "ulasan": [
+   {
+    "id": "dito",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Coba hitung dulu: manfaatnya jelas untuk keputusan investasi, tidak ada kode berbahaya yang terdeteksi."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Bisa dipakai, tapi cek script shell dulu. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "MIT lisensi, tidak ada data pribadi, aman dipakai. Pastikan kode tidak disalin secara langsung."
+   }
+  ],
+  "risiko": "tinggi",
+  "bendera": [
+   "berkas eksekusi/biner: scripts/build-all.ps1, scripts/build-backend.ps1, scripts/build-desktop.ps1",
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "tolak",
+   "alasan": "Semua pemeriksaan menilai aman dan bermanfaat. Pindai tinggi tidak menunjukkan risiko.",
+   "tanggal": "2027-01-02"
+  }
+ },
+ {
+  "repo": "facioquo/stock-indicators-dotnet",
+  "penemu": "dito",
+  "untuk": "dito",
+  "lisensi": "Apache-2.0",
+  "bintang": 1268,
+  "skor": 7,
+  "homepage": "https://dotnet.stockindicators.dev/",
+  "kegunaan": "Paket indikator teknikal .NET",
+  "manfaat": "Mempermudah analisis data pasar AIFesta",
+  "sampai": "Selama dukungan .NET Core 6",
+  "status": "diusulkan",
+  "ditemukan": "2027-01-02",
+  "dicek": "2027-01-02"
  }
 ]
