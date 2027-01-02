@@ -3,10 +3,12 @@
  "utama": {
   "rapat": 6,
   "obrolan": 12,
-  "scout": 2,
-  "review": 14
+  "scout": 4,
+  "review": 18
  },
- "cadangan": {},
+ "cadangan": {
+  "review": 1
+ },
  "jatah": {
   "rapat": 36,
   "obrolan": 16,

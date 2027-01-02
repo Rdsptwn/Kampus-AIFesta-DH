@@ -150,7 +150,7 @@
   "sampai": "selama penggunaan Obsidian",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "risti",
@@ -193,7 +193,7 @@
   "sampai": "selama masih mendukung database target",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "dika",
@@ -281,7 +281,7 @@
   "sampai": "selama menggunakan TortoiseORM",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "dika",
@@ -375,7 +375,7 @@
   "sampai": "Selalu relevan",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "ghani",
@@ -420,7 +420,7 @@
   "sampai": "Saat platform terupdate",
   "status": "disetujui",
   "ditemukan": "2026-12-18",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "ghani",
@@ -600,7 +600,7 @@
   "status": "disetujui",
   "sumber": "raka",
   "ditemukan": "2026-12-19",
-  "dicek": "2027-01-01",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "dika",
@@ -1284,7 +1284,7 @@
   "sampai": "2028",
   "status": "disetujui",
   "ditemukan": "2026-12-28",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "ghani",
@@ -1378,7 +1378,7 @@
   "sampai": "Selalu digunakan",
   "status": "disetujui",
   "ditemukan": "2026-12-31",
-  "dicek": "2026-12-31",
+  "dicek": "2027-01-02",
   "ulasan": [
    {
     "id": "naufal",
@@ -1607,8 +1607,38 @@
   "kegunaan": "Paket indikator teknikal .NET",
   "manfaat": "Mempermudah analisis data pasar AIFesta",
   "sampai": "Selama dukungan .NET Core 6",
-  "status": "diusulkan",
+  "status": "disetujui",
   "ditemukan": "2027-01-02",
-  "dicek": "2027-01-02"
+  "dicek": "2027-01-02",
+  "ulasan": [
+   {
+    "id": "dito",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Paket ini dapat mendukung analisis pasar, tapi pastikan data nyata dan tidak hanya asumsi."
+   },
+   {
+    "id": "bima",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "GitHub repo solid, open source, tidak ada kode berbahaya. Cocok dipakai AIFesta. Gas ngoding!"
+   },
+   {
+    "id": "arya",
+    "bermanfaat": true,
+    "aman": true,
+    "catatan": "Lisensi Apache-2.0 aman, tidak ada skrip berbahaya. Bisa dipelajari konsepnya tanpa mengcopy kode."
+   }
+  ],
+  "risiko": "sedang",
+  "bendera": [
+   "ada skrip shell"
+  ],
+  "putusan": {
+   "oleh": "fesa",
+   "hasil": "setuju",
+   "alasan": "Semua pemeriksa menilai aman dan bermanfaat, tidak ada indikasi risiko. ACC disetujui.",
+   "tanggal": "2027-01-02"
+  }
  }
 ]

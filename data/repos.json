@@ -1,21 +1,5 @@
 [
  {
-  "nama": "AIFesta-LearnHub",
-  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
-  "deskripsi": "Situs pembelajaran interaktif",
-  "bahasa": "JavaScript",
-  "topik": [],
-  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
-  "diperbarui": "2027-01-02",
-  "commit": [
-   "Perbarui lowongan otomatis",
-   "Perbarui lowongan otomatis",
-   "Perbarui lowongan otomatis"
-  ],
-  "pemilikAgen": "festi",
-  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
- },
- {
   "nama": "EAProInvesting",
   "url": "https://github.com/Rdsptwn/EAProInvesting",
   "deskripsi": "Your Financial Advice",
@@ -30,6 +14,22 @@
   ],
   "pemilikAgen": "dito",
   "logo": "https://rdsptwn.github.io/EAProInvesting/assets/img/logo-ea.svg"
+ },
+ {
+  "nama": "AIFesta-LearnHub",
+  "url": "https://github.com/Rdsptwn/AIFesta-LearnHub",
+  "deskripsi": "Situs pembelajaran interaktif",
+  "bahasa": "JavaScript",
+  "topik": [],
+  "halaman": "https://rdsptwn.github.io/AIFesta-LearnHub/#/",
+  "diperbarui": "2027-01-02",
+  "commit": [
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis",
+   "Perbarui lowongan otomatis"
+  ],
+  "pemilikAgen": "festi",
+  "logo": "https://rdsptwn.github.io/AIFesta-LearnHub/img/logo.svg"
  },
  {
   "nama": "porto_AIFesta_Digitalhub",
